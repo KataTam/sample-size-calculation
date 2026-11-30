@@ -306,5 +306,95 @@
         "section": "Error probabilities and power"
       }
     ]
+  },
+  "fujimoto_report": {
+    "id": "fujimoto-report-review",
+    "title": "Can the reported 80% power be checked?",
+    "title_level": 4,
+    "instructions": "Which statements provide useful information, and where are details missing? Selecting a passage opens its explanation.",
+    "segments": [
+      {
+        "text": "The calculated sample size was five rats per group.",
+        "error": false,
+        "feedback_title": "The number per group is clear.",
+        "explanation": "Whether this count provides the stated power depends on the outcome, target difference, variability and calculation method.",
+        "link": "reporting.html#sample-size-calculation-report",
+        "section": "The sample size calculation report",
+        "break_before": true
+      },
+      {
+        "text": "The sample size calculation gave 80% power.",
+        "error": true,
+        "feedback_title": "Power to detect what?",
+        "explanation": "The report should identify the outcome and comparison used for planning, the target difference and the assumed variability, with the evidence supporting those assumptions. These inputs are needed to assess the power claim.",
+        "link": "calculations.html#two-means",
+        "section": "Comparing two means",
+        "break_before": true
+      },
+      {
+        "text": "The calculation used a two-sided significance level of 5%.",
+        "error": false,
+        "feedback_title": "These are useful calculation settings.",
+        "explanation": "The test direction and Type I error probability are specified. At a 5% Type I error probability, the planned test rejects a true null hypothesis in about 5 of 100 trials across many repetitions under its assumptions.",
+        "link": "clinical-question.html#power",
+        "section": "Type I error probability and power",
+        "break_before": true
+      },
+      {
+        "text": "Vanderbilt’s Power and Sample Size Calculation software was used. Group comparisons were analyzed using Student’s t tests.",
+        "error": true,
+        "feedback_title": "The planning procedure needs to be recorded.",
+        "explanation": "Naming the software helps, but the selected calculation procedure and software version are also needed. The later mention of t tests leaves the particular planning calculation unclear.",
+        "link": "reporting.html#sample-size-report-methods",
+        "section": "Calculation procedure and software",
+        "break_before": true
+      }
+    ]
+  },
+  "son_power": {
+    "id": "son-power-review",
+    "title": "Activity: Does post hoc power establish an adequate sample size?",
+    "instructions": "Which statements help assess the findings, and which need closer scrutiny? Selecting a passage opens its explanation.",
+    "segments": [
+      {
+        "text": "The study included 876 participants. A post hoc calculation in G*Power 3.1.9.2 "
+      },
+      {
+        "text": "used the odds ratio of 1.51 obtained from the study.",
+        "error": true,
+        "feedback_title": "The observed effect is uncertain.",
+        "explanation": "Entering the observed odds ratio as the true population effect in a power calculation does not independently establish whether the sample was adequate.",
+        "link": "curves.html#misconception-observed-power",
+        "section": "Observed post hoc power",
+        "break_before": false
+      },
+      {
+        "text": "With a two-sided significance level of 5%, the reported power was 99.9%.",
+        "error": true,
+        "feedback_title": "The numerical result needs its calculation settings.",
+        "explanation": "This result cannot be reproduced from the reported information. A logistic regression power calculation also needs assumptions about the outcome probability, the predictor’s distribution and its relationship with other predictors. The exact procedure and settings would need to be checked.",
+        "link": "appendix.html#validating-calculations",
+        "section": "Validating a sample size calculation",
+        "break_before": true
+      },
+      {
+        "text": "The calculation was used to assess sample size adequacy.",
+        "error": true,
+        "feedback_title": "Adequacy needs a scientific criterion.",
+        "explanation": "Adequacy depends on the research question and the effects or precision that matter. A large observed-power percentage does not resolve those decisions. Power can be examined across independently justified effect assumptions when assessing a fixed sample.",
+        "link": "curves.html#available-sample",
+        "section": "Decisions with a fixed sample",
+        "break_before": true
+      },
+      {
+        "text": "The adjusted odds ratio was 1.51, with a 95% confidence interval of 1.02–2.24.",
+        "error": false,
+        "feedback_title": "The interval makes uncertainty visible.",
+        "explanation": "The interval includes associations ranging from very close to no association (an odds ratio of 1) to more than twice the odds. That uncertainty should remain visible in the conclusions.",
+        "link": "estimation-planning.html#interpret-a-confidence-interval-clinically",
+        "section": "Interpreting a confidence interval clinically",
+        "break_before": true
+      }
+    ]
   }
 }

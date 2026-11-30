@@ -1,7 +1,7 @@
 // The same review content must work with pointer, keyboard, print and no script.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
-const cases={discharge:'exercises',recruitment:'study-designs',report:'reporting',software:'appendix',estimation_report:'estimation-planning'};
+const cases={discharge:'exercises',recruitment:'study-designs',report:'reporting',software:'appendix',estimation_report:'estimation-planning',fujimoto_report:'reporting',son_power:'curves'};
 const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
@@ -15,6 +15,7 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
    assert(count>0&&count<parts.length,'Include appropriate passages as well as errors');
    await page.goto(`${base}/book/${chapter}.html#${item.id}`,{waitUntil:'networkidle'});
    const root=page.locator('#'+item.id),popup=root.locator('.spot-popover');
+   if(name==='fujimoto_report')await page.locator('#published-report-review').evaluate(el=>el.open=true);
    await root.locator('.spot-reset').click();
    assert.equal(await root.locator('.spot-choice[role="button"]').count(),parts.length);
    const rendered=await root.locator('.spot-choice').evaluateAll(nodes=>nodes.map(n=>n.childNodes[0].textContent));

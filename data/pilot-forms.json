@@ -2,7 +2,7 @@
   "before": {
     "title": "Before the session — your background and expectations",
     "minutes": 4,
-    "introduction": "This resource is being developed together with students and educators. Your responses will help us make sample-size education clearer, more accessible, and more relevant to students and researchers.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.\n\nWe do not ask for your name. Please avoid including patient information, names, or confidential project details.",
+    "introduction": "This resource is being developed together with students and educators. Your responses will help us make sample-size education clearer, more accessible, and more relevant to students and researchers.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.",
     "confirmation": "Thank you for sharing your starting point. You can now explore the resource. At the end of the session, we will invite you to share how it worked for you.",
     "questions": [
       {
@@ -78,9 +78,9 @@
     "url": "https://forms.cloud.microsoft/e/0v6PL2Xc6V"
   },
   "after": {
-    "title": "After the session — your experience and next steps",
+    "title": "After the session: Your experience and next steps",
     "minutes": 5,
-    "introduction": "Thank you for exploring the resource. We would like to hear how it met your needs, what you learned, and what would benefit from further development. Your feedback will help us improve the materials for future students and researchers.\n\nYour experience of the parts you used is enough to answer this form.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.\n\nWe do not ask for your name. Please avoid including patient information, names, or confidential project details.",
+    "introduction": "Thank you for exploring the resource. We would like to hear how it met your needs, what you learned, and what would benefit from further development. Your feedback will help us improve the materials for future students and researchers.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation.",
     "confirmation": "Thank you for helping develop this resource. Your feedback will inform the next revisions. We plan to share a short summary of the suggestions received and how they were addressed.",
     "questions": [
       {
@@ -173,6 +173,12 @@
         "type": "text",
         "title": "What would you return to it for, or what would make you more likely to return?",
         "help": "For example, planning a study, checking a calculation, writing a report, reviewing concepts, or teaching."
+      },
+      {
+        "type": "text",
+        "title": "If you would like to be contacted about your feedback, you can leave your email address here.",
+        "help": "Optional. Providing an email address makes your response identifiable. It will be used only to follow up on your feedback.",
+        "required": false
       }
     ],
     "url": "https://forms.cloud.microsoft/e/HmKcrDJkMm"

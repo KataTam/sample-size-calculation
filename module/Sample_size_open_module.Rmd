@@ -1011,6 +1011,23 @@ The draft also needs the participant selection method, treatment regimens and pe
 
 </details>
 
+<details id="published-report-review" class="additional-practice">
+<summary>Another report to review: Fujimoto et al. (2024)</summary>
+
+An animal experiment compared rats with neuropathic pain with control rats and measured pain responses, sleep and melatonin secretion. The passages below paraphrase its sample size statement and reported analysis. Is this information sufficient to reproduce the calculation? [@fujimoto2024]
+
+```{r fujimoto-report-review, echo=FALSE, results='asis'}
+render_error_activity("fujimoto_report")
+```
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The sample size calculation cannot be reproduced from this description. A complete account should identify the primary outcome and assessment time, target difference, assumed variability, sources supporting those assumptions, calculation procedure and software version. The stated sample size alone does not establish whether the calculation was appropriate. The [ARRIVE 2.0 sample size guidance](https://arriveguidelines.org/arrive-guidelines/sample-size/2b/explanation) gives the reporting requirements for animal experiments [@arrive2020].
+
+</details>
+</details>
+
 The same checklist can guide the final review of [your sample size calculation report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review).
 
 ## Complete your report {#complete-calculation-report .core-heading}
@@ -1860,6 +1877,19 @@ Your justification should state the available sample, the plausible assumptions 
 Suppose the completed neuropathic pain trial finds an 8-percentage-point difference. Entering those observed percentages into a power calculation treats the sample result as the population truth. This is *observed post hoc power*. For common tests, it largely restates information in the p value and cannot independently explain a nonsignificant result [@hoenig2001; @consortee2025].
 
 The trial's estimated difference and confidence interval show the size and uncertainty of the observed benefit. The section [Interpreting a confidence interval clinically](#interpret-a-confidence-interval-clinically) explains how to compare them with the clinical threshold. The fixed-sample assessment above can also be conducted after data collection, using differences justified independently of the observed result [@lakens2014observed].
+
+</details>
+
+A published example shows why this distinction matters. A study investigated the association between multimorbidity (two or more chronic conditions) and self-reported sarcopenia in older adults. The following passages paraphrase its methods and results [@son2024].
+
+```{r son-power-review, echo=FALSE, results='asis'}
+render_error_activity("son_power")
+```
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The main problem is using power calculated from the observed effect to establish sample size adequacy. The estimate and confidence interval provide more useful information about the completed study. For planning another study, power could be examined across independently justified effect assumptions, with all calculation inputs recorded [@hoenig2001]. The reported 99.9% cannot be verified without the missing settings. The [G*Power manual, Section 29](https://www.psychologie.hhu.de/fileadmin/redaktion/Fakultaeten/Mathematisch-Naturwissenschaftliche_Fakultaet/Psychologie/AAP/gpower/GPowerManual.pdf) explains the inputs for logistic regression power calculations.
 
 </details>
 

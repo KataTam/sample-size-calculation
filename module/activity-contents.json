@@ -96,6 +96,12 @@
         "path": "book/curves.html#activity-pain_curves",
         "route": "Extensions",
         "section": "activity-2-can-the-feasible-study-answer-the-question"
+      },
+      {
+        "label": "Does post hoc power establish an adequate sample size?",
+        "path": "book/curves.html#son-power-review",
+        "route": "Extensions",
+        "section": "available-sample"
       }
     ]
   },

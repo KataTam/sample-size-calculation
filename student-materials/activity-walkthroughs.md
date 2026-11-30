@@ -83,7 +83,7 @@ Purpose: see why sample estimates differ from population values, interpret the u
 
 ## Reviewing short examples
 
-The tutorial includes selectable passages in five review activities: [discharge calculations](../book/exercises.html#discharge-error-activity), [recruitment planning](../book/study-designs.html#recruitment-error-activity), [a sample size calculation report](../book/reporting.html#report-error-activity), [a published sample size calculation](../book/estimation-planning.html#estimation-report-error-activity) and [software choices](../book/appendix.html#software-error-activity).
+The tutorial includes selectable passages in these review activities: [discharge calculations](../book/exercises.html#discharge-error-activity), [recruitment planning](../book/study-designs.html#recruitment-error-activity), [a sample size calculation report](../book/reporting.html#report-error-activity), [a published sample size calculation](../book/estimation-planning.html#estimation-report-error-activity) and [software choices](../book/appendix.html#software-error-activity).
 
 1. You can read the proposed statement and choose a passage that may need correction. Some passages are appropriate.
 2. Clicking or tapping a passage opens an explanation and a link to the relevant teaching material. With a keyboard, Tab reaches each passage and Enter or Space opens its explanation; Escape closes it.
@@ -91,6 +91,8 @@ The tutorial includes selectable passages in five review activities: [discharge 
 4. The explanations can support a corrected version in your own words. The PDF and the expandable answer key provide the same explanations for offline review.
 
 For the published-calculation review, the four passages cover the numerical assumptions, the single-mean formula, the recruitment allowance and the final group sizes. “Show calculation” reveals the arithmetic for the response allowance. The final model answer brings the study question and planning method together. No corrected trial sample size is supplied because the necessary assumptions were not reported.
+
+The existing [report review](../book/reporting.html#published-report-review) also contains a collapsed Fujimoto et al. (2024) example. Its four passages distinguish useful reporting from missing calculation inputs. In Chapter 5, the [Son et al. (2024) review](../book/curves.html#son-power-review) asks whether power calculated from an observed effect establishes sample size adequacy. Both provide immediate explanations and a final model answer.
 
 <span id="type-i-and-type-ii-error-probabilities-and-power--advanced"></span>
 
