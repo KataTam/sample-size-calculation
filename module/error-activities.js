@@ -91,10 +91,27 @@
   // its explanation. Close only when the selected passage leaves the viewport.
   if(rect.bottom<0||rect.top>innerHeight)active.close();else active.position();
  },true);
+ const printDetails=new Map();
+ const expandForPrint=details=>{
+  if(!printDetails.has(details))printDetails.set(details,details.open);
+  details.open=true;
+ };
  window.addEventListener('beforeprint',()=>{
-  active?.close();document.querySelectorAll('.spot-answer-key').forEach(key=>{key.dataset.spotWasOpen=String(key.open);key.open=true;});
+  active?.close();
+  document.querySelectorAll('.spot-activity').forEach(root=>{
+   root.querySelectorAll('details').forEach(expandForPrint);
+   // A review can sit inside additional practice or a collapsed chapter check.
+   // Its outer disclosures and model answers must also be visible on paper.
+   let parent=root.closest('details');
+   while(parent){
+    expandForPrint(parent);
+    parent.querySelectorAll('details').forEach(expandForPrint);
+    parent=parent.parentElement.closest('details');
+   }
+  });
  });
- window.addEventListener('afterprint',()=>document.querySelectorAll('.spot-answer-key').forEach(key=>{
-  key.open=key.dataset.spotWasOpen==='true';delete key.dataset.spotWasOpen;
- }));
+ window.addEventListener('afterprint',()=>{
+  printDetails.forEach((wasOpen,details)=>{details.open=wasOpen;});
+  printDetails.clear();
+ });
 })();
