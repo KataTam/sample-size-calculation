@@ -1,8 +1,8 @@
 {
   "before": {
-    "title": "Before the session — your background and expectations",
-    "minutes": 4,
-    "introduction": "This resource is being developed together with students and educators. Your responses will help us make sample-size education clearer, more accessible, and more relevant to students and researchers.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.",
+    "title": "Before the session: Background and expectations",
+    "minutes": 3,
+    "introduction": "This openly accessible tutorial supports learning about sample size planning and reporting. It uses clinical research examples to explain how study questions, assumptions, power, precision and recruitment affect the required sample. It is intended for students, researchers, healthcare professionals and educators internationally.\n\nYour feedback will help identify which explanations and activities are useful and where further development is needed.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.",
     "confirmation": "Thank you for sharing your starting point. You can now explore the resource. At the end of the session, we will invite you to share how it worked for you.",
     "questions": [
       {
@@ -17,7 +17,8 @@
           "Educator",
           "Prefer not to say"
         ],
-        "other": true
+        "other": true,
+        "required": false
       },
       {
         "type": "choice",
@@ -28,7 +29,8 @@
           "I have used them with guidance or support.",
           "I have used them independently.",
           "I am not sure."
-        ]
+        ],
+        "required": false
       },
       {
         "type": "choice",
@@ -40,22 +42,27 @@
           "I am learning about sample size without a particular study in mind.",
           "I am exploring the resource for teaching or supporting others."
         ],
-        "other": true
+        "other": true,
+        "help": "Your reason for using the resource is particularly useful for understanding your needs. Selecting an option is enough, and this question may be skipped.",
+        "required": false
       },
       {
         "type": "text",
         "title": "If you have a study in mind, what would it investigate?",
-        "help": "One or two sentences are enough: what would you like to find out, who or what would you study, and what would you measure? It is fine if some details are undecided."
+        "help": "One or two sentences are enough: what would you like to find out, who or what would you study, and what would you measure? It is fine if some details are undecided.",
+        "required": false
       },
       {
         "type": "text",
         "title": "What are your one or two main questions about sample size at the moment?",
-        "help": "These could concern a particular calculation, a term you find confusing, or a decision about your study."
+        "help": "These could concern a particular calculation, a term you find confusing, or a decision about your study.",
+        "required": false
       },
       {
         "type": "text",
-        "title": "What would you most like to understand or be able to do after using this resource?",
-        "help": "You could complete this sentence: ‘By the end of the session, I hope to…’"
+        "title": "By the end of the session, what would you most like to understand or be able to do?",
+        "help": "For example, choose an appropriate calculation, explain an assumption, interpret a result or write a sample size justification. A short answer is enough, and this question may be skipped.",
+        "required": false
       },
       {
         "type": "likert",
@@ -72,7 +79,8 @@
           "Very confident",
           "Extremely confident",
           "Not relevant to my current needs"
-        ]
+        ],
+        "required": false
       }
     ],
     "url": "https://forms.cloud.microsoft/e/0v6PL2Xc6V"
@@ -98,7 +106,8 @@
           "Teaching guide or adaptation guidance",
           "I have not explored enough to comment."
         ],
-        "other": true
+        "other": true,
+        "required": false
       },
       {
         "type": "choice",
@@ -111,7 +120,8 @@
           "Fully",
           "I did not reach the relevant material.",
           "I did not have a particular question beforehand."
-        ]
+        ],
+        "required": false
       },
       {
         "type": "choice",
@@ -124,12 +134,14 @@
           "Fully",
           "I have not explored enough to judge.",
           "I did not have a particular expectation beforehand."
-        ]
+        ],
+        "required": false
       },
       {
         "type": "text",
         "title": "What is one thing you learned or clarified, if anything?",
-        "help": "A specific idea, calculation, or decision is helpful. You can also describe something you now understand differently."
+        "help": "A specific idea, calculation, or decision is helpful. You can also describe something you now understand differently.",
+        "required": false
       },
       {
         "type": "likert",
@@ -146,17 +158,20 @@
           "Very confident",
           "Extremely confident",
           "Not relevant to my current needs"
-        ]
+        ],
+        "required": false
       },
       {
         "type": "text",
         "title": "Which part helped you most, and what made it useful?",
-        "help": "You can name an explanation, example, figure, app, activity, or other feature."
+        "help": "This is especially useful for deciding what to retain. Brief, specific comments are welcome, and this question may be skipped.",
+        "required": false
       },
       {
         "type": "text",
-        "title": "What is the most important thing we should improve or develop further?",
-        "help": "This could be an unanswered question, a confusing explanation, a missing topic, or difficulty reading, navigating, or using an app. A chapter or app name would help us locate it."
+        "title": "What is the most important thing to improve or develop further?",
+        "help": "Describe one confusing explanation, missing topic or difficulty using the resource. If possible, include the chapter or activity name. This question may be skipped.",
+        "required": false
       },
       {
         "type": "choice",
@@ -167,12 +182,14 @@
           "Unsure",
           "Likely",
           "Very likely"
-        ]
+        ],
+        "required": false
       },
       {
         "type": "text",
         "title": "What would you return to it for, or what would make you more likely to return?",
-        "help": "For example, planning a study, checking a calculation, writing a report, reviewing concepts, or teaching."
+        "help": "For example, planning a study, checking a calculation, writing a report, reviewing concepts, or teaching.",
+        "required": false
       },
       {
         "type": "text",

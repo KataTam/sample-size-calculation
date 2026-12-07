@@ -45,7 +45,7 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   assert.equal(await page.locator('[id="fig:recruitment-counts"]').count(),0,'Removed recruitment figure stays absent');
   const root=page.locator('#consider-recruitment'),calculator=root.locator('.consider-calculator');
   const input=calculator.locator('input'),output=calculator.locator('output');
-  assert.equal(await calculator.locator('.consider-calculator-help').innerText(),'5% = 0.05. Use ^ for powers.');
+  assert.match(await calculator.locator('.consider-calculator-help').innerText(),/2 x 59/);
   assert.equal(await output.innerText(),'');
   assert.equal(await input.inputValue(),'');
   assert.equal(await calculator.getByRole('button',{name:'Round up',exact:true}).isDisabled(),true);
@@ -55,7 +55,7 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   assert.equal(await input.inputValue(),'59');
   await input.fill('59 * 2'); assert.equal(await output.innerText(),'');
   await input.press('Enter'); assert.match(await output.innerText(),/= 118$/);
-  for(const [expression,result] of [['56 / (1 - 5%)',58.94736842],['(3 / 1.5)^2',4],['118 / (30 * 50%)',7.866666667],['90% * 90% * 100',81],['−2^2',-4],['2^3^2',512],['2 × (3 + 1) ÷ 4',2]]){
+  for(const [expression,result] of [['2 x 59',118],['2 X 59',118],['56 / (1 - 5%)',58.94736842],['(3 / 1.5)^2',4],['118 / (30 * 50%)',7.866666667],['90% * 90% * 100',81],['−2^2',-4],['2^3^2',512],['2 × (3 + 1) ÷ 4',2]]){
    await input.fill(expression); await input.press('Enter');
    assert(Math.abs(Number((await output.innerText()).split(' = ').pop())-result)<1e-7,expression);
   }

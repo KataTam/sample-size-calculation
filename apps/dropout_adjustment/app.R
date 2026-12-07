@@ -172,8 +172,12 @@ server <- function(input, output, session) {
     x <- plan()
     labels <- c("Analyzable per group", if (switching_applied()) "After switching allowance", "Recruit per group")
     values <- c(x$starting, if (switching_applied()) round(x$after_switching, 2), x$per_group)
-    tags$ol(class = "app-steps", `aria-label` = "Recruitment calculation",
-      lapply(seq_along(values), function(i) tags$li(tags$span(class = "app-label", labels[i]), tags$span(class = "app-value", values[i]))))
+    tagList(tags$ol(class = "app-steps", `aria-label` = "Recruitment calculation",
+      lapply(seq_along(values), function(i) tags$li(tags$span(class = "app-label", labels[i]), tags$span(class = "app-value", values[i])))),
+      tags$div(class="app-recruitment-arithmetic", lapply(seq_along(x$losses), function(i) tags$p(paste0(
+        names(x$losses)[i], ": ", format(round(x$after_switching, 4),trim=TRUE), " / ", format(1-x$losses[i],trim=TRUE), " = ",
+        sprintf("%.2f",x$unrounded_recruitment[i]), ", rounded upward to ", ceiling(x$unrounded_recruitment[i]), "."))),
+        tags$p(paste0("Equal recruitment uses the larger group requirement: ", x$per_group, " per group. Total recruitment: 2 × ", x$per_group, " = ", x$total, "."))))
   })
 
   method_text <- reactive({

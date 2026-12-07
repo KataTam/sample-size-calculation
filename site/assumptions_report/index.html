@@ -37,7 +37,7 @@
       <button id="example" type="button" hidden>Reload example answers</button>
     </section></details>
     <details id="advanced-plan"><summary>Additional report prompts</summary><p>Opening this adds detailed PICO, evidence appraisal, sensitivity and feasibility prompts. Under Study settings, you can select design features for additional prompts. Your existing answers and saved calculations are retained in either view.</p></details>
-    <nav id="plan-stages" aria-label="Contributions to your sample size calculation report"></nav>
+
     <div id="plan-stage-guidance" tabindex="-1"></div>
     <section id="transfer-preview" hidden aria-label="Review a calculation before adding it">
       <h2 class="transfer-title"></h2><p class="transfer-scope"></p><div class="transfer-lines"></div>
@@ -54,7 +54,7 @@
       <button id="download-text" type="button">Download plain text</button>
     </div>
     <p><a href="../book/reporting.html#record-assumptions" target="_blank" rel="noopener">Tutorial guidance</a> · <a href="../book/reporting.html#write-a-sample-size-justification">Annotated report example</a> · <a href="../book/appendix.html#validating-calculations">Checking the calculation</a> · <a href="../book/appendix.html#reproducibility-record" target="_blank" rel="noopener">Methods and software to record</a></p>
-    <p class="note">Entries are saved in this browser. Changing the starting point replaces the current entries. Save work for later keeps a separate copy.</p>
+    <p class="note">Entries are saved in this browser. Changing the starting point asks you to keep the current report or start a new one. Save work for later keeps a separate copy.</p>
     <p class="note">Your entries should contain hypothetical or non-identifying study details.</p>
     <button id="clear" class="secondary-action" type="button">Clear entries</button>
     </details>
@@ -65,9 +65,9 @@
     </details></div>
     <p id="status" role="status" aria-live="polite"></p>
   </header>
-  <main>
+  <dialog id="replace-plan-dialog" aria-labelledby="replace-plan-title"><h2 id="replace-plan-title">Start a new report?</h2><p>The new starting point replaces the current answers and attached calculations. Save work for later first if you need a separate copy.</p><div class="actions"><button id="keep-plan" type="button">Keep current report</button><button id="replace-plan" type="button">Start a new report</button></div></dialog><main>
     <section class="form-pane" aria-labelledby="form-title">
-      <h2 id="form-title">Report entries</h2>
+      <h2 id="form-title">Report entries</h2><p>Develop your report in these four sections. You can complete them in any order and return to earlier answers as your assumptions change. Opening or closing a section preserves your answers.</p>
       <form id="plan-form">
         <fieldset id="answer-fields"><legend class="sr-only">Study settings and answers</legend>
         <details id="study-settings"><summary>Study settings</summary><div class="choices">

@@ -167,7 +167,7 @@ ui <- fluidPage(
       conditionalPanel("output.one_ready && (input.outcome == 'means' || output.one_has_missing)", textOutput("one_interpretation")),
       conditionalPanel("output.one_ready && output.intervals_visible",
         activity_details("Interval for this study", plotOutput("one_plot", height="300px"), app_interval_key(),
-          p(class="caption", "Figure. The saved estimate and confidence interval, with the population difference and clinical threshold marked.")))),
+          textOutput("one_interval_guide", container = function(...) p(class="caption", ...)), tags$p(class="app-plot-key", "● Observed difference   ├────┤ Confidence interval from lower to upper limit")))),
     tabPanel("Repeated trials", value="Many studies", h3("Repeated simulated trials"),
       actionButton("run_many", "Simulate 5000 trials", class = "btn-primary"),
       textOutput("many_status"),
@@ -867,6 +867,11 @@ server <- function(input, output, session) {
       "; ", format_percent(1-x$spec$alpha), " confidence interval: ", effect_text(x$result$lower, x$spec$outcome), " to ",
       effect_text(x$result$upper, x$spec$outcome), ". Full width: ", effect_text(x$result$width, x$spec$outcome), "."))
     paste(interval_interpretation(x$result, x$spec), if (!is.null(x$missing)) "The available-case analysis uses observed outcomes. Selective missingness can bias its estimate of the full-population difference." else "")
+  })
+  output$one_interval_guide <- renderText({
+    x <- one()
+    paste0("The dot shows the difference observed in this simulated trial. The horizontal line extends from the lower to the upper limit of its ",
+      format_percent(1-x$spec$alpha), " confidence interval. The vertical reference lines mark zero difference, the clinical threshold and the assumed population difference.")
   })
   output$one_plot <- renderPlot({ validate(need(is.finite(one()$result$estimate), "No estimable comparison in this trial.")); plot_trial_intervals(one()$result, one()$spec, show_legend=FALSE, show_tests=input$goal != "precision") }, alt = "One study estimate and interval; values and interpretation are stated above.")
   output$one_data <- renderTable({

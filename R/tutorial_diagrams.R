@@ -84,7 +84,7 @@ draw_normal_cutoffs <- function() {
   x <- seq(-3.7,7,length.out=1400)
   for(i in 1:2){
     center <- if(i==1)0 else distance
-    plot(x,dnorm(x,center),type="n",axes=FALSE,xlab="",ylab="",ylim=c(0,.53),
+    plot(x,dnorm(x,center),type="n",axes=FALSE,xlab="",ylab="",ylim=c(0,.76),
       main=if(i==1)"H0 true: no population difference" else "H0 false: population difference equals the target",cex.main=.95)
     axis(1,at=c(-2,0,2,4,6));mtext("Estimated difference / standard error",side=1,line=2.3,cex=.85)
     for(limits in list(c(-3.7,-critical),c(critical,7))){
@@ -102,9 +102,10 @@ draw_normal_cutoffs <- function() {
       text(4.1,.18,"Power: about 90%",cex=.9)
       text(.1,.16,"Type II error:\nabout 10%",cex=.85)
       text(distance,.46,"Target difference",cex=.9)
-      arrows(0,.51,critical,.51,code=3,length=.06,col="#596773")
-      arrows(critical,.51,distance,.51,code=3,length=.06,col="#596773")
-      text(c(critical/2,(critical+distance)/2),.51,c("1.96","1.28"),pos=3,cex=.8,xpd=NA)
+      arrows(0,.56,critical,.56,code=3,length=.06,col="#596773")
+      arrows(critical,.56,distance,.56,code=3,length=.06,col="#596773")
+      text(c(critical/2,(critical+distance)/2),.68,
+        c("Zero to\nboundary\n1.96","Boundary to\ntarget\n1.28"),cex=.7)
     }
   }
   mtext("Distance between centers: 1.96 + 1.28 = 3.24 standard errors",side=1,outer=TRUE,line=.3,cex=.85)
@@ -221,8 +222,8 @@ draw_pain_pilot_patients <- function() {
   text(50, 54, "4 weeks", cex = 1.02)
   text(centers, 19, sprintf("%d of 10 (%d%%) achieved pain relief",
     responders, 10L * responders), cex = 1)
-  points(c(15, 57), c(6, 6), pch = 16, cex = 1, col = c(pain, relief))
-  text(c(18, 60), c(6, 6), c("Did not achieve pain relief", "Achieved pain relief"),
+  points(c(15, 57), c(6, 6), pch = 16, cex = 1, col = c(relief, pain))
+  text(c(18, 60), c(6, 6), c("Achieved pain relief", "Did not achieve pain relief"),
     adj = 0, cex = .92)
 }
 
@@ -464,4 +465,18 @@ draw_allocation_units <- function() {
   }
   text(87, 18, "Within-person\ndifferences", cex = .98)
   text(50, 1.5, "A and B denote treatments. Boxes show the grouping of measurements.", cex = .89)
+}
+
+
+draw_proportion_variability <- function() {
+  old <- par(no.readonly=TRUE)
+  on.exit(par(old))
+  par(mar=c(4.5,4.5,1.3,1),family="sans",fg="#26343d",bg="white")
+  p <- seq(0,1,length.out=501)
+  plot(100*p,p*(1-p),type="l",lwd=2.5,col="#245e90",ylim=c(0,.29),
+    xlab="Anticipated population percentage (%)",ylab="Variability term p(1-p)")
+  abline(v=50,h=.25,lty=3,col="#737373")
+  ps <- c(.2,.5,.8)
+  points(100*ps,ps*(1-ps),pch=c(16,17,16),cex=1.3,col="#72428b")
+  text(100*ps,ps*(1-ps),c("20%: 0.16","50%: 0.25 (maximum)","80%: 0.16"),pos=3,cex=.85)
 }

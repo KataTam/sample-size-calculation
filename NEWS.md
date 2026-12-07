@@ -82,3 +82,11 @@
 ## 2026-09-14 reasoning and simulation revision
 
 Added testing/precision/fixed-resource planning, normal and binary single/repeated-study simulation, explicit inference methods, Monte Carlo uncertainty and reproducible downloads. Rewrote the learner module with corrected hypotheses, effect distinctions, per-arm rounding, uncertainty and feasibility wording. Added aligned case maps, rubric, paired learning and transfer assessment, static activities, evidence rationale, methods, provenance and References sections.
+
+
+## 7 December 2026
+
+- Addressed week 6 feedback in Chapters 1–4 with clearer planning definitions, evidence records, activity names, confidence and precision examples, and three additional Chapter 2 questions.
+- Added explicit judgments and optional written corrections to the two report review activities, with saved responses and printable answer space.
+- Simplified the report to its four sections and added an explicit choice before replacing an existing report. Typed multiplication and explicit figure previews now work consistently.
+- Added current recruitment arithmetic, interval and random-seed explanations, method links, and revised optional questionnaire wording.

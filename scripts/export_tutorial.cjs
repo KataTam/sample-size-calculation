@@ -83,6 +83,7 @@ let browser;
       clone.querySelectorAll('.spot-activity').forEach(el => {
         el.removeAttribute('data-spot-ready');
         el.querySelector('.spot-popover')?.remove();
+        el.querySelectorAll('.spot-judgment,.spot-print-response').forEach(node => node.remove());
       });
       clone.querySelectorAll('.chapter-end-nav, .chapter-downloads, .tutorial-downloads, .reference-preview-button, script, .MathJax_Preview').forEach(el => el.remove());
       for (const img of clone.querySelectorAll('img')) {
@@ -283,7 +284,8 @@ let browser;
         el.matches('.csl-entry') ? 'reference' : chapter?.id === 'tutorial-glossary' ? 'glossary' : 'section';
       // SVG glyphs have no extractable PDF text. Numbered equations are kept
       // with the following prose, which provides a page-level destination check.
-      const heading = kind === 'equation' ? el.nextElementSibling :
+      const heading = kind === 'figure' ? el.closest('.figure')?.querySelector('.caption') :
+        kind === 'equation' ? el.nextElementSibling :
         /^H[1-6]$/.test(el.tagName) || kind === 'reference' ? el :
         /^(fig|tab):/.test(id) ? el.parentElement : firstHeading(el);
       let text;

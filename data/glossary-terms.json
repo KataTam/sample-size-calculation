@@ -734,5 +734,13 @@
       "posterior"
     ],
     "definition": "A distribution describing uncertainty after a prior has been updated using the observed data and the statistical model."
+  },
+  {
+    "id": "peco",
+    "label": "PECO",
+    "aliases": [
+      "PECO"
+    ],
+    "definition": "Population, Exposure, Comparator and Outcome: a framework for defining a question about an exposure and its association with an outcome."
   }
 ]

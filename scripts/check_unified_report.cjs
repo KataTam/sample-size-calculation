@@ -20,7 +20,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   assert.match(own.html,/study-specific evidence source/);
   assert.doesNotMatch(own.html,/neravixa|duloxetine|56 analyzable/);
   assert.equal(own.model.title,'Sample size calculation report');
-  await page.locator('#plan-basis').selectOption('pain');
+  await page.locator('#plan-basis').selectOption('pain');if(await page.locator('#replace-plan-dialog').isVisible())await page.locator('#replace-plan').click();
   await page.waitForFunction(()=>/R \d+\.\d+\.\d+/.test(document.getElementById('software').value));
   assert.equal(await page.locator('#references').inputValue(),'');
   const teaching=await saveReportPair(page,page,'#save','#save-word','unified-teaching-report');
@@ -40,17 +40,17 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   const exampleFields=await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>nodes.map(p=>[p.dataset.reportField,p.textContent.trim()]));
   const appFields=await page.locator('#report [data-report-field]').evaluateAll(nodes=>nodes.map(p=>[p.dataset.reportField,p.textContent.trim()]));
   assert.deepEqual(exampleFields,appFields,'Example 3.1 matches the selected teaching report, including its software record');
-  assert(await chapter.locator('.annotated-report [data-report-field] + [data-report-field]').evaluateAll(nodes=>
-    nodes.length>0 && nodes.every(el=>el.previousSibling.nodeType===Node.TEXT_NODE && /^\s+$/.test(el.previousSibling.textContent))),
-    'Combined report entries retain a space between sentences');
-  assert.equal(await chapter.locator('.page-inner table').count(),1,'The reporting checklists are consolidated');
+  assert(await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>
+    nodes.length>0 && nodes.every(el=>el.parentElement.tagName==='P' && el.parentElement.querySelectorAll('[data-report-field]').length===1)),
+    'Each labeled report entry has its own paragraph');
+  assert.equal(await chapter.locator('.page-inner table').count(),2,'One evidence record and one consolidated reporting checklist');
   assert.equal(await chapter.locator('[id="tab:report-annotations"]').count(),1,'The old table link remains available');
   assert.equal(await chapter.locator('#report-error-activity .spot-part').count(),4,'The review follows the same four report sections');
   await chapter.close();
   fs.mkdirSync('build/unified-report',{recursive:true});
   await page.locator('main').scrollIntoViewIfNeeded();
   await page.screenshot({path:'build/unified-report/teaching-desktop.png'});
-  await page.locator('#plan-basis').selectOption('own');
+  await page.locator('#plan-basis').selectOption('own');if(await page.locator('#replace-plan-dialog').isVisible())await page.locator('#replace-plan').click();
   for(const input of await page.locator('textarea').all())assert.equal(await input.inputValue(),'');
   assert.doesNotMatch(await page.locator('#report').innerText(),/neravixa|duloxetine/);
   await page.setViewportSize({width:800,height:900});

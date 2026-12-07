@@ -2,7 +2,38 @@
 (() => {
  'use strict';
  let active=null;
+ function enhanceJudgment(root) {
+  root.dataset.spotReady='true';
+  const choices=[...root.querySelectorAll('.spot-choice')], storageKey=`sample-size:judgments:${root.dataset.version}:${root.id}`;
+  let saved={}; try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');if(!saved||Array.isArray(saved)||typeof saved!=='object')saved={};}catch(_){}
+  const forms=[];
+  const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(_){}};
+  const progress=()=>{const entries=choices.map(c=>saved[c.dataset.choice]).filter(x=>x?.checked);root.querySelector('.spot-status').textContent=`${entries.length} of ${choices.length} passages checked. ${entries.filter(x=>x.correct).length} judgments correct.`;};
+  choices.forEach(choice=>{
+   const number=choice.dataset.choice, id=choice.id+'-judgment';
+   const form=document.createElement('form');form.className='spot-judgment';
+   const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=`Passage ${number}: your judgment`;fieldset.append(legend);
+   for(const [value,text] of [['false','Appropriate as written'],['true','Needs revision']]){
+    const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=id;input.value=value;input.required=true;label.append(input,document.createTextNode(' '+text));fieldset.append(label);
+   }
+   const label=document.createElement('label'),answer=document.createElement('textarea');answer.id=id+'-reason';answer.rows=2;answer.maxLength=5000;label.htmlFor=answer.id;label.textContent='Your proposed correction or reason (optional)';
+   const button=document.createElement('button');button.type='submit';button.textContent='Check this passage';
+   const feedback=document.createElement('div');feedback.className='spot-judgment-feedback';feedback.hidden=true;feedback.tabIndex=-1;
+   const result=document.createElement('p');result.className='spot-judgment-result';result.setAttribute('role','status');
+   const explanation=root.querySelector(`.spot-answer-key li[data-choice="${number}"] .spot-explanation`).cloneNode(true);
+   feedback.append(result,explanation);form.append(fieldset,label,answer,button,feedback);choice.closest('.spot-text').after(form);forms.push(form);
+   const paper=document.createElement('div');paper.className='spot-print-response';paper.textContent=`Passage ${number}: appropriate as written / needs revision. Reason or correction: ______________________________`;form.after(paper);
+   function show(entry){const correct=entry.selection===choice.dataset.error;entry.correct=correct;result.textContent=correct?'Your judgment agrees with the explanation.':'Review your judgment using the explanation below.';choice.classList.toggle('spot-found',choice.dataset.error==='true');choice.classList.toggle('spot-checked',choice.dataset.error==='false');feedback.hidden=false;}
+   const entry=saved[number];if(entry){const radio=[...fieldset.querySelectorAll('input')].find(x=>x.value===entry.selection);if(radio)radio.checked=true;answer.value=typeof entry.reason==='string'?entry.reason:'';if(entry.checked&&radio)show(entry);}
+   form.addEventListener('input',()=>{saved[number]={selection:form.querySelector('input:checked')?.value||'',reason:answer.value,checked:false};feedback.hidden=true;choice.classList.remove('spot-found','spot-checked');persist();progress();});
+   form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const entry={selection:form.querySelector('input:checked').value,reason:answer.value,checked:true};show(entry);saved[number]=entry;persist();progress();feedback.focus({preventScroll:true});});
+  });
+  root.querySelector('.spot-reset').addEventListener('click',()=>{saved={};forms.forEach(f=>{f.reset();f.querySelector('.spot-judgment-feedback').hidden=true;});choices.forEach(c=>c.classList.remove('spot-found','spot-checked'));root.querySelector('.spot-answer-key').open=false;persist();progress();});
+  progress();
+ }
  function enhance(root) {
+  if(root.dataset.reviewMode==='judgment'){if(!root.dataset.spotReady)enhanceJudgment(root);return;}
+
   if(root.dataset.spotReady) return;
   root.dataset.spotReady='true';
   const choices=[...root.querySelectorAll('.spot-choice')];

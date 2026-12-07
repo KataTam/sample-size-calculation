@@ -22,7 +22,7 @@ render_consider_check <- function(id) {
       if (isTRUE(q$calculator$round_up)) tags$button(type = "button", class = "consider-round", disabled = NA, "Round up"),
       tags$button(type = "button", class = "consider-clear", "Clear")),
     tags$p(class = "consider-calculator-help", id = paste0(id, "-calculator-help"),
-      "5% = 0.05. Use ^ for powers."),
+      "For multiplication, use ×, x or *. For division, use ÷ or /. For example, enter 2 x 59 or 56 / 0.95. 5% = 0.05. Use ^ for powers."),
     tags$output(class = "consider-calculator-result", `for` = paste0(id, "-expression"), `aria-live` = "polite"))
   widget <- tags$div(class = "activity consider-check", id = id,
     `data-correct` = tolower(answer),

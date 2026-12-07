@@ -1601,6 +1601,72 @@
         "The number of investigators does not describe the allocation or outcome variation.",
         "The adjustment depends on the design and analysis. It is not a fixed increment per center."
       ]
+    },
+    {
+      "id": "w6-proportions",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Two proportions",
+      "link": "calculations.html#two-proportions",
+      "question": "Two studies compare independent groups. Study A assumes 60% versus 40% events and Study B assumes 30% versus 10%. Power, Type I error probability and allocation are the same. Must they require the same sample size?",
+      "options": [
+        "Yes, because both differences are 20 percentage points",
+        "No, because the event percentages also affect variability",
+        "Yes, because both studies measure a binary outcome",
+        "No, because lower event percentages always require larger samples"
+      ],
+      "answer": 1,
+      "explanation": "Both comparisons have a 20 percentage point difference, but variability also depends on the event percentage in each group. Enter both percentages separately. Lower percentages do not always imply a larger sample.",
+      "feedback": [
+        "The absolute difference alone does not determine binary-outcome variability.",
+        "Both event percentages enter the variability terms.",
+        "Binary outcomes can have different event probabilities and variability.",
+        "The relationship depends on both event percentages and their difference."
+      ]
+    },
+    {
+      "id": "w6-means",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Two means",
+      "link": "calculations.html#two-means",
+      "question": "The common SD for a comparison of two independent means increases from 4 to 5 units. The target mean difference, power and Type I error probability stay fixed. Under the normal approximation, by what factor does the unrounded sample size increase?",
+      "options": [
+        "0.80",
+        "1.25",
+        "1.56",
+        "2.00"
+      ],
+      "answer": 2,
+      "explanation": "Sample size is proportional to the squared SD when the other inputs stay fixed. The multiplier is (5/4)^2 = 1.5625, an increase of about 56%.",
+      "feedback": [
+        "This reverses the direction and omits the square.",
+        "This is the SD ratio before squaring.",
+        "Squaring the SD ratio gives approximately 1.56.",
+        "The SD change does not double the required count."
+      ]
+    },
+    {
+      "id": "w6-recruitment",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Recruitment allowances",
+      "link": "calculations.html#account-for-expected-losses",
+      "question": "A trial needs 76 analyzable participants per group and expects 10% to lack the primary outcome. With equal recruitment to two groups, what total recruitment target should be used?",
+      "options": [
+        "152",
+        "168",
+        "169",
+        "170"
+      ],
+      "answer": 3,
+      "explanation": "Divide 76 by 0.90 to obtain 84.44, then round upward to 85 in each group. The total is 170. Adding 10% gives too few participants. Rounding only the combined total gives 169, which does not preserve equal group sizes.",
+      "feedback": [
+        "This omits the loss allowance.",
+        "Adding 10% does not provide the required retained count.",
+        "This rounds the combined total without preserving equal group sizes.",
+        "Round upward within each group, then add both groups."
+      ]
     }
   ],
   "chapter_checks": [

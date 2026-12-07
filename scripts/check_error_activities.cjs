@@ -8,7 +8,7 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
  try{
   fs.mkdirSync('build/error-reviews',{recursive:true});
   const page=await browser.newPage({viewport:{width:1350,height:1000}}),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error(page.url(),e.stack);});
   const axe=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
   for(const [name,chapter] of Object.entries(cases)){
    const item=bank[name],parts=item.segments.filter(x=>typeof x.error==='boolean'),count=parts.filter(x=>x.error).length;
@@ -17,6 +17,31 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
    const root=page.locator('#'+item.id),popup=root.locator('.spot-popover');
    if(name==='fujimoto_report')await page.locator('#published-report-review').evaluate(el=>el.open=true);
    await root.locator('.spot-reset').click();
+   if(item.review_mode==='judgment'){
+    const forms=root.locator('.spot-judgment');assert.equal(await forms.count(),parts.length);
+    for(let i=0;i<parts.length;i++){
+     const f=forms.nth(i);assert.equal(await f.locator('.spot-judgment-feedback').isVisible(),false);
+     await f.locator('input[value="'+String(parts[i].error)+'"]').check();
+     await f.locator('textarea').fill('My reason for passage '+i);
+     await f.locator('button[type="submit"]').click();
+     assert(await f.locator('.spot-judgment-feedback').isVisible());
+     assert.match(await f.locator('.spot-judgment-result').innerText(),/agrees/);
+    }
+    assert.equal(await root.locator('.spot-status').innerText(),`${parts.length} of ${parts.length} passages checked. ${parts.length} judgments correct.`);
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await root.locator('.spot-judgment textarea').first().inputValue(),'My reason for passage 0');
+    const first=root.locator('.spot-judgment').first();
+    await first.locator('input[value="'+String(!parts[0].error)+'"]').check();
+    assert.equal(await first.locator('.spot-judgment-feedback').isVisible(),false);
+    await first.locator('button').click();assert.match(await first.locator('.spot-judgment-result').innerText(),/Review your judgment/);
+    if(name==='estimation_report'){
+     assert(await root.evaluate(el=>Boolean(document.querySelector('#activity-mean_precision').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
+     const calculation=root.locator('.spot-judgment .spot-calculation').first();await calculation.locator('summary').click();assert.match(await calculation.innerText(),/62 \/ 0\.80 = 77\.5/);
+    }
+    await page.addScriptTag({path:axe});assert.deepEqual(await page.evaluate(async id=>(await axe.run('#'+id)).violations,item.id),[]);
+    await root.locator('.spot-reset').click();assert.equal(await first.locator('textarea').inputValue(),'');
+    continue;
+   }
    assert.equal(await root.locator('.spot-choice[role="button"]').count(),parts.length);
    const rendered=await root.locator('.spot-choice').evaluateAll(nodes=>nodes.map(n=>n.childNodes[0].textContent));
    const normalizeQuotes=text=>text.replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
@@ -59,8 +84,8 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
   const report=page.locator('#report-error-activity');
   for(const theme of [0,1,2]){
    await page.locator('.book').evaluate((el,n)=>{el.classList.remove('color-theme-1','color-theme-2');if(n)el.classList.add('color-theme-'+n);},theme);
-   const wrong=report.locator('.spot-choice[data-error="true"]').first();
-   await wrong.click();
+   const first=report.locator('.spot-judgment').first();
+   await first.locator('input[value="false"]').check();await first.locator('button').click();
    await page.addScriptTag({path:axe});
    assert.deepEqual(await page.evaluate(async()=>(await axe.run('#report-error-activity')).violations),[],`theme ${theme}`);
    await page.screenshot({path:`build/error-reviews/report-theme-${theme}.png`});
@@ -68,8 +93,9 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
   }
   await page.goto(base+'/book/Sample_size_open_module.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('.spot-activity[data-spot-ready]').count(),Object.keys(bank).length,'Complete HTML rebinds all reviews');
-  await page.locator('#report-error-activity .spot-choice[data-error="true"]').first().click();
-  assert(await page.locator('#report-error-activity .spot-popover').isVisible());
+  const complete=page.locator('#report-error-activity .spot-judgment').first();
+  await complete.locator('input[value="false"]').check();await complete.locator('button').click();
+  assert(await complete.locator('.spot-judgment-feedback').isVisible());
   await page.locator('#published-report-review').evaluate(el=>el.open=false);
   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
@@ -83,11 +109,11 @@ const bank=JSON.parse(fs.readFileSync('data/error-activities.json','utf8'));
   assert.equal(await page.locator('#published-report-review').evaluate(el=>el.open),false,'Printing restores the reader\'s collapsed view');
   const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await mobile.goto(base+'/book/reporting.html#report-error-activity',{waitUntil:'networkidle'});
-  await mobile.locator('#report-error-activity .spot-choice[data-error="true"]').first().tap();
-  const bounds=await mobile.locator('#report-error-activity .spot-popover').boundingBox();
-  assert(bounds.x>=0&&bounds.x+bounds.width<=391&&bounds.y>=0&&bounds.y+bounds.height<=845);
+  const mobileForm=mobile.locator('#report-error-activity .spot-judgment').first();
+  await mobileForm.locator('input[value="false"]').tap();await mobileForm.locator('button').tap();
+  assert(await mobileForm.locator('.spot-judgment-feedback').isVisible());
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await mobile.screenshot({path:'build/error-reviews/report-mobile.png'});
-  await mobile.locator('#report-error-activity .spot-close').tap();
   const offline=await browser.newPage({javaScriptEnabled:false});
   await offline.goto(base+'/book/reporting.html#report-error-activity');
   await offline.locator('#report-error-activity .spot-answer-key > summary').click();

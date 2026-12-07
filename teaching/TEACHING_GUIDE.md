@@ -228,3 +228,10 @@ For paired review, one learner explains the evidence and plausible range for a k
 The sample size calculation report combines the research question, assumptions, evidence, calculation and recruitment justification. Its live preview and PDF and Word downloads use the same answers, with references at the end. “Save work for later” preserves entries and attached calculations for reopening. Review checks remain in the app.
 
 The three core chapters retain four activities. Chapter 2 combines calculation and recruitment: learners can explain the conditional steps in the 100 → 40 → 30 → 15 monthly recruitment funnel before completing their recruitment allowance. Detailed treatment changes belong to the study design chapter; sensitivity analysis and options for increasing power belong to the power chapter. The report chapter uses the report app's teaching example, one checklist and a protocol-review exercise under the same four headings. Learners can propose corrections before opening each explanation, then identify information still needed from the trial team and complete their own report. The review includes appropriate evidence and power interpretations alongside four problems in inputs, reproducibility, counts and recruitment. Protocol amendments and complex-design records are covered in the reproducibility chapter.
+
+
+### Reviewing report passages
+
+In the Chapter 3 and Chapter 4 report reviews, each passage has two judgment choices: appropriate as written or needs revision. A learner can enter a proposed correction or reason before checking the passage. Feedback explains the judgment and provides a model revision where relevant. Written responses remain available for comparison and are not automatically graded. The printable edition supplies response space and an answer key.
+
+The continuing report uses four sections: question and design, assumptions and evidence, calculation, and recruitment and conclusion. Opening or closing a section preserves answers. Changing the starting point asks whether to keep the current report or start a new one. Chapter links continue to open the relevant section.

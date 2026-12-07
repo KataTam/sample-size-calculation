@@ -65,7 +65,7 @@ ui <- fluidPage(
       activity_details("Why use 50%?", p("In this approximation, 50% gives the largest sample requirement for a fixed width and confidence level. Simulations still use your anticipated percentage.")),
       percent_slider("dropout", "Expected loss or nonresponse (%)", 0, .80, 0, step = .01),
       activity_help("Allow for unavailable outcome status. When estimating retention, a known departure is an observed outcome; an additional allowance applies when retention status itself is unknown.", for_input = "dropout"),
-      tags$details(tags$summary("Reproducibility settings"), numericInput("seed", "Random seed", 20260942, min = 0, max = 2147483647, step = 1)))),
+      tags$details(tags$summary("Reproducibility settings"), numericInput("seed", "Random seed", 20260942, min = 0, max = 2147483647, step = 1), p("The random seed is a starting number for the simulation. Using the same seed with the same settings reproduces the same simulated sample in this app. Change it to generate another sample under those assumptions. It does not change the calculated sample size requirement.")))),
   mainPanel(width = 8, textOutput("case_title"), textOutput("bridge_status"), tabsetPanel(id = "precision_view",
     tabPanel("Overview", uiOutput("overview_metrics"),
       uiOutput("width_diagram"),
@@ -73,7 +73,12 @@ ui <- fluidPage(
         checkboxInput("reference_curves", "Compare reference widths at 95% confidence", FALSE),
         p(class = "caption", "Figure. Required sample size across assumed population percentages. The dot marks the requirement for your target width.")),
         textOutput("precision_text")),
-      activity_details("Current assumptions and counts", tableOutput("plan_table"), textOutput("approximation_note"))),
+      activity_details("Current assumptions and counts", tableOutput("plan_table"), textOutput("approximation_note"),
+        tags$details(tags$summary("When another method is needed"), tags$ul(
+          tags$li("Clustered observations: patients sampled within the same clinic or household may have related outcomes. Account for the sampling design and dependence. ", tags$a(href="../book/study-designs.html#units-of-analysis", "Units and clustering in Chapter 7")),
+          tags$li("Finite population sampling: when sampling without replacement from a defined finite population, the population size can affect precision. ", tags$a(href="https://www.ncss.com/wp-content/themes/ncss/pdf/Procedures/PASS/Confidence_Intervals_for_One_Proportion_from_a_Finite_Population.pdf", "Finite population proportion method")),
+          tags$li("Diagnostic measurement: if disease status is measured imperfectly, prevalence estimation should account for sensitivity, specificity and uncertainty in those quantities. ", tags$a(href="https://www.sciencedirect.com/science/article/pii/S0167587713002936", "Adjusted prevalence intervals")),
+          tags$li("Diagnostic accuracy studies: estimating sensitivity or specificity requires the corresponding calculation. ", tags$a(href="https://pubmed.ncbi.nlm.nih.gov/8870764/", "Planning sensitivity and specificity precision")))))),
     tabPanel("Explore assumptions", h3("One simulated confidence interval"),
       p("Each draw produces a new estimate and confidence interval. The population percentage stays fixed; the observed estimate and interval width can change."),
       actionButton("simulate", "Draw one illustrative sample", class = "btn-primary"), textOutput("saved_status"),
@@ -171,7 +176,7 @@ server <- function(input, output, session) {
     paste("The planned n is an approximation for independent sampling at a fixed absolute margin.",
       if (sparse) "Few expected events or non-events make this approximation less reliable. Rare outcomes require particular care and a justified binomial precision analysis."
       else "Expected counts and sampling assumptions should reflect the intended study.",
-      "Simulated intervals use the Wilson score method, which keeps limits between 0% and 100%. Its margins may be unequal and its width varies with the observed event count. Clustering, finite-population sampling and diagnostic-test error require additional methods.")
+      "Simulated intervals use the Wilson score method, which keeps limits between 0% and 100%. Its margins may be unequal and its width varies with the observed event count. The guidance below identifies methods for other sampling and measurement conditions.")
   })
   precision_curves <- reactive({
     x <- snapshot(); ps <- seq(.001, .999, length.out = 201)

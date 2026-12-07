@@ -382,3 +382,8 @@ An N-of-1 trial prospectively compares treatments within one person over repeate
 ### Experimental unit {#experimental-unit .advanced-heading .unnumbered}
 
 The experimental unit is the entity independently assigned to an intervention. If cages are assigned, observations from several animals in one cage belong to the same allocation unit. Repeated measurements describe that unit in more detail. The [study design guide](#match-the-question-to-a-method-and-resource) explains the implications for sample size [@arrive2020].
+
+
+### PECO {#peco}
+
+PECO identifies the Population, Exposure, Comparator and Outcome for a question about an exposure. For example, a study might compare sleep quality after six months among hospital staff working night shifts and those working daytime schedules. The exposure, comparator and assessment time should be explicit, with an analysis that addresses relevant confounding. [Morgan and colleagues](https://doi.org/10.1016/j.envint.2018.07.015) describe the framework. See [Defining the research question in Chapter 1](#how-do-you-determine-the-minimum-required-sample-size).

@@ -42,7 +42,7 @@ render_error_activity <- function(name) {
   }
   if (length(passages)) paragraphs <- c(paragraphs, list(tags$p(class = "spot-text", passages)))
   # Emit one raw HTML block so Markdown does not parse indented nested tags.
-  widget <- as.character(tags$div(class = "spot-activity", id = activity$id, `data-version` = if (is.null(activity$version)) "1" else as.character(activity$version), role = "region",
+  widget <- as.character(tags$div(class = "spot-activity", id = activity$id, `data-version` = if (is.null(activity$version)) "1" else as.character(activity$version), `data-review-mode` = if (is.null(activity$review_mode)) "reveal" else activity$review_mode, role = "region",
     `aria-labelledby` = paste0(activity$id, "-title"),
     title_tag(class = "spot-title", id = paste0(activity$id, "-title"), html_text(activity$title)),
     tags$p(class = "spot-instructions", if (is.null(activity$instructions)) "Which passages need correction? Selecting a passage opens its explanation. Some passages are appropriate." else activity$instructions),

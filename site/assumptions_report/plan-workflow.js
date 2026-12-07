@@ -49,10 +49,6 @@
     const setup=document.getElementById('plan-start');
     setup.querySelectorAll('input,select').forEach(input=>{input.setAttribute('form',form.id);input.addEventListener('input',()=>form.dispatchEvent(new CustomEvent('plan-identity-input',{detail:{name:input.name,value:input.value}})));});
     review=document.getElementById('plan-review');
-    const nav=document.getElementById('plan-stages');
-    for(const [id,s] of Object.entries(stages)){
-      const a=element('a',({question:'Question',power:'Statistical criteria',calculation:'Calculation',recruitment:'Recruitment',review:'Review'})[id]);a.href='?stage='+id;a.addEventListener('click',e=>{e.preventDefault();showStage(id);});nav.append(a);
-    }
     document.getElementById('study_type').addEventListener('change',()=>{
       if(form.elements.study_type.value==='other'){document.getElementById('plan-section-0').open=true;document.getElementById('design').focus();}
     });

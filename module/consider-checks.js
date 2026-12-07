@@ -1,7 +1,7 @@
 /* Original teaching software, MIT. Arithmetic is parsed without executing code. */
 (() => {
   function arithmetic(expression) {
-    const source = expression.replace(/\u2212/g, '-').replace(/[\u00d7\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\s+/g, '');
+    const source = expression.replace(/\u2212/g, '-').replace(/[xX\u00d7\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\s+/g, '');
     if (!source || source.length > 160) throw Error('Enter a calculation using numbers and arithmetic signs.');
     const tokens = source.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^%\-]/g) || [];
     if (tokens.join('') !== source || tokens.length > 100) throw Error('Use numbers, +, −, ×, ÷, ^, % and parentheses.');

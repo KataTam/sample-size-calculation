@@ -1,7 +1,7 @@
 ---
 title: "How many patients do you need for your study?"
 license: "CC BY-SA 4.0 for original teaching material; MIT for original code"
-subtitle: "Sample size calculation tutorial for healthcare professionals (Draft version)"
+subtitle: "Sample size calculation tutorial for clinical research (Draft version)"
 author: "Katalin Tamási"
 affiliation: "University Medical Center Groningen"
 date: "`r format(Sys.time(), '%d %B, %Y')`"
@@ -128,7 +128,9 @@ After this chapter, you should be able to:
 
 Suppose you are a clinician caring for people with neuropathic pain associated with diabetic peripheral neuropathy. You identify a promising drug candidate, neravixa—a fictional medicine for this example—and want to investigate whether it helps more patients achieve pain relief than duloxetine, an established treatment [@emaduloxetine].
 
-A small [pilot study](#pilot-study) found that 7 of 10 patients receiving neravixa achieved pain relief, compared with 3 of 10 receiving duloxetine: 70% versus 30%, an observed difference of 40 [percentage points](#percentage-points). This is a promising result, but the difference is uncertain because so few patients were studied.
+A [pilot study](#pilot-study) tries out all or part of a planned main study on a smaller scale. It can help assess procedures such as recruitment, treatment delivery and follow-up. It may also produce preliminary outcome estimates, although these can be very uncertain when few participants are studied [@eldridge2016].
+
+In this hypothetical pilot, researchers found that 7 of 10 patients receiving neravixa achieved pain relief, compared with 3 of 10 receiving duloxetine: 70% versus 30%, an observed difference of 40 [percentage points](#percentage-points). This is a promising result, but the difference is uncertain because so few patients were studied.
 
 You plan a larger trial in which eligible patients will be randomly assigned in equal numbers to neravixa or duloxetine. The [primary outcome](#primary-outcome) at four weeks is [binary](#binary-outcome): each patient either achieved measurable pain relief or did not, using the same assessment in both groups. Subsequent examples use the shorter labels “achieved pain relief” and “did not achieve pain relief.” Throughout this case, neravixa is the novel treatment and duloxetine is the standard treatment.
 
@@ -175,16 +177,13 @@ A sample size calculation supports these scientific and ethical judgments when i
 
 Table: (\#tab:pain-pico) The clinical question for the neuropathic pain trial, specified using PICO.
 
+For a question about an exposure, [PECO](#peco) identifies the Population, Exposure, Comparator and Outcome. For example: among hospital staff, is working night shifts associated with sleep quality after six months, compared with daytime work? The protocol should define the exposure, outcome measurement and planned analysis, including how relevant confounding factors will be addressed [@morgan2018peco].
+
 Participants will be individually randomized in a 1:1 ratio to two [independent groups](#independent-groups). Each person contributes one outcome. The comparison concerns the absolute difference between the groups' pain-relief percentages. The planned analysis compares two independent proportions using a [two-sided test](#two-sided-test).
 
-Guidance for the study design helps identify decisions to document before choosing calculation inputs [@fong2026; @wang2020]. For randomized trials, [SPIRIT](#spirit) 2025 covers protocols and [CONSORT](#consort) 2025 covers reporting results [@spiritconsort2025]. The chapter [Study designs and testing strategies](#study-designs) links to guidance for other designs, including [STROBE](#strobe) for observational studies and [STARD](#stard) for diagnostic accuracy.
+Guidance for the study design helps identify decisions to document before choosing calculation inputs [@fong2026; @wang2020]. For randomized trials, [SPIRIT](#spirit) 2025 covers protocols and [CONSORT](#consort) 2025 covers reporting results [@spiritconsort2025]. The chapter [Study designs and testing strategies in Chapter 7](#study-designs) links to guidance for other designs, including [STROBE](#strobe) for observational studies and [STARD](#stard) for diagnostic accuracy.
 
-The map provides an overview of the remaining planning decisions. Its short explanations link to the sections where each decision is developed.
-
-```{r study-questions-map, echo=FALSE, results='asis'}
-knitr::asis_output(render_question_map())
-```
-
+The following sections develop the remaining planning decisions. A [summary map](#fig:study-questions-map) brings them together after the explanation of hypotheses, error probabilities and power.
 
 ```{r consider-outcome-time, echo=FALSE, results="asis"}
 render_consider_check("consider-outcome-time")
@@ -194,11 +193,13 @@ render_consider_check("consider-outcome-time")
 
 Some studies start with existing data or a feasibility question. Their sample size still needs a justification suited to the objective [@lakens2022]:
 
-- Existing data or a fixed recruitment limit: explain the available count and assess what it can establish. The sections [Decisions with a fixed sample](#available-sample) and [Reusing an existing dataset](#dataset-reuse) develop this reasoning.
+- Existing data or a fixed recruitment limit: explain the available count and assess what it can establish. The sections [Decisions with a fixed sample in Chapter 5](#available-sample) and [Reusing an existing dataset in Chapter 4](#dataset-reuse) develop this reasoning.
 - A census: include every member of a clearly defined population and explain which population the findings describe.
-- Pilot and feasibility studies: justify numbers through objectives such as estimating retention or deciding whether a main trial can proceed. The section [Pilot and feasibility studies](#pilot-feasibility) explains suitable calculations [@eldridge2016].
+- Pilot and feasibility studies: justify numbers through objectives such as estimating retention or deciding whether a main trial can proceed. The section [Pilot and feasibility studies in Chapter 4](#pilot-feasibility) explains suitable calculations [@eldridge2016].
 
 ## Pilot findings, target difference, and clinical importance {#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically .core-heading}
+
+Planning inputs can also come from comparable published studies, systematic reviews, registries or previous local data. Their relevance depends on the population, treatment, outcome definition and assessment time. A pilot is one possible source of evidence [@cook2018delta2].
 
 For the main neuropathic pain trial, the pilot findings provide a starting point for choosing the calculation inputs. Three quantities help organize the reasoning: the difference observed in the pilot, the target difference used in the calculation, and the clinical threshold. All three concern differences between groups.
 
@@ -236,7 +237,14 @@ Table: (\#tab:pain-planning-values) Earlier observations and two planning decisi
 
 Figure \@ref(fig:planning-differences) places these values on the same scale. All are absolute differences in percentage points. The clinical meaning becomes clearer when a difference is expressed as additional patients benefiting per 100 treated and considered alongside treatment burden. Labels such as “small,” “medium” and “large” need that clinical context [@caldwell2020].
 
-The section [Choosing plausible assumptions](#st01-expectations) discusses how previous findings, target differences, and clinical judgments inform a sample size calculation report.
+<details class="advanced-explanation">
+<summary>What do small, medium and large effect sizes describe?</summary>
+
+These labels are often encountered with standardized effect sizes. For example, a mean difference of 3 score units with an SD of 6 corresponds to Cohen's $d=3/6=0.50$, conventionally called “medium”. Its clinical importance still depends on what three score units mean for patients. The numerical difference, SD and clinical justification should remain explicit. [Effect sizes in Chapter 8](#gpower-assumptions) develops the calculation [@lakens2013effect].
+
+</details>
+
+The section [Choosing plausible assumptions in Chapter 5](#st01-expectations) discusses how previous findings, target differences, and clinical judgments inform a sample size calculation report.
 
 ```{r planning-differences, echo=FALSE, fig.width=8, fig.height=3, fig.cap="Difference observed in the pilot, target difference and clinical threshold for the neuropathic pain trial. The pilot value is a sample result; the target and threshold concern population differences. All are expressed in percentage points. Their values may coincide or follow a different order in other studies.", fig.alt="Three compact horizontal rows share an axis for novel minus standard treatment. Each line starts at zero and ends at its labeled value: difference observed in the pilot, 40 percentage points, calculated from the pilot patients; target difference, 30 points, used to evaluate power; clinical threshold, 20 points, the smallest benefit judged worthwhile."}
 draw_planning_differences()
@@ -265,6 +273,16 @@ H_0: \delta=0, \qquad H_1: \delta\ne0.
 (\#eq:hypotheses)
 \end{equation}
 
+The following table defines the probabilities used in planning. Power and Type II error probability refer to the specified population difference.
+
+| Quantity | Meaning | Teaching example |
+|:--|:--|:--|
+| Type I error probability, $\alpha$ | Probability of rejecting the null hypothesis when it is true | 5% when the population relief percentages are equal |
+| Type II error probability, $\beta$ | Probability of failing to reject the null at a specified population difference | 10% at the planned 30 percentage point difference |
+| Power, $1-\beta$ | Probability of rejecting the null at that specified difference | 90% at the planned 30 percentage point difference |
+
+Table: (\#tab:error-definitions) Error probabilities and power for the planned neuropathic pain trial.
+
 A test's decision can agree or disagree with reality: the population pain-relief percentages are either equal or different. Table \@ref(tab:error-table) shows the four possibilities for the neuropathic pain trial.
 
 ```{r error-table, echo=FALSE}
@@ -272,22 +290,22 @@ knitr::kable(data.frame(
   `Population or decision` = c("Population relief percentages: duloxetine and neravixa", "Correct decision", "Error"),
   `Scenario 1: H0 is true` = c("30% and 30% (equal population relief percentages)", "True negative: do not reject the null", "False positive (Type I error): reject the null"),
   `Scenario 2: H0 is not true` = c("30% and 60% (different population relief percentages)", "True positive (power): reject the null", "False negative (Type II error): do not reject the null"),
-  check.names = FALSE), caption = "Two population scenarios and their possible testing decisions in the neuropathic pain trial. Correct decisions precede errors in each scenario.")
+  check.names = FALSE), caption = "Possible testing decisions when the population pain-relief percentages are equal or differ by the planned amount.")
 ```
 
 ### Scenario 1: H₀ is true (equal population relief percentages) {#scenario-1-equal-population-relief-percentages .unnumbered}
 
-Suppose both treatments provide relief to 30% of patients. With a 5% Type I error probability, about 95 of every 100 repetitions would correctly leave the null hypothesis unrejected: true negatives. About 5 would incorrectly find a statistically significant difference: false positives.
+Imagine 100 trials conducted under the same conditions, with both treatments providing relief to 30% of the population. Each tile in Figure \@ref(fig:error-scenario-null) represents one complete trial. With a 5% Type I error probability, about five trials would reject the null hypothesis and about 95 would leave it unrejected. These are false positives and true negatives, respectively.
 
-```{r error-scenario-null, echo=FALSE, fig.width=8, fig.height=7, fig.cap="Equal population relief percentages: 30% with each treatment. The grid illustrates expected frequencies under a 5% Type I error probability. The first 95 blue circles represent true negatives, followed by five amber crosses for false positives. Each tile represents one complete trial.", fig.alt="Red stick figures represent the eligible population with neuropathic pain. Stick figures illustrate 30% relief with each treatment. A 10 by 10 grid begins with 95 blue circles for true negatives, followed by five amber crosses for false positives."}
+```{r error-scenario-null, echo=FALSE, fig.width=8, fig.height=7, fig.cap="Equal population relief percentages: 30% with each treatment. The grid illustrates expected frequencies under a 5% Type I error probability. The first 95 blue circles represent true negatives, followed by five amber crosses for false positives. Each tile represents one complete trial. The grid illustrates expected frequencies. Counts in a simulated batch vary.", fig.alt="Red stick figures represent the eligible population with neuropathic pain. Stick figures illustrate 30% relief with each treatment. A 10 by 10 grid begins with 95 blue circles for true negatives, followed by five amber crosses for false positives."}
 draw_error_scenario("null")
 ```
 
 ### Scenario 2: H₀ is not true (different population relief percentages) {#scenario-2-different-population-relief-percentages .unnumbered}
 
-Suppose 30% achieve relief with duloxetine and 60% with neravixa. A trial with 90% power at this difference would detect a statistically significant difference in about 90 of every 100 repetitions: true positives. About 10 would fail to detect it: false negatives.
+Suppose 30% achieve relief with duloxetine and 60% with neravixa. Each tile in Figure \@ref(fig:error-scenario-effect) represents one complete trial under these assumptions. A design with 90% power at this difference would detect a statistically significant difference in about 90 of every 100 trials: true positives. About ten would fail to detect it: false negatives.
 
-```{r error-scenario-effect, echo=FALSE, fig.width=8, fig.height=7, fig.cap="Different population relief percentages: 30% with standard treatment and 60% with novel treatment. The grid illustrates expected frequencies for trials designed for 90% power at this difference. The first 90 blue circles represent true positives, followed by ten amber crosses for false negatives. Each tile represents one complete trial.", fig.alt="Red stick figures represent the eligible population with neuropathic pain. Stick figures illustrate 30% relief with duloxetine and 60% with neravixa. A 10 by 10 grid begins with 90 blue circles for true positives, followed by ten amber crosses for false negatives."}
+```{r error-scenario-effect, echo=FALSE, fig.width=8, fig.height=7, fig.cap="Different population relief percentages: 30% with standard treatment and 60% with novel treatment. The grid illustrates expected frequencies for trials designed for 90% power at this difference. The first 90 blue circles represent true positives, followed by ten amber crosses for false negatives. Each tile represents one complete trial. The grid illustrates expected frequencies. Counts in a simulated batch vary.", fig.alt="Red stick figures represent the eligible population with neuropathic pain. Stick figures illustrate 30% relief with duloxetine and 60% with neravixa. A 10 by 10 grid begins with 90 blue circles for true positives, followed by ten amber crosses for false negatives."}
 draw_error_scenario("effect")
 ```
 
@@ -296,16 +314,12 @@ draw_error_scenario("effect")
 render_consider_check("consider-false-negative")
 ```
 
-Scenario 1 (equal population relief percentages) and Scenario 2 (different population relief percentages) give the error probabilities their meaning:
-
-- [Type I error probability](#alpha), written $\alpha$ (alpha), is the probability of falsely rejecting the null hypothesis when it is true: a [false positive](#false-positive).
-- [Type II error probability](#beta), written $\beta$ (beta), is the probability of failing to reject the null hypothesis at a specified true difference: a [false negative](#false-negative).
-- [Power](#statistical-power) is the probability of rejecting the null hypothesis at that specified true difference: a true positive. It equals $1-\beta$, so 90% power corresponds to a 10% Type II error probability.
+The two scenarios illustrate the definitions in Table \@ref(tab:error-definitions). Power equals $1-\beta$, so 90% power corresponds to a 10% Type II error probability at the specified difference.
 
 <details class="misconception" id="misconception-power-meaning">
 <summary>Common misconception: 90% power means a 90% probability that the treatment works</summary>
 
-Suppose the population relief percentages really are 60% with neravixa and 30% with duloxetine. A design with 90% power would detect a difference in about 900 of 1,000 trials conducted under those assumptions. As more trials are added, the detected fraction tends toward the test's power, with smaller random fluctuations. This calculation assumes the population difference when evaluating the test.
+Suppose the population relief percentages really are 60% with neravixa and 30% with duloxetine. A design with 90% power would detect a difference in about 90 of 100 trials conducted under those assumptions. As more trials are added, the detected fraction tends toward the test's power, with smaller random fluctuations. This calculation assumes the population difference when evaluating the test.
 
 </details>
 
@@ -314,13 +328,19 @@ A false positive could contribute to adopting a treatment that adds burden witho
 <details class="misconception" id="misconception-Type I error probability-meaning">
 <summary>Common misconception: a significant result has only a 5% probability of being a false positive</summary>
 
-The 5% refers to trials where the population relief percentages are equal. In 1,000 such trials, a test with a 5% false-positive probability would give about 50 significant results. To ask how many significant findings are false positives also requires information about how often treatments truly differ and how much power the studies have.
+The 5% refers to trials in which the population relief percentages are equal. Among 100 such trials, about five would produce a significant result. To determine what proportion of all significant findings are false positives, information is also needed about how often treatments truly differ and the power of the studies.
 
 </details>
 
 The trial itself is conducted once. Calculations and repeated simulations help assess how often its planned test would detect a difference under specified population assumptions. The sample size calculation evaluates power at the 30-point target difference. The test evaluates evidence against a population difference of zero.
 
 
+
+The planning map brings together the question, evidence, target difference, clinical threshold and statistical criteria introduced in this chapter. Select a component to revisit its explanation.
+
+```{r study-questions-map, echo=FALSE, results='asis'}
+knitr::asis_output(render_question_map())
+```
 
 ## One trial and repeated trials {#activity-1-one-study-then-many .core-heading}
 
@@ -454,7 +474,7 @@ After this chapter, you should be able to:
 
 The neuropathic pain trial now has a defined comparison: neravixa versus duloxetine, with pain relief assessed at four weeks. The plan uses 60% versus 30% relief, a target difference of 30 percentage points, a 5% Type I error probability and 90% power. How many patients would provide enough outcomes for this comparison, and how many should the clinics recruit?
 
-This chapter turns those assumptions into patient counts. It first calculates the required analyzable sample, then allows for missing outcomes and checks recruitment time. A continuous-outcome example shows how the calculation changes when the outcome is a score. Both comparisons assume two [independent groups](#independent-groups), equal allocation and a [two-sided test](#two-sided-test). The section [Units of randomization, measurement, and analysis](#units-of-analysis) covers paired and clustered designs.
+This chapter turns those assumptions into patient counts. It first calculates the required analyzable sample, then allows for missing outcomes and checks recruitment time. A continuous-outcome example shows how the calculation changes when the outcome is a score. Both comparisons assume two [independent groups](#independent-groups), equal allocation and a [two-sided test](#two-sided-test). The section [Units of randomization, measurement, and analysis in Chapter 7](#units-of-analysis) covers paired and clustered designs.
 
 ## How error probabilities and power affect sample size {#how-error-rates-and-power-affect-sample-size .core-heading}
 
@@ -473,13 +493,17 @@ For a two-sided Type I error probability of 5% and target power of 90%:
 - The 5% error allowance is split between the two ends of the distribution: 2.5% in each tail. This gives $z_{1-0.05/2}=z_{0.975}\approx1.96$.
 - The target power of 90% gives $z_{0.90}\approx1.28$.
 
-Figure \@ref(fig:normal-multiplier) shows what these distances mean for a treatment comparison. The upper curve applies when the population difference is zero; the lower applies when it equals the target difference. The same rejection boundaries apply in both cases. Separating the centers by about 1.96 + 1.28 standard errors puts about 90% of the lower curve beyond the upper boundary.
+Figure \@ref(fig:normal-multiplier) shows what these distances mean for a treatment comparison. The upper curve applies when the population difference is zero; the lower applies when it equals the target difference. The same rejection boundaries apply in both cases. In this illustration, the positive rejection boundary is 1.96 standard errors above zero. To place about 90% of the distribution under the target difference beyond that boundary, its center needs to be another 1.28 standard errors to the right. The total separation is therefore about 3.24 standard errors.
+
+Increasing sample size reduces the standard error. The same target difference then spans more standard errors, making it easier to distinguish from zero.
 
 The formulas below combine these two $z$-values with the target difference and outcome variability. A lower Type I error probability increases the first $z$-value, and higher target power increases the second. Either change requires more patients when the other inputs stay the same [@kirkwood2003; @wang2020].
 
 ```{r normal-multiplier, echo=FALSE, fig.width=7, fig.height=6, fig.cap="The two curves represent different population scenarios. Above: no treatment difference (H0 true), with 5% in the two rejection tails. Below: the target difference (H0 false), with approximately 90% beyond the upper rejection boundary. The centers are separated by 1.96 + 1.28 = 3.24 standard errors.", fig.alt="Two sampling distributions on the same standard-error scale. The upper distribution is centered at zero under H0; the lower is centered at the target difference, 3.24 standard errors above zero. The same rejection boundaries are used for both. Shading shows false positives under H0 and power at the target difference."}
 draw_normal_cutoffs()
 ```
+
+Figure \@ref(fig:normal-multiplier) uses a common standard error to illustrate the reasoning. The two proportions formula below allows different variability under the null and the specified alternative.
 
 ## Two proportions {.core-heading}
 
@@ -543,12 +567,7 @@ pain_lab_n <- n_per_group
 c(per_group = n_per_group, total = 2 * n_per_group)
 ```
 
-```{r proportions-formatted, echo=FALSE}
-knitr::kable(data.frame(`Analyzable per group`=n_per_group, `Analyzable total`=2*n_per_group, check.names=FALSE),
-  caption = "Analyzable sample size for the neuropathic pain trial using the normal planning approximation.")
-```
-
-These are patients with an outcome available for analysis. The recruitment allowance is calculated separately below.
+These counts refer to patients with the required outcome available for analysis. The recruitment allowance is calculated separately below.
 
 The normal approximation targets 90% power under these assumptions. Simulation can examine the performance of the planned test.
 
@@ -582,7 +601,7 @@ For a yes/no outcome, the calculation uses the event percentage in each group. F
 
 Read a row as a conditional statement: if those event probabilities and that analysis are reasonable, then this is the approximate number required for the specified error targets. The smaller-difference row needs more participants because sampling variability makes that difference harder to distinguish from zero.
 
-In the [two-proportion app](https://katatam.github.io/sample-size-calculation/two_proportions/), you can compare the sample sizes needed at different power targets.
+In [Neuropathic pain: calculate a sample size](#activity-pain_calculation) below, change the target power and compare the required participant counts. This activity uses the two proportions calculator with the neuropathic pain assumptions already entered. You can also [open the two proportions calculator on its own page](https://katatam.github.io/sample-size-calculation/two_proportions/).
 
 <div id="calculate-sample-size">
 
@@ -610,7 +629,7 @@ The same planning assumption can be expressed using either developing the diseas
 
 Table: (\#tab:gdm-outcome-direction) Two ways to express the same assumed effect of probiotics.
 
-The [probiotics calculation activity](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-probiotics_calculation) uses the second row. A 10-percentage-point increase in remaining disease-free represents the same comparison as a 10-percentage-point reduction in developing the disease. Your report should identify the event entered.
+The activity [Probiotics: calculate a binary-outcome sample size](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-probiotics_calculation) uses the second row and the same two-proportion calculator as the neuropathic pain activity. A 10-percentage-point increase in remaining disease-free represents the same comparison as a 10-percentage-point reduction in developing the disease. Your report should identify the event entered.
 
 ```{r adherence-case}
 # Load the same example inputs used by the app.
@@ -637,7 +656,7 @@ render_app_preview("probiotics_calculation", "Apply the calculation to a prevent
 <details class="advanced-explanation">
 <summary>Simulate the prevention trial</summary>
 
-The [probiotics simulation activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=adherence) also considers a recruitment ceiling of 240 and 15% unavailable outcomes. These assumptions give a requirement of `r 2 * adjust_for_dropout(adherence_plan$n, adherence_case$inputs$dropout)` recruits. The [feasibility discussion](#stress-test-the-study-plan) explains how to assess such a shortfall.
+The [probiotics simulation activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=adherence) also considers a recruitment ceiling of 240 and 15% unavailable outcomes. These assumptions give a requirement of `r 2 * adjust_for_dropout(adherence_plan$n, adherence_case$inputs$dropout)` recruits. The [feasibility discussion in Chapter 5](#stress-test-the-study-plan) explains how to assess such a shortfall.
 
 </details>
 
@@ -718,11 +737,11 @@ The target difference of 3 score units is a raw between-group difference. Dividi
 
 Previous studies can inform the assumed SD. The most relevant evidence uses similar patients, the same outcome scale and assessment time, and a compatible analysis. For an analysis of change scores, the required SD describes changes within patients. For an analysis of final scores, it describes those final scores. Reviews show that variability can differ substantially between studies, supporting examination of a plausible range [@bentin2026].
 
-Your sample size calculation report should document the source of the assumed SD and examine a plausible range using the [two-means app](https://katatam.github.io/sample-size-calculation/two_means/).
+Your sample size calculation report should document the source of the assumed SD and examine a plausible range using [Rehabilitation: calculate a mean-difference sample size](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-rehabilitation_calculation). This activity uses the [two-means calculator](https://katatam.github.io/sample-size-calculation/two_means/), which is also available on its own page.
 
 </details>
 
-Your sample size calculation report should record the inputs, pooled two-sample t-test procedure, software, two-sided test, equal allocation, and rounded counts. The [software and statistical support guide](#software-support) reviews calculation software and explains when early advice from a statistician is useful. Its [worked example](#gpower-assumptions) shows how an effect-size input can change the result.
+Your sample size calculation report should record the inputs, pooled two-sample t-test procedure, software, two-sided test, equal allocation, and rounded counts. The [software and statistical support guide in Chapter 8](#software-support) reviews calculation software and explains when early advice from a statistician is useful. Its [worked example in Chapter 8](#gpower-assumptions) shows how an effect-size input can change the result.
 
 <details id="rehabilitation" class="optional-practice">
 <summary>Additional practice: rehabilitation</summary>
@@ -793,7 +812,7 @@ render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a t
 
 </details>
 
-The [discharge exercise](#discharge) offers additional practice with a binary outcome.
+The [discharge exercise in Chapter 9](#discharge) offers additional practice with a binary outcome.
 
 <span id="feasibility"></span>
 
@@ -842,7 +861,7 @@ If you expect 10% of participants to be lost, approximately 90% will remain. You
 <span id="model-answer-protocol-counts"></span>
 The protocol should report both the required [analyzable sample](#analyzable-sample-size) and the recruitment target, per group and in total: here, `r 2 * analyzable_per_group` analyzable patients and `r 2 * recruit_per_group` recruits across the two groups.
 
-Missing outcomes may be more common in one treatment group or among patients with poor outcomes. Your study should plan for follow-up and an appropriate analysis as well as the expected count. The [missing-outcome extension](#explore-missing-outcomes) examines unequal losses and possible bias.
+Missing outcomes may be more common in one treatment group or among patients with poor outcomes. Your study should plan for follow-up and an appropriate analysis as well as the expected count. The [missing-outcome extension in Chapter 6](#explore-missing-outcomes) examines unequal losses and possible bias.
 
 
 ```{r recruitment-app-preview, echo=FALSE, results='asis'}
@@ -874,7 +893,7 @@ For example, the clinics see 100 potentially relevant patients each month. Of th
 draw_recruitment_funnel()
 ```
 
-At this rate, recruiting `r 2 * recruit_per_group` patients would take `r ceiling(2 * recruit_per_group / 15)` whole months. The report should also consider site-opening delays and a slower recruitment scenario. The section [Choosing plausible assumptions](#st01-expectations) examines the evidence behind recruitment forecasts, while [Options when the study provides insufficient information](#what-if-the-study-is-too-small-for-its-purpose) discusses changes to the design or recruitment plan.
+At this rate, recruiting `r 2 * recruit_per_group` patients would take `r ceiling(2 * recruit_per_group / 15)` whole months. The report should also consider site-opening delays and a slower recruitment scenario. The section [Choosing plausible assumptions in Chapter 5](#st01-expectations) examines the evidence behind recruitment forecasts, while [Options when the study provides insufficient information in Chapter 5](#what-if-the-study-is-too-small-for-its-purpose) discusses changes to the design or recruitment plan.
 
 <span id="lasagnas-law"></span>
 
@@ -928,12 +947,24 @@ The example and checklist follow PICO, SPIRIT 2025, CONSORT 2025, DELTA² and se
 render_pain_report_example(report_example)
 ```
 
+| Input | Evidence or decision to record | Remaining assessment |
+|:--|:--|:--|
+| Standard-treatment relief percentage | Hypothetical pilot: 3 of 10 at four weeks | Compare with relevant external estimates |
+| Target difference | Illustrative planning choice of 30 percentage points | Assess plausibility and alternatives |
+| Clinical threshold | Illustrative patient and clinical judgment of 20 percentage points | Document participants, reasoning and date |
+| Expected loss | Illustrative allowance of 5% | Obtain relevant follow-up evidence |
+
+Table: (\#tab:report-evidence) Evidence record for Example 3.1. The pilot data and planning judgments are hypothetical teaching material.
+
+For each real source, record its full reference or internal record identifier, population, outcome, assessment time, numerical estimate and relevance to the planned study. Table \@ref(tab:report-evidence) identifies the evidence still needed for the example's inputs.
+
+
 The accompanying [R code and software record](#sample-size-report-methods) reproduce the calculation: `r report_example$facts$analyzable` analyzable patients per group, followed by the 5% loss adjustment to `r report_example$facts$recruitment` recruits per group.
 
 <details class="report-methods" id="sample-size-report-methods">
 <summary>Calculation procedure and software record</summary>
 
-The neuropathic pain calculation in the example report uses R `r report_example$r_version` and stats `r report_example$stats_version`. `stats::` identifies the package supplying `power.prop.test()`. Setting `strict = TRUE` includes rejection in either direction of the two-sided test. The [methods record](#tutorial-methods) explains the analysis and confidence interval used in the simulation app.
+The neuropathic pain calculation in the example report uses R `r report_example$r_version` and stats `r report_example$stats_version`. `stats::` identifies the package supplying `power.prop.test()`. Setting `strict = TRUE` includes rejection in either direction of the two-sided test. The [methods record in Chapter 8](#tutorial-methods) explains the analysis and confidence interval used in the simulation app.
 
 ```{r report-command}
 # Calculate patients per group for the specified event probabilities and power.
@@ -952,7 +983,7 @@ c(unrounded_per_group = plan$n,
   recruit_total = 2 * recruit_per_group)
 ```
 
-The [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=calculation) includes the prepared calculation's software record when the neuropathic pain comparison is selected. An attached calculator result retains the inputs and software used for that result. The [reproducibility section](#reproducibility-record) explains the full record.
+The [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=calculation) includes the prepared calculation's software record when the neuropathic pain comparison is selected. An attached calculator result retains the inputs and software used for that result. The [reproducibility section in Chapter 8](#reproducibility-record) explains the full record.
 
 </details>
 
@@ -965,7 +996,7 @@ Computational reproducibility means that another researcher can use the recorded
 
 ## What belongs in the report? {#record-assumptions .core-heading}
 
-Before completing the report, the method, inputs and result should be checked against an independent implementation or a documented benchmark. The section [Validating a sample size calculation](#validating-calculations) illustrates this check. Table \@ref(tab:planning-assumptions) is a checklist for Example 3.1 and the report activity. Each row connects one part of the report to the chapters that explain its decisions.
+Before completing the report, the method, inputs and result should be checked against an independent implementation or a documented benchmark. The section [Validating a sample size calculation in Chapter 8](#validating-calculations) illustrates this check. Table \@ref(tab:planning-assumptions) is a checklist for Example 3.1 and the report activity. Each row connects one part of the report to the chapters that explain its decisions.
 
 <span id="tab:report-annotations"></span>
 
@@ -974,8 +1005,8 @@ Before completing the report, the method, inputs and result should be checked ag
 | Report part | What should be recorded and checked? |
 |:--|:--|
 | Question and design — [Chapter 1](#clinical-question) | PICO, eligibility and participant selection, treatment regimens and permitted additional care, primary outcome and assessment time. The allocation unit, ratio and dependence between observations should agree with the proposed analysis. |
-| Assumptions and evidence — [Chapter 1](#clinical-question) and [Exploring power and uncertain assumptions](#curves) | The effect scale and direction, previous observations and their sources, clinical threshold and its justification, target difference, and both event percentages or the common SD. The evidence should be relevant to the patients, outcome and follow-up. Additional prompts cover uncertain inputs and plausible alternatives. |
-| Calculation — [Chapter 2](#calculations) and [Methods and software to record](#reproducibility-record) | Planned test, sidedness and adjustments, Type I error probability, power at the specified difference, calculation procedure, software and versions. Unrounded and rounded analyzable counts should be given per group and in total. Estimation reports use a confidence level and precision target. Sources and reproducible commands should be retained. |
+| Assumptions and evidence — [Chapter 1](#clinical-question) and [Exploring power and uncertain assumptions in Chapter 5](#curves) | The effect scale and direction, previous observations and their sources, clinical threshold and its justification, target difference, and both event percentages or the common SD. The evidence should be relevant to the patients, outcome and follow-up. Additional prompts cover uncertain inputs and plausible alternatives. |
+| Calculation — [Chapter 2](#calculations) and [Methods and software to record in Chapter 8](#reproducibility-record) | Planned test, sidedness and adjustments, Type I error probability, power at the specified difference, calculation procedure, software and versions. Unrounded and rounded analyzable counts should be given per group and in total. Estimation reports use a confidence level and precision target. Sources and reproducible commands should be retained. |
 | Recruitment and conclusion — [Chapter 2](#calculations) | Expected unavailable outcomes and their justification, upward-rounded recruitment counts per group and in total, and how missing outcomes or treatment changes will be handled. Recruitment rates, time and resources should support feasibility. The intended conclusion should reflect the design and its statistical performance. |
 
 Table: (\#tab:planning-assumptions) Checklist for the four parts of the sample size calculation report, with links to the relevant chapters and methods.
@@ -994,7 +1025,7 @@ Clear reporting also makes measurement choices open to scrutiny. In a review of 
 <span id="report-statistical-criteria"></span>
 <span id="report-calculation-method"></span>
 
-The [optional mean-score report](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record](#complex-design-record).
+The [optional mean-score report](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting in Chapter 4](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record in Chapter 8](#complex-design-record).
 
 ## Check your understanding {#check-reporting .unnumbered}
 
@@ -1071,6 +1102,8 @@ After this chapter, you should be able to:
 - Assess the precision available from an existing dataset or a pilot study.
 :::
 
+Start with confidence intervals and precision, then choose the example matching your question: [one percentage](#prevalence), [one mean](#plan-for-precision), [an existing dataset](#dataset-reuse) or [a pilot feasibility outcome](#pilot-feasibility).
+
 Suppose you are planning a neuropathy care service for adults with type 2 diabetes attending a diabetes clinic. How many of these patients have peripheral neuropathy? An estimate of that percentage would help the clinic anticipate its follow-up workload. Each sampled patient is assessed once, at enrollment.
 
 A recent clinic study planned its neuropathy prevalence estimate using a 95% confidence level, an anticipated prevalence of 22%, and a five-percentage-point [margin of error](#margin-of-error) [@negussie2024]. The worked service plan below follows this approach using a planning assumption of 20%: about one patient in five. The aim is a 95% confidence interval roughly five percentage points either side of the estimate. Later sections consider a population mean, treatment differences, existing data and pilot retention.
@@ -1086,6 +1119,8 @@ draw_interval_margin()
 ```
 
 A 95% confidence level is a widely used convention. Its connection to the common 5% significance threshold follows from matching two-sided tests and confidence-interval procedures. Fisher helped popularize the 5% threshold in significance testing [@fisher1925methods]. The study purpose should determine the chosen confidence level [@nistconfidence].
+
+For an early service-planning estimate that will soon be updated, a team might choose 90% confidence if it accepts the greater long-run frequency of intervals missing the population value in exchange for a narrower interval with the available sample. For an estimate informing a costly, lasting service investment, a team might choose 99% confidence and plan for the additional observations needed to retain a useful margin of error. These hypothetical choices require justification for the particular decision. Select the confidence level and useful precision before examining the results.
 
 The confidence level describes the statistical procedure used to calculate the interval from sample data. Imagine repeatedly sampling new patients from the same population and applying that procedure each time. If the procedure has 95% coverage under those assumptions, about 950 of 1,000 intervals would contain the population value. With more repetitions, the observed fraction tends toward the procedure's coverage probability. The population value stays fixed while the samples and their intervals change.
 
@@ -1150,7 +1185,13 @@ knitr::kable(data.frame(`Confidence level` = percent(levels),
 
 Higher confidence requires more assessments to preserve the same margin. With a fixed sample, higher confidence produces a wider interval. Greater precision can be obtained through more observations or a more efficient design. More reliable coverage can require a better interval method, as the [Wilson interval illustration](#wilson-interval) shows. The confidence level and useful margin should be chosen together before examining the results [@nistconfidence]. For another clinic, the anticipated prevalence and margin needed for service planning should be reconsidered.
 
-If there is no useful prior estimate, 50% ($p_0=0.50$) gives the largest value of $p_0(1-p_0)$ and an approximate requirement of 385.
+If there is no useful prior estimate, 50% ($p_0=0.50$) gives the largest value of $p_0(1-p_0)$ and an approximate requirement of 385. Figure \@ref(fig:proportion-variability) shows why.
+
+```{r proportion-variability, echo=FALSE, fig.width=7, fig.height=4.2, fig.cap="For a fixed confidence level and absolute margin of error, the normal sample size formula is largest at 50%, where p(1-p) = 0.25.", fig.alt="A symmetric curve of p times one minus p rises from zero at 0% to 0.25 at 50%, then falls to zero at 100%. Labelled points at 20% and 80% both have value 0.16."}
+draw_proportion_variability()
+```
+
+In Figure \@ref(fig:proportion-variability), the variability term at 20% is $0.20\times0.80=0.16$. At 50%, it is $0.50\times0.50=0.25$. For a 95% interval with a five percentage point margin, these assumptions give approximately 246 and 385 completed observations, respectively.
 
 ```{r single-proportion-precision}
 # Plan for a full width of 10 percentage points at 95% confidence.
@@ -1170,7 +1211,7 @@ knitr::kable(data.frame(
 
 The conservative 50% choice concerns absolute precision for one proportion under this approximation. For a rare outcome, an absolute margin of five percentage points might be unhelpfully wide; event counts and the chosen interval method also matter.
 
-Reducing the margin of error from 5 to 2.5 percentage points requires about four times as many completed assessments under this formula. The app below applies these choices to the neuropathy survey and shows an interval from a simulated sample. The [methods table](#tutorial-methods) identifies its planning formula and analysis interval.
+Reducing the margin of error from 5 to 2.5 percentage points requires about four times as many completed assessments under this formula. The app below applies these choices to the neuropathy survey and shows an interval from a simulated sample. The [methods table in Chapter 8](#tutorial-methods) identifies its planning formula and analysis interval.
 
 ```{r prevalence-app-preview, echo=FALSE, results='asis'}
 render_app_preview("prevalence", "Compare sample sizes and confidence interval widths for one population percentage.")
@@ -1254,10 +1295,12 @@ knitr::kable(data.frame(`Analyzable participants (total)`=precision_n, `Anticipa
 
 The calculation requires `r precision_n` completed observations in total. A full width of four score units corresponds to roughly two units on either side of the estimated mean. For normal data, this calculation uses the expected full width of a t interval. The normal approximation supplies an initial explanation of the relationship between SD, precision and sample size. Realized widths vary with the sample SD. The simulation shows how often intervals contain the known population mean and how often their width meets the chosen target [@sandoval2025].
 
-<details class="advanced-explanation" id="mean-width-calculation">
-<summary>How the app calculates expected interval width</summary>
+The app accounts for estimating the SD from the sample. It selects the smallest sample for which the expected interval width meets the target. Individual samples can produce wider or narrower intervals.
 
-A sample of $n$ observations gives the interval $\bar x\pm t_{0.975,n-1}s/\sqrt n$, with full width $2t_{0.975,n-1}s/\sqrt n$. The sample SD $s$ changes between samples. Under normal sampling, its expectation is $\sigma c_4(n-1)$, where $c_4(\nu)=\sqrt{2/\nu}\,\Gamma((\nu+1)/2)/\Gamma(\nu/2)$, $\nu$ (nu) denotes degrees of freedom and $\Gamma$ (capital gamma) is the gamma function. The app finds the smallest integer $n$ for which $2t_{0.975,n-1}\sigma c_4(n-1)/\sqrt n$ is at most 4. Its result concerns the expected width across samples. The [methods table](#tutorial-methods) records this criterion alongside the other calculations.
+<details class="advanced-explanation" id="mean-width-calculation">
+<summary>Optional technical detail: expected width of a t confidence interval</summary>
+
+A sample of $n$ observations gives the interval $\bar x\pm t_{0.975,n-1}s/\sqrt n$, with full width $2t_{0.975,n-1}s/\sqrt n$. The sample SD $s$ changes between samples. Under normal sampling, its expectation is $\sigma c_4(n-1)$, where $c_4(\nu)=\sqrt{2/\nu}\,\Gamma((\nu+1)/2)/\Gamma(\nu/2)$, $\nu$ (nu) denotes degrees of freedom and $\Gamma$ (capital gamma) is the gamma function. The app finds the smallest integer $n$ for which $2t_{0.975,n-1}\sigma c_4(n-1)/\sqrt n$ is at most 4. Its result concerns the expected width across samples. The [methods table in Chapter 8](#tutorial-methods) records this criterion alongside the other calculations.
 
 </details>
 
@@ -1339,7 +1382,7 @@ for (limits in list(clinical_intervals$lower_pp, clinical_intervals$upper_pp)) {
 }
 ```
 
-For a $100(1-\alpha)$% confidence interval and its corresponding two sided test, excluding zero indicates statistical significance at level $\alpha$. Thus 90% confidence corresponds to 10% significance, 95% to 5%, and 99% to 1%. This correspondence requires the interval to be constructed from that test. Chapter 6 explains why [different test and interval procedures](#activity-3-generate-analyze-repeat-summarize) can disagree. Clinical interpretation also depends on whether the interval lies below, crosses, or lies entirely above the clinical threshold.
+For a $100(1-\alpha)$% confidence interval and its corresponding two sided test, excluding zero indicates statistical significance at level $\alpha$. Thus 90% confidence corresponds to 10% significance, 95% to 5%, and 99% to 1%. This correspondence requires the interval to be constructed from that test. Chapter 6 explains why [different test and interval procedures in Chapter 6](#activity-3-generate-analyze-repeat-summarize) can disagree. Clinical interpretation also depends on whether the interval lies below, crosses, or lies entirely above the clinical threshold.
 
 The confidence intervals in Figure \@ref(fig:clinical-interval-plot) concern the population difference between treatment groups. See [Between-group differences and individual benefit](#between-group-differences) for the implications for individual patients.
 
@@ -1389,7 +1432,7 @@ render_consider_check("consider-reuse-precision")
 
 ## Planning a pilot or feasibility study {#pilot-feasibility .advanced-heading}
 
-So far, feasibility has meant whether you can carry out an informative main study. A preliminary pilot or feasibility study has its own research objectives: investigating whether recruitment, retention, delivery, or other procedures will work. Its sample size should support those decisions.
+The same precision-based reasoning can support a pilot or feasibility study. Earlier examples estimated disease prevalence or a population mean. A pilot may instead estimate quantities such as retention or the proportion of eligible patients who agree to participate. Its sample size should provide information useful for deciding how a larger study should proceed.
 
 Suppose a team wants to test a new rehabilitation pathway and needs evidence about recruitment and follow-up. It can recruit 40 patients over three months to investigate these procedures.
 
@@ -1472,7 +1515,7 @@ The [neuropathic pain calculation in Chapter 2](#two-proportions) planned for 60
 
 Table \@ref(tab:cap-table) gives three concrete planning scenarios. Figure \@ref(fig:power-curves) then shows how their power changes across sample sizes. Standard-treatment relief stays at 30%; novel-treatment relief is 45%, 50% or 60%, giving differences of 15, 20 or 30 percentage points. Each curve describes repeated trials under one set of population assumptions [@superpowerbook2022].
 
-The vertical line marks the available 100 analyzable patients per group. The horizontal line marks 90% target power. Recruitment should allow for expected losses separately, using the [recruitment calculation](#account-for-expected-losses).
+The vertical line marks the available 100 analyzable patients per group. The horizontal line marks 90% target power. Recruitment should allow for expected losses separately, using the [recruitment calculation in Chapter 2](#account-for-expected-losses).
 
 ```{r curve-settings}
 # Specify the population assumptions and the available analysis count.
@@ -1582,7 +1625,7 @@ Notice that the [clinical threshold](#clinical-threshold) remains 20 percentage 
 <details class="misconception" id="misconception-significance">
 <summary>Common misconception: a statistically significant benefit must be large enough to matter to patients</summary>
 
-An interval of 2 to 28 additional patients with relief per 100 treated excludes no benefit. It also includes benefits below the 20-per-100 clinical threshold. Statistical significance alone leaves that clinical judgment unresolved. The section [Clinical interpretation of a confidence interval](#interpret-a-confidence-interval-clinically) compares these values visually.
+An interval of 2 to 28 additional patients with relief per 100 treated excludes no benefit. It also includes benefits below the 20-per-100 clinical threshold. Statistical significance alone leaves that clinical judgment unresolved. The section [Clinical interpretation of a confidence interval in Chapter 4](#interpret-a-confidence-interval-clinically) compares these values visually.
 
 </details>
 
@@ -1631,7 +1674,7 @@ The significance boundary concerns an observed result. [Power](#statistical-powe
 
 Different samples will give different observed differences, even when the true treatment effect remains the same. Some will be larger and others smaller. A power calculation takes this variation into account. The [simulation activity](https://katatam.github.io/sample-size-calculation/book/clinical-question.html#activity-pain_one_many) estimates this probability by counting how many of thousands of trials detect a difference.
 
-The observed significance boundary and the true difference used to evaluate power answer different questions [@lakens2022; @superpowerbook2022]. The [clinical interpretation of the interval](#interpret-a-confidence-interval-clinically) considers whether benefits below the clinical threshold remain compatible with the data.
+The observed significance boundary and the true difference used to evaluate power answer different questions [@lakens2022; @superpowerbook2022]. The [clinical interpretation of the interval in Chapter 4](#interpret-a-confidence-interval-clinically) considers whether benefits below the clinical threshold remain compatible with the data.
 
 ### Type I and Type II error probabilities as areas {#alpha-beta .advanced-heading}
 
@@ -1692,7 +1735,7 @@ Your assumptions should explain why previous findings apply to the planned study
 
 - What would happen with the comparator? Disease severity, background care and follow-up can change the control event percentage or outcome variability. Where data are sparse, expert judgment should be identified and its uncertainty examined.
 - What could explain an apparent treatment advantage? In observational comparisons, differences in patients, care or diagnosis can contribute to the observed difference. Earlier diagnosis can lengthen measured survival without postponing death; more detailed staging can change which patients are compared within a disease stage.
-- What additional benefit would justify the intervention? Patients and clinicians should consider adverse effects, treatment burden and alternatives when judging a clinically worthwhile difference. More demanding treatment may require a larger benefit to justify its use. The sections on [clinical importance](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically) and [ethical review](#ethical-review-and-the-study-protocol) explain how benefit, burden and harm inform this judgment.
+- What additional benefit would justify the intervention? Patients and clinicians should consider adverse effects, treatment burden and alternatives when judging a clinically worthwhile difference. More demanding treatment may require a larger benefit to justify its use. The sections on [clinical importance in Chapter 1](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically) and [ethical review](#ethical-review-and-the-study-protocol) explain how benefit, burden and harm inform this judgment.
 - How sensitive is the decision to uncertainty? Plausible ranges should reflect differences between studies and limitations in the evidence. A [sensitivity analysis](#compare-planning-assumptions) shows their implications for required sample size or performance at a fixed count.
 
 The ST01 gastric-cancer surgery trial illustrates these judgments. Its design team used a consensus estimate of 20% five-year survival with conventional (D1) surgery. Apparent advantages of more extensive (D2) surgery in Japanese observational studies could partly reflect earlier diagnosis, more detailed staging, or differences in patients' age and fitness. D2 also carried additional postoperative risks, so the anticipated survival gain needed to justify these harms [@fayers2000beliefs]. The table distinguishes the calculation target from expectations and clinical judgments elicited from 26 surgeons before recruitment.
@@ -1709,7 +1752,7 @@ The survey left the original design unchanged; its clinical boundaries summarize
 
 <span id="planning-uncertainty"></span>
 
-Investigators can overestimate how readily a trial will meet its operational targets. In a prospective survey, investigators assigned an average probability of 78.8% to meeting their recruitment target. Among the 281 trials with evaluable recruitment outcomes, 42.7% met that target. For completing primary data collection on time, the average predicted probability was 72.2%, whereas 13.4% of 536 evaluated trials finished on time. The denominators differ because outcome information was available for different sets of trials. These findings support examining a slower recruitment scenario when using the [screening and enrollment funnel](#recruitment-feasibility) [@benjamin2022forecasts].
+Investigators can overestimate how readily a trial will meet its operational targets. In a prospective survey, investigators assigned an average probability of 78.8% to meeting their recruitment target. Among the 281 trials with evaluable recruitment outcomes, 42.7% met that target. For completing primary data collection on time, the average predicted probability was 72.2%, whereas 13.4% of 536 evaluated trials finished on time. The denominators differ because outcome information was available for different sets of trials. These findings support examining a slower recruitment scenario when using the [screening and enrollment funnel in Chapter 2](#recruitment-feasibility) [@benjamin2022forecasts].
 
 <details class="reading-note">
 <summary>About the forecast survey</summary>
@@ -1876,7 +1919,7 @@ Your justification should state the available sample, the plausible assumptions 
 
 Suppose the completed neuropathic pain trial finds an 8-percentage-point difference. Entering those observed percentages into a power calculation treats the sample result as the population truth. This is *observed post hoc power*. For common tests, it largely restates information in the p value and cannot independently explain a nonsignificant result [@hoenig2001; @consortee2025].
 
-The trial's estimated difference and confidence interval show the size and uncertainty of the observed benefit. The section [Interpreting a confidence interval clinically](#interpret-a-confidence-interval-clinically) explains how to compare them with the clinical threshold. The fixed-sample assessment above can also be conducted after data collection, using differences justified independently of the observed result [@lakens2014observed].
+The trial's estimated difference and confidence interval show the size and uncertainty of the observed benefit. The section [Interpreting a confidence interval clinically in Chapter 4](#interpret-a-confidence-interval-clinically) explains how to compare them with the clinical threshold. The fixed-sample assessment above can also be conducted after data collection, using differences justified independently of the observed result [@lakens2014observed].
 
 </details>
 
@@ -1971,7 +2014,7 @@ knitr::kable(data.frame(Group=c("Standard treatment", "Novel treatment"), Patien
 
 ### Step 2: apply the planned analysis {.advanced-heading}
 
-Each simulated trial is analyzed using a two-sided pooled [score test](#score-test) without continuity correction. The helper also calculates a Newcombe-Wilson interval for the risk difference [@newcombe1998]. The score test evaluates zero difference using a pooled estimate of the event probability under that null. The Newcombe–Wilson interval combines Wilson limits for the two separate proportions. It is not obtained by inverting this pooled test, so rejection and interval exclusion of zero can occasionally disagree near the decision boundary. Record the named test and interval procedure, as shown in the [methods table](#tutorial-methods).
+Each simulated trial is analyzed using a two-sided pooled [score test](#score-test) without continuity correction. The helper also calculates a Newcombe-Wilson interval for the risk difference [@newcombe1998]. The score test evaluates zero difference using a pooled estimate of the event probability under that null. The Newcombe–Wilson interval combines Wilson limits for the two separate proportions. It is not obtained by inverting this pooled test, so rejection and interval exclusion of zero can occasionally disagree near the decision boundary. Record the named test and interval procedure, as shown in the [methods table in Chapter 8](#tutorial-methods).
 
 ```{r analyze-trial}
 # Analyze the relief counts using the tutorial's binary-outcome helper.
@@ -2137,7 +2180,7 @@ In *One trial*, you can see recruited, retained, and missing counts in each grou
 
 In *Repeated trials*, the mean estimated difference is compared with the known population difference; their difference estimates bias. Coverage is assessed against that same full-population difference. The table also reports retained counts, interval widths, and statistically significant results. A high significance percentage can accompany biased estimates and poor coverage. Comparisons with no observed outcomes in one group are reported as unavailable; performance summaries use the estimable comparisons.
 
-The available-case analysis uses a two-sided pooled score test and a Newcombe-Wilson interval with the actual retained group sizes. It illustrates the consequences of a simple analysis under different missingness assumptions. Planning an appropriate missing-data analysis for a real trial requires assumptions and methods matched to the intended treatment effect [@bell2013dropout; @little2012missing]. The [recruitment discussion](#account-for-expected-losses) explains differential dropout and recruitment allowances; the [methods section](#tutorial-methods) records the simulation procedures.
+The available-case analysis uses a two-sided pooled score test and a Newcombe-Wilson interval with the actual retained group sizes. It illustrates the consequences of a simple analysis under different missingness assumptions. Planning an appropriate missing-data analysis for a real trial requires assumptions and methods matched to the intended treatment effect [@bell2013dropout; @little2012missing]. The [recruitment discussion in Chapter 2](#account-for-expected-losses) explains differential dropout and recruitment allowances; the [methods section in Chapter 8](#tutorial-methods) records the simulation procedures.
 
 
 ```{r consider-missing-outcomes, echo=FALSE, results="asis"}
@@ -2171,11 +2214,11 @@ An [interim futility rule](#futility) specifies when accumulating evidence gives
 
 The evaluation should include scenarios with no treatment difference to estimate false-positive probability, and plausible beneficial differences to estimate power. With [several confirmatory claims](#multiple-outcomes-comparisons), it should also consider scenarios where some null hypotheses are true and others are false. Useful summaries include the probability of stopping at each stage, the expected sample size and its distribution, and the accuracy of effect estimates and confidence intervals. These are operating characteristics: how the complete design would behave if many trials were conducted under the same assumptions [@iche91998; @fdaadaptive2019].
 
-For example, a proposed interim look in the neuropathic pain trial would require a simulation that includes four-week outcome availability, the stopping boundary and any recruitment already underway when a decision is made. The current [neuropathic pain simulation activity](https://katatam.github.io/sample-size-calculation/book/simulation.html#activity-pain_simulation) illustrates the fixed-sample workflow. Evaluating interim decisions requires a design-specific implementation with a statistician and the [additional reporting record](#complex-design-record).
+For example, a proposed interim look in the neuropathic pain trial would require a simulation that includes four-week outcome availability, the stopping boundary and any recruitment already underway when a decision is made. The current [neuropathic pain simulation activity](https://katatam.github.io/sample-size-calculation/book/simulation.html#activity-pain_simulation) illustrates the fixed-sample workflow. Evaluating interim decisions requires a design-specific implementation with a statistician and the [additional reporting record in Chapter 8](#complex-design-record).
 
 ## Evaluating the discharge calculation {#discharge-simulation .advanced-heading}
 
-The [discharge exercise](#discharge) compares standard care at 80% with treatment at 96% or 90%, using target power of 80% or 90%. Outcomes near 100% leave few patients without the event, so the test approximation deserves closer examination.
+The [discharge exercise in Chapter 9](#discharge) compares standard care at 80% with treatment at 96% or 90%, using target power of 80% or 90%. Outcomes near 100% leave few patients without the event, so the test approximation deserves closer examination.
 
 The [discharge simulation activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=discharge) estimates the specified test's rejection probability at the calculated sample size. A null scenario also checks false-positive probability near the 100% boundary. The discharge example compares simulated rejection percentages with calculated power, applying the [simulation evaluation approach](#precision-of-a-simulation) near a boundary of the event probability.
 
@@ -2395,7 +2438,7 @@ For the [testing strategies in Chapter 7](#multiple-outcomes-comparisons), the p
 - Maximum and expected sample sizes under stated scenarios, with the planning method or simulation used to evaluate false-positive probability, power and other relevant performance measures.
 - The dated protocol and SAP versions, software, code and inputs needed to reproduce the decisions, and a record of any amendments and the information available when they were made.
 
-The [UMCG SAP template](https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78) includes sections on significance and multiplicity, interim analyses and changes from the protocol. In the [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review), the planned analysis, software and conclusion fields can identify the design-specific plan, supporting documents and unresolved decisions. The [annotated core report](#write-a-sample-size-justification) remains a worked example for one comparison and a final analysis.
+The [UMCG SAP template](https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78) includes sections on significance and multiplicity, interim analyses and changes from the protocol. In the [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review), the planned analysis, software and conclusion fields can identify the design-specific plan, supporting documents and unresolved decisions. The [annotated core report in Chapter 3](#write-a-sample-size-justification) remains a worked example for one comparison and a final analysis.
 
 </details>
 
@@ -2486,7 +2529,7 @@ In [your continuing report](https://katatam.github.io/sample-size-calculation/as
 
 Your study report can include a simulation result with its generating assumptions, analysis, repetition count and Monte Carlo interval. Your explanation should address what it adds to the analytical calculation. You can also write a short hypothetical study abstract that distinguishes the planned design, realized results and interpretation, following the broader learning sequence used in DICE [@thiesmeier2024].
 
-Your project may involve estimation, a fixed dataset or dependent observations. The [study-design guide](#study-designs) should inform your choice of method. In [Activity: Build your own study calculation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study), you can assess plausible assumptions and resource limits, then explain whether to proceed, collaborate, redesign or narrow the question. The [reproducibility record](#reproducibility-record) should accompany the result.
+Your project may involve estimation, a fixed dataset or dependent observations. The [study-design guide in Chapter 7](#study-designs) should inform your choice of method. In [Activity: Build your own study calculation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study), you can assess plausible assumptions and resource limits, then explain whether to proceed, collaborate, redesign or narrow the question. The [reproducibility record](#reproducibility-record) should accompany the result.
 
 
 <div class="chapter-recap">
@@ -2613,7 +2656,7 @@ Your choice of reading can follow the decision you need to make; the [reading gu
 
 - @fong2026 and @zrineh2026 introduce clinical planning; @lakens2022 explains alternative sample size justifications; @cook2018delta2 supports choosing and reporting a [target difference](#target-difference). Apply these to the sample size calculation report.
 - Design-specific guidance: @ying2025 and @eldridge2016 address pilot objectives; @candel2023 addresses efficient designs; @riley2020 addresses prediction-model development. CONSORT's explanation and elaboration details reporting, including sample size assumptions in item 16a [@consortee2025].
-- For multiple outcomes and testing hierarchies, see @fdamultiple2022. For interim analyses, stopping guidelines and sample-size re-estimation, see ICH E9, Sections 3.4 and 4.4-4.6 [@iche91998], and @fdaadaptive2019. These support the [testing strategies](#multiple-outcomes-comparisons) and [additional reporting checklist](#complex-design-record).
+- For multiple outcomes and testing hierarchies, see @fdamultiple2022. For interim analyses, stopping guidelines and sample-size re-estimation, see ICH E9, Sections 3.4 and 4.4-4.6 [@iche91998], and @fdaadaptive2019. These support the [testing strategies](#multiple-outcomes-comparisons) and [additional reporting checklist in Chapter 8](#complex-design-record).
 - For the distinction between an observed significance boundary and planned power, see @lakens2022 and section 1.7 of *Power Analysis with Superpower* [@superpowerbook2022]. Chapters 11 and 15 of that book extend the simulation examples.
 - For [observed post hoc power](#misconception-observed-power), @hoenig2001 explains the statistical problem. The preface of *Power Analysis with Superpower* links to @lakens2014observed for practical guidance, while CONSORT 2025 addresses its reporting [@superpowerbook2022; @consortee2025].
 - Further methods and reference books: @pargent2024 explains mixed-model simulation, and @superpowerbook2022 supports exploring repeated studies. @julious2004 reviews normal-outcome trial calculations; @julious2023 provides broader design-specific sample size methods. @piantadosi2024 places planning within broader trial methodology. These books offer further detail on design-specific methods.

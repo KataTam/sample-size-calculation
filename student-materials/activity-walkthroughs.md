@@ -327,3 +327,10 @@ Purpose: identify a suitable design family and the decisions that determine its 
 After identifying a design family, a plan with several outcomes or comparisons should also specify its [testing strategy](../book/study-designs.html#multiple-outcomes-comparisons). Planned [interim analyses](../book/study-designs.html#interim-analyses-stopping) or [sample-size re-estimation](../book/study-designs.html#sample-size-re-estimation) need specialist planning and the [additional reporting record](../book/appendix.html#complex-design-record).
 
 Teaching text: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original software code: [MIT](https://opensource.org/license/mit). Third-party attributions and exceptions remain applicable.
+
+
+### Reviewing report passages
+
+In the Chapter 3 and Chapter 4 report reviews, each passage has two judgment choices: appropriate as written or needs revision. A learner can enter a proposed correction or reason before checking the passage. Feedback explains the judgment and provides a model revision where relevant. Written responses remain available for comparison and are not automatically graded. The printable edition supplies response space and an answer key.
+
+The continuing report uses four sections: question and design, assumptions and evidence, calculation, and recruitment and conclusion. Opening or closing a section preserves answers. Changing the starting point asks whether to keep the current report or start a new one. Chapter links continue to open the relevant section.

@@ -37,3 +37,18 @@
  .spot-answer-key { display:block; }
  .spot-answer-key .spot-answer-quote { margin-bottom:.3em; }
 }
+
+/* A learner judgment precedes feedback in the report reviews. */
+[data-review-mode="judgment"] .spot-choice { cursor:text; }
+[data-review-mode="judgment"] .spot-choice:hover { text-decoration:none; }
+.spot-judgment { margin:.5em 0 1.5em; padding:12px; border:1px solid var(--spot-line); border-radius:4px; }
+.spot-judgment fieldset { border:0; margin:0 0 .7em; padding:0; }
+.spot-judgment legend { font:inherit; padding:0; margin-bottom:.4em; }
+.spot-judgment label { display:block; margin:.4em 0; color:inherit; }
+.spot-judgment textarea { display:block; width:100%; min-height:70px; padding:8px; font:inherit; color:var(--spot-ink); background:var(--spot-bg); border:1px solid var(--spot-line); }
+.spot-judgment button { margin-top:.5em; min-height:44px; padding:8px 12px; font:inherit; color:var(--spot-ink); background:var(--spot-bg); border:1px solid var(--spot-line); border-radius:4px; cursor:pointer; }
+.spot-judgment-feedback { margin-top:1em; border-top:1px solid var(--spot-line); padding-top:1em; }
+.spot-judgment-feedback[hidden] { display:none!important; }
+.spot-judgment-feedback a { color:inherit!important; text-decoration:underline!important; }
+.spot-print-response { display:none; }
+@media print { .spot-judgment { display:none!important; } .spot-print-response { display:block; margin:.5em 0 1.5em; min-height:3em; } }

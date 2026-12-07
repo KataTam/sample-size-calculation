@@ -73,8 +73,9 @@
         "break_before": true
       }
     ],
-    "version": 4,
-    "instructions": "Four passages need correction. A reason and a proposed revision can be considered before selecting each passage to check the explanation."
+    "version": "5",
+    "instructions": "Review each passage. Decide whether it is appropriate as written or needs revision. If revision is needed, briefly describe what should change, then check the explanation. Written responses are kept for comparison and are not automatically graded.",
+    "review_mode": "judgment"
   },
   "discharge": {
     "id": "discharge-error-activity",
@@ -248,12 +249,13 @@
   "estimation_report": {
     "id": "estimation-report-error-activity",
     "title": "Activity: Spot the error in a published sample size calculation",
-    "instructions": "Does this sample size calculation support the treatment comparison? Each marked passage can be selected to reveal feedback.",
-    "version": 4,
+    "instructions": "Review each passage. Decide whether it is appropriate as written or needs revision. If revision is needed, briefly describe what should change, then check the explanation. Written responses are kept for comparison and are not automatically graded.",
+    "version": "5",
     "segments": [
       {
         "heading": "Study description",
-        "text": "The study compared a daily recording intervention with a control group over two weeks. Mobile phone dependence was assessed before and after the intervention."
+        "text": "The study compared a daily recording intervention with a control group over two weeks. Mobile phone dependence was assessed before and after the intervention.",
+        "break_before": true
       },
       {
         "heading": "Sample size calculation",
@@ -305,7 +307,8 @@
         "link": "clinical-question.html#power",
         "section": "Error probabilities and power"
       }
-    ]
+    ],
+    "review_mode": "judgment"
   },
   "fujimoto_report": {
     "id": "fujimoto-report-review",

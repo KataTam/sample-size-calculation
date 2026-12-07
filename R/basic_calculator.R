@@ -103,12 +103,16 @@ basic_calculator_server <- function(outcome) function(input, output, session) {
   })
   output$result <- renderUI({
     x <- result()
-    app_primary_result(paste0(if (x$dropout_rate > 0) x$total_with_dropout/2 else x$n_per_group, " per group"),
+    tagList(app_primary_result(paste0(if (x$dropout_rate > 0) x$total_with_dropout/2 else x$n_per_group, " per group"),
       NULL,
       if (x$dropout_rate > 0) paste0(x$total_with_dropout, " to recruit in total, allowing for ",
         format_percent(x$dropout_rate), " expected loss. Analysis requires ", x$n_per_group, " per group (", x$total_n, " total).")
       else paste0(x$n_per_group, " standard + ", x$n_per_group, " novel = ", x$total_n, " participants for analysis in total · ", format_percent(x$power), " target power · ",
-        format_percent(x$alpha), " Type I error probability"))
+        format_percent(x$alpha), " Type I error probability")),
+      tags$div(class="app-recruitment-arithmetic",
+        tags$p(paste0("Required for analysis: ", x$n_per_group, " per group. Expected retention: ", format_percent(1-x$dropout_rate), ".")),
+        tags$p(paste0("Recruitment: ", x$n_per_group, " / ", format(1-x$dropout_rate, trim=TRUE), " = ", sprintf("%.2f", x$n_per_group/(1-x$dropout_rate)),
+          ", rounded upward to ", x$total_with_dropout/2, " per group. Total recruitment: 2 × ", x$total_with_dropout/2, " = ", x$total_with_dropout, "."))))
   })
   output$interpretation <- renderText({
     x <- result()

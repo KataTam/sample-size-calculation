@@ -7,7 +7,7 @@
   const status = document.getElementById('status');
   const groups = [
     ['Question and design', [
-      ['question', 'Research question', 'Your question should identify the Population, Intervention, Comparator and Outcome (PICO). The detailed prompts provide space for further detail.', 'The research question is'],
+      ['question', 'Research question', 'Your question should identify the Population, Intervention, Comparator and Outcome (PICO), or the Exposure for an observational question (PECO). The detailed prompts provide space for further detail.', 'The research question is'],
       ['population', 'Population', 'Your description should specify the setting and key eligibility criteria, including exclusions that limit who the findings apply to.', 'The population is'],
       ['intervention', 'Intervention or exposure', 'For treatment, relevant details include dose or intensity, schedule, duration, and provider. For an exposure, you should specify how it is measured and classified.', 'The intervention or exposure is', 'comparison'],
       ['comparator', 'Comparator', 'Your description should specify what usual care, placebo, or the comparison group involves, including permitted additional treatments and why this comparison is appropriate.', 'The comparator is', 'comparison'],
@@ -42,6 +42,7 @@
   groups[1][1].push(...AdvancedPlan.fields);
   const fields = groups.flatMap(group => group[1]);
   let reportLines = [];
+  let currentBasis = 'own';
   let pendingSaved = null, planActive = false;
   function resumePrompt(saved) {
     pendingSaved = saved;
@@ -352,7 +353,7 @@
     if (persist) { planActive = true; resumePrompt(null); try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch (_) { status.textContent = 'Browser saving is unavailable. Save your entries to a file.'; } }
     notifyParent('state', {state: value});
   }
-  function apply(value, persist = true) { const clean = validate(value); for (const name of names) if (form.elements[name].value !== clean[name]) form.elements[name].value = clean[name]; render(persist); }
+  function apply(value, persist = true) { const clean = validate(value); currentBasis = clean.plan_basis; for (const name of names) if (form.elements[name].value !== clean[name]) form.elements[name].value = clean[name]; render(persist); }
   window.addEventListener('plan-calculation-ready', () => {
     const value = snapshot();
     // Complete automatically inserted software details without changing a learner's edit.
@@ -378,8 +379,16 @@
   form.addEventListener('plan-identity-input', event => {
     const {name, value} = event.detail;
     if (name === 'plan_basis') {
-      if (value === 'pain') loadPainExample();
-      else { apply({}); status.textContent = 'My own study selected. Answers and calculation records are empty.'; }
+      const previous = currentBasis;
+      const start = () => { if (value === 'pain') loadPainExample(); else { apply({}); status.textContent = 'My own study selected. Answers and calculation records are empty.'; } };
+      const existing = snapshot();
+      if (fields.some(([id]) => existing[id]?.trim()) || existing.calculation_records !== '[]' && existing.calculation_records) {
+        form.elements.plan_basis.value = previous;
+        const dialog = document.getElementById('replace-plan-dialog');
+        document.getElementById('keep-plan').onclick = () => { dialog.close(); document.getElementById('plan-basis').focus(); };
+        document.getElementById('replace-plan').onclick = () => { dialog.close(); start(); };
+        dialog.showModal();
+      } else start();
     } else if (name === 'plan_level' && !planActive) {
       // Opening detailed prompts must leave a previous saved plan available.
       render(false);
