@@ -14,7 +14,8 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   if(i<3) {
     const disclosures=p.locator('.page-inner details.advanced-explanation');
     const optional=undefined;
-    assert.equal(await disclosures.count(),chapter==='calculations'?2:0,'Optional advanced explanations stay beside their related core calculation');
+    assert.equal(await disclosures.count(),chapter==='calculations'?2:chapter==='clinical-question'?1:0,'Optional explanations stay beside the relevant core concept or calculation');
+    if(chapter==='clinical-question')assert.equal(await disclosures.locator('summary').innerText(),'What do small, medium and large effect sizes describe?');
     for(const disclosure of await disclosures.all())assert.equal(await disclosure.getAttribute('open'),null,'Advanced explanation starts collapsed');
     if(chapter==='calculations')assert.deepEqual(await disclosures.evaluateAll(nodes=>nodes.map(n=>n.closest('.optional-practice, .section').id)),['adherence','rehabilitation']);
     if(optional) {
