@@ -76,8 +76,6 @@ The three core chapters develop one [sample size calculation report](#reporting)
 
 [Flashcards](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/index.html) are available as Core and Complete tutorial decks, with a [question-and-answer preview](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/cards.html) and Anki/Quizlet downloads.
 
-[Updates](https://katatam.github.io/sample-size-calculation/updates.html) summarizes the development of the tutorial and its activities, including improvements informed by student and educator feedback.
-
 <!-- PILOT_GENERAL_FEEDBACK_HIDDEN: restore this sentence after the pilot.
 Questions and suggestions are welcome through [Feedback](https://forms.cloud.microsoft/e/j00AMibqi5).
 -->

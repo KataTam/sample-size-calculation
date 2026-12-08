@@ -39,7 +39,7 @@ PDF generation remains required after tutorial changes. Render HTML with `Rscrip
 
 ## Sources and generated files
 
-The public Updates page is generated from `NEWS.md` as `updates.html`. Keep one entry per month, with the newest first. Add meaningful published changes to the relevant month using short summaries of their value to learners. Earlier history can use broader periods when dates are uncertain. Links to Updates are maintained in the homepage footer, tutorial Welcome and repository README.
+The public Updates page is generated from `NEWS.md` as `updates.html`. Keep one entry per month, with the newest first. Add meaningful published changes to the relevant month using short summaries of their value to learners. Earlier history can use broader periods when dates are uncertain. Links to Updates are maintained in the homepage footer, teaching guide and repository README.
 
 Flashcards are maintained in `data/flashcards.json`, using stable card IDs. Install `scripts/flashcard-requirements.txt` for the Python interpreter used to assemble the site. Site assembly runs `scripts/build_flashcards.py`, which validates explanation links against the rendered book and generates the Anki packages, Quizlet tab-separated imports, and readable card preview in `student-materials/flashcards/`. The generated files are Git-ignored and rebuilt in CI. Preserve IDs when revising existing cards so Anki recognizes them. The two Anki packages share the same Core subdeck and note identifiers; the Complete tutorial package adds Extensions. After changes, check the deck counts in the maintained import guide.
 

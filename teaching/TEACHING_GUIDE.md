@@ -2,6 +2,8 @@
 
 The [activity walkthroughs](../student-materials/activity-walkthroughs.html) describe each activity's purpose, steps and connection to the narrative, distinguishing analytical calculations from simulated patient outcomes.
 
+The [Updates page](../updates.html) provides a monthly overview of changes to the tutorial and activities.
+
 The sidebar uses blue chapter titles for Core material and purple chapter titles for Extensions. Chapters 7 and 8 start with reading routes so learners can select material relevant to their question. Core learners record enough information to reproduce their calculation in Chapter 3. Chapter 8 develops the software and open science guidance. The implementation of simulations is explained alongside the simulation activities in [Chapter 6](../book/simulation.html#simulation-reproducibility).
 
 
