@@ -17,6 +17,8 @@ The tutorial, browser apps and prepared examples require no R installation. The 
 
 The [activity walkthroughs](student-materials/activity-walkthroughs.md) explain the app steps and [saved-file formats](student-materials/activity-walkthroughs.md#reports-and-saved-work), including PDF and editable Word reports, separate saved-work files and simulation exports.
 
+[Updates](https://katatam.github.io/sample-size-calculation/updates.html) summarizes the development of the resource from the original tutorial onward, grouped by month.
+
 ## What you will explore
 
 Clinical questions and assumptions; two means and two proportions; power and precision; expected dropout; one simulated study and repeated studies; recruitment limits; prevalence and pilot feasibility; and a written justification of a study design. Expandable R code and formulas remain alongside interpretation, with glossary and FAQ refreshers.

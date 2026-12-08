@@ -53,7 +53,7 @@ report_example <- local({
 
 How many participants does a study need to answer its research question? This tutorial helps students and researchers understand, justify and critically assess sample size calculations through worked examples, interactive activities and [simulations](#statistical-simulation).
 
-Although the examples are clinical, the principles of justifying assumptions, choosing a target difference, and examining power and precision also apply in psychology, education, and other quantitative disciplines [@lakens2022]. The tutorial is a suitable starting point for learning these principles and planning comparisons of two independent groups with a continuous or binary outcome, provided the calculation’s assumptions match your study. Later chapters introduce other planning goals and help you recognize when a different method is needed. For factorial experiments and repeated-measures ANOVA, including designs common in psychology, *[Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/)* provides more directly applicable examples and simulations [@superpowerbook2022]. Studies involving multilevel models, prediction, or time-to-event outcomes need guidance matched to those analyses; the chapter [Study designs and testing strategies](#study-designs) points you toward relevant resources. What counts as a worthwhile difference should also reflect your field and research question.
+Although the examples are clinical, the principles of justifying assumptions, choosing a target difference, and examining power and precision also apply in psychology, education, and other quantitative disciplines [@lakens2022]. The tutorial is a suitable starting point for learning these principles and planning comparisons of two independent groups with a continuous or binary outcome, provided the calculation’s assumptions match your study. Later chapters introduce other planning goals and help you recognize when a different method is needed. For factorial experiments and repeated-measures ANOVA, including designs common in psychology, *[Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/)* provides more directly applicable examples and simulations [@superpowerbook2022]. Studies involving multilevel models, prediction, or time-to-event outcomes need guidance matched to those analyses; [Study designs and testing strategies in Chapter 7](#study-designs) points you toward relevant resources. What counts as a worthwhile difference should also reflect your field and research question.
 
 ## How to use this tutorial {-}
 
@@ -75,6 +75,8 @@ Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your 
 The three core chapters develop one [sample size calculation report](#reporting).
 
 [Flashcards](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/index.html) are available as Core and Complete tutorial decks, with a [question-and-answer preview](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/cards.html) and Anki/Quizlet downloads.
+
+[Updates](https://katatam.github.io/sample-size-calculation/updates.html) summarizes the development of the tutorial and its activities, including improvements informed by student and educator feedback.
 
 <!-- PILOT_GENERAL_FEEDBACK_HIDDEN: restore this sentence after the pilot.
 Questions and suggestions are welcome through [Feedback](https://forms.cloud.microsoft/e/j00AMibqi5).
@@ -675,7 +677,7 @@ n\approx\frac{2\sigma^2\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2}{\delta^2}.
 
 Suppose an earlier study observed a 4-unit [between-group difference](#expected-difference) in a normally distributed improvement score. The calculation uses a target difference of 3 units and an SD of 5 units in both groups. Patients and clinicians judge a 2-unit benefit clinically important. The example uses a hypothetical, approximately normally distributed improvement score. The Type I error probability is 5% and target power is 90%.
 
-The normal formula makes the calculation transparent:
+Substituting the target difference of 3 units, SD of 5 units and the two z-values gives:
 
 \begin{equation}
 n\approx\frac{2\times5^2\times(1.96+1.282)^2}{3^2}\approx58.4.
@@ -1025,7 +1027,7 @@ Clear reporting also makes measurement choices open to scrutiny. In a review of 
 <span id="report-statistical-criteria"></span>
 <span id="report-calculation-method"></span>
 
-The [optional mean-score report](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting in Chapter 4](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record in Chapter 8](#complex-design-record).
+The [optional mean-score report in Chapter 2](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting in Chapter 4](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record in Chapter 8](#complex-design-record).
 
 ## Check your understanding {#check-reporting .unnumbered}
 
@@ -1075,7 +1077,7 @@ render_app_preview("assumptions_report", "Develop your question, assumptions and
 ```
 
 
-The [planning extension](#extend-study-plan) develops alternative scenarios and a fuller evidence record.
+The [planning extension in Chapter 8](#extend-study-plan) develops alternative scenarios and a fuller evidence record.
 
 <div class="chapter-recap">
 

@@ -18,6 +18,7 @@ table { border-collapse: collapse; display: block; max-width: 100%; overflow-x: 
 .pilot-form-link:hover, .start-route.pilot-green:hover { background: #c8e5d1; border-color: #37654b; }
 .pilot-green:focus-visible, .pilot-green a:focus-visible { outline: 3px solid #173f2b; outline-offset: 3px; }
 .landing-footer { border-top: 1px solid #ccd7df; padding-top: 1rem; margin-top: 2rem; font-size: .9rem; color: #415761; }
+.updates-page h2 { font-weight: 400; }
 .learning-goals { border-left: 4px solid #3263a0; background: #edf3fc; color: #25313b; padding: 12px 20px; margin: 20px 0 26px; }
 .learning-goals p:last-child { margin-bottom: 0; }
 .learning-goals ul { padding-left: 1.4em; margin-bottom: 0; }

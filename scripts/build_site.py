@@ -159,6 +159,8 @@ def page(source, target):
         "--metadata", "pagetitle=" + title, "--metadata", "lang=en", "--css", css, "--mathjax", "--output", str(target)],
         input=guide_text, text=True, encoding="utf-8", check=True)
     text = target.read_text(encoding="utf-8")
+    if source.name == "NEWS.md":
+        text = text.replace('<body>', '<body class="updates-page"><main id="updates-main">').replace('</body>', '</main></body>')
     if 'class="activity consider-check"' in text:
         css_inline = (ROOT / "module/consider-checks.css").read_text(encoding="utf-8")
         js_inline = (ROOT / "module/consider-checks.js").read_text(encoding="utf-8")
@@ -187,6 +189,7 @@ for folder in folders:
         page(source, (SITE / source.relative_to(ROOT)).with_suffix(".html"))
 page(ROOT / "site/index.md", SITE / "index.html")
 page(ROOT / "site/apps.md", SITE / "apps.html")
+page(ROOT / "NEWS.md", SITE / "updates.html")
 page(ROOT / "README.md", SITE / "README.html")
 page(ROOT / "CONTRIBUTING.md", SITE / "CONTRIBUTING.html")
 page(ROOT / "LICENSE-code.md", SITE / "LICENSE-code.html")
