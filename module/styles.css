@@ -175,6 +175,19 @@ dd { margin-bottom: .6em; }
 .tutorial-roadmap { margin:1.5em 0; break-inside:avoid; }
 .tutorial-roadmap svg { display:block; width:100%; height:auto; }
 .tutorial-roadmap figcaption { font-size:0.9em; color:#465562; margin-top:0.5em; }
+.tutorial-roadmap .map-link[aria-describedby="roadmap-tooltip"] rect { stroke:#174d80; stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.tutorial-roadmap .map-extension[aria-describedby="roadmap-tooltip"] rect { stroke:#69458c; }
+#roadmap-tooltip {
+  --accent:#245e90;
+  width:min(350px, calc(100vw - 24px));
+  background:#f6faff;
+  border-color:#9bb6d4;
+  border-left:4px solid var(--accent);
+  padding:12px 15px;
+}
+#roadmap-tooltip.extension { --accent:#69458c; background:#fcf9ff; border-color:#bfabd4; border-left-color:var(--accent); }
+#roadmap-tooltip[data-chapter]::before { content:attr(data-chapter) / ""; display:block; margin-bottom:3px; font-size:14px; color:var(--accent); }
+#roadmap-tooltip .tap-hint { display:block; margin-top:5px; font-size:14px; color:var(--accent); }
 /* Search results replace the contents only while a query is active. */
 .book-summary.tutorial-search-active ul.summary { display: none !important; }
 #tutorial-search-results { padding: 0 14px; }

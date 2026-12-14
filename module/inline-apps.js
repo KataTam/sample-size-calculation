@@ -119,7 +119,8 @@
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const url = new URL(link.href);
+    // Inside the roadmap SVG, link.href is an SVGAnimatedString.
+    const url = new URL(link.getAttribute('href'), document.baseURI);
     if (!url.hash.startsWith('#activity-') || url.origin !== location.origin) return;
     const sameDocument = url.pathname === location.pathname || location.pathname.endsWith('/Sample_size_open_module.html');
     if (!sameDocument || !document.getElementById(url.hash.slice(1))?.matches('.inline-activity')) return;

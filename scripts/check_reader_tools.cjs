@@ -3,9 +3,59 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
 let browser;
+async function checkRoadmap(path) {
+ const page=await browser.newPage({viewport:{width:1280,height:940},hasTouch:true});
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+path,{waitUntil:'networkidle'});
+ const map=page.locator('.tutorial-roadmap'),tip=page.locator('#roadmap-tooltip');
+ await map.evaluate(el=>el.scrollIntoView({block:'center'}));
+ assert.equal(await map.locator('.map-link').count(),11);
+ assert.equal(await map.locator('.map-core[aria-description]').count(),3);
+ assert.equal(await map.locator('.map-extension[aria-description]').count(),5);
+ for(const link of await map.locator('a[aria-description]').all()){
+  await link.hover();
+  await tip.waitFor();
+  assert.equal(await tip.innerText(),await link.getAttribute('aria-description'));
+  assert.equal((await tip.innerText()).endsWith('?'),await link.evaluate(el=>el.classList.contains('map-extension')));
+  const overlap=await tip.evaluate(t=>{
+   const a=t.getBoundingClientRect();
+   return [...document.querySelectorAll('.tutorial-roadmap .map-link')].some(l=>{
+    const b=l.getBoundingClientRect();
+    return a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top;
+   });
+  });
+  assert(!overlap, 'The popup should leave neighbouring chapters accessible');
+  await page.keyboard.press('Escape');
+  assert.equal(await tip.isVisible(),false);
+ }
+ await page.mouse.move(1,1);
+ const first=map.locator('.map-core').first(),last=map.locator('.map-extension').last();
+ await first.focus();
+ await page.keyboard.press('Tab');
+ assert.equal(await map.locator('.map-core').nth(1).getAttribute('aria-describedby'),'roadmap-tooltip');
+ await page.keyboard.press('Escape');
+ assert.equal(await tip.isVisible(),false);
+ await page.setViewportSize({width:360,height:800});
+ await map.evaluate(el=>el.scrollIntoView({block:'center'}));
+ await last.tap();
+ await tip.locator('.tap-hint').waitFor();
+ assert.equal(page.context().pages().length,1);
+ const rect=await tip.boundingBox();
+ assert(rect.x>=0 && rect.x+rect.width<=360 && rect.y>=0 && rect.y+rect.height<=800);
+ await first.tap();
+ assert.equal(page.context().pages().length,1);
+ assert((await tip.innerText()).includes(await first.getAttribute('aria-description')));
+ const [opened]=await Promise.all([page.waitForEvent('popup'),first.tap()]);
+ assert.equal(page.context().pages().length,2);
+ await opened.close();
+ assert.deepEqual(errors,[]);
+ await page.close();
+}
 (async()=>{
  fs.mkdirSync('build/browser-checks',{recursive:true});
  browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
+ for (const path of ['/book/index.html','/book/Sample_size_open_module.html']) await checkRoadmap(path);
  const page=await browser.newPage({viewport:{width:1400,height:1000}}), errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/');
