@@ -17,7 +17,7 @@ for (const chapter of core) {
    assert.match(await reading.innerText(),/Reading a research paper/);
    assert.match(await report.innerText(),/Your sample size calculation report/);
    assert(await reading.evaluate(el=>el.compareDocumentPosition(document.querySelector('.report-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING));
-   for(const box of [reading,report]) assert.match(await box.locator('p').first().evaluate(el=>getComputedStyle(el).backgroundImage),/image\/svg/);
+   for(const box of [reading,report]) assert.match(await box.locator('p').first().evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/image\/svg/);
    for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
   }
   assert.equal(await page.locator('.appraisal-list li').count(),11);

@@ -260,6 +260,7 @@ pre code { display: block; }
 .book.color-theme-2 #tutorial-search-results :is(a,.search-chapter,.search-excerpt) { color: #d8e8f7; }
 /* WCAG contrast and non-color link identification in every reader theme. */
 .book:not(.color-theme-2) .book-body .page-wrapper .page-inner section.normal a { color: #17547b; }
+.book .book-body .page-wrapper .page-inner section.normal details > a,
 .book .book-body .page-wrapper .page-inner section.normal :is(p,li,td,dd,figcaption,caption,.quiz-correct,.quiz-incorrect) a { text-decoration: underline; text-underline-offset: .15em; }
 .book:not(.color-theme-2) .book-summary ul.summary li.active > a { color: #17547b; }
 .book.color-theme-1 .book-summary ul.summary li a { color: #594d37; }
@@ -445,10 +446,26 @@ body.color-theme-1 table thead th, .book.color-theme-1 .page-inner table thead t
   .perspective, .teaching-illustration { print-color-adjust: exact; }
 }
 .perspective.reading-paper > p:first-child {
-  color: #144f7e; padding-left: 1.65em;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%23144f7e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M12.5%2012.5L19%2019%22/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 .14em / 1.18em 1.18em;
+  color: #144f7e;
+}
+.perspective.reading-paper > p:first-child::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%23144f7e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M12.5%2012.5L19%2019%22/%3E%3C/g%3E%3C/svg%3E");
 }
 .perspective.report-prompt > p:first-child {
-  color: #12614b; padding-left: 1.65em;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%2312614b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2018L3%2013L15%201L19%205L7%2017Z%20M12%204L16%208%22/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 .14em / 1.18em 1.18em;
+  color: #12614b;
 }
+.perspective.report-prompt > p:first-child::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%2312614b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2018L3%2013L15%201L19%205L7%2017Z%20M12%204L16%208%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.book.color-theme-2 .perspective.reading-paper { background: #20394f; border-left-color: #9acffa; }
+.book.color-theme-2 .perspective.report-prompt { background: #1d3e35; border-left-color: #8de2ba; }
+.book.color-theme-2 .teaching-illustration { background: #39352c; border-color: #827a69; }
+.book.color-theme-2 .perspective.reading-paper > p:first-child { color: #b6dfff; }
+.book.color-theme-2 .perspective.report-prompt > p:first-child { color: #a4edca; }
+.perspective > p:first-child { position: relative; padding-left: 1.65em; }
+.perspective > p:first-child::before {
+  content: ""; display: block; position: absolute; top: .14em; left: 0;
+  width: 1.18em; height: 1.18em; background-size: contain; background-repeat: no-repeat;
+}
+.book.color-theme-2 .perspective > p:first-child::before { filter: brightness(0) invert(1); }
