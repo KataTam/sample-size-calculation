@@ -34,7 +34,7 @@
       ['counts', 'Sample size needed or available for analysis', 'Your record should give the method, result, upward rounding, and per-group and total counts where applicable. Existing-data projects should explain eligibility, exclusions, and the available count.', 'The analyzable sample size and calculation are'],
       ['recruitment', 'Losses, missing data and recruitment', 'Your answer should justify loss assumptions and recruitment counts, assess possible missing-data bias, and document treatment changes already allowed for. Existing-data projects should describe completeness; uncertain assumptions need plausible alternatives.', 'The loss allowance, missing data and recruitment are'],
       ['resources', 'Feasibility and resources', 'Screening and enrollment records should support your eligible numbers and consent estimate. Your answer should allow for time, slower recruitment and site-opening delays. For unknown values, describe the evidence needed and who could provide it.', 'The recruitment feasibility and resources are'],
-      ['conclusion', 'Intended conclusion and limitations', 'Your conclusion should reflect the design, attainable power or precision, and sensitivity results. Unresolved assumptions and limits on interpretation should be explicit.', 'The intended conclusion and limitations are']
+      ['conclusion', 'Intended conclusion and limitations', 'Your conclusion should reflect the design, attainable power or precision, and sensitivity results. Unresolved assumptions and limits on interpretation should be explicit. Which assumption in your sample size calculation would you question most critically if you encountered it in a published article? Explain why and describe how you would investigate its consequences.', 'The intended conclusion and limitations are']
     ]]
   ];
   groups[2][1].push(groups[3][1].shift());
@@ -77,7 +77,7 @@
     counts: 'How many participants are needed or available for analysis?',
     recruitment: 'How will losses or treatment changes affect your plan?',
     resources: 'Can you recruit enough participants with the available resources?',
-    conclusion: 'What could the study establish, and what remains uncertain?'
+    conclusion: 'What could the study establish? Which assumption would you question as a reader, and how would you check it?'
   };
   const modelAnswers = window.PainReportExample.answers;
   function answerFormats(value) {
@@ -122,7 +122,7 @@
         : '[Recruitment count] after allowing for [expected loss]%. [Treatment changes] are [already included or handled separately]; [analysis plan] addresses missing outcomes.',
       resources: '[Potentially relevant people per month] are reduced to [eligible], then [available after competing studies and barriers]; [consent fraction] of those available gives [recruits per month]. Over [months], this gives [expected recruitment], compared with [required count]. Unknown [input] needs evidence from [source or person]; [possible delays] need an allowance.',
       conclusion: pilot ? '[Feasibility results] would support [proceed, amend, or stop] under [agreed criteria].'
-        : 'The study could establish [finding] with [power or precision]. [Uncertain assumptions or design limitations] restrict the conclusion.'
+        : 'The study could establish [finding] with [power or precision]. [Assumption] is uncertain because [reason]. Examining [alternative or evidence] would clarify [consequence].'
     };
     if (AdvancedPlan.complex(value)) Object.assign(result, {
       question: '[Research question] about [population and outcome] at [time].',
@@ -310,7 +310,7 @@
       const [id, title, help] = field, copy = wording[id];
       const coreHelp = value.plan_level==='core' && value.study_type==='comparison' && value.goal==='testing' ? {
         recruitment:'Your answer should give one expected loss percentage for both groups, its source, and the recruitment count per group and in total after dividing by the retained fraction and rounding upward.',
-        conclusion:'Your answer should explain what the planned comparison could establish at the target difference and note one remaining uncertainty.',
+        conclusion:'Your answer should explain what the planned comparison could establish at the target difference and note one remaining uncertainty. Which assumption in your sample size calculation would you question most critically if you encountered it in a published article? Explain why and describe how you would investigate its consequences.',
         planning:'Your answer should give the target between-group difference in outcome units or percentage points and briefly explain its justification in the supplied case.'
       } : {};
       const label = document.querySelector('label[for="' + id + '"]');

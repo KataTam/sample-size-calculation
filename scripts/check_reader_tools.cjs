@@ -10,7 +10,8 @@ async function checkRoadmap(path) {
  await page.goto(base+path,{waitUntil:'networkidle'});
  const map=page.locator('.tutorial-roadmap'),tip=page.locator('#roadmap-tooltip');
  await map.evaluate(el=>el.scrollIntoView({block:'center'}));
- assert.equal(await map.locator('.map-link').count(),11);
+ assert.equal(await map.locator('svg .map-link').count(),11);
+ assert.equal(await map.locator('svg .map-core text').count(),12);
  assert.equal(await map.locator('.map-core[aria-description]').count(),3);
  assert.equal(await map.locator('.map-extension[aria-description]').count(),5);
  for(const link of await map.locator('a[aria-description]').all()){

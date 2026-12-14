@@ -1,11 +1,13 @@
-# Sample Size Calculation
+# How many participants are enough?
 
-Open teaching materials for reasoning about sample size in medical studies.
+Sample size, statistical power and precision in medical research
+
+A trial reports 90% power. Would it have detected a difference that matters to patients? Check the authors’ assumptions, interpret the results and use the same reasoning to prepare your own sample size calculation report.
 
 <section class="pilot-intro pilot-green" aria-labelledby="pilot-session-title">
   <h2 id="pilot-session-title">Medical statistics pilot students</h2>
-  <p>After completing the pre-session form, you can select “Start here” and read the Welcome section to choose the learning outcomes most relevant to you.</p>
-  <p>The core outcomes (Chapters 1–3) are the recommended starting point, and extensions are optional.</p>
+  <p>After completing the pre-session form, you can select “Start here” and begin with the pain trial in the Welcome section.</p>
+  <p>In Chapters 1–3, follow the magnifying glass to appraise a paper and the pencil to develop your report. Chapters 4–8 offer optional Extensions.</p>
   <p>By the end of the session, you should have a draft sample size calculation report.</p>
   <p>Please leave five minutes at the end to complete the post-session form.</p>
   <p>Thank you for your participation and feedback!</p>
@@ -31,6 +33,8 @@ Open teaching materials for reasoning about sample size in medical studies.
     <strong><span aria-hidden="true">→ </span>Source and reuse</strong>
   </a>
 </nav>
+
+[Critical appraisal checklist (one page PDF)](student-materials/critical-appraisal.pdf)
 
 <a class="pilot-form-link pilot-green" href="https://forms.cloud.microsoft/e/HmKcrDJkMm">Post-session form</a>
 

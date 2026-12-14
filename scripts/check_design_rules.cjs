@@ -26,3 +26,11 @@ assert.match(get({aim:'synthesis'}).title,/synthesis/);
 assert(get({aim:'unsure'}).decisions.length);
 assert(!relevant(fields.find(f=>f[0]==='crossover'),base));
 console.log('Design rules passed: trial and observational branches, dependence, unresolved choices, tool eligibility, and hidden-answer exclusion.');
+
+assert.match(get({data:'review'}).planning[0], /how many records/);
+assert(get({data:'existing'}).resources.includes('fixed'));
+assert(get({data:'existing'}).resources.includes('power'));
+const completed = get({data:'completed'});
+assert.match(completed.planning[0], /confidence interval/);
+assert(!completed.resources.includes('binary'));
+assert.equal(completed.resources[0], 'results');

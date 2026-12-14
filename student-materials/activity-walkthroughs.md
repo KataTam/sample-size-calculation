@@ -21,12 +21,16 @@ The [published-calculation review](../book/estimation-planning.html#estimation-r
 
 ## The four-activity core route
 
+Use one report throughout the four activities. Each magnifying glass prompt asks you to check an author’s decision. At the pencil prompt, make the corresponding decision in your own report. Use the [critical appraisal checklist](critical-appraisal.pdf) as a reading aid.
+
+In Chapter 1, check how the researchers defined pain relief and specify your measurement rule. In Chapter 2, check what the study was powered to detect and compare its planned analysis with the reported one. Document your calculation and recruitment target. In Chapter 3, judge the claim against the confidence interval, then explain which of your own assumptions you would investigate first and why.
+
 | Chapter | Core activity | Contribution to the continuing report |
 |---|---|---|
 | 1. Research question and power | [Neuropathic pain: one trial and repeated trials](../book/clinical-question.html#activity-pain_one_many) | Question, assumptions and interpretation of power |
-| 2. Calculating sample size and recruitment | [Calculate a sample size: neuropathic pain](../book/calculations.html#calculate-sample-size) | Inputs, procedure, software and analyzable counts |
-| 2. Calculating sample size and recruitment | [Adjust recruitment](../book/calculations.html#activity-recruitment) using one shared loss percentage | Recruitment per group and in total, with a short justification |
-| 3. The sample size calculation report | [Review and complete a report](../book/reporting.html#check-reporting) | Four-error review followed by a consistency check of the learner's report |
+| 2. Sample size, power and recruitment | [Calculate a sample size: neuropathic pain](../book/calculations.html#calculate-sample-size) | Inputs, procedure, software and analyzable counts |
+| 2. Sample size, power and recruitment | [Adjust recruitment](../book/calculations.html#activity-recruitment) using one shared loss percentage | Recruitment per group and in total, with a short justification |
+| 3. Evaluating and reporting a sample size calculation | [Review and complete a report](../book/reporting.html#check-reporting) | Four-error review followed by a consistency check of the learner's report |
 
 Your report develops through these four activities in the same [report workspace](../assumptions_report/). The default core view asks for the essentials; “Additional report prompts” adds detailed supporting prompts to the same answers. Additional discharge practice is optional basic practice. The later simulations and independent planning are extensions.
 

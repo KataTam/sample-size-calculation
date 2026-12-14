@@ -64,6 +64,10 @@ let browser;
     const extracted = await page.evaluate(async (publicBase) => {
       const normal = document.querySelector('.page-inner .normal');
       if (!normal) throw Error('Chapter body not found');
+      const map = normal.querySelector('.tutorial-roadmap');
+      if (map && map.querySelectorAll('svg .map-link').length !== 11) {
+        throw Error('Roadmap links must remain inside the SVG before export.');
+      }
       const clone = normal.cloneNode(true);
       // A display SVG must be a block, outside the source paragraph. Otherwise
       // reparsing HTML leaves an empty equation anchor before the SVG, which
@@ -121,7 +125,7 @@ let browser;
     sections.push(`<section id="tutorial-${slug}" class="print-chapter"><style>${extracted.mathCSS}</style>${extracted.html}</section>`);
     console.log(`Included ${slug} in the complete tutorial`);
   }
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How many patients do you need for your study? Sample size calculation tutorial</title><style>${css}\n@media print {.tutorial-contents {display:none;} .print-chapter + .print-chapter {break-before:page;}}</style></head><body><nav class="tutorial-contents" aria-label="Tutorial contents"><h2>Contents</h2><ol>${contents.join('')}</ol></nav><main>${sections.join('\n')}</main>${readerScripts}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How many participants are enough? Sample size, statistical power and precision in medical research</title><style>${css}\n@media print {.tutorial-contents {display:none;} .print-chapter + .print-chapter {break-before:page;}}</style></head><body><nav class="tutorial-contents" aria-label="Tutorial contents"><h2>Contents</h2><ol>${contents.join('')}</ol></nav><main>${sections.join('\n')}</main>${readerScripts}</body></html>`;
   await page.setContent(html, {waitUntil:'load'});
   // Relocate only the code disclosures in the PDF DOM. The standalone HTML
   // above retains its collapsible code beside each calculation.
@@ -313,7 +317,7 @@ let browser;
     });
     return {links, targets};
   });
-  const bodyPdf = await page.pdf({outline:true,tagged:true,format:'A4',printBackground:true,margin:{top:'20mm',right:'22mm',bottom:'22mm',left:'22mm'},displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font:9px Arial;width:100%;text-align:center;color:#586572">Katalin Tamási · Sample size calculation tutorial · <span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
+  const bodyPdf = await page.pdf({outline:true,tagged:true,format:'A4',printBackground:true,margin:{top:'20mm',right:'22mm',bottom:'22mm',left:'22mm'},displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font:9px Arial;width:100%;text-align:center;color:#586572">Katalin Tamási · How many participants are enough? · <span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
   fs.mkdirSync('build/pdf', {recursive:true});
   fs.writeFileSync('build/pdf/tutorial-body.pdf', bodyPdf);
   fs.writeFileSync('build/pdf/headings.json', JSON.stringify(pdfHeadings));

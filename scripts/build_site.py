@@ -277,7 +277,7 @@ for previous, current in aliases.items():
         f'<meta http-equiv="refresh" content="0;url={html.escape(relative, quote=True)}">'
         f'<title>Page moved</title><a href="{html.escape(relative, quote=True)}">Open the current page</a></html>', encoding="utf-8")
 
-paths = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT).decode("utf-8").split("\0")
+paths = subprocess.check_output(["git", "ls-files", "--cached", "-z"], cwd=ROOT).decode("utf-8").split("\0")
 with zipfile.ZipFile(SITE / "sample-size-calculation-source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
     for name in sorted(set(filter(None, paths))):
         file = ROOT / name

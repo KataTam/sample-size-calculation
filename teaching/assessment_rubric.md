@@ -13,11 +13,15 @@ The core submission is one concise calculation report developed through four act
 | 7. One versus many studies | One result distinguished from conditional power and Type I error across hypothetical studies; no simulation required; non-significance is not proof of no effect |
 | 8. Precision and clinical interpretation: Extensions | Estimate and interval interpreted against zero and the clinical threshold; for estimation or feasibility, useful precision and the correct denominator are justified |
 | 9. Simulation uncertainty: Extensions | Participants and simulation repetitions distinguished; generating assumptions, seed and analysis recorded; Monte Carlo uncertainty and failed analyses addressed where relevant |
-| 10. Feasibility and communication | Concise, reproducible report with justified supplied inputs and clear limits; work in Extensions adds a detailed resource and feasibility assessment |
+| 10. Feasibility and communication | A reproducible report states what can be concluded, identifies one questionable assumption, explains why it matters and gives a way to investigate its consequences. Extensions add a detailed feasibility assessment. |
 
 For a short activity use criteria 1, 2, 7 and 10 (maximum 8), with prepared outputs if needed. Give criterion-level feedback and request revision of substantive misconceptions regardless of total score. Calibrate scoring between teachers using two sample responses before the pilot. Do not apply unvalidated pass/fail bands as evidence of clinical competence.
 
 ## Feedback prompts
+
+Which assumption in your sample size calculation would you question most critically if you encountered it in a published article? Explain why and describe how you would investigate its consequences.
+
+Use criterion 10 to assess this reflection within the Core report. Look for an explicit link between a choice and its consequence, such as a less stringent definition of response inflating the assumed event percentage. A fuller comparison of evidence sources and sensitivity scenarios belongs to criteria 3 and 6.
 
 - Which difference was observed in earlier data, which is the calculation target, and which is a judgment about importance?
 - Which evidence supports the plausible range, and what finding would change your assumption?

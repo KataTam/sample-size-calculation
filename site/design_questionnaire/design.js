@@ -8,7 +8,7 @@ let shown=false;
 function answers(){return Object.fromEntries(new FormData(form));}
 const help={
  aim:'Your primary question should determine this choice. If the study has several aims, you can run the questionnaire separately for each.',
- data:'For existing records, you should check whether the required variables, assessment times, and eligible participants are available, including the extent of missing data.',
+ data:'Can you choose how many records to include? Select a fixed dataset for a new analysis. If you have already seen the result for this question, choose the appraisal option.',
  structure:'Repeated measurements on one person are paired. Patients within clinics may be clustered. Counting all measurements as independent can overstate the information available.',
  outcome:'Any admission during follow-up is binary; the number of admissions is a count; time to first admission is a time-to-event outcome. The definition should match your primary question.',
  allocation:'Treatment chosen during routine care is observed. Randomization can assign individual patients or whole groups, such as clinics, depending on how the intervention is delivered.',

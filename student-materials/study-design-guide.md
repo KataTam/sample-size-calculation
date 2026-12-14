@@ -38,6 +38,14 @@ Each route identifies the decisions needed for the calculation. The chapter can 
 
 Table: Design dimensions that determine the appropriate planning method.
 
+### How would you study night shifts and sleep? {#night-shift-design .advanced-heading}
+
+Return to the [hospital staff study in Chapter 1](#observational-size). One possible cohort definition includes staff working at least four night shifts in the preceding month and a comparison group working only days. Define the hours qualifying as a night shift. Explain how you will handle staff working one to three nights, workers who change schedules and those who leave the hospital.
+
+Use the roster to classify exposure at baseline and the Pittsburgh Sleep Quality Index score to measure sleep at six months. For a comparison of adjusted mean scores, state which potential confounders you will measure, why they matter and how the analysis will account for them. If working conditions are shared within wards, consider the consequences of clustering.
+
+Before collecting data, use the expected group sizes, variation in scores and planned model to assess power or precision. With [existing records](#dataset-reuse), first check whether both the roster and follow-up scores are available. An adjusted comparison can still be biased when important confounders are unmeasured.
+
 ## Activity: Choosing a study design {#design-questionnaire .advanced-heading}
 
 ```{r preview-study-design, echo=FALSE, results='asis'}

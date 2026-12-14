@@ -2,7 +2,7 @@
 
 Short question-and-answer cards accompany the tutorial. Core covers the Core material. Complete tutorial contains all Core and Extensions cards. The cards are grouped by tutorial part. Each question in Anki and the preview links to the relevant tutorial explanation. All numerical examples are hypothetical.
 
-| Platform | Core: 74 cards | Complete tutorial: 179 cards |
+| Platform | Core: 80 cards | Complete tutorial: 195 cards |
 |---|---|---|
 | Anki | [Download Core deck](sample-size-core.apkg) | [Download Complete tutorial deck](sample-size-complete.apkg) |
 | Quizlet | [Download Core import text](sample-size-core-quizlet.txt) | [Download Complete tutorial import text](sample-size-complete-quizlet.txt) |
@@ -34,6 +34,6 @@ The combined Quizlet set contains the complete core set plus the Extensions ques
 
 ## Attribution and reuse
 
-Katalin Tamási, *How many patients do you need for your study?* [Tutorial](https://katatam.github.io/sample-size-calculation/book/).
+Katalin Tamási, *How many participants are enough?* [Tutorial](https://katatam.github.io/sample-size-calculation/book/).
 
 Original flashcard teaching content is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original software is shared under the [MIT License](https://opensource.org/license/mit). The cards summarize the teaching material; supporting references and third-party exceptions remain in the tutorial. Shared adaptations should retain attribution, identify changes, and use the applicable ShareAlike license.

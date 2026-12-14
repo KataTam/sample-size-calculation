@@ -278,6 +278,48 @@
       "source": "https://katatam.github.io/sample-size-calculation/book/clinical-question.html#activity-1-one-study-then-many"
     },
     {
+      "id": "C101",
+      "level": "core",
+      "front": "Why check how a paper defines a responder?",
+      "back": "Different rules can classify the same patient differently and change the rates used to plan a study.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/clinical-question.html#measuring-relief"
+    },
+    {
+      "id": "C102",
+      "level": "core",
+      "front": "Does a retrospective study always have a fixed sample?",
+      "back": "No. Researchers may still choose how many charts to review. Justify that choice using the intended analysis or precision.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/clinical-question.html#observational-size"
+    },
+    {
+      "id": "C103",
+      "level": "core",
+      "front": "How can you justify a fixed sample for a new question?",
+      "back": "Explain eligibility and usable numbers. Assess attainable precision or power at effects justified independently of the results.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/clinical-question.html#observational-size"
+    },
+    {
+      "id": "C104",
+      "level": "core",
+      "front": "What is missing from the statement that a study had 90% power?",
+      "back": "The effect size, outcome, assumptions, sample size, error probability and planned analysis to which the power applies.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/calculations.html#well-powered"
+    },
+    {
+      "id": "C105",
+      "level": "core",
+      "front": "Does power for a t-test of mean change transfer to an analysis of improvement percentages?",
+      "back": "No. The outcome and comparison have changed. Revisit the calculation for the new question and explain any departure from the plan.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/calculations.html#two-means"
+    },
+    {
+      "id": "C106",
+      "level": "core",
+      "front": "What should you examine when authors infer equal effectiveness from a nonsignificant difference?",
+      "back": "Check which benefits and harms the confidence interval allows and whether the study prespecified and assessed equivalence margins.",
+      "source": "https://katatam.github.io/sample-size-calculation/book/reporting.html#appraise-conclusions"
+    },
+    {
       "id": "C040",
       "level": "advanced",
       "front": "What is Monte Carlo error?",

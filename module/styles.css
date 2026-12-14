@@ -424,3 +424,31 @@ body.color-theme-1 table thead th, .book.color-theme-1 .page-inner table thead t
 .book.color-theme-2 .page-inner table thead th {background:#35495d;color:#f3f6f9;border-bottom-color:#8ba4b8;}
 .annotated-report p {margin-bottom:.8em;}
 @media print {table thead th {print-color-adjust:exact;-webkit-print-color-adjust:exact;}}
+
+/* One sequence with a reading prompt and a report task. */
+.perspective, .teaching-illustration {
+  margin: 1.4em 0; padding: 1em 1.25em; border-radius: .4em;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.perspective.reading-paper { background: #edf5fd; border-left: 5px solid #144f7e; }
+.perspective.report-prompt { background: #eef8f3; border-left: 5px solid #12614b; }
+.perspective > p:first-child, .teaching-illustration > p:first-child {
+  margin-top: 0 !important; font-size: 1.08em; font-weight: 400;
+}
+.teaching-illustration { background: #f7f5ef; border: 1px solid #ddd7c8; }
+.teaching-illustration img { display: block; width: auto; max-width: 100%; max-height: 480px; margin: 1em auto; }
+.teaching-illustration.coin img { max-height: 420px; }
+.perspective > p:last-child, .teaching-illustration > p:last-child { margin-bottom: 0 !important; }
+.appraisal-list li { margin-bottom: .35em; }
+@media print {
+  .teaching-illustration img, .teaching-illustration.coin img { max-height: 106mm; }
+  .perspective, .teaching-illustration { print-color-adjust: exact; }
+}
+.perspective.reading-paper > p:first-child {
+  color: #144f7e; padding-left: 1.65em;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%23144f7e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M12.5%2012.5L19%2019%22/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 .14em / 1.18em 1.18em;
+}
+.perspective.report-prompt > p:first-child {
+  color: #12614b; padding-left: 1.65em;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2021%2021%22%3E%3Cg%20stroke%3D%22%2312614b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2018L3%2013L15%201L19%205L7%2017Z%20M12%204L16%208%22/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 .14em / 1.18em 1.18em;
+}

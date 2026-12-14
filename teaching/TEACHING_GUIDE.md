@@ -7,9 +7,23 @@ The [Updates page](../updates.html) provides a monthly overview of changes to th
 The sidebar uses blue chapter titles for Core material and purple chapter titles for Extensions. Chapters 7 and 8 start with reading routes so learners can select material relevant to their question. Core learners record enough information to reproduce their calculation in Chapter 3. Chapter 8 develops the software and open science guidance. The implementation of simulations is explained alongside the simulation activities in [Chapter 6](../book/simulation.html#simulation-reproducibility).
 
 
-The module teaches sample size as a justified research-design decision. Activities combine predictions, app-based exploration and interpretation of results. A session can begin with a clinical question and end with an explanation of what the planned study could establish. The guided group activities below are optional teaching arrangements; independent learners can use the inline reading checks and chapter quizzes on their own.
+Begin *How many participants are enough?* by asking students to defend or challenge the pain trial authors’ claim that the treatments are equally effective. Withhold the confidence interval until they have identified the outcome, the effect used for planning and the benefit that would matter to patients. Return to the claim with the interval in Chapter 3.
 
 The neuropathic pain case compares fictional neravixa with duloxetine for painful diabetic peripheral neuropathy. Each patient contributes one four-week outcome: achieved pain relief or did not achieve pain relief. The pilot remains 7 of 10 versus 3 of 10; the calculation uses population assumptions of 60% versus 30%. Selecting a calculator or simulation preview opens the app within the chapter, with its main controls above the figure and a link to its own page underneath. Closing and reopening the embedded app preserves its inputs during that page visit.
+
+## Reading a paper and preparing one report
+
+The magnifying glass marks *Reading a research paper*. The pencil marks *Your sample size calculation report*. Follow the two prompts in sequence. The four Core activities lead to a single submission. Students can use the teaching example throughout, including when they have no study of their own.
+
+| Chapter | Reading a research paper | Your sample size calculation report |
+|---|---|---|
+| 1 | Compare any improvement with a reduction of at least 30% in a patient’s pain score. Ask what the offering cartoon leaves unspecified. | Define the measurement rule and justify a worthwhile difference between groups. |
+| 2 | Contrast 90% power for a 30 point benefit with about 58% power for a 20 point benefit at the same sample size. Use the coin to check the planned and reported analyses. | Specify the primary analysis. Calculate the analyzable count and recruitment target, then vary one input. |
+| 3 | Use the [critical appraisal checklist](../student-materials/critical-appraisal.pdf) to assess the claim against the confidence interval. | Revise the report and explain which assumption a critical reader would question, why and how to investigate it. |
+
+For a journal club, the checklist can be used on its own. In a class, discuss the answers together and let the students use that discussion to revise the report. Ask for the report as the final product.
+
+For an observational example, ask who can still choose the sample size. Compare choosing records, assessing a fixed dataset for a new question and interpreting a completed analysis in the [night shift example](../book/clinical-question.html#observational-size). If the class needs practice calculating a recruitment target, use the planned trial for the submitted report.
 
 ## Preparation and access
 
@@ -46,9 +60,9 @@ The neuropathic pain case provides the narrative thread: question, evidence, tar
 | Chapter | Core activity | Contribution to the continuing report |
 |---|---|---|
 | 1. Research question and power | [Neuropathic pain: one trial and repeated trials](../book/clinical-question.html#activity-pain_one_many) | Question, assumptions and interpretation of power |
-| 2. Calculating sample size and recruitment | [Calculate a sample size: neuropathic pain](../book/calculations.html#calculate-sample-size) | Inputs, procedure, software and analyzable counts |
-| 2. Calculating sample size and recruitment | [Adjust recruitment](../book/calculations.html#activity-recruitment) using one shared loss percentage | Recruitment per group and in total, with a short justification |
-| 3. The sample size calculation report | [Review and complete a report](../book/reporting.html#check-reporting) | Four-error review followed by a consistency check of the learner's report |
+| 2. Sample size, power and recruitment | [Calculate a sample size: neuropathic pain](../book/calculations.html#calculate-sample-size) | Inputs, procedure, software and analyzable counts |
+| 2. Sample size, power and recruitment | [Adjust recruitment](../book/calculations.html#activity-recruitment) using one shared loss percentage | Recruitment per group and in total, with a short justification |
+| 3. Evaluating and reporting a sample size calculation | [Review and complete a report](../book/reporting.html#check-reporting) | Review the four errors, check consistency and defend the assumption most open to question |
 
 The report builder is a continuing workspace for these activities. Its core view has 12 prompts for a two-group power calculation. Learners can use a supplied case and short explanations. The neuropathic pain calculation is the core activity; probiotics and rehabilitation offer optional transfer practice. The Chapter 3 report review replaces that chapter's multiple-choice check. Chapters 1 and 2 each contain four inline Yes/No checks, and Chapter 3 contains three. Answers receive immediate explanations in the green “Question to consider” boxes. Selected quiz questions have moved into these boxes, leaving shorter end-of-chapter checks. The optional cumulative quiz uses different questions and shuffles their order for each new attempt. The estimation chapter offers a neuropathy prevalence example, a completed report and an error-spotting review for further practice.
 

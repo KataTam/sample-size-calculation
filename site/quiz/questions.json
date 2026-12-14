@@ -1,8 +1,8 @@
 {
   "chapters": {
     "clinical-question": "Chapter 1: Research question and power",
-    "calculations": "Chapter 2: Calculating sample size and recruitment",
-    "reporting": "Chapter 3: The sample size calculation report",
+    "calculations": "Chapter 2: Sample size, power and recruitment",
+    "reporting": "Chapter 3: Evaluating and reporting a sample size calculation",
     "estimation-planning": "Chapter 4: Sample size for estimation",
     "curves": "Chapter 5: Exploring power and uncertain assumptions",
     "simulation": "Chapter 6: Building and evaluating simulations",
@@ -1227,7 +1227,7 @@
       "chapter": "calculations",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 2: Calculating sample size and recruitment",
+      "section": "Chapter 2: Sample size, power and recruitment",
       "link": "calculations.html#account-for-expected-losses",
       "question": "A calculation gives 55.2 analyzable patients per group. After rounding upward and allowing for 5% loss, what is the total recruitment target for two equal groups?",
       "options": [
@@ -1329,7 +1329,7 @@
       "chapter": "reporting",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 3: The sample size calculation report",
+      "section": "Chapter 3: Evaluating and reporting a sample size calculation",
       "link": "reporting.html#reporting",
       "question": "A calculation is reproducible, but its report gives no reason for the chosen target difference. What remains incomplete?",
       "options": [
@@ -1363,7 +1363,7 @@
       "chapter": "reporting",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 3: The sample size calculation report",
+      "section": "Chapter 3: Evaluating and reporting a sample size calculation",
       "link": "reporting.html#reporting",
       "question": "A report gives 60 per group, while a saved calculation file gives 59 under a normal approximation. The planned analysis is a pooled t test. What should the author check first?",
       "options": [
@@ -1431,7 +1431,7 @@
       "chapter": "calculations",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 2: Calculating sample size and recruitment",
+      "section": "Chapter 2: Sample size, power and recruitment",
       "link": "calculations.html#two-proportions",
       "question": "A calculator displays “80 analyzable patients per group.” The trial has two equal groups and no planned losses. Which protocol count matches it?",
       "options": [
@@ -1482,7 +1482,7 @@
       "chapter": "calculations",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 2: Calculating sample size and recruitment",
+      "section": "Chapter 2: Sample size, power and recruitment",
       "link": "calculations.html#calculations",
       "question": "Under the two-means normal approximation, the SD rises from 4 to 6 while the target difference, power and Type I error probability stay fixed. By what factor does the required sample size increase?",
       "options": [
@@ -1499,7 +1499,7 @@
       "chapter": "reporting",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 3: The sample size calculation report",
+      "section": "Chapter 3: Evaluating and reporting a sample size calculation",
       "link": "reporting.html#reporting",
       "question": "A protocol measures relief at four weeks, but the percentages used for planning came from a two-day assessment. What belongs in the sample size calculation report?",
       "options": [
@@ -1567,7 +1567,7 @@
       "chapter": "calculations",
       "level": "core",
       "chapter_check": false,
-      "section": "Chapter 2: Calculating sample size and recruitment",
+      "section": "Chapter 2: Sample size, power and recruitment",
       "link": "calculations.html#calculations",
       "question": "A fixed sample was planned for a two-sided 5% test. If the test instead uses 1%, with the population assumptions unchanged, what happens to power?",
       "options": [
@@ -1666,6 +1666,121 @@
         "Adding 10% does not provide the required retained count.",
         "This rounds the combined total without preserving equal group sizes.",
         "Round upward within each group, then add both groups."
+      ]
+    },
+    {
+      "id": "c_measurement",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "What exactly was measured?",
+      "link": "clinical-question.html#measuring-relief",
+      "chapter_check": false,
+      "question": "A previous trial counted any improvement in pain. Your trial requires at least a 30% reduction. Can you use its response percentage directly?",
+      "options": [
+        "Yes, both trials measured pain.",
+        "Check whether the earlier scores can be classified using your rule.",
+        "Use its percentage if both trials lasted four weeks.",
+        "Use its percentage if its sample was large."
+      ],
+      "answer": 1,
+      "explanation": "Reclassifying the same patients can change the response percentage. Check the scale and assessment time too.",
+      "feedback": [
+        "The same concept can have different measurement rules.",
+        "Reclassifying the same patients can change the response percentage. Check the scale and assessment time too.",
+        "Timing matters, but the improvement thresholds still differ.",
+        "A large sample can estimate the wrong quantity very precisely."
+      ]
+    },
+    {
+      "id": "c_charts",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Observational studies",
+      "link": "clinical-question.html#observational-size",
+      "chapter_check": false,
+      "question": "A research team can choose how many existing charts to review to estimate prevalence. What should guide that choice?",
+      "options": [
+        "Calculate power from the observed prevalence after review.",
+        "Choose 100 charts because the data already exist.",
+        "Plan for a useful margin of error and allow for unusable charts.",
+        "Review charts until the first significant result."
+      ],
+      "answer": 2,
+      "explanation": "The team can plan the precision of the estimate and define how to sample eligible records.",
+      "feedback": [
+        "The team can still make a sampling decision before looking at results.",
+        "A round count gives no assurance of useful precision.",
+        "The team can plan the precision of the estimate and define how to sample eligible records.",
+        "Stopping at significance would distort inference and does not address precision."
+      ]
+    },
+    {
+      "id": "c_powered",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Is this a well-powered study?",
+      "link": "calculations.html#well-powered",
+      "chapter_check": false,
+      "question": "A trial has 90% power for a benefit of 30 percentage points. Patients would value 20 points. What should you check?",
+      "options": [
+        "Power at 20 points under the same design",
+        "Whether recruitment exceeded 100",
+        "Whether 90% is a conventional target",
+        "Power calculated from the observed benefit"
+      ],
+      "answer": 0,
+      "explanation": "Power depends on the specified effect. A smaller meaningful difference can be harder to detect.",
+      "feedback": [
+        "Power depends on the specified effect. A smaller meaningful difference can be harder to detect.",
+        "The count alone cannot show what the trial can detect.",
+        "A conventional target does not identify the benefit it applies to.",
+        "The observed benefit is a noisy estimate. Use a prespecified meaningful difference to assess the design."
+      ]
+    },
+    {
+      "id": "c_analysis",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Two means",
+      "link": "calculations.html#two-means",
+      "chapter_check": false,
+      "question": "A trial was powered for a t-test of mean mobility change. The paper compares only the proportions improving. What needs explanation?",
+      "options": [
+        "Why the two groups are independent",
+        "Why the paper does not present observed power",
+        "Why the trial included exactly two groups",
+        "Why the primary comparison changed and whether the calculation still applies"
+      ],
+      "answer": 3,
+      "explanation": "A binary indicator loses information on the size of improvement. The original power calculation concerned mean change.",
+      "feedback": [
+        "Both analyses can involve independent groups.",
+        "Observed power would not resolve the change in outcome.",
+        "Either analysis can compare two groups.",
+        "A binary indicator loses information on the size of improvement. The original power calculation concerned mean change."
+      ]
+    },
+    {
+      "id": "c_claim",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Do the results support the authors’ conclusions?",
+      "link": "reporting.html#appraise-conclusions",
+      "chapter_check": false,
+      "question": "A trial reports a 95% confidence interval from −8 to 32 percentage points. A benefit of 20 points matters. Which conclusion is justified?",
+      "options": [
+        "The treatments are equivalent.",
+        "Both no difference and a worthwhile benefit remain compatible with the data.",
+        "A worthwhile benefit has been demonstrated.",
+        "The study ruled out harm."
+      ],
+      "answer": 1,
+      "explanation": "The interval includes zero and 20 points. It also includes some disadvantage.",
+      "feedback": [
+        "Including zero does not establish equivalence.",
+        "The interval includes zero and 20 points. It also includes some disadvantage.",
+        "The interval also includes effects below 20 points.",
+        "Negative values remain compatible with the data."
       ]
     }
   ],

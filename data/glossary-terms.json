@@ -1,5 +1,15 @@
 [
   {
+    "id": "operationalization",
+    "label": "Operationalization",
+    "aliases": [
+      "operationalization",
+      "operationalisation",
+      "operational definition"
+    ],
+    "definition": "The rule for turning a concept into a measurement. For example, pain relief can be defined as a reduction of at least 30% from baseline on a specified scale at four weeks."
+  },
+  {
     "id": "population-parameter",
     "label": "Population parameter",
     "aliases": [

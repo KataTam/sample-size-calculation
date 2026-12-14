@@ -10,6 +10,18 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
  try{
   const context=await browser.newContext({viewport:{width:1360,height:1000}}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+
+for (const chapter of core) {
+   await page.goto(`${base}/book/${chapter.chapter}.html`);
+   const reading=page.locator('.perspective.reading-paper').first(), report=page.locator('.perspective.report-prompt');
+   assert.match(await reading.innerText(),/Reading a research paper/);
+   assert.match(await report.innerText(),/Your sample size calculation report/);
+   assert(await reading.evaluate(el=>el.compareDocumentPosition(document.querySelector('.report-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING));
+   for(const box of [reading,report]) assert.match(await box.locator('p').first().evaluate(el=>getComputedStyle(el).backgroundImage),/image\/svg/);
+   for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
+  }
+  assert.equal(await page.locator('.appraisal-list li').count(),11);
+  assert.match(await page.locator('.report-prompt').innerText(), /question most critically/);
   await page.goto(base+'/book/calculations.html#calculate-sample-size');
   const choice=page.locator('#calculate-sample-size');
   assert.equal(await choice.locator('[data-inline-start][href*="activity=pain_calculation"]').count(),1);

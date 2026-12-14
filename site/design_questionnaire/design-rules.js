@@ -7,7 +7,7 @@ const fields = [
   ['prevalence','Estimate how common a condition is at a defined time'],['incidence','Estimate new events or risk over time'],
   ['diagnostic','Evaluate a diagnostic test against a reference standard'],['prediction','Develop or evaluate predictions for individual patients'],
   ['feasibility','Assess whether a future study is feasible'],['qualitative','Understand experiences or processes'],['synthesis','Combine results from existing studies'],['unsure','I am still defining the question']]],
- ['data','Which data could you use?',[['new','Collect new data'],['existing','Use an existing dataset'],['mixed','Combine existing and new data'],['unsure','Not yet decided']]],
+ ['data','Which data could you use?',[['new','Collect new data'],['review','Choose how many existing records to review'],['existing','Use a fixed dataset for a new question'],['completed','Appraise results already obtained for this question'],['mixed','Combine existing and new data'],['unsure','Not yet decided']]],
  ['structure','How are the observations related?',[['independent','One outcome per independent participant or unit'],['paired','Repeated or paired observations from the same people'],['clustered','People or units grouped within practices, wards, schools or cages'],['both','Repeated observations within clusters'],['unsure','Not yet clear']]],
  ['outcome','What is the primary outcome?',[['binary','An event: yes or no'],['continuous','A numerical measurement or score'],['time','Time until an event'],['count','Number of events'],['qualitative','Interview or other qualitative material'],['unsure','Not yet decided']]],
  ['allocation','Could researchers allocate the intervention?',[
@@ -33,6 +33,10 @@ function relevant(field,a){
  return scope.includes(a.aim);
 }
 const links={
+ size:['When to plan sample size','../book/clinical-question.html#observational-size'],
+ fixed:['Check usable records and precision','../book/estimation-planning.html#dataset-reuse'],
+ power:['Assess a fixed sample','../book/curves.html#available-sample'],
+ results:['Appraise the conclusion','../book/reporting.html#appraise-conclusions'],
  chapter:['Study-design guide','../book/study-designs.html'],
  report:['Prepare a sample size calculation report','../book/reporting.html#activity-assumptions_report'],
  binary:['Two independent groups: binary outcome','../two_proportions/'],
@@ -95,13 +99,28 @@ function recommend(a){
  case 'synthesis':r.title='Evidence synthesis';r.why.push('A systematic review can organize existing evidence; meta-analysis is appropriate when studies and effect estimates can be combined meaningfully.');r.planning.push('The eligible evidence, heterogeneity, dependence between estimates and intended synthesis method determine what can be learned.');break;
  default:r.decisions.push('A clear population, question and intended outcome would allow a more informative design suggestion. PICO can help formulate a treatment-comparison question.');
  }
- if(a.data==='existing'||a.data==='mixed')r.decisions.push('Existing data should be checked for selection, relevant variables, timing, missingness and permission for the intended use. A fixed sample can be assessed for attainable precision.');
+ if (['review','existing','mixed','completed'].includes(a.data)) {
+  r.decisions.push('Check eligibility, selection, timing, missingness and permission to use the records. Are the exposure and outcome measurements suitable for the question?');
+ }
  if(clustered||a.allocation==='cluster') {r.planning.push('Cluster dependence should enter both analysis and sample size planning through the number and sizes of clusters and their within-cluster correlation.');r.resources.push('cluster');}
  if(paired||a.comparison==='crossover') {r.planning.push('Paired or repeated observations require their correlation to be reflected in the analysis and planning. The number of measurements differs from the number of independent participants.');r.resources.push('paired');}
  if(a.outcome==='qualitative'&&!['qualitative','synthesis','unsure'].includes(a.aim))r.decisions.push('Qualitative material may complement this study, but the quantitative outcome and intended comparison still need definition.');
  if(a.structure==='unsure')r.decisions.push('The independent unit and any paired or clustered observations still need to be identified.');
  if(['time','count'].includes(a.outcome))r.planning.push('The calculation should match the time-to-event or count analysis, follow-up and distributional assumptions.');
  if(['prevalence','incidence','diagnostic'].includes(a.aim)&&['continuous','qualitative'].includes(a.outcome))r.decisions.push('The stated aim needs a defined event or condition. Clarify whether the primary outcome should instead be a continuous measurement or a qualitative question.');
+ if (!['qualitative','synthesis','unsure'].includes(a.aim)) {
+  if (a.data==='review' || a.data==='mixed') {
+   r.planning.unshift('Decide how many records to sample or supplement before examining the association. Justify the target precision or power, the sampling method and any allowance for missing measurements.');
+   r.resources.push('size');
+  } else if (a.data==='existing') {
+   r.planning.unshift('Explain how many usable records or events are available. For the new question, assess attainable precision or power at effects justified independently of the results. Treat any calculated requirement as a feasibility check.');
+   r.resources.push('fixed','power');
+  } else if (a.data==='completed') {
+   r.planning=['Review how the sample was obtained, the methods originally planned and any deviations. Interpret the estimate and confidence interval against a meaningful threshold. Consider bias and confounding. Avoid recalculating power from the observed effect.'];
+   r.resources=['results','size',...r.resources.filter(key=>!['report','binary','means','prevalence','pilot'].includes(key))];
+  }
+ }
+
  r.resources=[...new Set(r.resources)];return r;
 }
 const api={fields,relevant,recommend,links};

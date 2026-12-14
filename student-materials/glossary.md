@@ -29,6 +29,9 @@ In this tutorial, Type I and Type II error probabilities and power describe how 
 
 The [neuropathic pain trial](#clinical-question) distinguishes the pilot estimates from the assumptions used for planning.
 
+<span id="operationalization">Operationalization</span>
+: The rule for turning a concept into a measurement. For example, pain relief can be defined as a reduction of at least 30% from baseline on a specified scale at four weeks.
+
 <span id="population-parameter">Population parameter</span>
 : A population parameter is a feature of the population you want to learn about, such as its mean, proportion, or treatment difference.
 

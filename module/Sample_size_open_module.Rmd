@@ -1,10 +1,10 @@
 ---
-title: "How many patients do you need for your study?"
+title: "How many participants are enough?"
 license: "CC BY-SA 4.0 for original teaching material; MIT for original code"
-subtitle: "Sample size calculation tutorial for clinical research (Draft version)"
+subtitle: "Sample size, statistical power and precision in medical research"
 author: "Katalin Tamási"
 affiliation: "University Medical Center Groningen"
-date: "`r format(Sys.time(), '%d %B, %Y')`"
+date: "Draft version · `r format(Sys.time(), '%d %B, %Y')`"
 lang: en-US
 bibliography: references.bib
 csl: apa.csl
@@ -51,17 +51,24 @@ report_example <- local({
 
 # Welcome {-}
 
-How many participants does a study need to answer its research question? This tutorial helps students and researchers understand, justify and critically assess sample size calculations through worked examples, interactive activities and [simulations](#statistical-simulation).
+Imagine reading a trial report in a medical journal. The authors found no statistically significant difference between two pain treatments. They conclude that the treatments are equally effective and point out that they designed the trial to have 90% power.
 
-Although the examples are clinical, the principles of justifying assumptions, choosing a target difference, and examining power and precision also apply in psychology, education, and other quantitative disciplines [@lakens2022]. The tutorial is a suitable starting point for learning these principles and planning comparisons of two independent groups with a continuous or binary outcome, provided the calculation’s assumptions match your study. Later chapters introduce other planning goals and help you recognize when a different method is needed. For factorial experiments and repeated-measures ANOVA, including designs common in psychology, *[Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/)* provides more directly applicable examples and simulations [@superpowerbook2022]. Studies involving multilevel models, prediction, or time-to-event outcomes need guidance matched to those analyses; [Study designs and testing strategies in Chapter 7](#study-designs) points you toward relevant resources. What counts as a worthwhile difference should also reflect your field and research question.
+In the Methods section, you discover that the researchers planned to detect a difference of 30 percentage points in the proportion of patients experiencing pain relief. Patients would already consider a difference of 20 percentage points worthwhile. How easily could the trial have missed a benefit of that size?
+
+To judge the authors’ conclusion, you will need to establish what counted as pain relief, where the assumed response percentages came from and which benefits the results still allow. You will return to this hypothetical paper in [Chapter 3](#appraise-conclusions).
 
 ## How to use this tutorial {-}
 
-The tutorial can be read selectively according to your study and learning needs. Chapters 1–3 provide a starting point for planning, calculating and reporting sample size for a basic two-arm trial. Chapters 4–8 are Extensions covering additional planning questions, methods and study designs. The roadmap and chapter learning outcomes can help you choose the relevant chapters. The glossary, common questions and worked examples provide support whenever you need it.
+The aim is to critically appraise how a medical study justifies its sample size and judge whether its assumptions, methods and results support its conclusions. You will practise by checking published examples, changing assumptions in calculators and exploring possible outcomes in simulations.
+
+In Chapters 1–3, a magnifying glass marks *Reading a research paper*. A pencil marks *Your sample size calculation report*. Follow both prompts in order. Each decision you evaluate in a paper helps you justify a decision in your own report. Use your research project or the supplied neuropathic pain case. The four Core activities lead to one completed report.
+
+The roadmap links each Core chapter to optional Extensions in Chapters 4–8. Select a chapter to explore it.
 
 ```{r tutorial-roadmap, echo=FALSE, results='asis'}
 roadmap <- paste(readLines("../figures/tutorial-roadmap.svg",
-  encoding="UTF-8", warn=FALSE), collapse="\n")
+  encoding="UTF-8", warn=FALSE), collapse="")
+# Keep the SVG on one line so that Markdown cannot insert paragraphs inside it.
 # Numeric entities keep SVG text intact when R uses a non-UTF-8 locale.
 roadmap <- paste(vapply(utf8ToInt(enc2utf8(roadmap)), function(cp) {
   if (cp > 127L) sprintf("&#%d;", cp) else intToUtf8(cp)
@@ -72,7 +79,11 @@ cat('<figure class="tutorial-roadmap">',
 
 Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your understanding. The [activity walkthroughs](https://katatam.github.io/sample-size-calculation/student-materials/activity-walkthroughs.html) provide additional guidance when needed.
 
-The three core chapters develop one [sample size calculation report](#reporting).
+## Who is this tutorial for? {-}
+
+Students and researchers can use the examples to read a medical paper, prepare a research proposal or discuss a study in a journal club. The Core examples compare two independent groups using a binary outcome or a continuous score. The reasoning about evidence, power and precision also applies in psychology, education and other quantitative disciplines [@lakens2022].
+
+For [existing data](#dataset-reuse), [observational studies](#observational-size) or [a different design](#study-designs), first check which method suits the question. For factorial experiments and repeated measures ANOVA, see *[Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/)* [@superpowerbook2022].
 
 [Flashcards](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/index.html) are available as Core and Complete tutorial decks, with a [question-and-answer preview](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/cards.html) and Anki/Quizlet downloads.
 
@@ -80,12 +91,16 @@ The three core chapters develop one [sample size calculation report](#reporting)
 Questions and suggestions are welcome through [Feedback](https://forms.cloud.microsoft/e/j00AMibqi5).
 -->
 
-The overarching learning outcome is to critically appraise how a medical study justifies its sample size and judge whether its assumptions, methods and results support its conclusions. The outcomes below develop the knowledge and skills needed for that appraisal.
+
 
 ::: {.learning-goals .core-outcomes}
 ## Learning outcomes for Core material {#core-route .unnumbered .core-heading}
 
-The linked sections should help you develop a sample size justification for a basic two-arm trial. By the end, you should be able to:
+By the end of the Core chapters, you should be able to:
+
+- [Appraise a published sample size justification](#reading-a-publication), explain how the researchers measured the outcome and judge whether their assumptions apply.
+- [Decide when to calculate sample size](#other-sample-size-justifications) and how to assess an existing dataset or a completed study.
+- [Interpret a confidence interval](#appraise-conclusions) against a clinically worthwhile difference and explain which conclusions the findings support.
 
 - [Define a clinical question and justify assumptions](#clinical-question), distinguishing the [difference observed in previous data](#expected-difference), [target difference](#target-difference) and [clinical threshold](#clinical-threshold).
 - [Explain Type I error probability, Type II error probability and power](#power).
@@ -124,9 +139,13 @@ After this chapter, you should be able to:
 - Compare one trial, repeated trials and a larger sample to explain sampling variability and power.
 :::
 
-## The neuropathic pain trial: how many patients do you need? {#the-chronic-pain-study-how-many-patients-do-we-need .core-heading}
+## How many patients do you need for your study? {#the-chronic-pain-study-how-many-patients-do-we-need .core-heading}
 
-Suppose you are a clinician caring for people with neuropathic pain associated with diabetic peripheral neuropathy. You identify a promising drug candidate, neravixa—a fictional medicine for this example—and want to investigate whether it helps more patients achieve pain relief than duloxetine, an established treatment [@emaduloxetine].
+::: {.perspective .reading-paper}
+Reading a research paper
+
+A hypothetical pilot report suggests that more patients with painful diabetic peripheral neuropathy experienced relief with neravixa, a fictional medicine, than with duloxetine, an established treatment [@emaduloxetine]. Before accepting the authors’ interpretation, look at how many patients contributed to each percentage.
+:::
 
 A [pilot study](#pilot-study) tries out all or part of a planned main study on a smaller scale. It can help assess procedures such as recruitment, treatment delivery and follow-up. It may also produce preliminary outcome estimates, although these can be very uncertain when few participants are studied [@eldridge2016].
 
@@ -140,7 +159,7 @@ Figure \@ref(fig:pain-pilot-patients) illustrates these pilot results.
 draw_pain_pilot_patients()
 ```
 
-How many patients would this trial need to have a high probability of detecting a clinically worthwhile difference? In this tutorial, you will work through the decisions behind that calculation and explore the results that different repetitions of the trial could produce.
+In Figure \@ref(fig:pain-pilot-patients), one more patient experiencing relief would change the percentage in that group by ten points. How many patients would a larger trial need to have a high probability of detecting a clinically worthwhile difference? In this tutorial, you will work through the decisions behind that calculation and explore the results that different repetitions of the trial could produce.
 
 This chapter focuses on two-arm randomized superiority trials: patients are assigned by chance to one of two treatment groups, and the aim is to investigate whether one treatment performs better than the other. The core calculations cover binary and continuous outcomes. The separate [estimation chapter](#estimation-planning) uses a precision target; later chapters address other designs.
 
@@ -155,6 +174,18 @@ A sample size calculation helps assess what the planned study could establish un
 A scientifically sound study is an ethical requirement. The Declaration of Helsinki sets out international ethical principles, including scientific validity, a justified [study protocol](#study-protocol), and prior [research ethics committee](#research-ethics-committee) review [@wmahelsinki2024]. Your protocol should explain the proposed sample size, the evidence behind its assumptions, and the information expected in relation to participants' burden and risk.
 
 For clinical trials of medicines, the International Council for Harmonisation (ICH) provides a shared statistical framework used worldwide in its [E9 guideline](#ich-e9). Its sample-size guidance calls for an explicit outcome, target difference, analysis, error probabilities and assumptions, with sensitivity to uncertainty considered [@iche91998].
+
+::: {.teaching-illustration .ritual}
+Common misconception: A sample size calculation is a formality required to obtain ethical approval.
+
+<img src="../figures/ethical-review-offering.png" alt="A harried researcher offers a protocol to three floating figures. It highlights 80% power, alpha 0.05, a two-sided test and 100 participants. She pleads, ‘Oh gods, let this be enough...’" />
+
+The researcher in the cartoon hopes that 100 participants will be enough. Can you tell from the highlighted numbers what benefit the study could detect?
+:::
+
+The cartoon leaves out the outcome, the size of the benefit and the variation expected among patients. Without these details, the committee cannot judge what the study could establish for the burden it places on participants. The 100 participants in the cartoon are a separate example. In the pain trial, the calculation must reflect how the investigators will assess relief and compare the groups.
+
+Once the protocol is approved, those choices still guide what the team measures, how it analyzes the data and what it can claim. If the team changes the primary outcome, it must revisit the assumptions behind the sample size.
 
 Review procedures depend on the country and study type. Your institution's research office or ethics committee should help identify the applicable requirements. The following are regional and national examples:
 
@@ -189,13 +220,79 @@ The following sections develop the remaining planning decisions. A [summary map]
 render_consider_check("consider-outcome-time")
 ```
 
-## Other ways to justify sample size {#other-sample-size-justifications .core-heading}
+### What exactly was measured? {#measuring-relief .core-heading}
 
-Some studies start with existing data or a feasibility question. Their sample size still needs a justification suited to the objective [@lakens2022]:
+::: {.perspective .reading-paper}
+Reading a research paper
 
-- Existing data or a fixed recruitment limit: explain the available count and assess what it can establish. The sections [Decisions with a fixed sample in Chapter 5](#available-sample) and [Reusing an existing dataset in Chapter 4](#dataset-reuse) develop this reasoning.
-- A census: include every member of a clearly defined population and explain which population the findings describe.
-- Pilot and feasibility studies: justify numbers through objectives such as estimating retention or deciding whether a main trial can proceed. The section [Pilot and feasibility studies in Chapter 4](#pilot-feasibility) explains suitable calculations [@eldridge2016].
+A paper reports that 60% of patients experienced pain relief. Would the same patients count as responders under two different rules, any improvement or a reduction in pain of at least 30%?
+:::
+
+[Operationalization](#operationalization) means specifying how a concept will be measured. A patient whose pain score falls from 8 to 7 on a scale from 0 to 10 has improved by 12.5%. The patient counts as a responder if any improvement qualifies. A 30% reduction would require a score of 5.6 or less.
+
+For the worked trial, define relief as a reduction of at least 30% from baseline in the patient's average pain score at four weeks. Use the same 0 to 10 scale and the same assessment schedule in both groups. This is an illustrative rule for classifying *one patient*. The difference between the percentages of responders in *two groups* is a separate quantity.
+
+| Concept | Example of a measurement rule |
+|:--|:--|
+| Sleep quality | Total score on the Pittsburgh Sleep Quality Index at six months |
+| Adherence | Percentage of prescribed doses recorded as taken during the first four weeks |
+| Gestational diabetes | Diagnosis using specified glucose thresholds, test procedure and weeks of pregnancy |
+
+When assessing an input, ask whether the estimate is plausible, whether the patients and care settings are comparable, and whether the same outcome was measured at the same time. A study of any improvement at six months offers little direct support for the percentage meeting the trial's four week response rule.
+
+<details class="model-answer">
+<summary>Would you accept a 60% response assumption based only on that six month study?</summary>
+
+The outcome definition and follow-up both differ. Look for estimates using the proposed rule at four weeks. If the available evidence is indirect, explain the uncertainty and check how other plausible percentages would change the calculation.
+
+</details>
+
+## Do all studies need a sample size calculation? {#other-sample-size-justifications .core-heading}
+
+Every study should explain how its size was determined and what the available observations can establish. A formal calculation is useful when it can inform a decision, such as how many participants to recruit or how many records to review [@lakens2022].
+
+| Research situation | What decision can you make? |
+|:--|:--|
+| A new trial or cohort | Determine the participants or events needed for the planned comparison or association. |
+| A prevalence survey | Choose the sample needed for a [useful margin of error](#prevalence). |
+| A retrospective chart review | If you can choose how many records to review, plan the number and how to sample them before examining results. |
+| A fixed dataset | Explain eligibility and the available count. Assess [attainable precision](#dataset-reuse) or [power at independently justified effects](#available-sample). |
+| A completed analysis | Interpret the estimate, confidence interval and limitations. Check how conduct differed from the plan. |
+| A subsequent study | Consider earlier estimates, their uncertainty and other evidence when choosing inputs for the new question. |
+
+A census includes every member of a defined population. Explain whom the findings describe. In a [pilot or feasibility study](#pilot-feasibility), justify the sample through decisions about procedures such as recruitment or retention [@eldridge2016].
+
+### Do observational studies need a sample size calculation? {#observational-size .core-heading}
+
+In an observational study researchers observe exposures without assigning them. This tells you how exposure arose. A prospective or retrospective design tells you about timing. Either way, establish whether you can still choose the sample size. For example, a team reviewing existing charts can often decide how many to retrieve [@strobe2007; @strobeexplanation].
+
+For the night shift question, define exposure from the duty roster during the preceding month and assess sleep with the same questionnaire at six months. Specify what counts as a night shift and how to compare workers with different schedules. Check how common each schedule is, how variable the scores are and how the analysis will account for potential confounders such as age. Where the outcome is an event, its frequency also matters. More observations can improve precision while leaving bias from selection, measurement or confounding in place.
+
+<details class="model-answer">
+<summary>You can still recruit hospital staff. How would you plan the survey?</summary>
+
+Choose a worthwhile difference in sleep scores and a plausible standard deviation. Allow for the relative numbers working each schedule, the planned adjustment and nonresponse. Use a calculation or simulation suited to that analysis. [Chapter 7](#night-shift-design) considers what must be recorded.
+</details>
+
+<details class="model-answer">
+<summary>The hospital has 2,000 records. Is that enough for the same question?</summary>
+
+Check eligibility, exposure, timing, missing scores and the numbers in each group. If all usable records are fixed, compare anticipated interval widths with the precision you need. [Chapter 4](#dataset-reuse) shows why the usable count matters.
+</details>
+
+<details class="model-answer">
+<summary>The analysis found no significant association. Can poor sleep be ruled out as a concern?</summary>
+
+Check whether the interval for the adjusted difference still includes a meaningful worsening of sleep. Consider who responded and which confounders were measured. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
+</details>
+
+<details class="misconception" id="completed-study-power">
+<summary>Common misconception: I should use the effect I observed to calculate the power of my completed study.</summary>
+
+The observed effect is an uncertain estimate. Treating it as the true effect to calculate *observed post hoc power* largely repeats the information in the p value for common tests. It cannot explain a nonsignificant result. Interpret the estimate and its confidence interval against clinically relevant effects [@hoenig2001; @consortee2025].
+
+You can still examine how a fixed design would perform at effects justified independently of the result. Describe that as a sensitivity analysis and say when it was done. See the [published example in Chapter 5](#son-power-review).
+</details>
 
 ## Pilot findings, target difference, and clinical importance {#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically .core-heading}
 
@@ -439,11 +536,18 @@ render_app_preview("pain_one_many", "Simulate further trials and compare differe
   image = "../figures/pain-trials-preview.png")
 ```
 
+::: {.perspective .report-prompt}
+Your sample size calculation report
+
+Start your report with the comparison, the people eligible to take part and the exact rule for measuring the primary outcome. Could another researcher apply your rule to the same patient and reach the same decision? Record the time of assessment and the smallest difference between groups that would matter to patients. Identify the evidence for that choice.
+:::
+
 <div class="chapter-recap">
 
 ### Take-home points {.unnumbered}
 
-- A sample size calculation starts with the research question and planned analysis.
+- A sample size calculation starts with the research question, the measurement rule and the planned analysis.
+- For an observational study, establish whether the sample can still be chosen. For completed results, assess uncertainty and bias.
 - A pilot result describes its sample; relevant evidence and uncertainty inform the main study assumptions.
 - Power is the probability of rejecting the null under a specified true difference.
 - Comparing sample sizes under the same population assumptions shows how additional patients affect sampling variability and power. More simulation repetitions make the summaries more stable.
@@ -457,7 +561,7 @@ render_app_preview("pain_one_many", "Simulate further trials and compare differe
 render_chapter_quiz("clinical-question")
 ```
 
-# Calculating sample size and recruitment {#calculations .core-heading}
+# Sample size, power and recruitment {#calculations .core-heading}
 
 
 ::: {.learning-goals .core-outcomes}
@@ -470,6 +574,12 @@ After this chapter, you should be able to:
 - Calculate a recruitment target allowing for expected missing outcomes.
 - Assess recruitment feasibility using a screening and enrollment funnel.
 
+:::
+
+::: {.perspective .reading-paper}
+Reading a research paper
+
+The authors of the pain trial report 90% power. Look for the size of the benefit they assumed and the number of patients expected to provide a four week pain score. Predict what happens to power if the true benefit is smaller.
 :::
 
 The neuropathic pain trial now has a defined comparison: neravixa versus duloxetine, with pain relief assessed at four weeks. The plan uses 60% versus 30% relief, a target difference of 30 percentage points, a 5% Type I error probability and 90% power. How many patients would provide enough outcomes for this comparison, and how many should the clinics recruit?
@@ -611,6 +721,20 @@ render_app_preview("pain_calculation", "Calculate the neuropathic pain trial's a
 
 </div>
 
+### Is this a well-powered study? {#well-powered .core-heading}
+
+Keep the number of patients at `r report_example$facts$analyzable` per group, the standard treatment response at 30% and the two-sided significance level at 5%. Imagine the true response to the novel treatment is 50% instead of 60%. The benefit has fallen from 30 to 20 percentage points. Would the trial still have 90% power?
+
+<details class="model-answer">
+<summary>Compare power at the two benefits</summary>
+
+Power falls from about 90% to `r round(100 * report_example$facts$sensitivity_power)`%. If the true benefit were 20 percentage points, about `r round(100 * (1 - report_example$facts$sensitivity_power))` out of every 100 trials like this would miss it at the specified significance level. Those trials would still provide estimates of the benefit.
+
+A fair appraisal would say that the trial was designed to detect a 30 point benefit with 90% power. A reader interested in a 20 point benefit has good reason to question whether the sample is large enough.
+</details>
+
+Now use [Neuropathic pain: calculate a sample size](#activity-pain_calculation) to compare 60% versus 30% with 50% versus 30%. Keep power fixed at 90% and let the number of patients change.
+
 At a 20-percentage-point target difference (50% versus 30%), the same procedure requires `r report_example$facts$sensitivity_n` analyzable patients per group for 90% power, compared with `r report_example$facts$analyzable` at 30 points. This quantifies the decision introduced in Chapter 1: detecting the smaller worthwhile difference with the same power requires more patients.
 
 <details id="adherence" class="optional-practice">
@@ -700,6 +824,22 @@ c(unrounded_per_group = normal_n_raw,
 ```
 
 The normal approximation gives 58.4 patients per group, which rounds upward to 59. The planned analysis is a pooled two-sample t-test, which accounts for estimating the common SD from the trial data. Its sample size calculation gives 60 patients per group. The trial would therefore need outcomes from 60 patients in each group, or 120 altogether, for 90% power at a three-point mean difference with SD five.
+
+::: {.teaching-illustration .coin}
+Methodology and statistical analysis are two sides of the same coin.
+
+<img src="../figures/study-coin.png" alt="The same coin turns from Methodology, powering the study with a t-test, to Statistics, analysing the results with a t-test." />
+
+The coin shows the same t-test twice. In the rehabilitation study, the researchers plan to compare mean changes in mobility at six weeks using a pooled two-sample t-test. Its assumptions determine the calculation above. The primary analysis should follow that plan. A reader should be able to trace the same outcome, assessment time and comparison from the protocol through to the results.
+:::
+
+<details class="model-answer">
+<summary>What if the paper reports only the percentage of patients who improved?</summary>
+
+A gain of one point and a gain of ten points could both count as improvement. The analysis now compares proportions and discards information about the size of each gain. The original calculation gives no assurance of 90% power for that comparison.
+
+If the primary question changes during planning, specify the new outcome and analysis and revisit the calculation. If a change becomes necessary later, document when and why it was made and explain its consequences. Distinguish the planned analysis from exploratory comparisons.
+</details>
 
 ```{r t-test-planning}
 # Plan the pooled two-sample t test with the same inputs.
@@ -883,6 +1023,14 @@ Suppose patients with persistent pain are more likely to miss follow-up. The obs
 
 Treatment discontinuation, switching and rescue medication can affect the treatment difference used in planning. The section [Treatment changes and the outcome you want to compare](#treatment-changes) explains how these events enter the research question and calculation.
 
+::: {.perspective .reading-paper}
+Reading a research paper
+
+Suppose a trial planned to recruit 118 patients to obtain 112 outcomes. It enrolled 104 patients and only 88 provided a pain score at four weeks. How much of the shortfall arose during enrollment? How much arose after enrollment?
+:::
+
+In this recruitment example, 14 fewer patients enrolled than planned and a further 16 outcomes were unavailable. The trial has 24 fewer outcomes than required. Check the numbers and reasons in each group. If patients with poor pain relief were less likely to return, the reported benefit could also be biased.
+
 ## Assessing recruitment feasibility {#recruitment-feasibility .core-heading}
 
 The recruitment target should be compared with the number of patients the clinics can enroll within the available time. Screening records help distinguish patients seen in routine care from those who meet the study criteria, can participate and agree to enroll.
@@ -905,6 +1053,12 @@ render_consider_check("consider-recruitment-time")
 
 
 
+::: {.perspective .report-prompt}
+Your sample size calculation report
+
+Name the primary analysis and show how the calculation matches it. Record the assumptions, their sources, the analyzable count and the recruitment target per group and in total. Vary one uncertain input and explain how the result would affect your decision to proceed.
+:::
+
 <div class="chapter-recap">
 
 ### Take-home points {.unnumbered}
@@ -924,18 +1078,93 @@ render_consider_check("consider-recruitment-time")
 render_chapter_quiz("calculations")
 ```
 
-# The sample size calculation report {#reporting .core-heading}
+# Evaluating and reporting a sample size calculation {#reporting .core-heading}
 
 ::: {.learning-goals .core-outcomes}
 After this chapter, you should be able to:
 
-- Identify the essential elements in a worked sample size calculation report.
+- Judge whether a paper provides enough information to check its sample size justification.
+- Compare the reported confidence interval with a clinically worthwhile effect and appraise the authors’ conclusion.
 - Evaluate whether its assumptions, analysis and participant counts agree.
 - Correct incomplete or inconsistent reporting.
 - Write a concise calculation report with traceable inputs, software and supporting reasoning.
 :::
 
-The neuropathic pain calculation gives 56 analyzable patients and 59 recruits per group. A reader should be able to reproduce those numbers and understand why the inputs were chosen. This chapter brings that reasoning and the calculation together in a report. The [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=question) combines the research question, evidence, assumptions, calculation and recruitment justification in one sample size calculation report.
+The authors of the pain trial claim that the two treatments are equally effective. Begin with the Methods section to find out what the investigators planned to detect. Then look at the results to see what they can rule out.
+
+## What should a sample size justification tell you? {#record-assumptions .core-heading}
+
+Before completing the report, the method, inputs and result should be checked against an independent implementation or a documented benchmark. The section [Validating a sample size calculation in Chapter 8](#validating-calculations) illustrates this check. Table \@ref(tab:planning-assumptions) is a checklist for Example 3.1 and the report activity. Each row connects one part of the report to the chapters that explain its decisions.
+
+<span id="tab:report-annotations"></span>
+
+::: {.planning-assumptions}
+
+| Report part | What should be recorded and checked? |
+|:--|:--|
+| Question and design — [Chapter 1](#clinical-question) | PICO, eligibility and participant selection, treatment regimens and permitted additional care, primary outcome and assessment time. The allocation unit, ratio and dependence between observations should agree with the proposed analysis. |
+| Assumptions and evidence — [Chapter 1](#clinical-question) and [Exploring power and uncertain assumptions in Chapter 5](#curves) | The effect scale and direction, previous observations and their sources, clinical threshold and its justification, target difference, and both event percentages or the common SD. The evidence should be relevant to the patients, outcome and follow-up. Additional prompts cover uncertain inputs and plausible alternatives. |
+| Calculation — [Chapter 2](#calculations) and [Methods and software to record in Chapter 8](#reproducibility-record) | Planned test, sidedness and adjustments, Type I error probability, power at the specified difference, calculation procedure, software and versions. Unrounded and rounded analyzable counts should be given per group and in total. Estimation reports use a confidence level and precision target. Sources and reproducible commands should be retained. |
+| Recruitment and conclusion — [Chapter 2](#calculations) | Expected unavailable outcomes and their justification, upward-rounded recruitment counts per group and in total, and how missing outcomes or treatment changes will be handled. Recruitment rates, time and resources should support feasibility. The intended conclusion should reflect the design and its statistical performance. |
+
+Table: (\#tab:planning-assumptions) Checklist for the four parts of the sample size calculation report, with links to the relevant chapters and methods.
+
+:::
+
+
+```{r consider-report-evidence, echo=FALSE, results="asis"}
+render_consider_check("consider-report-evidence")
+```
+
+@wang2024bep illustrate how evidence supports numerical inputs, using local data for the control percentage and a systematic review for the target risk ratio. Your report should retain each source, its relevance and the plausible alternatives considered; [Chapter 5](#curves) develops that assessment.
+
+Clear reporting also makes measurement choices open to scrutiny. In a review of 185 studies using the BREAST-Q Reconstruction Module, a patient-reported questionnaire for breast reconstruction, only 17 reported a sample-size calculation and 71 reported the primary outcome's assessment time; 36 had questionnaire-administration errors [@gallo2022]. These findings underline why your plan should specify how and when the outcome is measured alongside the calculation. Missing calculation details leave the sample-size justification unassessable. A review of 385 phase III oncology trials found that 41 (10.6%) cited previous clinical data to support the assumed hazard ratio. This concerns the evidence behind the numerical assumption, reinforcing the need to report both the calculation and the sources supporting its inputs [@noticewala2025effects].
+
+<span id="report-statistical-criteria"></span>
+<span id="report-calculation-method"></span>
+
+The [optional mean-score report in Chapter 2](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting in Chapter 4](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record in Chapter 8](#complex-design-record).
+
+
+## Reading a published sample size calculation {#reading-a-publication .core-heading}
+
+::: {.perspective .reading-paper}
+Reading a research paper
+
+Choose a paper and underline the claim you want to check. Find the sample size paragraph in the Methods section. If a number seems arbitrary or a definition is missing, look in the protocol, registry entry or supplement before deciding what the authors left unexplained.
+:::
+
+Use the [one page critical appraisal checklist (PDF)](https://katatam.github.io/sample-size-calculation/student-materials/critical-appraisal.pdf) to record the page or table supporting each answer. Mark items that do not apply. If the researchers using a registry included every eligible record, for example, check their eligibility criteria and the precision of the estimate. A recruitment target may have no role in that study.
+
+::: {.appraisal-list}
+```{r appraisal-questions, echo=FALSE, results="asis"}
+questions <- jsonlite::fromJSON("../data/appraisal-checklist.json")
+cat(paste0(seq_along(questions), ". ", questions, collapse = "
+"), "
+
+")
+```
+:::
+
+Try the checklist on one of these papers. In each case, write down the conclusion you would accept and the information you would still want.
+
+- [Fujimoto et al. (2024)](#published-report-review) report a power target in an animal experiment. Can you reproduce the calculation?
+- [Li et al. (2025)](#estimation-report-error-activity) describe a calculation for estimating a mean. Does it address the comparison between groups?
+- [Son et al. (2024)](#son-power-review) report power after examining the association. What does the confidence interval tell you about the strength of the association?
+
+## Do the results support the authors’ conclusions? {#appraise-conclusions .core-heading}
+
+Return to the hypothetical pain trial in the Welcome section. Suppose the estimated benefit is 12 percentage points and the 95% confidence interval runs from −8 to 32 percentage points. Positive values favor the novel treatment. The interval describes a range of population differences compatible with the observations under the analysis assumptions.
+
+The interval includes zero, so the authors can report that the difference was not statistically significant at the two-sided 5% level. It also includes a benefit of 20 percentage points and a possible disadvantage of 8 points. Calling the treatments equally effective would hide both possibilities. A claim of [equivalence](#noninferiority-equivalence) requires prespecified margins and an analysis that assesses them.
+
+<details class="model-answer">
+<summary>Would statistical significance settle the clinical question?</summary>
+
+Imagine a 95% confidence interval from 2 to 28 percentage points. It excludes zero but includes benefits smaller and larger than the 20 point threshold. An interval from 22 to 42 points would lie entirely above that threshold. [Chapter 4](#interpret-a-confidence-interval-clinically) compares all three intervals.
+</details>
+
+The pain trial illustrates why a power target alone cannot settle a dispute about the results. After a study, examine the estimate and its uncertainty, check how the researchers carried out their plan and consider the direction and size of possible biases. Recalculating power from the observed difference adds no independent evidence for equivalence.
 
 ## A worked sample size calculation report {#write-a-sample-size-justification .core-heading}
 
@@ -994,39 +1223,6 @@ render_consider_check("consider-report-method")
 
 Computational reproducibility means that another researcher can use the recorded inputs, procedure and software to obtain consistent results. Keeping the calculation, its evidence and dated decisions makes that check possible. Sharing suitable code and methods also supports scrutiny and reuse [@nas2019; @unesco2021].
 
-## What belongs in the report? {#record-assumptions .core-heading}
-
-Before completing the report, the method, inputs and result should be checked against an independent implementation or a documented benchmark. The section [Validating a sample size calculation in Chapter 8](#validating-calculations) illustrates this check. Table \@ref(tab:planning-assumptions) is a checklist for Example 3.1 and the report activity. Each row connects one part of the report to the chapters that explain its decisions.
-
-<span id="tab:report-annotations"></span>
-
-::: {.planning-assumptions}
-
-| Report part | What should be recorded and checked? |
-|:--|:--|
-| Question and design — [Chapter 1](#clinical-question) | PICO, eligibility and participant selection, treatment regimens and permitted additional care, primary outcome and assessment time. The allocation unit, ratio and dependence between observations should agree with the proposed analysis. |
-| Assumptions and evidence — [Chapter 1](#clinical-question) and [Exploring power and uncertain assumptions in Chapter 5](#curves) | The effect scale and direction, previous observations and their sources, clinical threshold and its justification, target difference, and both event percentages or the common SD. The evidence should be relevant to the patients, outcome and follow-up. Additional prompts cover uncertain inputs and plausible alternatives. |
-| Calculation — [Chapter 2](#calculations) and [Methods and software to record in Chapter 8](#reproducibility-record) | Planned test, sidedness and adjustments, Type I error probability, power at the specified difference, calculation procedure, software and versions. Unrounded and rounded analyzable counts should be given per group and in total. Estimation reports use a confidence level and precision target. Sources and reproducible commands should be retained. |
-| Recruitment and conclusion — [Chapter 2](#calculations) | Expected unavailable outcomes and their justification, upward-rounded recruitment counts per group and in total, and how missing outcomes or treatment changes will be handled. Recruitment rates, time and resources should support feasibility. The intended conclusion should reflect the design and its statistical performance. |
-
-Table: (\#tab:planning-assumptions) Checklist for the four parts of the sample size calculation report, with links to the relevant chapters and methods.
-
-:::
-
-
-```{r consider-report-evidence, echo=FALSE, results="asis"}
-render_consider_check("consider-report-evidence")
-```
-
-@wang2024bep illustrate how evidence supports numerical inputs, using local data for the control percentage and a systematic review for the target risk ratio. Your report should retain each source, its relevance and the plausible alternatives considered; [Chapter 5](#curves) develops that assessment.
-
-Clear reporting also makes measurement choices open to scrutiny. In a review of 185 studies using the BREAST-Q Reconstruction Module, a patient-reported questionnaire for breast reconstruction, only 17 reported a sample-size calculation and 71 reported the primary outcome's assessment time; 36 had questionnaire-administration errors [@gallo2022]. These findings underline why your plan should specify how and when the outcome is measured alongside the calculation. Missing calculation details leave the sample-size justification unassessable. A review of 385 phase III oncology trials found that 41 (10.6%) cited previous clinical data to support the assumed hazard ratio. This concerns the evidence behind the numerical assumption, reinforcing the need to report both the calculation and the sources supporting its inputs [@noticewala2025effects].
-
-<span id="report-statistical-criteria"></span>
-<span id="report-calculation-method"></span>
-
-The [optional mean-score report in Chapter 2](#rehabilitation-report) gives the corresponding t-test example. [Estimation reporting in Chapter 4](#estimation-report) uses a confidence level and precision target. Designs with several outcomes or interim decisions need the [additional design record in Chapter 8](#complex-design-record).
-
 ## Check your understanding {#check-reporting .unnumbered}
 
 The trial team is preparing its protocol for review. The draft below uses the same four headings as Example 3.1. Which statements would need correction before the sample size could be justified?
@@ -1061,7 +1257,15 @@ The sample size calculation cannot be reproduced from this description. A comple
 
 The same checklist can guide the final review of [your sample size calculation report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review).
 
-## Complete your report {#complete-calculation-report .core-heading}
+## Preparing your own sample size justification {#complete-calculation-report .core-heading}
+
+::: {.perspective .report-prompt}
+Your sample size calculation report
+
+Read your draft as if you were reviewing a paper. In the conclusion, answer this question in your own words.
+
+Which assumption in your sample size calculation would you question most critically if you encountered it in a published article? Explain why and describe how you would investigate its consequences.
+:::
 
 Your final review should check that the inputs, target difference, power, procedure and participant counts agree across the report and attached calculations. The activity uses the same answers for the live report and its PDF and Word downloads. Unresolved assumptions can remain provisional, with the evidence needed recorded beside them.
 
@@ -1081,6 +1285,7 @@ The [planning extension in Chapter 8](#extend-study-plan) develops alternative s
 
 ### Take-home points {.unnumbered}
 
+- Check which effects the confidence interval still allows before accepting the conclusion of a paper.
 - The report should state what was calculated, why those inputs were chosen, and how the result can be reproduced.
 - The sample size calculation report should explain the choice of assumptions and the consequence of a plausible alternative.
 - A complete report identifies per-group and total analyzable counts and recruitment targets.
@@ -1396,6 +1601,8 @@ The neuropathic pain trial is planned to detect a difference if the true benefit
 </details>
 
 ## Reuse an existing dataset for a different question {#dataset-reuse .advanced-heading}
+
+Consider the [night shift example](#observational-size). Of 2,000 hospital records, only some may link shift rosters to sleep scores at six months. Estimate the precision attainable with the usable numbers of night and day workers. Check whether missing scores are more common for staff working nights. A narrow interval alone cannot address that concern.
 
 An existing dataset provides a fixed resource for a new question in a student project, clinical service evaluation or research study. Suppose a completed neuropathic pain trial included 200 patients and also recorded sleep difficulty before treatment. Your new question is: what percentage of these trial participants reported sleep difficulty at baseline? This differs from the trial's original question about treatment effectiveness.
 
@@ -1906,6 +2113,8 @@ Changing the Type I error probability or using a one-sided test changes the reje
 <span id="model-answer-larger-study-resources"></span>
 
 ### Decisions with a fixed sample {#available-sample .advanced-heading}
+
+For the [night shift study](#night-shift-design), use the available group sizes and a difference in sleep scores that you can justify independently of your results. If you have already estimated the association, report its confidence interval and discuss selection and confounding. Avoid inserting the observed difference back into a power calculation.
 
 The neuropathic pain example provides 100 analyzable patients per group. It exceeds the 90% power target at a 30-point difference, but power at the clinically important 20-point difference is about 83%. If 90% power at 20 points is essential, the calculation requires 124 analyzable patients per group. The [Sample size reasoning lab](https://katatam.github.io/sample-size-calculation/book/curves.html#activity-pain_curves) lets you examine how changing the available count affects that conclusion.
 

@@ -2,3 +2,4 @@
 site/vendor/reports/*.js -text -whitespace
 site/vendor/reports/LICENSE-*.txt -text -whitespace
 site/vendor/reports/*.ttf binary
+student-materials/critical-appraisal.pdf binary

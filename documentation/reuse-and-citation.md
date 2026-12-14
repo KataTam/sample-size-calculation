@@ -38,7 +38,7 @@ You may share and adapt these materials if you give appropriate credit, link to 
 
 Suggested attribution:
 
-> Adapted from "Sample Size Calculation OER" by Katalin Tamasi, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+> Adapted from "How many participants are enough?" by Katalin Tamasi, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Code
 
@@ -55,7 +55,7 @@ The full project-specific notice is in [LICENSE-code.md](../LICENSE-code.md).
 
 Citation metadata is provided in `CITATION.cff`. Until a DOI is added, cite the GitHub repository:
 
-> Tamasi, K. (2026). *Sample size calculation OER* [Teaching materials and software]. GitHub. https://github.com/KataTam/sample-size-calculation
+> Tamasi, K. (2026). *How many participants are enough?* [Teaching materials and software]. GitHub. https://github.com/KataTam/sample-size-calculation
 
 If you cite a specific version, use the release tag once releases are created.
 

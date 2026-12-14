@@ -1,0 +1,13 @@
+[
+  "Which population, comparison and primary outcome does the claim concern?",
+  "How was the outcome defined, measured and timed in each group?",
+  "Did the authors plan a test, seek precision or use a fixed sample? Why?",
+  "What effect or margin of error would matter to patients or decision makers?",
+  "Where did the assumed rates or variability come from? Do they apply here?",
+  "Could you reproduce the calculation with the reported method and inputs?",
+  "How sensitive is power or precision to a plausible change in an assumption?",
+  "How many were planned, enrolled and analyzed in each group? Why did numbers change?",
+  "Does the primary analysis match the planned outcome, comparison and design?",
+  "Could selection, measurement, missing data or confounding explain the finding?",
+  "Which clinically important effects are still compatible with the confidence interval?"
+]

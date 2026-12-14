@@ -1,10 +1,10 @@
-# Sample Size Calculation
+# How many participants are enough?
 
-Reasoning about study design in clinical research
+Sample size, statistical power and precision in medical research
 
 The [GitHub repository](https://github.com/KataTam/sample-size-calculation) is public. The [local build and preview](documentation/development/build-and-publish.md#build-locally) remains available for developing and reviewing the material.
 
-Open teaching materials for medical students, by Katalin Tamási (UMCG). Work from a clinical question to the assumptions behind a sample size, explore what different studies could show, and explain what a feasible design could establish.
+Open teaching materials for medical students and researchers, by Katalin Tamási (UMCG). Check a published sample size justification, assess the authors’ conclusions and apply the same reasoning to your own study. The three Core chapters lead to one sample size calculation report. Use the [critical appraisal checklist](student-materials/critical-appraisal.pdf) when reading a paper.
 
 The tutorial, browser apps and prepared examples require no R installation. The main calculations concern two independent groups with equal allocation. Separate activities cover estimating a single proportion and understanding Type I error probability, Type II error probability and power. A study-design guide routes other designs to appropriate methods.
 

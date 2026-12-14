@@ -6,8 +6,8 @@ Use this file when registering or sharing the resource through GitHub, SURFshare
 
 | Field | Suggested entry |
 |---|---|
-| Title | Sample Size Calculation OER |
-| Subtitle | How many patients do you need for your study? |
+| Title | How many participants are enough? |
+| Subtitle | Sample size, statistical power and precision in medical research |
 | Author | Katalin Tamasi |
 | Institution | UMCG |
 | Resource type | Open educational resource; interactive module; teaching package |
@@ -20,7 +20,7 @@ Use this file when registering or sharing the resource through GitHub, SURFshare
 
 ## Short Description
 
-An open educational resource for teaching sample size calculation in clinical research and medical statistics. The resource includes a learner-facing R Markdown module, Shiny apps, reusable R functions, clinical case templates, student co-creation materials, and educator documentation.
+Students appraise a published sample size calculation, evaluate the reported conclusions and develop one justification for a study of their own. Examples cover recruitment, observational studies, existing records and completed analyses. The resource includes a learner-facing R Markdown module, Shiny apps, reusable R functions, clinical case templates, student co-creation materials, and educator documentation.
 
 ## Long Description
 
@@ -103,12 +103,12 @@ Student-generated cases should be reviewed and reused publicly only with consent
 
 ## Suggested Citation
 
-Tamasi, K. (2026). *Sample size calculation OER* [Teaching materials and software]. GitHub. https://github.com/KataTam/sample-size-calculation
+Tamasi, K. (2026). *How many participants are enough?* [Teaching materials and software]. GitHub. https://github.com/KataTam/sample-size-calculation
 
 
 ## Revised learning scope
 
-Keywords: sample size justification; precision; simulation; Monte Carlo uncertainty; clinical research; open education. Learning routes include testing, estimation and fixed resources. Supplementary components include paired concept/transfer assessment, offline activities and a separate references bibliography. Local learning effectiveness remains to be evaluated.
+Keywords: sample size justification; precision; simulation; Monte Carlo uncertainty; clinical research; open education. The Core sequence links appraisal to planning. Extensions cover estimation and fixed resources. Supplementary components include paired concept/transfer assessment, offline activities and a separate references bibliography. Local learning effectiveness remains to be evaluated.
 
 ## Browser app access
 

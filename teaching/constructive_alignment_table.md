@@ -4,7 +4,8 @@ Use the same case and assumptions through the module, [lab](https://katatam.gith
 
 | Outcome | Learning activity | Evidence | Rubric criterion |
 |---|---|---|---|
-| Overarching: critically appraise a sample size justification | Review a published calculation or the report-review example | Identify an unsupported assumption, explain its consequences, and justify a revision | 3, 4, 10 |
+| Core appraisal | Read a sample size paragraph, compare the planned and reported analyses and interpret the confidence interval | State which claim is supported, then identify one assumption in the report that merits scrutiny and explain how to assess it | 4, 7, 10 |
+| Core study timing | Compare three versions of the night shift example | Explain whether to calculate a requirement, assess a fixed sample or interpret a completed analysis | 1, 10 |
 | Core: specify the comparison | Use a supplied two-arm case and a power target | PICO question and intended conclusion | 1 |
 | Core: distinguish the roles of differences | Explain the supplied target and clinical judgment | Difference observed in previous data, target difference and clinical threshold, with short justifications | 2 |
 | Core: calculate under explicit methods | Calculate the neuropathic pain requirement and compare one changed assumption within the existing activity | Original and revised inputs, method, software, reproducible counts and reason for the selected plan | 4 |

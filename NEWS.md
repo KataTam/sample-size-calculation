@@ -6,6 +6,7 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Retitled the tutorial *How many participants are enough?* and connected critical reading of published studies with preparing one sample size calculation report. Added a printable checklist and guidance on observational studies, existing data and completed analyses.
 - Clarified planning definitions, evidence records, chapter references, and confidence and precision examples following student review of Chapters 1–4.
 - Added more Chapter 2 practice and written responses in report review activities. Improved recruitment arithmetic, figure previews, typed multiplication and the handling of existing report answers.
 - Revised the before and after session questionnaires to explain the resource and encourage specific feedback, while keeping participation and responses optional.
