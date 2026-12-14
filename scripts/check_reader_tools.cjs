@@ -95,7 +95,8 @@ async function checkRoadmap(path) {
 
  assert.equal(await page.locator('.book-summary ul.summary > li.chapter > a').first().evaluate(el=>getComputedStyle(el).fontSize),'14px');
  assert.equal(await page.locator('.book-summary .activity-toc a').first().evaluate(el=>getComputedStyle(el).fontSize),'13px');
- assert.match(await page.locator('.page-inner h2').first().innerText(), /neuropathic pain/i);
+ assert.match(await page.locator('.page-inner h2').first().innerText(), /How many patients do you need for your study\?/);
+ assert.match(await page.locator('.reading-paper').first().innerText(), /painful diabetic peripheral neuropathy/i);
  const misconceptionContext=await page.locator('#misconception-pilot-effect').evaluate(el=>({
   before:el.previousElementSibling.textContent,after:el.nextElementSibling.textContent,
   consecutive:Array.from(document.querySelectorAll('details.misconception')).some(box=>box.nextElementSibling?.matches('details.misconception'))
