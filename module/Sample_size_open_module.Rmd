@@ -77,7 +77,7 @@ cat('<figure class="tutorial-roadmap">',
     roadmap, '</figure>')
 ```
 
-Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your understanding. The [activity walkthroughs](https://katatam.github.io/sample-size-calculation/student-materials/activity-walkthroughs.html) provide additional guidance when needed.
+Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your understanding. Choose eight questions for a short review or the full set for more practice. The cases differ from the chapter checks. You can leave questions open, check the answers you have given and return to the rest. The [activity walkthroughs](https://katatam.github.io/sample-size-calculation/student-materials/activity-walkthroughs.html) provide additional guidance when needed.
 
 ## Who is this tutorial for? {-}
 
@@ -246,6 +246,23 @@ When assessing an input, ask whether the estimate is plausible, whether the pati
 The outcome definition and follow-up both differ. Look for estimates using the proposed rule at four weeks. If the available evidence is indirect, explain the uncertainty and check how other plausible percentages would change the calculation.
 
 </details>
+
+### Which analysis fits the question? {#choosing-an-analysis .unnumbered .core-heading}
+
+Suppose the pain trial records a score for every patient at four weeks. A paper could report the mean score in each group or the proportion of patients who met the relief criterion. The measurements came from the same patients. The two summaries answer different questions and need different assumptions for sample size planning.
+
+| What will be compared? | Possible primary analysis | What would you look for in the calculation? |
+|:---|:---|:---|
+| Mean pain scores in two independent groups | Two-sample t-test or linear regression with a group indicator | Target difference in score units and variability within groups |
+| Mean change in the same patients from baseline to week four | Paired t-test | Target mean change and SD of individual changes |
+| Relief percentages in two independent groups | Test of two proportions for an unadjusted comparison, or logistic regression for an odds ratio | Anticipated response in each group and the effect measure |
+| Time to first relief, with some patients still waiting when follow-up ends | Log-rank test or a Cox model for a hazard ratio under proportional hazards | Expected events, observation time and censoring |
+
+In the first row, the coefficient for group in a simple linear regression gives the difference in means. With a common variance and conventional standard errors, its test agrees with the pooled two-sample t-test. Adding baseline pain changes the model. Check whether the calculation allows for the variation left after adjustment.
+
+When reading a paper, find the outcome, time point and comparison in the sample size paragraph. Then find them in the primary results. If the authors planned for average pain but reported only the percentage with relief, what evidence supports the precision of that percentage difference?
+
+For your report, write one sentence giving the outcome, who is compared and the quantity you want to estimate. Use the [study design and analysis questionnaire](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-design_questionnaire) for suggestions. Leave undecided answers blank. The [open guide to choosing a statistical test](https://odp.library.tamu.edu/appliedstatswithjamovi/chapter/16-choosing-the-right-statistical-test/) gives further examples.
 
 ## Do all studies need a sample size calculation? {#other-sample-size-justifications .core-heading}
 

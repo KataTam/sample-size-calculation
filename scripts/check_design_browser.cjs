@@ -45,5 +45,37 @@ assert.equal(await page.locator('#result a[href*="activity=prevalence"]').count(
 
 await page.goto(base+'/book/study-designs.html');assert(await page.locator('#design-questionnaire a[href*="activity=design_questionnaire"]').count());
 assert.equal(await page.locator('#report-link').innerText(),'Report');assert(await page.locator('#activity-design_questionnaire').count());
+await page.goto(base+'/design_questionnaire/');
+await page.locator('#start-again').click();
+await page.locator('#question').fill('How does mobility change?');
+await page.locator('#outcome').selectOption('continuous');
+await page.locator('button[type=submit]').click();
+assert.equal(await page.locator('[required]').count(),0);
+await page.reload();
+assert.equal(await page.locator('#question').inputValue(),'How does mobility change?');
+assert.equal(await page.locator('#aim').inputValue(),'');
+await page.locator('#aim').selectOption('treatment');
+await page.locator('#method').fill('Linear regression on group and baseline.');
+await page.locator('#adjust').selectOption('baseline');
+await page.locator('button[type=submit]').click();
+assert.match(await page.locator('#result').innerText(),/ANCOVA/);
+// Move a partial design draft to a clean browser context.
+await page.locator('.study-work > summary').click();
+const [download]=await Promise.all([page.waitForEvent('download'),page.locator('.study-work button').click()]);
+const draft=await download.path();
+const reader=await browser.newPage();
+await reader.goto(base+'/design_questionnaire/');
+reader.once('dialog',dialog=>dialog.accept());
+await Promise.all([reader.waitForEvent('load'),reader.locator('.study-work input').setInputFiles(draft)]);
+await reader.waitForFunction(()=>document.getElementById('question').value==='How does mobility change?');
+assert.equal(await reader.locator('#adjust').inputValue(),'baseline');
+assert.equal(await reader.locator('#structure').inputValue(),'');
+await reader.close();
+await page.goto(base+'/assumptions_report/');
+await page.locator('#question').fill('Existing question');
+await page.locator('#my-study > summary').click();
+await page.locator('#copy-design').click();
+assert.equal(await page.locator('#question').inputValue(),'Existing question');
+assert.match(await page.locator('#analysis').inputValue(),/Linear regression/);
 assert.deepEqual(errors,[]);console.log('Questionnaire browser checks passed: conditional fields, stale suggestions, case routing, calculator eligibility, inline reset, mobile layout and Chapter 8/menu links.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

@@ -86,3 +86,7 @@ body :where(h1,h2,h3,h4,h5,h6,summary,legend) :where(a,span,strong,b,code) { fon
 #report-references p {font-size:.9rem}
 #calculation-summary {padding:0;border:0;background:transparent}
 #report :is(h2,h3,h4), #form-title, .plan-section > summary, legend {font-weight:400}
+
+#design-preview label { display:block; padding:.45rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#design-preview input { width:auto; margin-right:.4em; }
+#my-study a { text-decoration:underline; }

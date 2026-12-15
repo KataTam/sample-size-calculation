@@ -20,7 +20,7 @@ Each learner can attempt a small selection of tasks, with observation or brief t
 
 For each task, the observer should record the learner's explanation as well as task completion. Assistance, skipped steps, time spent interpreting versus navigating, keyboard/touch difficulties and use of static alternatives should be noted. A short closing question can ask which part was hardest to follow and what support would have helped.
 
-The existing [learning-assessment form](pilot_learning_assessment.md) can assess conceptual responses separately from [usability and confidence feedback](pilot_student_feedback.md). Results should be reported descriptively with participant and response counts. Before a larger classroom session, the team should agree which issues need correction and which require another observation round.
+Use the [session questionnaires](pilot_learning_assessment.md) and [feedback guidance](pilot_student_feedback.md). Describe responses by topic and record response counts. Review the observations before deciding what to revise or test again.
 
 ## Optional page-time recording
 

@@ -1,13 +1,13 @@
 {
   "before": {
-    "title": "Before the session: Background and expectations",
-    "minutes": 3,
-    "introduction": "This openly accessible tutorial supports learning about sample size planning and reporting. It uses clinical research examples to explain how study questions, assumptions, power, precision and recruitment affect the required sample. It is intended for students, researchers, healthcare professionals and educators internationally.\n\nYour feedback will help identify which explanations and activities are useful and where further development is needed.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation. We will never sell your responses or use them for advertising or commercial profiling. Findings may be summarized in educational presentations or publications, with identifying details removed.",
-    "confirmation": "Thank you for sharing your starting point. You can now explore the resource. At the end of the session, we will invite you to share how it worked for you.",
+    "title": "Before the session",
+    "introduction": "Tell us what you hope to learn and what you already know. Please answer without looking things up. Participation is voluntary. You can skip any question.",
+    "confirmation": "Thank you. You can now begin the tutorial.",
     "questions": [
       {
         "type": "choice",
-        "title": "What best describes your current role?",
+        "title": "Which role best describes you?",
+        "required": false,
         "options": [
           "Bachelor’s student",
           "Master’s student",
@@ -15,189 +15,331 @@
           "Researcher",
           "Healthcare professional",
           "Educator",
+          "Other",
           "Prefer not to say"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "What experience do you have with sample size calculations?",
+        "required": false,
+        "options": [
+          "I have never encountered one.",
+          "I have read about them.",
+          "I have performed one with help.",
+          "I have performed one independently.",
+          "I regularly perform or evaluate them.",
+          "I am not sure."
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "What would you like to use the tutorial for? Select all that apply.",
+        "required": false,
+        "options": [
+          "Understand sample size calculations in papers",
+          "Assess whether a study supports its conclusions",
+          "Plan a study",
+          "Prepare a proposal or ethics application",
+          "Evaluate existing data",
+          "Prepare for an assignment or exam",
+          "Teach or support other researchers",
+          "Other"
         ],
-        "other": true,
+        "multiple": true
+      },
+      {
+        "type": "text",
+        "title": "What would you most like to learn today?",
         "required": false
       },
       {
         "type": "choice",
-        "title": "Which best describes your previous experience with sample-size calculations?",
+        "title": "How confident are you that you can judge whether a paper explains its sample size adequately?",
+        "required": false,
         "options": [
-          "I have not encountered them before.",
-          "I have learned about them but have not used them for a study.",
-          "I have used them with guidance or support.",
-          "I have used them independently.",
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "How confident are you that you can choose a suitable statistical analysis for a research question?",
+        "required": false,
+        "options": [
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "How confident are you that you can prepare and explain a sample size calculation for your own study?",
+        "required": false,
+        "options": [
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "A trial has 90% power to detect a 15 point difference. With the same sample and assumptions, what is the power to detect 10 points?",
+        "required": false,
+        "options": [
+          "Above 90%",
+          "Below 90%",
+          "Exactly 90%",
+          "It can only be assessed after the trial.",
           "I am not sure."
         ],
-        "required": false
+        "knowledge": true,
+        "answer": 1,
+        "explanation": "With the sample and variability fixed, a smaller difference is harder to detect."
       },
       {
         "type": "choice",
-        "title": "Which situation best describes why you are using this resource?",
+        "title": "In a small pilot, 8 of 10 patients improved with a new treatment and 4 of 10 with usual care. How should the team plan the larger trial?",
+        "required": false,
         "options": [
-          "I am planning or designing a study.",
-          "I am collecting data for a study.",
-          "I am working with data that have already been collected.",
-          "I am learning about sample size without a particular study in mind.",
-          "I am exploring the resource for teaching or supporting others."
+          "Use 80% and 40% as certain values.",
+          "Use the results only if statistically significant.",
+          "Check other evidence and try several plausible rates.",
+          "Ignore all studies with fewer than 30 patients per group.",
+          "I am not sure."
         ],
-        "other": true,
-        "help": "Your reason for using the resource is particularly useful for understanding your needs. Selecting an option is enough, and this question may be skipped.",
-        "required": false
+        "knowledge": true,
+        "answer": 2,
+        "explanation": "With ten patients per group, the rates are uncertain. Other evidence and sensitivity analyses help assess their plausibility."
       },
       {
-        "type": "text",
-        "title": "If you have a study in mind, what would it investigate?",
-        "help": "One or two sentences are enough: what would you like to find out, who or what would you study, and what would you measure? It is fine if some details are undecided.",
-        "required": false
-      },
-      {
-        "type": "text",
-        "title": "What are your one or two main questions about sample size at the moment?",
-        "help": "These could concern a particular calculation, a term you find confusing, or a decision about your study.",
-        "required": false
-      },
-      {
-        "type": "text",
-        "title": "By the end of the session, what would you most like to understand or be able to do?",
-        "help": "For example, choose an appropriate calculation, explain an assumption, interpret a result or write a sample size justification. A short answer is enough, and this question may be skipped.",
-        "required": false
-      },
-      {
-        "type": "likert",
-        "title": "How confident do you currently feel about the following?",
-        "statements": [
-          "Identifying the information needed for a sample-size calculation",
-          "Interpreting the result of a sample-size calculation",
-          "Explaining why particular assumptions were chosen"
-        ],
+        "type": "choice",
+        "title": "A trial was powered to compare mean pain scores. The paper compares only the percentages who improved. Does the original power still apply?",
+        "required": false,
         "options": [
-          "Not at all confident",
-          "Slightly confident",
-          "Moderately confident",
-          "Very confident",
-          "Extremely confident",
-          "Not relevant to my current needs"
+          "Yes, both outcomes concern pain.",
+          "Yes, if the team recruited the planned number.",
+          "Yes, percentages always need fewer patients.",
+          "It needs checking because the outcome changed.",
+          "I am not sure."
         ],
-        "required": false
+        "knowledge": true,
+        "answer": 3,
+        "explanation": "A difference in mean scores and a difference in response rates require different planning assumptions."
+      },
+      {
+        "type": "choice",
+        "title": "A trial found no statistically significant difference in recovery between two treatments. Does this show they work equally well?",
+        "required": false,
+        "options": [
+          "Yes, because the result was not significant.",
+          "Yes, if planned power was at least 80%.",
+          "No, an important difference may still be possible.",
+          "Yes, if both groups had equal numbers.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 2,
+        "explanation": "Inspect the confidence interval and any prespecified equivalence margins."
+      },
+      {
+        "type": "choice",
+        "title": "A researcher can choose how many existing hospital records to review. When should she consider how many she needs?",
+        "required": false,
+        "options": [
+          "Never, because the data already exist.",
+          "Only for a randomized trial.",
+          "Before the review, using the aim of the study.",
+          "After checking whether the result is significant.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 2,
+        "explanation": "When the number of records is a choice, plan for a useful precision or appropriate power before looking at results."
       }
     ],
-    "url": "https://forms.cloud.microsoft/e/0v6PL2Xc6V"
+    "url": "https://forms.cloud.microsoft/e/Ksdvf0upYR"
   },
   "after": {
-    "title": "After the session: Your experience and next steps",
-    "minutes": 5,
-    "introduction": "Thank you for exploring the resource. We would like to hear how it met your needs, what you learned, and what would benefit from further development. Your feedback will help us improve the materials for future students and researchers.\n\nParticipation is voluntary. You may skip any question, and your responses will not affect your assessment or access to the materials. We collect feedback for educational development and evaluation.",
-    "confirmation": "Thank you for helping develop this resource. Your feedback will inform the next revisions. We plan to share a short summary of the suggestions received and how they were addressed.",
+    "title": "After the session",
+    "introduction": "Tell us what you learned and what could improve. Please answer without consulting the tutorial. Participation is voluntary. You can skip any question.",
+    "confirmation": "Thank you for helping improve the tutorial.",
     "questions": [
       {
         "type": "choice",
-        "title": "Which parts of the resource did you use during this session?",
-        "multiple": true,
+        "title": "How confident are you that you can judge whether a paper explains its sample size adequately?",
+        "required": false,
         "options": [
-          "Tutorial explanations and worked examples",
-          "Interactive apps and their activities",
-          "Study-plan and sample-size calculation report activity",
-          "‘Question to consider’ boxes and example answers",
-          "Chapter quizzes or the cumulative quiz",
-          "Glossary or common misconceptions",
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "How confident are you that you can choose a suitable statistical analysis for a research question?",
+        "required": false,
+        "options": [
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "How confident are you that you can prepare and explain a sample size calculation for your own study?",
+        "required": false,
+        "options": [
+          "Not confident yet",
+          "Somewhat confident",
+          "Confident"
+        ]
+      },
+      {
+        "type": "choice",
+        "title": "A team raises the target power from 80% to 90%. Everything else stays the same. What happens to the required sample size?",
+        "required": false,
+        "options": [
+          "It decreases.",
+          "It stays the same.",
+          "It increases.",
+          "It depends on the final p value.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 2,
+        "explanation": "Higher target power for the same effect and significance level generally requires more participants."
+      },
+      {
+        "type": "choice",
+        "title": "A study counted any improvement in mobility and found that 70% improved. A new study requires at least five points of improvement. Can the team use 70% directly?",
+        "required": false,
+        "options": [
+          "They should first check rates using the new definition.",
+          "Yes, both studies measured mobility.",
+          "Yes, if the first study was large.",
+          "Yes, if follow-up was equally long.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 0,
+        "explanation": "Changing the definition can change who counts as a responder."
+      },
+      {
+        "type": "choice",
+        "title": "The same patients have their blood pressure measured before and after treatment. Which analysis tests whether their mean change differs from zero?",
+        "required": false,
+        "options": [
+          "A two-sample t-test for independent groups",
+          "A paired t-test",
+          "A test of two proportions",
+          "A test of association between two categories",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 1,
+        "explanation": "A paired t-test uses the change within each person. The two measurements from one person are related."
+      },
+      {
+        "type": "choice",
+        "title": "The 95% confidence interval for a treatment benefit runs from minus 4 to plus 20 percentage points. A benefit of 15 points matters to patients. What does the interval tell you?",
+        "required": false,
+        "options": [
+          "A worthwhile benefit is certain.",
+          "Both treatments work equally well.",
+          "Both zero and a worthwhile benefit are possible.",
+          "A worthwhile benefit is ruled out.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 2,
+        "explanation": "Both zero and 15 percentage points lie within the interval."
+      },
+      {
+        "type": "choice",
+        "title": "A completed study found no significant link between night shifts and sleep quality. What would help a reader judge the result?",
+        "required": false,
+        "options": [
+          "Calculate power from the observed effect.",
+          "Use a higher significance level.",
+          "Ignore uncertainty because the study was observational.",
+          "Examine the estimated effect and its confidence interval.",
+          "I am not sure."
+        ],
+        "knowledge": true,
+        "answer": 3,
+        "explanation": "The interval shows which differences remain compatible with the findings. Check bias and confounding too."
+      },
+      {
+        "type": "choice",
+        "title": "Which parts did you use? Select all that apply.",
+        "required": false,
+        "options": [
+          "Text and worked examples",
+          "Illustrations and diagrams",
+          "Simulations",
+          "Sample size calculators",
+          "Recruitment calculations",
+          "Study design and analysis questionnaire",
+          "Sample size calculation report",
+          "Published examples and critical appraisal",
+          "Chapter questions and quizzes",
+          "Cumulative quiz",
+          "Glossary",
           "Flashcards",
-          "Teaching guide or adaptation guidance",
-          "I have not explored enough to comment."
+          "Extensions",
+          "Other"
         ],
-        "other": true,
-        "required": false
+        "multiple": true
       },
       {
         "type": "choice",
-        "title": "Thinking back to the questions you had before the session, how far did the resource answer them?",
+        "title": "How far did the tutorial help you reach your learning goal?",
+        "required": false,
         "options": [
           "Not at all",
-          "To a small extent",
           "Partly",
-          "Mostly",
           "Fully",
-          "I did not reach the relevant material.",
-          "I did not have a particular question beforehand."
-        ],
-        "required": false
+          "I had no specific goal.",
+          "Too early to tell"
+        ]
       },
       {
         "type": "choice",
-        "title": "How well did the resource meet what you hoped to gain from the session?",
+        "title": "How far did you get with your sample size calculation report?",
+        "required": false,
         "options": [
-          "Not at all",
-          "To a small extent",
-          "Partly",
-          "Mostly",
-          "Fully",
-          "I have not explored enough to judge.",
-          "I did not have a particular expectation beforehand."
-        ],
+          "I did not start.",
+          "I explored the worked example.",
+          "I started a report using the example.",
+          "I completed a report using the example.",
+          "I started a report for my own study.",
+          "I completed a report for my own study.",
+          "A report was not relevant to me."
+        ]
+      },
+      {
+        "type": "text",
+        "title": "What do you understand better now?",
         "required": false
       },
       {
         "type": "text",
-        "title": "What is one thing you learned or clarified, if anything?",
-        "help": "A specific idea, calculation, or decision is helpful. You can also describe something you now understand differently.",
-        "required": false
-      },
-      {
-        "type": "likert",
-        "title": "How confident do you currently feel about the following?",
-        "statements": [
-          "Identifying the information needed for a sample-size calculation",
-          "Interpreting the result of a sample-size calculation",
-          "Explaining why particular assumptions were chosen"
-        ],
-        "options": [
-          "Not at all confident",
-          "Slightly confident",
-          "Moderately confident",
-          "Very confident",
-          "Extremely confident",
-          "Not relevant to my current needs"
-        ],
+        "title": "Where did you feel unsure what to do or how to apply the explanation? Please mention the chapter or activity if you can.",
         "required": false
       },
       {
         "type": "text",
-        "title": "Which part helped you most, and what made it useful?",
-        "help": "This is especially useful for deciding what to retain. Brief, specific comments are welcome, and this question may be skipped.",
+        "title": "What is the most important thing to change or add?",
         "required": false
       },
       {
         "type": "text",
-        "title": "What is the most important thing to improve or develop further?",
-        "help": "Describe one confusing explanation, missing topic or difficulty using the resource. If possible, include the chapter or activity name. This question may be skipped.",
-        "required": false
-      },
-      {
-        "type": "choice",
-        "title": "How likely are you to return to this resource?",
-        "options": [
-          "Very unlikely",
-          "Unlikely",
-          "Unsure",
-          "Likely",
-          "Very likely"
-        ],
-        "required": false
-      },
-      {
-        "type": "text",
-        "title": "What would you return to it for, or what would make you more likely to return?",
-        "help": "For example, planning a study, checking a calculation, writing a report, reviewing concepts, or teaching.",
-        "required": false
-      },
-      {
-        "type": "text",
-        "title": "If you would like to be contacted about your feedback, you can leave your email address here.",
-        "help": "Optional. Providing an email address makes your response identifiable. It will be used only to follow up on your feedback.",
+        "title": "Is there anything else you would like to share?",
         "required": false
       }
     ],
-    "url": "https://forms.cloud.microsoft/e/HmKcrDJkMm"
+    "url": "https://forms.cloud.microsoft/e/G5DNQ6sRaY"
   }
 }

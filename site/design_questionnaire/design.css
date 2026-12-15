@@ -20,3 +20,7 @@ main { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; max-width:76
 #status:empty { display:none; }
 @media(max-width:1000px) { main,.has-results main { grid-template-columns:minmax(0,1fr); } }
 @media print { .question-panel,#status { display:none; } main,.has-results main { display:block; } }
+
+.design-field textarea { display:block; font:inherit; width:100%; min-width:0; max-width:100%; padding:.65em; color:#20343e; border:1px solid #617986; border-radius:5px; }
+#result dd { overflow-wrap:anywhere; }
+main h2, main h3 { font-weight:400; }

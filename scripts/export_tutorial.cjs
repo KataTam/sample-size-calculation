@@ -89,7 +89,7 @@ let browser;
         el.querySelector('.spot-popover')?.remove();
         el.querySelectorAll('.spot-judgment,.spot-print-response').forEach(node => node.remove());
       });
-      clone.querySelectorAll('.chapter-end-nav, .chapter-downloads, .tutorial-downloads, .reference-preview-button, script, .MathJax_Preview').forEach(el => el.remove());
+      clone.querySelectorAll('.study-work, .chapter-end-nav, .chapter-downloads, .tutorial-downloads, .reference-preview-button, script, .MathJax_Preview').forEach(el => el.remove());
       for (const img of clone.querySelectorAll('img')) {
         const response = await fetch(img.src); if (!response.ok) throw Error('Missing image '+img.src);
         const blob = await response.blob();
@@ -102,8 +102,9 @@ let browser;
         if (a.getAttribute('aria-describedby') === 'reference-preview') a.removeAttribute('aria-describedby');
         const url = new URL(a.getAttribute('href'), location.href);
         const chapter = url.pathname.match(/\/(index|clinical-question|power|reporting|estimation-planning|calculations|curves|simulation|feasibility|exercises|study-designs|glossary|common-mistakes|appendix|references)\.html$/);
-        const internal = url.origin === location.origin && chapter &&
+        const localChapter = url.origin === location.origin &&
           url.pathname.startsWith(new URL(location.href).pathname.replace(/[^/]+$/, ''));
+        const internal = chapter && (localChapter || url.href.startsWith(publicBase + '/book/'));
         a.setAttribute('href', internal ? (url.hash || '#tutorial-' + chapter[1]) :
           url.origin === location.origin ? publicBase + url.pathname + url.search + url.hash : url.href);
         if (a.hasAttribute('data-inline-start') || internal && /^#activity-[a-z_]+$/.test(url.hash)) {

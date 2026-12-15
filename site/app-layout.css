@@ -118,3 +118,13 @@ textarea.form-control { min-height:88px; resize:vertical; }
 
 /* Header emphasis distinguishes table labels from data in app results. */
 .app-table thead th { font-weight:600; background:#dae6ef; border-bottom:2px solid #8298a6; }
+
+.study-work { margin:1em 0; padding:.75em 1em; border:1px solid currentColor; border-radius:6px; min-width:0; overflow-wrap:anywhere; }
+.study-work summary { cursor:pointer; }
+.study-work label { display:block; margin-top:.7em; }
+.study-work input[type=file] { display:block; max-width:100%; font:inherit; }
+.study-work button { padding:.45em .7em; cursor:pointer; }
+@media print { .study-work { display:none !important; } }
+
+.app-draft-note { display:block; margin:.4em 0; color:#783c00; background:#fff0d3; padding:.45em; }
+.app-draft-note[hidden] { display:none; }

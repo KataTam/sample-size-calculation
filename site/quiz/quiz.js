@@ -4,15 +4,29 @@
   let bank, current = [], missed = [], orders={}, restoring=false, submitted=false;
   const storageKey='sample-size-cumulative-quiz-v2';
   const shuffle=values=>{for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]]}return values;};
-  function save(){if(restoring||!bank||!current.length)return;try{localStorage.setItem(storageKey,JSON.stringify({version:JSON.stringify(bank),chapter:chapter.value,route:route.value,ids:current.map(q=>q.id),orders,answers:Object.fromEntries(new FormData($('quiz'))),submitted}));}catch(_) {}}
+  function shortReview(pool, topic){
+    const groups=new Map();
+    for(const q of shuffle([...pool])){
+      const key=topic(q);
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(q);
+    }
+    const result=[];
+    while(result.length<Math.min(8,pool.length)){
+      for(const row of groups.values())if(row.length&&result.length<8)result.push(row.pop());
+    }
+    return result;
+  }
+  function save(){if(restoring||!bank||!current.length)return;try{localStorage.setItem(storageKey,JSON.stringify({version:JSON.stringify(bank),lengthChoice:$('quiz-length').value,chapter:chapter.value,route:route.value,ids:current.map(q=>q.id),orders,answers:Object.fromEntries(new FormData($('quiz'))),submitted}));}catch(_) {}}
 
   const chapter = $('chapter'), route = $('route');
   const selected = () => bank.questions.filter(q => ((chapter.value === 'all' && q.chapter_check === false) || (chapter.value !== 'all' && q.chapter === chapter.value && q.chapter_check !== false && !q.inline_check)) && (route.value === 'all' || q.level === 'core'));
   function describe() {
+    $('length-choice').hidden=chapter.value!=='all';
     const questions = selected();
     $('start').disabled = questions.length === 0;
     $('coverage').textContent = questions.length
-      ? `${questions.length} questions`
+      ? `${chapter.value==='all'&&$('quiz-length').value==='short'?Math.min(8,questions.length):questions.length} questions`
       : 'This chapter has no questions in the selected set. All topics includes its chapter check.';
     $('coverage-topics').replaceChildren(...[...new Set(questions.map(q=>bank.chapters[q.chapter]))].map(text=>element('li',text)));
 
@@ -24,6 +38,7 @@
     return node;
   }
   function start(questions, retry = false, saved = null) {
+    if(!saved&&!retry&&chapter.value==='all'&&$('quiz-length').value==='short')questions=shortReview(questions,q=>q.chapter);
     current = saved ? [...questions] : shuffle([...questions]); missed = []; submitted=false;orders=saved?.orders||{};
     $('setup').hidden = true; $('results').hidden = true; $('quiz').hidden = false;
     $('status').textContent = '';
@@ -42,7 +57,7 @@
       orders[q.id].forEach((option,position) => {
         const text=q.options[option];
         const label = element('label', undefined, 'quiz-option');
-        const radio = element('input'); radio.type = 'radio'; radio.name = q.id; radio.value = option; radio.required = true;radio.checked=String(saved?.answers?.[q.id])===String(option);
+        const radio = element('input'); radio.type = 'radio'; radio.name = q.id; radio.value = option; radio.checked=String(saved?.answers?.[q.id])===String(option);
         label.append(radio, element('span', `${String.fromCharCode(65+position)}. ${text}`)); box.append(label);
       });
       $('questions').append(box);
@@ -58,11 +73,14 @@
   const restart=element('button','Restart quiz');restart.type='button';restart.className='secondary';restart.addEventListener('click',()=>{if(confirm('Restart this quiz and clear its answers?'))start(selected());});$('quiz').append(restart);
   $('quiz').addEventListener('submit', event => {
     event.preventDefault();
-    if(!$('quiz').reportValidity())return;
+    if(!$('quiz').querySelector('input:checked')){
+      save();$('status').textContent='No answers to score yet. You can leave any question open.';return;
+    }
     const answers = new FormData($('quiz')), topics = {};
     let correct = 0;
     $('review').replaceChildren(); $('topics').replaceChildren(); missed = [];
     current.forEach((q, index) => {
+      if(!answers.has(q.id))return;
       const choice = Number(answers.get(q.id)), right = choice === q.answer;
       if (right) correct++; else missed.push(q);
       topics[q.chapter] ||= {correct:0, total:0};
@@ -80,10 +98,17 @@
     for (const [key, result] of Object.entries(topics)) {
       const row = element('tr'); row.append(element('th', bank.chapters[key]), element('td', `${result.correct} / ${result.total}`)); row.firstChild.scope = 'row'; $('topics').append(row);
     }
-    $('score').textContent = `${correct} of ${current.length} correct (${Math.round(100 * correct / current.length)}%).`;
+    const n=[...answers.keys()].length, skipped=current.length-n;
+    $('score').textContent=correct+' of '+n+' correct ('+Math.round(100*correct/n)+'%).'+(skipped?' '+skipped+' skipped.':'');
+    $('continue').hidden=!skipped;
     $('retry').hidden = missed.length === 0;
     $('quiz').hidden = true; $('results').hidden = false; $('results-title').focus();submitted=true;save();
   });
+  $('continue').addEventListener('click',()=>{
+    $('results').hidden=true;$('quiz').hidden=false;submitted=false;save();
+    $('quiz').querySelector('fieldset:not(:has(:checked)) input')?.focus();
+  });
+  $('quiz-length').addEventListener('change',describe);
   $('start').addEventListener('click', () => start(selected()));
   $('retry').addEventListener('click', () => start([...missed], true));
   $('again').addEventListener('click', () => {
@@ -111,10 +136,13 @@
     $('status').textContent = ''; describe();
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-      if(saved && saved.version===JSON.stringify(bank) && (!requested||requested===saved.chapter)){
+      if(saved && (saved.version===JSON.stringify(bank)||saved.ids.every(id=>{
+        const old=JSON.parse(saved.version).questions.find(q=>q.id===id);
+        return old&&JSON.stringify(old)===JSON.stringify(bank.questions.find(q=>q.id===id));
+      })) && (!requested||requested===saved.chapter)){
         const qs=saved.ids.map(id=>bank.questions.find(q=>q.id===id));
         if(qs.length&&qs.every(q=>q&&Array.isArray(saved.orders[q.id])&&saved.orders[q.id].length===q.options.length&&new Set(saved.orders[q.id]).size===q.options.length&&saved.orders[q.id].every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length))){
-          restoring=true;chapter.value=saved.chapter;route.value=saved.route;start(qs,false,saved);
+          restoring=true;$('quiz-length').value=saved.lengthChoice||'full';chapter.value=saved.chapter;route.value=saved.route;start(qs,false,saved);
           if(saved.submitted)$('quiz').dispatchEvent(new Event('submit',{cancelable:true}));
           restoring=false;$('status').textContent='Your previous attempt has been restored. Restart quiz begins a new attempt.';
         }

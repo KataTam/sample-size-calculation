@@ -16,7 +16,8 @@ render_chapter_quiz <- function(chapter = "all") {
   if (length(levels) > 1) {
     cat(sprintf('<div class="quiz-controls"><label for="%s-route">Question set</label> <select id="%s-route" class="quiz-route"><option value="core">Basic planning</option><option value="all">All topics</option></select></div>\n', id, id))
   }
-  cat('<details class="quiz-help quiz-controls"><summary>Quiz help</summary><p>Each question has one best answer. You can revise your choices before selecting &ldquo;View results.&rdquo; Explanations and links appear with the results. Missed questions can be retried. Your choices are saved in this browser. A new attempt shuffles questions and answer options. Reopening preserves your attempt.</p></details>\n')
+  if (chapter == "all") cat('<div class="quiz-controls"><label for="quiz-length">Length</label> <select class="quiz-length" id="quiz-length"><option value="full">Full set</option><option value="short">Short review (8 questions)</option></select></div>\n')
+  cat('<details class="quiz-help quiz-controls"><summary>Quiz help</summary><p>All questions are optional. Only answered questions are scored. Each question has one best answer. You can revise your choices before selecting &ldquo;View results.&rdquo; Explanations and links appear with the results. Missed questions can be retried. Your choices are saved in this browser. A new attempt shuffles questions and answer options. Reopening preserves your attempt.</p></details>\n')
   cat('<form class="embedded-quiz-form"><div class="quiz-progress-row quiz-controls"><p class="quiz-progress" aria-live="polite"></p><progress class="quiz-progress-bar" aria-label="Questions answered" value="0" max="1"></progress></div><div class="quiz-questions">\n')
   for (i in seq_along(questions)) {
     q <- questions[[i]]
@@ -28,13 +29,13 @@ render_chapter_quiz <- function(chapter = "all") {
         '<figcaption>', esc(q$figure$caption), '</figcaption></figure>\n')
     }
     for (j in seq_along(q$options)) {
-      cat(sprintf('<label class="quiz-option"><input type="radio" name="%s" value="%s" required> <span>%s. %s</span></label>\n',
+      cat(sprintf('<label class="quiz-option"><input type="radio" name="%s" value="%s"> <span>%s. %s</span></label>\n',
                   name, j - 1L, LETTERS[j], esc(q$options[[j]])))
     }
     cat('</fieldset>\n')
   }
   cat('</div><button type="submit" class="quiz-controls">View results</button></form>\n')
-  cat('<div class="quiz-results" hidden><p class="quiz-score" tabindex="-1"></p><div class="quiz-topics"></div><button type="button" class="quiz-retry">Retry missed questions</button> <button type="button" class="quiz-reset secondary">Try again</button></div>\n')
+  cat('<div class="quiz-results" hidden><p class="quiz-score" tabindex="-1"></p><div class="quiz-topics"></div><button type="button" class="quiz-continue" hidden>Return to skipped questions</button> <button type="button" class="quiz-retry">Retry missed questions</button> <button type="button" class="quiz-reset secondary">Try again</button></div>\n')
   cat('<details class="quiz-answer-key"><summary>Answers and explanations</summary>\n')
   for (i in seq_along(questions)) {
     q <- questions[[i]]

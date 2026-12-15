@@ -8,6 +8,8 @@ Open teaching materials for medical students and researchers, by Katalin Tamási
 
 The tutorial, browser apps and prepared examples require no R installation. The main calculations concern two independent groups with equal allocation. Separate activities cover estimating a single proportion and understanding Type I error probability, Type II error probability and power. A study-design guide routes other designs to appropriate methods.
 
+The [design and analysis questionnaire](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-design_questionnaire) links outcome definitions and comparisons to candidate analyses. Use My study in the report to review saved design answers. Save my work preserves partial tutorial drafts. The [voluntary session questionnaires](teaching/pilot_learning_assessment.md) collect separate feedback.
+
 ## Start here
 
 - Students: [read the tutorial and use its inline activities](https://katatam.github.io/sample-size-calculation/book/), or explore the [sample size reasoning lab](https://katatam.github.io/sample-size-calculation/power_explorer/) on its own page.

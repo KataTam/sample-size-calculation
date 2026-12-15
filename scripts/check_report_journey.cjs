@@ -136,6 +136,8 @@ const {saveReportPair}=require('./report_test_helpers.cjs');
   await switchActivity('first');await inputs.locator('.app-resume > summary').click();await inputs.getByRole('button',{name:'Restore previous inputs'}).click();
   assert.equal(await inputs.locator('#n').inputValue(),'80');
   assert.equal(await inputs.evaluate(()=>JSON.parse(localStorage.getItem('sample-size-app-inputs-v1-saved-input-check-second')).n),'100');
+  await inputs.locator('#n').fill('');
+  await inputs.getByRole('button',{name:'Save current inputs'}).click();await savedValue('first','');
   await switchActivity('first',true);assert.equal(await inputs.getByRole('button',{name:'Restore previous inputs'}).isVisible(),false);await inputs.close();
   await page.locator('#restore').setInputFiles({name:'old.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'sample-size-assumptions-report',version:2,entries:{question:'Older saved answer'}}))});
   await page.waitForFunction(()=>document.querySelector('#question').value==='Older saved answer');

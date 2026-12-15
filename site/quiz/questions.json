@@ -1782,6 +1782,75 @@
         "The interval also includes effects below 20 points.",
         "Negative values remain compatible with the data."
       ]
+    },
+    {
+      "id": "c_units",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Which analysis fits the question?",
+      "link": "clinical-question.html#choosing-an-analysis",
+      "chapter_check": false,
+      "question": "A paper reports 180 clinic visits from 60 patients. Its calculation assumed 180 independent patients. What should a reader check first?",
+      "options": [
+        "Whether the total number of visits reached 180",
+        "Whether the analysis and calculation accounted for repeated visits",
+        "Whether each patient made exactly three visits",
+        "Whether the authors reported a two-sided p value"
+      ],
+      "answer": 1,
+      "explanation": "Visits from one person can be correlated. The information depends on that correlation and the planned comparison.",
+      "feedback": [
+        "Visit counts alone say little about independence.",
+        "Visits from one person can be correlated. The information depends on that correlation and the planned comparison.",
+        "Even an equal number of visits per patient leaves measurements related.",
+        "A two-sided test can still use an inappropriate independence assumption."
+      ]
+    },
+    {
+      "id": "c_variation",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Which analysis fits the question?",
+      "link": "clinical-question.html#choosing-an-analysis",
+      "chapter_check": false,
+      "question": "A trial compares improvement in two independent groups. A cited paper gives the SD of final scores only. What evidence would best support a calculation based on change scores?",
+      "options": [
+        "The mean final score",
+        "The total number of measurements",
+        "The standard error of the final mean",
+        "The SD of individual changes over a similar period"
+      ],
+      "answer": 3,
+      "explanation": "Variation in changes depends on the spread at both visits and the correlation between visits.",
+      "feedback": [
+        "The mean does not give the spread of improvements.",
+        "More measurements do not identify their variability.",
+        "Converting that standard error to an SD would still give the spread of final scores.",
+        "Variation in changes depends on the spread at both visits and the correlation between visits."
+      ]
+    },
+    {
+      "id": "c_precision",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Do the results support the authors’ conclusions?",
+      "link": "reporting.html#appraise-conclusions",
+      "chapter_check": false,
+      "question": "A paper calls a treatment benefit clinically important because its 95% confidence interval is 1 to 4 points above zero. The authors defined 6 points as the smallest worthwhile benefit. How would you assess the claim?",
+      "options": [
+        "The interval supports a positive benefit below their threshold.",
+        "A positive interval establishes a worthwhile benefit.",
+        "The interval includes the stated threshold.",
+        "A larger trial would necessarily show a benefit of 6 points."
+      ],
+      "answer": 0,
+      "explanation": "The interval excludes zero and lies entirely below 6 points.",
+      "feedback": [
+        "The interval excludes zero and lies entirely below 6 points.",
+        "Statistical significance alone does not establish clinical importance.",
+        "The upper bound is 4 points.",
+        "A larger study may improve precision. Its estimate need not increase."
+      ]
     }
   ],
   "chapter_checks": [

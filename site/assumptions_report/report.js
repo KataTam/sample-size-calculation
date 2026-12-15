@@ -483,6 +483,56 @@
     if (saved) resumePrompt(validate(JSON.parse(saved)));
   }
   catch (_) { render(false); status.textContent = 'Previous entries could not be restored. You can start a new plan or open a saved file.'; }
+  // Read only reviewed fields. No recommendation is silently turned into a decision.
+  const workspace=document.getElementById('my-study'), designPreview=document.getElementById('design-preview');
+  const copy=document.getElementById('copy-design'), message=document.getElementById('design-status');
+  const designKey='sample-size-design-questionnaire-v1';
+  function reviewDesign(){
+    designPreview.replaceChildren();copy.hidden=true;message.textContent='';
+    let a;
+    try{a=JSON.parse(localStorage.getItem(designKey)||'null')?.answers;}catch(_){}
+    if(!a||typeof a!=='object'){message.textContent='No design answers saved in this browser yet.';return;}
+    const entries={};
+    for(const f of DesignQuestionnaire.fields){
+      const [id,,options]=f;
+      if(typeof a[id]!=='string'||!DesignQuestionnaire.relevant(f,a)||a[id]==='unsure')continue;
+      entries[id]=options?options.find(o=>o[0]===a[id])?.[1]:a[id].trim().slice(0,2000);
+    }
+    const design=['aim','data','structure','groups','allocation','comparison','claim','sampling','reference','prediction'].map(k=>entries[k]).filter(Boolean).join('. ');
+    const rows=[['question','Research question',entries.question],['outcome_detail','Outcome and timing',entries.definition||entries.outcome],['design','Study design',design],['analysis','Primary analysis',entries.method]];
+    if(entries.outcome||entries.adjust||entries.effect){
+      const reminder=document.createElement('p');
+      reminder.textContent='Compare your settings with the questionnaire. '+[entries.outcome,entries.adjust,entries.effect].filter(Boolean).join('. ')+'.';
+      designPreview.append(reminder);
+    }
+    for(const [field,title,value] of rows){
+      if(!value)continue;
+      const label=document.createElement('label'), box=document.createElement('input');
+      box.type='checkbox';box.dataset.field=field;box.value=value;
+      box.disabled=!!form.elements[field].value.trim()||!!pendingSaved||currentBasis!=='own';
+      box.checked=!box.disabled;
+      label.append(box,document.createTextNode(' '+title+(form.elements[field].value.trim()?' (already filled)':'')+' — '+value));
+      designPreview.append(label);if(!box.disabled)copy.hidden=false;
+    }
+    if(pendingSaved)message.textContent='Resume your saved report or start a new one before copying.';
+    else if(currentBasis!=='own')message.textContent='Use My own study to copy answers.';
+    else if(copy.hidden)message.textContent='No new answers available for empty fields.';
+  }
+  workspace.addEventListener('toggle',()=>{if(workspace.open)reviewDesign();});
+  window.addEventListener('storage',e=>{if(workspace.open&&e.key===designKey)reviewDesign();});
+  for(const id of ['resume-plan-button','new-plan-button','clear','replace-plan'])
+    document.getElementById(id)?.addEventListener('click',()=>{if(workspace.open)reviewDesign();});
+  document.getElementById('plan-basis').addEventListener('change',()=>{if(workspace.open)reviewDesign();});
+  copy.addEventListener('click',()=>{
+    if(pendingSaved||currentBasis!=='own'){reviewDesign();return;}
+    let n=0;
+    for(const box of designPreview.querySelectorAll('input:checked')){
+      const field=form.elements[box.dataset.field];
+      if(!field.value.trim()){field.value=box.value;PlanWorkflow.onEdit(field.name);n++;}
+    }
+    if(n)render();
+    reviewDesign();message.textContent=n?'Copied '+n+' answers. Check the study settings and edit the wording in your report.':'No entries changed.';
+  });
   PlanWorkflow.loadPending();
   notifyParent('ready');
 })();

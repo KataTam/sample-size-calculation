@@ -34,3 +34,15 @@ const completed = get({data:'completed'});
 assert.match(completed.planning[0], /confidence interval/);
 assert(!completed.resources.includes('binary'));
 assert.equal(completed.resources[0], 'results');
+
+const means={outcome:'continuous',groups:'two',adjust:'no'};
+assert.match(get(means).methods.join(' '),/two-sample t-test.*Linear regression/);
+for(const extra of [{groups:'many'},{adjust:'baseline'},{structure:'matched'},{structure:'repeated'},{data:'existing'},{claim:'equivalence'}])
+ assert(!get({...means,...extra}).resources.includes('means'));
+assert.match(get({...means,adjust:'baseline'}).methods.join(' '),/ANCOVA/);
+assert.match(get({effect:'ratio'}).methods.join(' '),/risk ratio/);
+assert(!get({effect:'odds'}).resources.includes('binary'));
+assert.match(get({structure:'paired'}).methods.join(' '),/McNemar/);
+assert.equal(recommend({}).methods.length,0);
+assert.match(recommend({outcome:'continuous'}).methods.join(' '),/two-sample t-test/);
+assert.equal(get({groups:'one'}).methods.length,0);

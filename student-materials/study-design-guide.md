@@ -46,13 +46,29 @@ Use the roster to classify exposure at baseline and the Pittsburgh Sleep Quality
 
 Before collecting data, use the expected group sizes, variation in scores and planned model to assess power or precision. With [existing records](#dataset-reuse), first check whether both the roster and follow-up scores are available. An adjusted comparison can still be biased when important confounders are unmeasured.
 
-## Activity: Choosing a study design {#design-questionnaire .advanced-heading}
+## How does the outcome shape the analysis? {#design-analysis .unnumbered .advanced-heading}
+
+In the rehabilitation example, mobility is measured at baseline and six weeks. The planned comparison is the difference between two groups in mean improvement. Each patient contributes one change score. The groups are independent even though the two measurements used to calculate each change belong to the same person.
+
+| Question about mobility | Candidate method | Planning consequence |
+|:---|:---|:---|
+| Is mean improvement different between two independent groups? | Two-sample t-test on change scores | Use the SD of change, 5 units in the example, and the target difference of 3 units. |
+| How large is that same difference? | Linear regression of change on group alone | The group coefficient estimates the same contrast. Check the variance assumption and report a confidence interval. |
+| How do six week means compare after adjusting for baseline? | Linear regression of the final score on group and baseline (ANCOVA) | Justify the residual SD or baseline correlation for this analysis. |
+| Did patients in one group improve on average? | Paired t-test on baseline and follow-up | Use the SD of within person changes. This cannot establish a difference between treatments. |
+| Do trajectories differ across several visits? | A mixed model with time, group and their interaction | Specify the contrast of interest, visit schedule, correlations and missing data assumptions. |
+
+The five mobility questions illustrate why naming a continuous outcome leaves several possibilities open. For a binary outcome the absolute difference in response percentages, risk ratio and odds ratio also describe different quantities. For an ordered scale, consider an ordinal model. For recurrent events, consider rates and person time. If patients share a clinic or ward, account for that dependence in both the analysis and the calculation.
+
+The [UCLA test selection table](https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/) links to worked examples in several software packages. The [Colorado State regression lesson](https://psy652.colostate.edu/modules/m10-simple-linear-regression.html) explains group indicators. [Vickers and Altman](https://pmc.ncbi.nlm.nih.gov/articles/PMC1121605/) illustrate adjustment for baseline measurements in trials.
+
+## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
 
 ```{r preview-study-design, echo=FALSE, results='asis'}
 render_app_preview("design_questionnaire", "Describe your study aim, outcome and observations to explore suitable designs and the decisions needed for sample size planning.")
 ```
 
-Several designs may suit the same question. The questionnaire's suggestions should support discussion of feasibility, ethics and the intended analysis, using the distinctions explained in this chapter.
+In the study design and analysis questionnaire, try two independent groups with a continuous outcome. Compare the suggestions before and after selecting baseline adjustment. Which SD would you need in each case? Record the primary method you intend to use and why. In the report, open My study to review your saved answers and copy the ones that fit.
 
 The [CDC Field Epidemiology Manual](https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html) discusses cohort and case-control design considerations [@jackson2024]. The reporting and sample-size sources below support the other routes.
 

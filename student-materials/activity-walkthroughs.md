@@ -317,16 +317,15 @@ Purpose: bring together the clinical question, numerical requirements and practi
 
 <span id="choosing-a-study-design--advanced"></span>
 
-## Choosing a study design — Extensions
+## Choosing a study design and analysis — Extensions
 
-[Open questionnaire](../book/study-designs.html#activity-design_questionnaire) · [Matching explanation](../book/study-designs.html#design-questionnaire)
+[Open questionnaire](../book/study-designs.html#activity-design_questionnaire) · [Matching explanation](../book/study-designs.html#design-analysis)
 
-Purpose: identify a suitable design family and the decisions that determine its planning method.
-
-1. The main aim determines which follow-up questions appear. The data, outcome and relationships between observations describe the study setting.
-2. Treatment questions address allocation, comparisons and the intended claim. Observational, diagnostic and prediction questions use their own follow-ups.
-3. “Show design suggestions” presents a candidate design, the reasoning, unresolved choices and sample-size implications.
-4. The resource links provide a relevant activity or specialist guidance. Changing an answer clears the previous suggestion until you request an update. “Start again” clears the form.
+1. State the question and indicate whether you can collect more observations or have already seen the results.
+2. Describe the outcome, assessment time, unit, comparisons and any adjustment. Skip anything undecided. The browser keeps partial answers.
+3. Select “Show design suggestions” at any point. Compare the candidate methods and check which calculation, if any, fits your intended analysis.
+4. Type your proposed analysis and reasoning. Open My study in the report to review the saved answers before copying them into blank fields.
+5. The resource links provide a relevant activity or specialist guidance. Changing an answer clears the previous suggestion until you request an update. “Start again” clears the form.
 
 After identifying a design family, a plan with several outcomes or comparisons should also specify its [testing strategy](../book/study-designs.html#multiple-outcomes-comparisons). Planned [interim analyses](../book/study-designs.html#interim-analyses-stopping) or [sample-size re-estimation](../book/study-designs.html#sample-size-re-estimation) need specialist planning and the [additional reporting record](../book/appendix.html#complex-design-record).
 

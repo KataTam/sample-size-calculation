@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Test your understanding — sample size quiz</title>
   <link rel="stylesheet" href="../app-layout.css"><link rel="stylesheet" href="../learning-layout.css"><link rel="stylesheet" href="quiz-content.css"><link rel="stylesheet" href="quiz.css"><link rel="stylesheet" href="../input-guidance.css"><script src="../input-guidance.js" defer></script><script src="quiz.js" defer></script>
-</head>
+<script src="../study-work.js" defer></script></head>
 <body class="learning-app">
 <a class="skip-link" href="#setup-title">Skip to quiz setup</a>
 <main class="quiz-surface">
@@ -16,12 +16,13 @@
     <div class="app-controls">
       <div><label for="chapter">Coverage</label><select id="chapter"><option value="all">Cumulative quiz</option></select><div class="input-guidance-source" data-for="chapter">You can review one chapter or combine questions across chapters.</div></div>
       <div><label for="route">Question set</label><select id="route"><option value="core">Basic planning</option><option value="all">All topics</option></select><div class="input-guidance-source" data-for="route">Basic planning covers the research question, power, calculations and recruitment. All topics also includes further methods, designs and reproducibility.</div></div>
+      <div id="length-choice"><label for="quiz-length">Length</label> <select class="quiz-length" id="quiz-length"><option value="full">Full set</option><option value="short">Short review (8 questions)</option></select><div class="input-guidance-source" data-for="quiz-length">The short review samples questions across topics in the selected set.</div></div>
     </div>
     <p id="coverage" aria-live="polite"></p>
     <details class="topic-coverage"><summary>Topics included</summary><ul id="coverage-topics"></ul></details>
     <button id="start" type="button" disabled>Start</button>
   </section>
-  <details class="quiz-help"><summary>Quiz help</summary><p>Each question has one best answer. You can revise your choices before selecting “View results” and retry missed questions afterward.</p></details>
+  <details class="quiz-help"><summary>Quiz help</summary><p>All questions are optional. Only answered questions are scored. Each question has one best answer. You can revise your choices before selecting “View results” and retry missed questions afterward.</p></details>
   <p id="status" role="status">Loading questions…</p>
   <form id="quiz" hidden>
     <h2 id="quiz-title" tabindex="-1"></h2>
@@ -35,7 +36,7 @@
     <p>This is a self-assessment. The topic breakdown can help you decide what to revisit.</p>
     <table><caption>Results by topic</caption><thead><tr><th scope="col">Topic</th><th scope="col">Correct</th></tr></thead><tbody id="topics"></tbody></table>
     <div id="review"></div>
-    <div class="quiz-actions"><button id="retry" type="button">Retry missed questions</button>
+    <div class="quiz-actions"><button type="button" id="continue" hidden>Return to skipped questions</button> <button id="retry" type="button">Retry missed questions</button>
     <button id="again" class="secondary" type="button">Choose another check</button></div>
   </section>
   <noscript><p>The interactive quiz requires JavaScript. Printable questions and explanations are available in <a href="../book/exercises.html">Test your understanding</a>.</p></noscript>

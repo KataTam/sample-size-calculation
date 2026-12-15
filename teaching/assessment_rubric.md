@@ -15,6 +15,8 @@ The core submission is one concise calculation report developed through four act
 | 9. Simulation uncertainty: Extensions | Participants and simulation repetitions distinguished; generating assumptions, seed and analysis recorded; Monte Carlo uncertainty and failed analyses addressed where relevant |
 | 10. Feasibility and communication | A reproducible report states what can be concluded, identifies one questionable assumption, explains why it matters and gives a way to investigate its consequences. Extensions add a detailed feasibility assessment. |
 
+Students can save and discuss a partial draft at any stage. For formative feedback, distinguish an open decision from a claim that the evidence contradicts. Ask how the outcome, comparison and dependence between observations support the proposed method. Accept alternative methods when the effect measure, analysis and sample size assumptions agree. The voluntary questionnaires and practice scores are separate from this rubric.
+
 For a short activity use criteria 1, 2, 7 and 10 (maximum 8), with prepared outputs if needed. Give criterion-level feedback and request revision of substantive misconceptions regardless of total score. Calibrate scoring between teachers using two sample responses before the pilot. Do not apply unvalidated pass/fail bands as evidence of clinical competence.
 
 ## Feedback prompts

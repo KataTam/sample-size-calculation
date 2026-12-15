@@ -23,8 +23,18 @@
         const units = document.createElement('span'); units.textContent = unit;
         row.append(number, units); group.insertBefore(row, group.querySelector('.irs'));
         group.classList.add('app-numeric-slider');
+        const message=document.createElement('span');
+        message.className='app-draft-note';message.hidden=true;message.setAttribute('role','status');
+        message.textContent='Draft only. The slider and results still use the last valid value.';
+        row.after(message);
+        function markDraft(incomplete){
+          number.toggleAttribute('data-incomplete',incomplete);
+          message.hidden=!incomplete;
+        }
+        number.addEventListener('input',()=>markDraft(!number.checkValidity()||number.value===''));
         number.addEventListener('change', () => {
-          if (!number.checkValidity() || number.value === '') { number.reportValidity(); return; }
+          if (!number.checkValidity() || number.value === '') { markDraft(true);return; }
+          markDraft(false);
           slider.update({from: rounded(Number(number.value) / factor)});
           jQuery(input).trigger('change');
         });
@@ -32,6 +42,7 @@
           if (event.key === 'Enter') { event.preventDefault(); number.dispatchEvent(new Event('change')); }
         });
         jQuery(input).on('change.appNumber', () => {
+          markDraft(false);
           number.value = rounded(slider.result.from * factor);
         });
         slider.update({grid: false, hide_min_max: true, hide_from_to: true});
@@ -39,7 +50,7 @@
       number.min = rounded(slider.options.min * factor);
       number.max = rounded(slider.options.max * factor);
       number.step = rounded(slider.options.step * factor);
-      if (document.activeElement !== number) number.value = rounded(slider.result.from * factor);
+      if (document.activeElement !== number && !number.hasAttribute('data-incomplete')) number.value = rounded(slider.result.from * factor);
       const sourceHelp = input.getAttribute('aria-describedby');
       if (sourceHelp) number.setAttribute('aria-describedby', sourceHelp);
     });

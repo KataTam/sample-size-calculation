@@ -15,8 +15,9 @@
   <script src="advanced-design.js" defer></script>
   <script src="report-references.js" defer></script>
   <script src="teaching-example.js?v=20261124-report" defer></script>
-  <script src="report.js?v=20261124-report" defer></script>
-<link rel="stylesheet" href="../inline-app.css"><script src="../inline-app-client.js" defer></script></head>
+  <script src="../design_questionnaire/design-rules.js" defer></script>
+  <script src="report.js?v=20261215" defer></script>
+<link rel="stylesheet" href="../inline-app.css"><script src="../inline-app-client.js" defer></script><script src="../study-work.js" defer></script></head>
 <body>
   <header>
     <h1>Prepare a sample size calculation report</h1>
@@ -30,6 +31,12 @@
       <button id="resume-plan-button" type="button">Resume saved report</button>
       <button id="new-plan-button" type="button" class="secondary-action">Start a new report</button>
     </section>
+    <details id="my-study"><summary>My study</summary>
+      <p>Every answer is optional. Start with the <a href="../book/study-designs.html#activity-design_questionnaire" target="_blank" rel="noopener">study design and analysis questionnaire</a> or write directly in this report. Review the saved answers below. Only empty text fields can be filled here.</p>
+      <div id="design-preview"></div><button id="copy-design" type="button" hidden>Copy selected answers to my report</button>
+      <p id="design-status" role="status"></p>
+      <p>Check your study settings, add evidence for the assumptions and compare plausible alternatives. Save work for later keeps your unfinished report and any attached calculations.</p>
+    </details>
     <details id="plan-identity" open><summary>Study title and starting point</summary>
     <section id="plan-start" aria-label="Your developing sample size calculation report">
       <label for="plan-title">Study title<input id="plan-title" name="plan_title" form="plan-form" maxlength="200" placeholder="A short title for your study"></label>

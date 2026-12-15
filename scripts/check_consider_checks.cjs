@@ -91,7 +91,12 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   await root.screenshot({path:'build/browser-checks/consider-calculator-mobile.png'});
   await page.goto(base+'/book/Sample_size_open_module.html');
   assert.equal(await page.locator('.consider-check').count(),27);
-  assert.equal(await page.locator('.consider-answer:visible').count(),0);
+  assert.equal(await page.locator('.consider-check input[type=radio]:checked').count(),27,'Resume choices from the individual chapters');
+  assert.equal(await page.locator('.consider-answer:visible').count(),27,'Feedback is restored for saved choices');
+  const fresh=await browser.newPage();
+  await fresh.goto(base+'/book/Sample_size_open_module.html');
+  assert.equal(await fresh.locator('.consider-answer:visible').count(),0,'A clean browser starts without answers');
+  await fresh.close();
   const standalone=page.locator('#consider-recruitment');
   await standalone.locator('input[value=no]').check();
   assert.equal(await standalone.locator('.consider-result').innerText(),'Incorrect.');

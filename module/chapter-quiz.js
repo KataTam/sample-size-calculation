@@ -19,8 +19,22 @@
       const signature=questions.map(q=>q.dataset.question+':'+q.textContent).join('|');
       // Removing a display-only level badge should preserve existing attempts.
       const sameContent = value => value.replace(/^\s*(?:Extensions|Advanced)\s*$/gm, ' ').replace(/\s+/g, ' ').trim();
-      function save(){if(restoring)return;try{localStorage.setItem(storageKey,JSON.stringify({signature,route:route?.value,active:active.map(q=>q.dataset.question),choices:Object.fromEntries(new FormData(form)),orders:Object.fromEntries(questions.map(q=>[q.dataset.question,[...q.querySelectorAll('input')].map(i=>i.value)])),submitted}));}catch(_) {}}
+      function save(){if(restoring)return;try{localStorage.setItem(storageKey,JSON.stringify({signature,lengthChoice:lengthChoice?.value,route:route?.value,active:active.map(q=>q.dataset.question),choices:Object.fromEntries(new FormData(form)),orders:Object.fromEntries(questions.map(q=>[q.dataset.question,[...q.querySelectorAll('input')].map(i=>i.value)])),submitted}));}catch(_) {}}
       const shuffle=values=>{for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]]}return values;};
+      const lengthChoice=root.querySelector('.quiz-length'), resume=root.querySelector('.quiz-continue');
+      function shortReview(pool, topic){
+        const groups=new Map();
+        for(const q of shuffle([...pool])){
+          const key=topic(q);
+          if(!groups.has(key))groups.set(key,[]);
+          groups.get(key).push(q);
+        }
+        const result=[];
+        while(result.length<Math.min(8,pool.length)){
+          for(const row of groups.values())if(row.length&&result.length<8)result.push(row.pop());
+        }
+        return result;
+      }
       function updateProgress() {
         const answered=active.filter(q => q.querySelector('input:checked')).length;
         root.querySelector('.quiz-progress').textContent = `${answered} of ${active.length} answered`;
@@ -59,16 +73,24 @@
       }
       function reset() {
         const selected = route?.value || root.dataset.defaultRoute;
-        begin(questions.filter(q => selected === 'all' || q.dataset.level === 'core'));
+        const pool=questions.filter(q => selected === 'all' || q.dataset.level === 'core');
+        begin(lengthChoice?.value==='short'?shortReview(pool,q=>q.dataset.topic):pool);
       }
       form.addEventListener('change',()=>{updateProgress();save();});
       route?.addEventListener('change', reset);
+      lengthChoice?.addEventListener('change',reset);
+      resume.addEventListener('click',()=>{
+        submitted=false;form.hidden=false;results.hidden=true;key.hidden=true;key.open=false;save();
+        active.find(q=>!q.querySelector('input:checked'))?.querySelector('input').focus();
+      });
       form.addEventListener('submit', event => {
         event.preventDefault();
-        if (!form.reportValidity()) return;
+        const n=active.filter(q=>q.querySelector('input:checked')).length, skipped=active.length-n;
+        if(!n){save();root.querySelector('.quiz-progress').textContent='No answers to score yet. You can leave any question open.';return;}
+        answers.forEach(a=>{a.hidden=true;});
         missed = []; const topics = new Map();
         active.forEach((q, i) => {
-          const chosen = q.querySelector('input:checked'), correct = chosen.value === q.dataset.answer;
+          const chosen = q.querySelector('input:checked');if(!chosen)return;const correct = chosen.value === q.dataset.answer;
           if (!correct) missed.push(q);
           const answer = answers.find(a => a.dataset.question === q.dataset.question);
           answer.parentElement.append(answer); answer.hidden = false; answer.open=!correct;answer.classList.toggle('quiz-incorrect', !correct);
@@ -81,7 +103,8 @@
         });
         form.hidden = true; results.hidden = false; key.hidden = false; key.open = true;
         const score = root.querySelector('.quiz-score');
-        score.textContent = `${active.length - missed.length} of ${active.length} correct (${Math.round(100 * (active.length - missed.length) / active.length)}%)`;
+        score.textContent=(n-missed.length)+' of '+n+' correct ('+Math.round(100*(n-missed.length)/n)+'%)'+(skipped?'. '+skipped+' skipped.':'');
+        resume.hidden=!skipped;
         root.querySelector('.quiz-retry').hidden = missed.length === 0;
         const breakdown = root.querySelector('.quiz-topics'); breakdown.replaceChildren();
         if (root.id === 'quiz-all') {
@@ -99,8 +122,8 @@
       root.querySelector('.quiz-reset').addEventListener('click', () => { reset(); active[0]?.querySelector('input').focus(); });
       try{
         const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-        if(typeof saved?.signature==='string' && sameContent(saved.signature)===sameContent(signature) && saved.active.every(id=>questions.some(q=>q.dataset.question===id))){
-          restoring=true;if(route&&saved.route)route.value=saved.route;
+        if(typeof saved?.signature==='string' && (sameContent(saved.signature)===sameContent(signature)||sameContent(signature).startsWith(sameContent(saved.signature)+'|')) && saved.active.every(id=>questions.some(q=>q.dataset.question===id))){
+          restoring=true;if(lengthChoice)lengthChoice.value=saved.lengthChoice||'full';if(route&&saved.route)route.value=saved.route;
           begin(saved.active.map(id=>questions.find(q=>q.dataset.question===id)),saved);
           if(saved.submitted)form.dispatchEvent(new Event('submit',{cancelable:true}));restoring=false;
         }else reset();

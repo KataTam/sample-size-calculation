@@ -31,7 +31,8 @@ render_resource <- function(include_pdf = TRUE) {
     '</script>\n<script>', reading_js, '</script>'), file = "module/glossary-support.html", append = TRUE)
   quiz_css <- paste(readLines("site/quiz/quiz-content.css", encoding = "UTF-8"), collapse = "\n")
   cat(paste0("<style>", quiz_css, "</style>"), file = "module/glossary-support.html", append = TRUE)
-  quiz_js <- paste(readLines("module/chapter-quiz.js", encoding = "UTF-8"), collapse = "\n")
+  quiz_js <- paste(c(readLines("module/chapter-quiz.js", encoding = "UTF-8"),
+                     readLines("site/study-work.js", encoding = "UTF-8")), collapse = "\n")
   cat(paste0('<script>', quiz_js, '</script>'), file = "module/glossary-support.html", append = TRUE)
   consider_css <- paste(readLines("module/consider-checks.css", encoding = "UTF-8"), collapse = "\n")
   consider_js <- paste(readLines("module/consider-checks.js", encoding = "UTF-8"), collapse = "\n")

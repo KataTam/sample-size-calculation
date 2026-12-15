@@ -6,6 +6,9 @@
     const button = event.target.closest('.plan-transfer-button');
     if (!button) return;
     const box = button.closest('.plan-transfer'), status = box.querySelector('[role="status"]');
+    if(document.querySelector('[data-incomplete]')){
+      status.textContent='The calculation still uses previous values. Save the draft now or update the missing inputs before adding a result.';return;
+    }
     try {
       const record = JSON.parse(box.querySelector('.plan-transfer-data').textContent);
       const id = crypto.randomUUID();
@@ -30,11 +33,11 @@
     let key='sample-size-app-inputs-v1-'+app+'-'+activity;
     const ignored=new Set(['activity_choice','stage','calculator_view','recruitment_view','precision_view','error_view','upload_plan']);
     const controls=()=>[...document.querySelectorAll('input[id],select[id],textarea[id]')].filter(el=>!ignored.has(el.id)&&!el.id.endsWith('-number')&&!['file','hidden','button','submit','radio'].includes(el.type)&&el.closest('.shiny-input-container'));
-    const snapshot=()=>Object.fromEntries(controls().map(el=>[el.id,el.classList.contains('js-range-slider')?jQuery(el).data('ionRangeSlider')?.result.from:el.type==='checkbox'?el.checked:el.value]));
+    const snapshot=()=>Object.fromEntries(controls().map(el=>[el.id,el.classList.contains('js-range-slider')?(document.getElementById(el.id+'-number')?.hasAttribute('data-incomplete')?'':jQuery(el).data('ionRangeSlider')?.result.from):el.type==='checkbox'?el.checked:el.value]));
     let saved;
     const box=document.createElement('details');box.className='activity-details app-resume';
     const summary=document.createElement('summary');summary.textContent='Help and saved inputs';
-    const text=document.createElement('p');text.textContent='Underlined questions have hover, keyboard and tap help. Example answers open separately. Your edited inputs are saved in this browser; a restored simulation needs a new run.';
+    const text=document.createElement('p');text.textContent='Underlined questions have hover, keyboard and tap help. Example answers open separately. You can save unfinished inputs in this browser or a draft file. Restore previous inputs to continue. Run restored simulations again.';
     box.append(summary,text);
       const button=document.createElement('button');button.type='button';button.className='btn btn-default';button.textContent='Restore previous inputs';
       function refreshSaved(){saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch(_){};button.hidden=!saved||typeof saved!=='object'||Array.isArray(saved);button.disabled=false;}
@@ -43,7 +46,11 @@
         for(const el of controls()){
           const value=saved[el.id];if(value===undefined||!['number','string','boolean'].includes(typeof value))continue;
           const slider=jQuery(el).data('ionRangeSlider');
-          if(slider){const n=Number(value);if(Number.isFinite(n)&&n>=slider.options.min&&n<=slider.options.max){slider.update({from:n});jQuery(el).trigger('change');}}
+          if(slider&&value===''){
+            const number=document.getElementById(el.id+'-number');
+            if(number){number.value='';number.dispatchEvent(new Event('input',{bubbles:true}));}
+          }
+          else if(slider){const n=Number(value);if(Number.isFinite(n)&&n>=slider.options.min&&n<=slider.options.max){slider.update({from:n});jQuery(el).trigger('change');}}
           else if(el.type==='checkbox'&&typeof value==='boolean'){el.checked=value;jQuery(el).trigger('change');}
           else if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===String(value))){el.value=value;jQuery(el).trigger('change');}}
           else if(String(value).length<=10000){const old=el.value;el.value=value;if(el.checkValidity())jQuery(el).trigger('change');else el.value=old;}
@@ -51,15 +58,25 @@
         text.textContent='Previous inputs restored. A new simulation run will use these settings.';button.disabled=true;
       });box.append(button);
     const plan=document.createElement('a');plan.href=new URL('assumptions_report/',window.SampleSizeSiteRoot||new URL('../',location.href)).href;plan.target='_blank';plan.rel='noopener';plan.textContent='Sample size calculation report';box.append(plan);
+    const write=document.createElement('button');write.type='button';write.className='btn btn-default';write.textContent='Save current inputs';
+    box.append(write);window.StudyWork?.mount(box);
     document.querySelector('.container-fluid')?.prepend(box);
-    let timer;const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{timer=null;try{localStorage.setItem(key,JSON.stringify(snapshot()))}catch(_){}},250)};
+    let timer;
+    function storeDraft(){
+      clearTimeout(timer);timer=null;
+      try{localStorage.setItem(key,JSON.stringify(snapshot()));return true;}catch(_){text.textContent='Browser saving is unavailable.';return false;}
+    }
+    const save=()=>{clearTimeout(timer);timer=setTimeout(storeDraft,250);};
+    write.addEventListener('click',()=>{if(storeDraft()){refreshSaved();text.textContent='Inputs saved, including open fields. Restore previous inputs to continue.';}});
+    window.addEventListener('study-save',storeDraft);
+    window.addEventListener('pagehide',()=>{if(timer)storeDraft();});
     function changeActivity(next, reset=false){
       if(next===activity&&!reset)return;
-      if(timer){clearTimeout(timer);timer=null;try{localStorage.setItem(key,JSON.stringify(snapshot()))}catch(_){}}
+      if(timer)storeDraft();
       activity=next;key='sample-size-app-inputs-v1-'+app+'-'+activity;
       if(reset)try{localStorage.removeItem(key)}catch(_){}
       refreshSaved();
-      text.textContent='Underlined questions have hover, keyboard and tap help. Example answers open separately. Your edited inputs are saved in this browser; a restored simulation needs a new run.';
+      text.textContent='Underlined questions have hover, keyboard and tap help. Example answers open separately. You can save unfinished inputs in this browser or a draft file. Restore previous inputs to continue. Run restored simulations again.';
     }
     document.addEventListener('input',e=>{if(e.isTrusted&&e.target.id!=='activity_choice'&&e.target.closest('.shiny-input-container'))save();});
     document.addEventListener('change',e=>{if(!e.isTrusted)return;if(e.target.id==='activity_choice')changeActivity(e.target.value);else if(e.target.closest('.shiny-input-container'))save();});

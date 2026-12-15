@@ -1,7 +1,10 @@
 /* Selectable error reviews. Original software: MIT. Answers stay local. */
 (() => {
  'use strict';
- let active=null;
+ let active=null, dismissed=false;
+ // When Escape hides an explanation, the pointer can land on the underlying
+ // passage. Wait for actual pointer movement before allowing hover to reopen it.
+ document.addEventListener('pointermove',()=>{dismissed=false;},{passive:true});
  function enhanceJudgment(root) {
   root.dataset.spotReady='true';
   const choices=[...root.querySelectorAll('.spot-choice')], storageKey=`sample-size:judgments:${root.dataset.version}:${root.id}`;
@@ -14,7 +17,7 @@
    const form=document.createElement('form');form.className='spot-judgment';
    const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=`Passage ${number}: your judgment`;fieldset.append(legend);
    for(const [value,text] of [['false','Appropriate as written'],['true','Needs revision']]){
-    const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=id;input.value=value;input.required=true;label.append(input,document.createTextNode(' '+text));fieldset.append(label);
+    const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=id;input.value=value;label.append(input,document.createTextNode(' '+text));fieldset.append(label);
    }
    const label=document.createElement('label'),answer=document.createElement('textarea');answer.id=id+'-reason';answer.rows=2;answer.maxLength=5000;label.htmlFor=answer.id;label.textContent='Your proposed correction or reason (optional)';
    const button=document.createElement('button');button.type='submit';button.textContent='Check this passage';
@@ -26,7 +29,10 @@
    function show(entry){const correct=entry.selection===choice.dataset.error;entry.correct=correct;result.textContent=correct?'Your judgment agrees with the explanation.':'Review your judgment using the explanation below.';choice.classList.toggle('spot-found',choice.dataset.error==='true');choice.classList.toggle('spot-checked',choice.dataset.error==='false');feedback.hidden=false;}
    const entry=saved[number];if(entry){const radio=[...fieldset.querySelectorAll('input')].find(x=>x.value===entry.selection);if(radio)radio.checked=true;answer.value=typeof entry.reason==='string'?entry.reason:'';if(entry.checked&&radio)show(entry);}
    form.addEventListener('input',()=>{saved[number]={selection:form.querySelector('input:checked')?.value||'',reason:answer.value,checked:false};feedback.hidden=true;choice.classList.remove('spot-found','spot-checked');persist();progress();});
-   form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const entry={selection:form.querySelector('input:checked').value,reason:answer.value,checked:true};show(entry);saved[number]=entry;persist();progress();feedback.focus({preventScroll:true});});
+   form.addEventListener('submit',event=>{event.preventDefault();if(!form.querySelector('input:checked')){
+    saved[number]={selection:'',reason:answer.value,checked:false};persist();
+    root.querySelector('.spot-status').textContent='You can return to this passage later. Select a judgment to compare it with the explanation.';return;
+   }const entry={selection:form.querySelector('input:checked').value,reason:answer.value,checked:true};show(entry);saved[number]=entry;persist();progress();feedback.focus({preventScroll:true});});
   });
   root.querySelector('.spot-reset').addEventListener('click',()=>{saved={};forms.forEach(f=>{f.reset();f.querySelector('.spot-judgment-feedback').hidden=true;});choices.forEach(c=>c.classList.remove('spot-found','spot-checked'));root.querySelector('.spot-answer-key').open=false;persist();progress();});
   progress();
@@ -97,7 +103,7 @@
    choice.addEventListener('keydown',event=>{
     if(event.key==='Enter'||event.key===' '){event.preventDefault();open(choice,true,true);}
    });
-   choice.addEventListener('mouseenter',()=>{if(checked.has(choice.dataset.choice))open(choice);});
+   choice.addEventListener('mouseenter',()=>{if(!dismissed&&checked.has(choice.dataset.choice))open(choice);});
    choice.addEventListener('mouseleave',leave);
   });
   popup.addEventListener('mouseenter',()=>clearTimeout(closeTimer));
@@ -112,7 +118,7 @@
  const init=()=>document.querySelectorAll('.spot-activity').forEach(enhance);
  document.addEventListener('DOMContentLoaded',init);
  if(document.readyState!=='loading')init();
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){event.preventDefault();active.close(true);}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){event.preventDefault();dismissed=true;active.close(true);}});
  document.addEventListener('pointerdown',event=>{if(active&&!active.popup.contains(event.target)&&!active.choice.contains(event.target))active.close();});
  window.addEventListener('resize',()=>active?.close());
  document.addEventListener('scroll',event=>{
