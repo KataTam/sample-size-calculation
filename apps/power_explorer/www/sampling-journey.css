@@ -54,7 +54,7 @@
 .pain-focus.journey-batch-view #one_status {display:none}
 
 /* The introductory simulation has one result view and a compact settings box. */
-.pain-focus :is(.app-resume,#stage,#combined-many-studies) {display:none!important}
+.pain-focus :is(#stage,#combined-many-studies) {display:none!important}
 .pain-focus .tab-pane[data-value="One study"] > h3 {display:none}
 .pain-focus .well {width:100%}
 .pain-focus .row > .col-sm-4,.pain-focus .row > .col-sm-8 {width:100%;float:none}

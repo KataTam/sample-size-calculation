@@ -128,7 +128,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await app.locator('#lab-settings > summary').click();
   assert(await app.locator('#lab-settings #fixed_n').isVisible());
   assert(await app.locator('#lab-settings #pain_population').isVisible());
-  assert.equal(await app.locator('.app-resume').isVisible(),false);
+  assert.equal(await app.locator('#lab-settings .app-resume').isVisible(),true);
   assert.equal(await app.locator('#stage').isVisible(),false);
   await app.locator('#fixed_n').fill('50');await app.locator('#fixed_n').press('Tab');
   await app.waitForFunction(()=>document.querySelector('#journey-status').textContent.includes('Inputs changed'));

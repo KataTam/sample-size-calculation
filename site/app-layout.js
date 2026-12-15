@@ -41,10 +41,21 @@
         number.addEventListener('keydown', event => {
           if (event.key === 'Enter') { event.preventDefault(); number.dispatchEvent(new Event('change')); }
         });
-        jQuery(input).on('change.appNumber', () => {
+        function useSlider(){
           markDraft(false);
-          number.value = rounded(slider.result.from * factor);
+          number.value=rounded(slider.result.from*factor);
+        }
+        // Shiny can echo slider values after restoring the rest of the form.
+        // Leave an open draft alone until the learner uses this control.
+        jQuery(input).on('change.appNumber',()=>{
+          if(!number.hasAttribute('data-incomplete'))useSlider();
         });
+        for(const event of ['pointerdown','keydown']){
+          group.addEventListener(event,e=>{
+            if(e.target.closest('.irs')&&number.hasAttribute('data-incomplete'))useSlider();
+          },true);
+        }
+        number.addEventListener('study-slider-sync',useSlider);
         slider.update({grid: false, hide_min_max: true, hide_from_to: true});
       }
       number.min = rounded(slider.options.min * factor);

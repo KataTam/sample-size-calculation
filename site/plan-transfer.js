@@ -33,7 +33,19 @@
     let key='sample-size-app-inputs-v1-'+app+'-'+activity;
     const ignored=new Set(['activity_choice','stage','calculator_view','recruitment_view','precision_view','error_view','upload_plan']);
     const controls=()=>[...document.querySelectorAll('input[id],select[id],textarea[id]')].filter(el=>!ignored.has(el.id)&&!el.id.endsWith('-number')&&!['file','hidden','button','submit','radio'].includes(el.type)&&el.closest('.shiny-input-container'));
-    const snapshot=()=>Object.fromEntries(controls().map(el=>[el.id,el.classList.contains('js-range-slider')?(document.getElementById(el.id+'-number')?.hasAttribute('data-incomplete')?'':jQuery(el).data('ionRangeSlider')?.result.from):el.type==='checkbox'?el.checked:el.value]));
+    const radios=()=>[...document.querySelectorAll('.shiny-input-container input[type=radio][name]')];
+    function snapshot(){
+      const values={};
+      for(const el of controls()){
+        const slider=jQuery(el).data('ionRangeSlider');
+        if(slider){
+          const field=document.getElementById(el.id+'-number');
+          values[el.id]=field?.hasAttribute('data-incomplete')?'':slider.result.from;
+        }else values[el.id]=el.type==='checkbox'?el.checked:el.value;
+      }
+      for(const radio of radios())if(radio.checked)values[radio.name]=radio.value;
+      return values;
+    }
     let saved;
     const box=document.createElement('details');box.className='activity-details app-resume';
     const summary=document.createElement('summary');summary.textContent='Help and saved inputs';
@@ -43,6 +55,11 @@
       function refreshSaved(){saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch(_){};button.hidden=!saved||typeof saved!=='object'||Array.isArray(saved);button.disabled=false;}
       refreshSaved();
       button.addEventListener('click',()=>{
+        for(const radio of radios()){
+          if(saved[radio.name]===radio.value&&!radio.checked){
+            radio.checked=true;jQuery(radio).trigger('change');
+          }
+        }
         for(const el of controls()){
           const value=saved[el.id];if(value===undefined||!['number','string','boolean'].includes(typeof value))continue;
           const slider=jQuery(el).data('ionRangeSlider');
@@ -50,7 +67,7 @@
             const number=document.getElementById(el.id+'-number');
             if(number){number.value='';number.dispatchEvent(new Event('input',{bubbles:true}));}
           }
-          else if(slider){const n=Number(value);if(Number.isFinite(n)&&n>=slider.options.min&&n<=slider.options.max){slider.update({from:n});jQuery(el).trigger('change');}}
+          else if(slider){const n=Number(value);if(Number.isFinite(n)&&n>=slider.options.min&&n<=slider.options.max){slider.update({from:n});document.getElementById(el.id+'-number')?.dispatchEvent(new Event('study-slider-sync'));jQuery(el).trigger('change');}}
           else if(el.type==='checkbox'&&typeof value==='boolean'){el.checked=value;jQuery(el).trigger('change');}
           else if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===String(value))){el.value=value;jQuery(el).trigger('change');}}
           else if(String(value).length<=10000){const old=el.value;el.value=value;if(el.checkValidity())jQuery(el).trigger('change');else el.value=old;}
@@ -60,7 +77,9 @@
     const plan=document.createElement('a');plan.href=new URL('assumptions_report/',window.SampleSizeSiteRoot||new URL('../',location.href)).href;plan.target='_blank';plan.rel='noopener';plan.textContent='Sample size calculation report';box.append(plan);
     const write=document.createElement('button');write.type='button';write.className='btn btn-default';write.textContent='Save current inputs';
     box.append(write);window.StudyWork?.mount(box);
-    document.querySelector('.container-fluid')?.prepend(box);
+    const lab=document.getElementById('lab-settings');
+    if(lab)lab.append(box);
+    else document.querySelector('.container-fluid')?.prepend(box);
     let timer;
     function storeDraft(){
       clearTimeout(timer);timer=null;
@@ -73,6 +92,7 @@
     function changeActivity(next, reset=false){
       if(next===activity&&!reset)return;
       if(timer)storeDraft();
+      document.querySelectorAll('.app-slider-number[data-incomplete]').forEach(n=>n.dispatchEvent(new Event('study-slider-sync')));
       activity=next;key='sample-size-app-inputs-v1-'+app+'-'+activity;
       if(reset)try{localStorage.removeItem(key)}catch(_){}
       refreshSaved();
