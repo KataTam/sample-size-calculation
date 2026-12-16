@@ -40,7 +40,11 @@
     const autoIds = new Set(['pico','alternative-hypothesis','null-hypothesis','alpha','beta',
       'statistical-power','confidence-interval','standard-deviation','standard-error',
       'target-difference','clinical-threshold','binary-outcome','sampling-variability','precision','margin-of-error','score-test','wilson-interval','statistical-simulation',
-      'pilot-study','computational-reproducibility','census','randomized-superiority-trial','observational-study','prospective-study','retrospective-study','equivalence','lasagnas-law']);
+      'pilot-study','computational-reproducibility','census','randomized-superiority-trial','observational-study','prospective-study','retrospective-study','equivalence','lasagnas-law',
+      'prevalence-definition','coverage-probability','feasibility-study','underpowered-study',
+      'success-criterion','differential-dropout','operating-characteristics','cluster-randomized-trial',
+      'noninferiority','noninferiority-margin','sample-size-re-estimation-definition','statistical-analysis-plan',
+      'open-science']);
     const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const aliases = entries.filter(e => autoIds.has(e.id)).flatMap(entry => entry.aliases.map(label => ({label,entry})))
       .sort((a,b) => b.label.length-a.label.length);

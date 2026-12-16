@@ -45,8 +45,11 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   const reportCard=page.locator('#activity-assumptions_report');
   await reportCard.locator('[data-inline-start]').click();
   const report=reportCard.frameLocator('iframe');
-  await report.locator('#plan-title').fill('My preserved study title');
+  // Wait for the deferred report scripts to restore saved inputs before typing.
+  await report.locator('#plan-title').waitFor();
   const appFrame=page.frames().find(f=>f.url().includes('/assumptions_report/'));
+  await appFrame.waitForLoadState('domcontentloaded');
+  await report.locator('#plan-title').fill('My preserved study title');
   await appFrame.evaluate(()=>window.previewSentinel='same app instance');
   await reportCard.locator('[aria-label="Close app window"]').click();
   await reportCard.locator('[data-inline-start]').click();

@@ -68,7 +68,12 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
  const additions={
   'clinical-question':['pilot-study','randomized-superiority-trial','census','observational-study','prospective-study','retrospective-study'],
   calculations:['lasagnas-law'],
-  reporting:['equivalence','computational-reproducibility']
+  reporting:['equivalence','computational-reproducibility'],
+  'estimation-planning':['prevalence-definition','coverage-probability'],
+  curves:['underpowered-study','success-criterion'],
+  simulation:['differential-dropout','operating-characteristics'],
+  'study-designs':['feasibility-study','cluster-randomized-trial','noninferiority','noninferiority-margin','sample-size-re-estimation-definition'],
+  appendix:['replication','open-science','statistical-analysis-plan']
  };
  for(const [chapter,ids] of Object.entries(additions)){
   await page.goto(base+'/book/'+chapter+'.html');
@@ -76,7 +81,9 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
    const term=page.locator('a[data-glossary-term="'+id+'"]');
    assert.equal(await term.count(),1,id);
    assert((await term.getAttribute('href')).endsWith('glossary.html#'+id),id);
-   if(!await term.isVisible())await term.evaluate(el=>el.closest('details').open=true);
+   if(!await term.isVisible())await term.evaluate(el=>{
+    for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+   });
    await term.hover();
    const tooltip=page.locator('#glossary-tooltip:not([hidden])');
    await tooltip.waitFor();

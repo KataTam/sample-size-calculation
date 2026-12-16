@@ -13,20 +13,38 @@ These definitions support both routes and link to the explanations and examples 
 <span id="binary-outcome">Binary outcome</span>
 : An outcome with two categories, such as pain relief: yes or no. Each group's outcome can be summarized as a count and a percentage, such as 6 of 10 patients (60%) reporting relief.
 
+<span id="feasibility-study">Feasibility study</span>
+: A study investigating whether and how a proposed study can be conducted. It may examine recruitment, retention, acceptability, procedures or resources [@eldridge2016]. See [planning a pilot or feasibility study](#pilot-feasibility).
+
 <span id="pilot-study">Pilot study</span>
 : A pilot study tries out all or part of a planned main study on a smaller scale. It can help assess recruitment, treatment delivery, outcome measurement and follow-up. Preliminary estimates of treatment effects can be highly uncertain when few participants are studied [@eldridge2016]. See [pilot and feasibility studies](#pilot-feasibility).
 
 <span id="study-protocol">Study protocol</span>
 : The written plan for a study, prepared before it starts. It describes the question, design, participants, interventions, outcomes, sample size justification and analysis. Relevant reporting guidance helps identify what should be documented [@spiritconsort2025].
 
+<span id="statistical-analysis-plan">Statistical analysis plan (SAP)</span>
+: A document specifying how the study data will be analyzed, including outcomes, statistical methods, analysis populations and handling of missing observations [@umcgsap]. See [protocols and supporting records](#reproducibility-record).
+
 <span id="computational-reproducibility">Computational reproducibility</span>
 : The ability to obtain consistent results using the same data, calculation inputs, computational procedures and software. Recording software versions, settings and analysis code facilitates reproducibility [@nas2019; @unesco2021]. See [protocols and supporting records](#reproducibility-record).
+
+<span id="replication">Replication</span>
+: Investigating the same scientific question using newly collected data and examining whether the findings are consistent with previous research [@nas2019]. Compare with [computational reproducibility](#computational-reproducibility).
+
+<span id="open-science">Open science</span>
+: Practices that make research methods, materials and findings accessible for scrutiny and reuse, subject to appropriate ethical and confidentiality requirements [@unesco2021]. See [why reproducibility matters](#why-reproducibility-matters).
 
 ## Probability, percentages and rates {.core-heading .unnumbered}
 
 <span id="event-probability"></span>A probability describes how likely an event is under stated assumptions. It lies between zero and one and can be expressed as a percentage: a probability of 0.60 is 60%. An observed proportion describes the fraction of observations with an outcome, such as 6 of 10 patients reporting relief; the observed percentage is 60%. That percentage estimates the population probability but need not equal it.
 
 In this tutorial, Type I and Type II error probabilities and power describe how the planned test behaves under specified population assumptions. Simulation estimates these probabilities using the percentage of repeated studies with each result. A time-based rate has a different denominator, such as new cases per 1,000 person-years or patients recruited per month. The binary-outcome calculators use the probability of an event by a specified follow-up time.
+
+<span id="prevalence-definition">Prevalence</span>
+: The proportion of a defined population with a particular condition at a specified time or during a specified period. A prevalence survey estimates this proportion. See the [neuropathy survey](#prevalence).
+
+<span id="coverage-probability">Coverage probability</span>
+: The probability that a confidence interval procedure produces an interval containing the true population quantity under specified sampling assumptions. See the [simulated clinic surveys](#estimation-foundations).
 
 ## Population, sample and planning values {.core-heading .unnumbered}
 
@@ -186,6 +204,9 @@ The section [How error probabilities and power affect sample size](#how-error-ra
 
 ## Tests and designs {.core-heading .unnumbered}
 
+<span id="cluster-randomized-trial">Cluster randomized trial</span>
+: A trial in which groups of participants, such as hospitals, schools or general practices, are randomly assigned to interventions [@campbell2012consort]. See [treatment assigned to groups](#treatment-assigned-to-groups).
+
 <span id="randomized-superiority-trial">Randomized superiority trial</span>
 : A clinical trial in which participants are randomly assigned to treatment groups to investigate whether one treatment produces better outcomes than another. See the [neuropathic pain trial](#the-chronic-pain-study-how-many-patients-do-we-need).
 
@@ -197,6 +218,12 @@ The section [How error probabilities and power affect sample size](#how-error-ra
 
 <span id="retrospective-study">Retrospective study</span>
 : A study that investigates events that have already occurred, often using existing medical records or registry data. See [choosing the number of records](#observational-size).
+
+<span id="noninferiority">Noninferiority</span>
+: A treatment comparison assessing whether a new treatment retains sufficient efficacy relative to an established treatment, according to a prespecified margin [@piaggio2012consortni]. See [noninferiority and equivalence trials](#noninferiority-equivalence).
+
+<span id="noninferiority-margin">Noninferiority margin</span>
+: The largest loss of efficacy considered acceptable for a new treatment compared with an established treatment. The margin requires clinical and statistical justification [@fda2016noninferiority]. See the [pain relief example](#noninferiority-equivalence).
 
 <span id="equivalence">Equivalence</span>
 : Two treatments are considered equivalent when the difference between them falls within prespecified acceptable limits. Demonstrating equivalence requires an appropriate design and analysis. The confidence interval used for the equivalence assessment must lie entirely within those limits. See [noninferiority and equivalence trials](#noninferiority-equivalence).
@@ -250,6 +277,9 @@ The [explanation of units and dependence](#units-of-analysis) compares cluster-r
 <span id="lasagnas-law">Lasagna's law</span>
 : The tendency to overestimate the number of patients available for recruitment when planning a clinical study. Eligibility criteria, competing studies, practical barriers and willingness to participate can substantially reduce the number enrolled [@lasagna1979]. See the [recruitment funnel](#recruitment-feasibility).
 
+<span id="differential-dropout">Differential dropout</span>
+: A difference between study groups in the proportion of participants lost to follow-up. Its implications depend on the reasons for missing outcomes and the analysis [@bell2013dropout]. See [the missing outcome scenarios](#explore-missing-outcomes).
+
 <span id="retention">Retention</span>
 : The percentage or proportion of enrolled participants who contribute the required outcome at the specified time. If 20 of 200 enrolled participants lack that outcome, 180/200 = 90% are retained and 10% are lost. The [recruitment calculation](#account-for-expected-losses) uses anticipated retention, with uncertainty and potentially different percentages across arms.
 
@@ -267,11 +297,23 @@ A carryover effect occurs when an earlier treatment affects outcomes in a later 
 
 ## Testing and adaptation terms {#advanced-testing-and-adaptation-terms .advanced-heading .unnumbered}
 
+<span id="underpowered-study">Underpowered study</span>
+: A study with insufficient power to detect a specified treatment difference under the assumed conditions. A study may have sufficient power for one difference and insufficient power for a smaller one. See [decisions with limited recruitment](#underpowered-studies).
+
+<span id="success-criterion">Success criterion</span>
+: A prespecified rule determining whether the study has achieved its statistical objective. See [three planning approaches](#further-planning-approaches) for the same trial.
+
 <span id="multiplicity">Multiplicity</span>
 : Multiple opportunities to make false-positive claims across a specified set of tests, such as several outcomes, treatment comparisons or interim analyses. The intended claims and success rule determine the appropriate error control. See [multiple outcomes and comparisons](#multiple-outcomes-comparisons).
 
 <span id="co-primary-outcomes">Co-primary outcomes</span>
 : Two or more primary outcomes for which every required test must succeed to support the intended joint claim. Planning concerns the probability that all tests succeed, with their dependence taken into account. See [testing strategies](#multiple-outcomes-comparisons).
+
+<span id="operating-characteristics">Operating characteristics</span>
+: Measures describing how a statistical procedure or study design performs across repeated studies under specified assumptions. Examples include power, error probabilities and expected sample size. See [simulating interim decisions](#simulating-decision-rules).
+
+<span id="sample-size-re-estimation-definition">Sample size re-estimation</span>
+: A planned procedure for reconsidering the sample size using information accumulated during an ongoing study [@fdaadaptive2019]. See [blinded and unblinded re-estimation](#sample-size-re-estimation).
 
 <span id="interim-analysis">Interim analysis</span>
 : An analysis of accumulating trial results before the planned final analysis. Its purpose, timing and possible consequences should be specified in advance. See [interim analyses and stopping guidelines](#interim-analyses-stopping).

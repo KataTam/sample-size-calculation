@@ -11,6 +11,13 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   assert.match(await heading.innerText(),new RegExp('Chapter '+(i+1)+'\\b'));
   assert(await heading.evaluate((h,core)=>h.parentElement.classList.contains(core?'core-heading':'advanced-heading'),i<3));
   for(const id of expected[chapter]||[])assert.equal(await p.locator('[id="'+id+'"]').count(),1,id);
+  if(i>=3)assert.equal(await p.locator('.chapter-recap li').count(),3,chapter);
+  if(chapter==='simulation')assert.equal(await p.locator('#simulation-reproducibility > details:not([open])').count(),3);
+  if(chapter==='study-designs') {
+    const groups=p.locator('#match-the-question-to-a-method-and-resource > details:not([open])').filter({has:p.locator('table')});
+    assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(el=>el.querySelectorAll('tbody tr').length)),[6,3,2,6]);
+    assert.equal(await p.locator('#speech-prediction-practice:not([open])').count(),1);
+  }
   if(chapter==='appendix') {
     const effect=p.locator('#gpower-assumptions details.advanced-explanation').filter({hasText:'What do small, medium and large effect sizes describe?'});
     assert.equal(await effect.count(),1);

@@ -12,11 +12,11 @@ let browser;
   page.on('pageerror', error => errors.push(error.message));
   fs.mkdirSync('build/browser-checks', {recursive: true});
   await page.goto(base + '/book/clinical-question.html');
-  assert.equal(await page.locator('.learning-goals li').count(), 3);
+  assert.equal(await page.locator('.learning-goals li').count(), 4);
   const misconception = page.locator('#misconception-pilot-effect');
   assert.equal(await misconception.getAttribute('open'), null);
   assert.equal(await misconception.locator('p').isVisible(), false);
-  assert.equal(await misconception.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 244, 214)');
+  assert.equal(await misconception.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 231, 172)');
   await misconception.locator('summary').click();
   assert.equal(await misconception.locator('p').isVisible(), true);
   await misconception.locator('summary').press('Enter');
@@ -25,21 +25,7 @@ let browser;
   assert.equal(await misconception.locator('p').isVisible(), true);
   await misconception.locator('summary').press('Space');
 
-  const code = page.locator('details.r-code-output').first();
-  assert.equal(await code.getAttribute('open'), null);
-  assert.equal(await code.locator('pre').first().isVisible(), false);
-  const output = page.locator('pre:not(.sourceCode):not(.r)').first();
-  assert.equal(await output.isVisible(), false);
-  const savedOutput = await output.innerText();
-  await code.locator('summary').click();
-  assert.equal(await code.locator('pre').first().isVisible(), true);
-  await code.locator('summary').press('Enter');
-  assert.equal(await code.locator('pre').first().isVisible(), false);
-  assert.equal(await output.innerText(), savedOutput);
-  assert.equal(await output.isVisible(), false);
   assert.equal(await page.locator('.figure img').first().isVisible(), true);
-  assert.equal(await page.locator('a[href*="activity=assumptions_report"]').first().getAttribute('href'), '../study/?activity=assumptions_report');
-
   await page.evaluate(() => document.querySelector('.book').classList.add('color-theme-2'));
   assert.equal(await misconception.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(73, 59, 32)');
   await page.evaluate(() => document.querySelector('.book').classList.remove('color-theme-2'));
@@ -54,19 +40,33 @@ let browser;
   assert.equal(await misconception.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), true);
   await page.screenshot({path: 'build/browser-checks/misconceptions-mobile.png'});
 
-  for (const chapter of ['power', 'calculations', 'curves', 'simulation', 'feasibility', 'exercises', 'study-designs', 'glossary', 'common-mistakes', 'appendix']) {
-    // Resolve filenames from the shared anchor map, including numbered chapters.
-    const response = await page.request.get(base + '/chapter-anchors.json');
-    const anchors = await response.json();
-    assert(anchors[chapter], chapter + ' anchor');
-    await page.goto(base + '/' + anchors[chapter]);
-    assert.equal(await page.locator('.learning-goals').count(), 1);
-    assert(await page.locator('.learning-goals li').count() >= 2);
+  const chapters = require('../module/chapter-order.json').map(c=>c.id);
+  let misconceptions=0;
+  for (const chapter of [...chapters, 'exercises', 'glossary', 'common-mistakes']) {
+    await page.goto(base + '/book/' + chapter + '.html');
+    assert.equal(await page.locator('.learning-goals').count(), Number(chapters.includes(chapter)), chapter);
+    if(chapters.includes(chapter))assert(await page.locator('.learning-goals li').count() >= 2);
+    misconceptions+=await page.locator('details.misconception').count();
     for (const element of await page.locator('details.misconception, details.r-code-output').all()) {
       assert.equal(await element.getAttribute('open'), null);
     }
   }
 
+  await page.goto(base + '/book/reporting.html');
+  assert.match(await page.locator('#activity-assumptions_report [data-inline-dedicated]').getAttribute('href'), /assumptions_report\/\?activity=assumptions_report$/);
+  await page.locator('#sample-size-report-methods > summary').click();
+  const code = page.locator('#sample-size-report-methods details.r-code-output').first();
+  assert.equal(await code.getAttribute('open'), null);
+  assert.equal(await code.locator('pre').first().isVisible(), false);
+  const output = page.locator('pre:not(.sourceCode):not(.r)').first();
+  assert.equal(await output.isVisible(), false);
+  const savedOutput = await output.innerText();
+  await code.locator('summary').click();
+  assert.equal(await code.locator('pre').first().isVisible(), true);
+  await code.locator('summary').press('Enter');
+  assert.equal(await code.locator('pre').first().isVisible(), false);
+  assert.equal(await output.innerText(), savedOutput);
+  assert.equal(await output.isVisible(), false);
   await page.setViewportSize({width: 1400, height: 1000});
   await page.goto(base + '/book/exercises.html');
   const discharge = page.locator('#misconception-percentage-points');
@@ -78,8 +78,10 @@ let browser;
   assert.equal(await discharge.locator('p').isVisible(), true);
 
   await page.goto(base + '/book/Sample_size_open_module.html');
-  assert.equal(await page.locator('.learning-goals ul').count(), 11);
-  assert.equal(await page.locator('details.misconception').count(), 13);
+  assert.equal(await page.locator('#tutorial-index .learning-goals').count(), 2);
+  for(const chapter of chapters)assert.equal(await page.locator('#tutorial-'+chapter+' .learning-goals ul').count(), 1, chapter);
+  assert(misconceptions>=13);
+  assert.equal(await page.locator('details.misconception').count(), misconceptions);
   for (const element of await page.locator('details.misconception').all()) {
     assert.equal(await element.getAttribute('open'), null);
   }
@@ -95,6 +97,10 @@ let browser;
   await page.locator('details.r-code-output summary').first().click();
   await sourceBlocks.first().waitFor({state: 'hidden'});
   assert.equal(await standaloneOutput.isVisible(), false);
+  const report = page.locator('#activity-assumptions_report');
+  await report.locator('[data-inline-start]').click();
+  await report.locator('iframe[src*="assumptions_report"]').waitFor();
+  assert.equal(page.url(), base + '/book/Sample_size_open_module.html');
   // RStudio can serve a knit result below /rmd_output/ rather than /book/.
   // Test the unassembled render there, not only the site's rewritten links.
   const previewURL = base + '/rmd_output/preview/tutorial.html';
@@ -102,13 +108,12 @@ let browser;
     contentType: 'text/html', body: fs.readFileSync('docs/book/Sample_size_open_module.html', 'utf8')
   }));
   await page.goto(previewURL);
-  const activityLink = page.getByRole('link', {name: 'Open the assumptions report activity', exact: true});
-  const activityURL = 'http://127.0.0.1:8769/study/?activity=assumptions_report';
-  assert.equal(await activityLink.getAttribute('href'), activityURL);
-  await Promise.all([page.waitForURL(activityURL), activityLink.click()]);
-  await page.waitForFunction(() => document.getElementById('app-status').textContent.startsWith('App loaded.'));
-  assert(page.frames().some(frame => frame.url().includes('/assumptions_report/')));
+  const activity = page.locator('#activity-assumptions_report');
+  const liveReport = 'https://katatam.github.io/sample-size-calculation/assumptions_report/?activity=assumptions_report';
+  assert.equal(await activity.locator('[data-inline-dedicated]').getAttribute('href'), liveReport);
+  await page.route(liveReport, route=>route.fulfill({contentType:'text/html',body:'<p>Report activity</p>'}));
+  await Promise.all([page.waitForURL(liveReport), activity.locator('[data-inline-start]').click()]);
   assert.deepEqual(errors, []);
-  console.log('DISCLOSURE CHECK PASSED: learning-outcome lists, thirteen closed amber boxes, keyboard controls, folded R code and raw output with visible formatted results, nested exercise answer, night theme, mobile width, standalone HTML, local activity links, RStudio-style /rmd_output/ activity launch.');
+  console.log('Disclosure checks passed for all chapters, keyboard controls, folded R code and output, nested exercise answers, mobile layout, complete HTML and inline activity links.');
   await browser.close();
 })().catch(async error => { console.error(error); if (browser) await browser.close(); process.exitCode = 1; });

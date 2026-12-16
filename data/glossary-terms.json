@@ -825,5 +825,129 @@
       "lasagna's law"
     ],
     "definition": "The tendency to overestimate how many patients will be available and willing to join a study."
+  },
+  {
+    "id": "prevalence-definition",
+    "label": "Prevalence",
+    "aliases": [
+      "prevalence"
+    ],
+    "definition": "How common a condition is in a population."
+  },
+  {
+    "id": "coverage-probability",
+    "label": "Coverage probability",
+    "aliases": [
+      "coverage probability",
+      "coverage"
+    ],
+    "definition": "How often repeated confidence intervals contain the true population value."
+  },
+  {
+    "id": "feasibility-study",
+    "label": "Feasibility study",
+    "aliases": [
+      "feasibility study",
+      "feasibility studies"
+    ],
+    "definition": "A study assessing whether and how a proposed study can be carried out."
+  },
+  {
+    "id": "underpowered-study",
+    "label": "Underpowered study",
+    "aliases": [
+      "underpowered study",
+      "underpowered studies"
+    ],
+    "definition": "A study with a low probability of detecting the specified difference."
+  },
+  {
+    "id": "success-criterion",
+    "label": "Success criterion",
+    "aliases": [
+      "success criterion",
+      "success criteria"
+    ],
+    "definition": "The result a study must achieve to meet its objective."
+  },
+  {
+    "id": "differential-dropout",
+    "label": "Differential dropout",
+    "aliases": [
+      "differential dropout"
+    ],
+    "definition": "Different percentages of participants are lost from the study groups."
+  },
+  {
+    "id": "operating-characteristics",
+    "label": "Operating characteristics",
+    "aliases": [
+      "operating characteristics"
+    ],
+    "definition": "How a study design performs when repeated under specified assumptions."
+  },
+  {
+    "id": "cluster-randomized-trial",
+    "label": "Cluster randomized trial",
+    "aliases": [
+      "cluster randomized trial",
+      "cluster-randomized trial",
+      "cluster randomized trials",
+      "cluster-randomized trials"
+    ],
+    "definition": "Entire groups are randomized to treatment."
+  },
+  {
+    "id": "noninferiority",
+    "label": "Noninferiority",
+    "aliases": [
+      "noninferiority",
+      "non-inferiority"
+    ],
+    "definition": "Whether a treatment's loss of efficacy remains within an acceptable margin."
+  },
+  {
+    "id": "noninferiority-margin",
+    "label": "Noninferiority margin",
+    "aliases": [
+      "noninferiority margin",
+      "non-inferiority margin"
+    ],
+    "definition": "The largest acceptable loss of efficacy."
+  },
+  {
+    "id": "sample-size-re-estimation-definition",
+    "label": "Sample size re-estimation",
+    "aliases": [
+      "sample size re-estimation",
+      "sample-size re-estimation"
+    ],
+    "definition": "Revising sample size during a study according to a prespecified procedure."
+  },
+  {
+    "id": "statistical-analysis-plan",
+    "label": "Statistical analysis plan (SAP)",
+    "aliases": [
+      "statistical analysis plan (sap)",
+      "statistical analysis plan",
+      "SAP"
+    ],
+    "definition": "The detailed plan for analyzing study data."
+  },
+  {
+    "id": "replication",
+    "label": "Replication",
+    "aliases": [
+      "replication"
+    ],
+    "definition": "Investigating the same research question using new data."
+  },
+  {
+    "id": "open-science",
+    "label": "Open science",
+    "aliases": [
+      "open science"
+    ],
+    "definition": "Making research methods, materials and findings available for scrutiny and reuse."
   }
 ]

@@ -114,7 +114,12 @@ a.glossary-definition-link:focus-visible {outline:2px solid #42749a;outline-offs
 .csl-bib-body.hanging-indent .csl-entry { margin-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
 @media print { .csl-entry { break-inside: avoid; } }
 /* All disclosure contents are visible in the print edition. */
-@media print { details > * { display: block; } details { break-inside: auto; } details.short-practice { break-inside: avoid; } }
+@media print {
+  details > summary { display: block; }
+  details { break-inside: auto; }
+  details.short-practice { break-inside: avoid; }
+  a.glossary-definition-link::after { content: none; }
+}
 
 /* Sidebar sizes stay consistent; indentation carries the section hierarchy. */
 .book .book-summary ul.summary li a { font-size: 14px; line-height: 1.4; white-space: normal; overflow-wrap: break-word; text-overflow: clip; padding-top: 7px; padding-bottom: 7px; }

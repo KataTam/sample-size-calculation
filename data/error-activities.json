@@ -367,7 +367,7 @@
         "error": true,
         "feedback_title": "The observed effect is uncertain.",
         "explanation": "Entering the observed odds ratio as the true population effect in a power calculation does not independently establish whether the sample was adequate.",
-        "link": "curves.html#misconception-observed-power",
+        "link": "clinical-question.html#completed-study-power",
         "section": "Observed post hoc power",
         "break_before": false
       },

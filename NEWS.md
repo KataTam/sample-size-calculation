@@ -6,6 +6,8 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Shortened Chapters 4–8 and the discharge exercise. Added 14 glossary entries and tooltips, grouped study design resources by question and introduced a peer review of the calculation report.
+
 - Shortened Chapters 1–3, moved definitions into the glossary and added tooltips. The full appraisal checklist and supporting explanations remain available within the chapters.
 
 - Added a comparison of two neuropathic pain trials and updated the simulation lab and report to distinguish detecting a difference from establishing a worthwhile benefit. Added practice with interval width and repeated measurements.
