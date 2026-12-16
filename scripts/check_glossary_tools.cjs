@@ -65,6 +65,28 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
  await groupDifference.hover();
  await page.screenshot({path:'build/browser-checks/glossary-tooltip.png'});
  const definitions=JSON.parse(fs.readFileSync('data/glossary-terms.json','utf8'));
+ const additions={
+  'clinical-question':['pilot-study','randomized-superiority-trial','census','observational-study','prospective-study','retrospective-study'],
+  calculations:['lasagnas-law'],
+  reporting:['equivalence','computational-reproducibility']
+ };
+ for(const [chapter,ids] of Object.entries(additions)){
+  await page.goto(base+'/book/'+chapter+'.html');
+  for(const id of ids){
+   const term=page.locator('a[data-glossary-term="'+id+'"]');
+   assert.equal(await term.count(),1,id);
+   assert((await term.getAttribute('href')).endsWith('glossary.html#'+id),id);
+   if(!await term.isVisible())await term.evaluate(el=>el.closest('details').open=true);
+   await term.hover();
+   const tooltip=page.locator('#glossary-tooltip:not([hidden])');
+   await tooltip.waitFor();
+   assert.equal(await tooltip.locator('p').innerText(),definitions.find(t=>t.id===id).definition);
+   await page.keyboard.press('Escape');
+   await term.focus();
+   assert(await tooltip.isVisible());
+   await page.keyboard.press('Escape');
+  }
+ }
  await page.goto(base+'/book/glossary.html');
  for(const entry of definitions) assert.equal(await page.locator('[id="'+entry.id+'"]').count(),1,entry.id);
  await page.goto(base+'/book/calculations.html');

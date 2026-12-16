@@ -261,7 +261,7 @@ pre code { display: block; }
 /* WCAG contrast and non-color link identification in every reader theme. */
 .book:not(.color-theme-2) .book-body .page-wrapper .page-inner section.normal a { color: #17547b; }
 .book .book-body .page-wrapper .page-inner section.normal details > a,
-.book .book-body .page-wrapper .page-inner section.normal :is(p,li,td,dd,figcaption,caption,.quiz-correct,.quiz-incorrect) a { text-decoration: underline; text-underline-offset: .15em; }
+.book .book-body .page-wrapper .page-inner section.normal :is(p,li,td,dd,figcaption,caption,.citation,.quiz-correct,.quiz-incorrect) a { text-decoration: underline; text-underline-offset: .15em; }
 .book:not(.color-theme-2) .book-summary ul.summary li.active > a { color: #17547b; }
 .book.color-theme-1 .book-summary ul.summary li a { color: #594d37; }
 .book:not(.color-theme-2) .book-body .page-wrapper .page-inner section.normal pre code,

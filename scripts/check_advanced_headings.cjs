@@ -11,11 +11,16 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   assert.match(await heading.innerText(),new RegExp('Chapter '+(i+1)+'\\b'));
   assert(await heading.evaluate((h,core)=>h.parentElement.classList.contains(core?'core-heading':'advanced-heading'),i<3));
   for(const id of expected[chapter]||[])assert.equal(await p.locator('[id="'+id+'"]').count(),1,id);
+  if(chapter==='appendix') {
+    const effect=p.locator('#gpower-assumptions details.advanced-explanation').filter({hasText:'What do small, medium and large effect sizes describe?'});
+    assert.equal(await effect.count(),1);
+    assert.equal(await effect.getAttribute('open'),null);
+  }
   if(i<3) {
     const disclosures=p.locator('.page-inner details.advanced-explanation');
     const optional=undefined;
     assert.equal(await disclosures.count(),chapter==='calculations'?2:chapter==='clinical-question'?1:0,'Optional explanations stay beside the relevant core concept or calculation');
-    if(chapter==='clinical-question')assert.equal(await disclosures.locator('summary').innerText(),'What do small, medium and large effect sizes describe?');
+    if(chapter==='clinical-question')assert.equal(await disclosures.locator('summary').innerText(),'Why can more than one statistical test be appropriate?');
     for(const disclosure of await disclosures.all())assert.equal(await disclosure.getAttribute('open'),null,'Advanced explanation starts collapsed');
     if(chapter==='calculations')assert.deepEqual(await disclosures.evaluateAll(nodes=>nodes.map(n=>n.closest('.optional-practice, .section').id)),['adherence','rehabilitation']);
     if(optional) {
@@ -29,7 +34,7 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   assert.equal(await p.locator('.page-inner h1 .header-section-number').count(),0);
   assert.equal(await p.locator('.page-inner .learning-goals, .page-inner .chapter-recap').count(),0);
  }
- for(const [old,anchor,chapter] of [['estimation-planning','pilot-feasibility','study-designs'],['estimation-planning','activity-pilot_feasibility','study-designs'],['power','alpha-beta','curves'],['power','eq:mcse','simulation'],['calculations','plan-for-precision','estimation-planning'],['feasibility','dataset-reuse','estimation-planning'],['calculations','discharge','exercises'],['exercises','own-study','appendix'],['calculations','gpower-assumptions','appendix'],['calculations','tab:gpower-effect-sizes','appendix']]){
+ for(const [old,anchor,chapter] of [['calculations','lasagnas-law','glossary'],['estimation-planning','pilot-feasibility','study-designs'],['estimation-planning','activity-pilot_feasibility','study-designs'],['power','alpha-beta','curves'],['power','eq:mcse','simulation'],['calculations','plan-for-precision','estimation-planning'],['feasibility','dataset-reuse','estimation-planning'],['calculations','discharge','exercises'],['exercises','own-study','appendix'],['calculations','gpower-assumptions','appendix'],['calculations','tab:gpower-effect-sizes','appendix']]){
   await p.goto(base+'/book/'+old+'.html#'+anchor);
   await p.waitForURL('**/'+chapter+'.html#'+anchor);
   assert(await p.locator('[id="'+anchor+'"]').isVisible());

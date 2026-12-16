@@ -6,6 +6,8 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Shortened Chapters 1–3, moved definitions into the glossary and added tooltips. The full appraisal checklist and supporting explanations remain available within the chapters.
+
 - Added a comparison of two neuropathic pain trials and updated the simulation lab and report to distinguish detecting a difference from establishing a worthwhile benefit. Added practice with interval width and repeated measurements.
 - Restored the clinical introduction to the neuropathic pain trial and simplified the roadmap. Moved pilot and feasibility studies to Chapter 7 and clarified what a nonsignificant trial result can establish. Added captions and credits to the ethical approval and coin illustrations.
 - Shortened the voluntary session questionnaires to focus on learning goals and feedback. Each chapter now ends with a quiz. The cumulative quiz offers new examples and a short review with eight questions.

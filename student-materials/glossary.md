@@ -14,10 +14,13 @@ These definitions support both routes and link to the explanations and examples 
 : An outcome with two categories, such as pain relief: yes or no. Each group's outcome can be summarized as a count and a percentage, such as 6 of 10 patients (60%) reporting relief.
 
 <span id="pilot-study">Pilot study</span>
-: A preliminary study used to assess whether and how a larger study can be carried out. It can inform recruitment, procedures, and outcome collection. Treatment differences estimated from a small pilot are uncertain; the [pilot and feasibility discussion](#pilot-feasibility) explains appropriate planning goals [@eldridge2016].
+: A pilot study tries out all or part of a planned main study on a smaller scale. It can help assess recruitment, treatment delivery, outcome measurement and follow-up. Preliminary estimates of treatment effects can be highly uncertain when few participants are studied [@eldridge2016]. See [pilot and feasibility studies](#pilot-feasibility).
 
 <span id="study-protocol">Study protocol</span>
 : The written plan for a study, prepared before it starts. It describes the question, design, participants, interventions, outcomes, sample size justification and analysis. Relevant reporting guidance helps identify what should be documented [@spiritconsort2025].
+
+<span id="computational-reproducibility">Computational reproducibility</span>
+: The ability to obtain consistent results using the same data, calculation inputs, computational procedures and software. Recording software versions, settings and analysis code facilitates reproducibility [@nas2019; @unesco2021]. See [protocols and supporting records](#reproducibility-record).
 
 ## Probability, percentages and rates {.core-heading .unnumbered}
 
@@ -46,6 +49,9 @@ The [neuropathic pain trial](#clinical-question) distinguishes the pilot estimat
 
 <span id="clinical-threshold">Clinical threshold</span>
 : The smallest between-group benefit judged worthwhile, considering treatment burdens, risks and alternatives. It may coincide with the target difference or difference observed in earlier data; these quantities have no fixed numerical order. The [planning example](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically) explains their roles [@cook2018delta2].
+
+<span id="census">Census</span>
+: A study that includes every member of a defined population. For example, a hospital may examine the records of all eligible patients treated during a specified year. See [using an existing dataset](#dataset-reuse).
 
 ## Between-group differences and individual benefit {#between-group-differences .core-heading .unnumbered}
 
@@ -180,6 +186,21 @@ The section [How error probabilities and power affect sample size](#how-error-ra
 
 ## Tests and designs {.core-heading .unnumbered}
 
+<span id="randomized-superiority-trial">Randomized superiority trial</span>
+: A clinical trial in which participants are randomly assigned to treatment groups to investigate whether one treatment produces better outcomes than another. See the [neuropathic pain trial](#the-chronic-pain-study-how-many-patients-do-we-need).
+
+<span id="observational-study">Observational study</span>
+: A study in which researchers observe exposures and outcomes without assigning the exposure. Examples include cohort, case-control and cross-sectional studies [@strobe2007]. See [sample size in observational studies](#observational-size).
+
+<span id="prospective-study">Prospective study</span>
+: A study in which participants are followed forward in time to observe outcomes occurring after the study begins. See the [night shift example](#night-shift-design).
+
+<span id="retrospective-study">Retrospective study</span>
+: A study that investigates events that have already occurred, often using existing medical records or registry data. See [choosing the number of records](#observational-size).
+
+<span id="equivalence">Equivalence</span>
+: Two treatments are considered equivalent when the difference between them falls within prespecified acceptable limits. Demonstrating equivalence requires an appropriate design and analysis. The confidence interval used for the equivalence assessment must lie entirely within those limits. See [noninferiority and equivalence trials](#noninferiority-equivalence).
+
 <span id="two-sided-test">One-sided and two-sided tests</span>
 : A two-sided (two-tailed) test can reject for sufficiently strong differences in either direction. It is the usual choice for a superiority comparison when either better or worse outcomes would matter. For treatment minus control, its alternative includes any nonzero population difference. A one-sided test has a directional rejection rule. For a positive alternative, its null includes zero and negative differences. ICH E9 calls for the choice to be specified in advance and for one-sided testing to be justified before results are examined [@iche91998]. The [sampling-distribution illustration](#alpha-beta) illustrates a one-sided test. The [reasoning lab](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study) uses two-sided comparisons.
 
@@ -225,6 +246,9 @@ The [explanation of units and dependence](#units-of-analysis) compares cluster-r
 
 <span id="analyzable-sample-size">Analyzable and recruitment counts</span>
 : Analyzable sample size (n) means the number of participants included in the stated analysis; app labels use "participants for analysis". In the [two-group lab](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study) it is per group; the total is 2n. Recruitment n is inflated for anticipated losses, rounding within each arm. With expected dropout of 10%, divide by the retention proportion 0.90, rather than multiplying by 1.10. Missing-data bias requires attention to prevention and analysis.
+
+<span id="lasagnas-law">Lasagna's law</span>
+: The tendency to overestimate the number of patients available for recruitment when planning a clinical study. Eligibility criteria, competing studies, practical barriers and willingness to participate can substantially reduce the number enrolled [@lasagna1979]. See the [recruitment funnel](#recruitment-feasibility).
 
 <span id="retention">Retention</span>
 : The percentage or proportion of enrolled participants who contribute the required outcome at the specified time. If 20 of 200 enrolled participants lack that outcome, 180/200 = 90% are retained and 10% are lost. The [recruitment calculation](#account-for-expected-losses) uses anticipated retention, with uncertainty and potentially different percentages across arms.

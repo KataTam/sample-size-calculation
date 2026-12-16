@@ -13,6 +13,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
 
 for (const chapter of core) {
    await page.goto(`${base}/book/${chapter.chapter}.html`);
+   assert.equal(await page.locator('.chapter-recap li').count(),3);
    assert.equal(await page.locator('.perspective,.reading-paper,.report-prompt').count(),0);
    if(chapter.chapter!=='reporting'){
     const ethics=chapter.chapter==='clinical-question';
@@ -24,7 +25,9 @@ for (const chapter of core) {
     assert.equal(await credit.locator('a').getAttribute('href'),'https://creativecommons.org/licenses/by-sa/4.0/');
     const prose=await page.locator('.page-inner').innerText();
     if(ethics){
-     assert.match(prose,/never to be consulted again/);
+     assert.match(prose,/prepared for ethical approval and subsequently forgotten/);
+     assert.doesNotMatch(prose,/tries out all or part of a planned main study/);
+     assert.equal(await page.locator('#measuring-relief details.model-answer').count(),1);
      assert.doesNotMatch(prose,/researcher in the cartoon|cartoon leaves out|mean pain scores instead/i);
     }else{
      assert.match(prose,/compare mean pain scores instead/);
@@ -33,7 +36,12 @@ for (const chapter of core) {
    }
    for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
   }
-  assert.equal(await page.locator('.appraisal-list li').count(),11);
+  assert.equal(await page.locator('#reading-a-publication > ol > li').count(),5);
+  const checklist=page.locator('#reading-a-publication details').filter({has:page.locator('.appraisal-list')});
+  assert.equal(await checklist.locator('.appraisal-list li').count(),11);
+  assert(await checklist.locator('.appraisal-list').isHidden());
+  await checklist.locator('summary').click();
+  assert(await checklist.locator('.appraisal-list').isVisible());
   assert.match(await page.locator('#complete-calculation-report').innerText(), /question most critically/);
   const conclusion=await page.locator('#appraise-conclusions').innerText();
   assert.match(conclusion,/insufficient evidence of a difference/);
@@ -55,7 +63,7 @@ for (const chapter of core) {
   assert.equal(await page.locator('h2').filter({hasText:'Activity: Calculate a sample size'}).count(),0);
   const normalFigure=page.locator('[id="fig:normal-multiplier"]').locator('..');
   assert.equal(await normalFigure.locator('img').count(),1);
-  assert.match(await page.locator('#two-means').innerText(),/calculation gives 60 patients per group/);
+  assert.match(await page.locator('#two-means').innerText(),/pooled two-sample t-test accounts for estimating the common standard deviation from the data and requires 60 patients per group/);
   const zLink=page.locator('a[data-glossary-term="z-value"]').first();
   await zLink.hover();
   await page.locator('#glossary-tooltip').waitFor({state:'visible'});

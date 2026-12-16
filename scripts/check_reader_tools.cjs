@@ -96,12 +96,12 @@ async function checkRoadmap(path) {
  assert.equal(await page.locator('.book-summary ul.summary > li.chapter > a').first().evaluate(el=>getComputedStyle(el).fontSize),'14px');
  assert.equal(await page.locator('.book-summary .activity-toc a').first().evaluate(el=>getComputedStyle(el).fontSize),'13px');
  assert.match(await page.locator('.page-inner h2').first().innerText(), /The neuropathic pain trial: how many patients do you need\?/);
- assert.match(await page.locator('.page-inner h2 + p').first().innerText(), /clinician caring for people with neuropathic pain associated with diabetic peripheral neuropathy/i);
+ assert.match(await page.locator('.page-inner h2 + p').first().innerText(), /clinician caring for patients with painful diabetic peripheral neuropathy/i);
  const misconceptionContext=await page.locator('#misconception-pilot-effect').evaluate(el=>({
   before:el.previousElementSibling.textContent,after:el.nextElementSibling.textContent,
   consecutive:Array.from(document.querySelectorAll('details.misconception')).some(box=>box.nextElementSibling?.matches('details.misconception'))
  }));
- assert.match(misconceptionContext.before,/difference observed in the pilot/);
+ assert.match(misconceptionContext.before,/Estimates from small pilot studies can be highly uncertain/);
  assert.match(misconceptionContext.after,/target difference/);
  assert.equal(misconceptionContext.consecutive,false,'Misconceptions are separated by their relevant explanations');
  assert(await page.locator('table').first().isVisible());

@@ -10,7 +10,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await page.goto(base+'/book/clinical-question.html');
   assert.equal(await page.locator('.sidebar-level').count(),0);
   const chapter=await page.locator('.page-inner').innerText();
-  const definitions=chapter.indexOf('The following table defines the probabilities used in planning.');
+  const definitions=chapter.indexOf('Error probabilities and power for the planned neuropathic pain trial.');
   assert(definitions>=0);
   for(const scenario of ['Scenario 1:','Scenario 2:'])
     assert(chapter.indexOf(scenario)>definitions,'Planning definitions precede the clinical scenarios');

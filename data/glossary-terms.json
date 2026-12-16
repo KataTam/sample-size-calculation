@@ -464,9 +464,10 @@
     "id": "pilot-study",
     "label": "Pilot study",
     "aliases": [
-      "pilot study"
+      "pilot study",
+      "pilot studies"
     ],
-    "definition": "A small preliminary study used to assess whether and how a larger study can be carried out."
+    "definition": "A small scale rehearsal of all or part of a planned study. It can test procedures such as recruitment and follow-up. Estimates of treatment effects from small pilots are uncertain."
   },
   {
     "id": "study-protocol",
@@ -752,5 +753,77 @@
       "PECO"
     ],
     "definition": "Population, Exposure, Comparator and Outcome: a framework for defining a question about an exposure and its association with an outcome."
+  },
+  {
+    "id": "computational-reproducibility",
+    "label": "Computational reproducibility",
+    "aliases": [
+      "computational reproducibility"
+    ],
+    "definition": "The ability to obtain consistent results using the same data, inputs, procedures and software."
+  },
+  {
+    "id": "census",
+    "label": "Census",
+    "aliases": [
+      "census",
+      "censuses"
+    ],
+    "definition": "A study that includes every member of a defined population."
+  },
+  {
+    "id": "randomized-superiority-trial",
+    "label": "Randomized superiority trial",
+    "aliases": [
+      "randomized superiority trial",
+      "randomized superiority trials",
+      "randomised superiority trial"
+    ],
+    "definition": "A trial that randomly assigns participants to groups to test whether one treatment produces better outcomes than another."
+  },
+  {
+    "id": "observational-study",
+    "label": "Observational study",
+    "aliases": [
+      "observational study",
+      "observational studies"
+    ],
+    "definition": "Researchers observe exposures and outcomes without assigning the exposure."
+  },
+  {
+    "id": "prospective-study",
+    "label": "Prospective study",
+    "aliases": [
+      "prospective study",
+      "prospective studies",
+      "prospective cohort study"
+    ],
+    "definition": "Participants are followed forward in time to observe outcomes that occur after the study begins."
+  },
+  {
+    "id": "retrospective-study",
+    "label": "Retrospective study",
+    "aliases": [
+      "retrospective study",
+      "retrospective studies"
+    ],
+    "definition": "A study of events that have already occurred, often using medical records or registry data."
+  },
+  {
+    "id": "equivalence",
+    "label": "Equivalence",
+    "aliases": [
+      "equivalence"
+    ],
+    "definition": "The treatment difference is small enough to fall within prespecified acceptable limits. The confidence interval for the equivalence analysis must lie entirely within those limits."
+  },
+  {
+    "id": "lasagnas-law",
+    "label": "Lasagna’s law",
+    "aliases": [
+      "lasagna’s law",
+      "lasagna's law"
+    ],
+    "definition": "The tendency to overestimate how many patients will be available and willing to join a study."
   }
 ]
