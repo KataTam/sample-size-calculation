@@ -40,6 +40,17 @@ Suggested attribution:
 
 > Adapted from "How many participants are enough?" by Katalin Tamasi, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
+### Illustration credits
+
+The two illustrations below are part of the teaching materials. Keep the credit and license link with the illustration when reusing it. Describe any changes you make.
+
+- [The ritual of sample size calculation](../figures/ethical-review-offering.png) accompanies the [discussion of ethical review](../book/clinical-question.html#fig:ethical-review-offering).
+- [Methodology and statistical analysis are two sides of the same coin](../figures/study-coin.png) accompanies the [discussion of the planned primary analysis](../book/calculations.html#fig:study-coin).
+
+Suggested credit for either illustration
+
+> Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Code
 
 The original software code is licensed under the [MIT License](https://opensource.org/license/mit). This includes:

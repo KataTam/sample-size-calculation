@@ -63,6 +63,12 @@ targets={target['id']:target for target in audit['targets']}
 semantic=lambda text: re.sub(r'[^a-z0-9]', '', text.lower())
 raw_page_text=[page.extract_text() for page in r.pages]
 assert not any(re.search(r'<U\+[0-9A-Fa-f]{4,6}>', text) for text in raw_page_text), 'PDF contains an escaped Unicode label'
+for caption in ('The ritual of sample size calculation', 'The statistical test used to power a study should correspond to the planned primary analysis'):
+ matches=[i for i,text in enumerate(raw_page_text) if semantic(caption) in semantic(text)]
+ assert len(matches)==1, f'Missing or repeated caption: {caption}'
+ i=matches[0]
+ assert 'throughcodex2026' in semantic(raw_page_text[i]), f'Credit separated from {caption}'
+ assert any('creativecommons.org/licenses/by-sa/4.0' in str(a.get_object().get('/A',{}).get_object().get('/URI','')) for a in r.pages[i].get('/Annots',[]) if a.get_object().get('/A')), f'Missing license link for {caption}'
 roadmap_pages=[text for text in raw_page_text if 'Roadmap' in text and 'Flashcards' in text]
 assert len(roadmap_pages)==1, 'The roadmap must remain legible text on one page'
 chapter_order=json.loads((root/'module/chapter-order.json').read_text(encoding='utf-8'))

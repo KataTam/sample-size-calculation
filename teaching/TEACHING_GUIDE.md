@@ -15,8 +15,8 @@ The neuropathic pain trial compares fictional neravixa with duloxetine for painf
 
 The four Core activities lead to one report. Students can use the neuropathic pain trial throughout or develop their own study.
 
-1. In Chapter 1, ask whether a fall in pain score from 8 to 7 counts as relief. Compare the rule based on any improvement with the trial’s 30% threshold. Use the ethics illustration to introduce why the choice of outcome still matters after the protocol is approved.
-2. In Chapter 2, compare 90% power for a difference of 30 percentage points with about 58% power for 20 percentage points at the same sample size. Ask students to explain how the planned analysis determines the inputs and how recruitment affects the number of outcomes available.
+1. In Chapter 1, ask whether a fall in pain score from 8 to 7 counts as relief. Compare the rule based on any improvement with the trial’s 30% threshold. Use the [ethical approval cartoon](../book/clinical-question.html#fig:ethical-review-offering) to discuss when the team should consult its sample size calculation again during recruitment and when interpreting the results.
+2. In Chapter 2, compare 90% power for a difference of 30 percentage points with about 58% power for 20 percentage points at the same sample size. Use the [coin illustration](../book/calculations.html#fig:study-coin) to ask whether a calculation for the percentages achieving relief would still apply to a comparison of mean pain scores in the neuropathic pain trial.
 3. In Chapter 3, use the [critical appraisal checklist](../student-materials/critical-appraisal.pdf) to discuss the results. Ask students to revise their reports and explain how changing one uncertain assumption would affect the sample size.
 
 For a journal club, the checklist can be used on its own. In a class, discuss the answers together and let the students use that discussion to revise the report. Ask for the report as the final product.

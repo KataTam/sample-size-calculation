@@ -14,9 +14,22 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
 for (const chapter of core) {
    await page.goto(`${base}/book/${chapter.chapter}.html`);
    assert.equal(await page.locator('.perspective,.reading-paper,.report-prompt').count(),0);
-   if(chapter.chapter==='clinical-question'){
-    assert.match(await page.locator('.teaching-illustration.ritual + p').innerText(),/neuropathic pain trial/);
-    assert.doesNotMatch(await page.locator('.page-inner').innerText(),/researcher in the cartoon|cartoon leaves out/i);
+   if(chapter.chapter!=='reporting'){
+    const ethics=chapter.chapter==='clinical-question';
+    const art=page.locator(ethics?'.teaching-illustration.ritual':'.teaching-illustration.coin');
+    const caption=art.locator('p.caption');
+    assert.match(await caption.innerText(),ethics?/Figure 1\.2: The ritual of sample size calculation/:/Figure 2\.3: The statistical test used to power a study/);
+    const credit=art.locator('.illustration-credit');
+    assert.match(await credit.innerText(),/Katalin Tamási.*OpenAI.*Codex, 2026/);
+    assert.equal(await credit.locator('a').getAttribute('href'),'https://creativecommons.org/licenses/by-sa/4.0/');
+    const prose=await page.locator('.page-inner').innerText();
+    if(ethics){
+     assert.match(prose,/never to be consulted again/);
+     assert.doesNotMatch(prose,/researcher in the cartoon|cartoon leaves out|mean pain scores instead/i);
+    }else{
+     assert.match(prose,/compare mean pain scores instead/);
+     assert.doesNotMatch(prose,/What if the paper reports only the percentage of patients who improved/);
+    }
    }
    for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
   }

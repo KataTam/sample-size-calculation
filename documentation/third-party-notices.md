@@ -11,6 +11,10 @@ The current learner prose combines the author's original tutorial with explanati
 | Newcombe 1998 | Cited mathematical interval method | Independent R implementation; no publisher content or third-party code copied |
 | R and Shiny | Runtime dependencies | Their own licenses continue to apply; the MIT statement describes this repository's original code |
 
+## Illustration provenance
+
+Katalin Tamási developed the concepts for the ethical approval cartoon and the coin illustration, directed the compositions and revisions, and selected the final images. Both were generated in 2026 using OpenAI’s image generation tool through Codex. The [illustration credits](reuse-and-citation.md#illustration-credits) identify the files and provide the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) attribution for reuse.
+
 ## References
 
 Full citations: [References](references.md). Keep external material under its own terms if it is ever added, and identify the exact files and license separately.

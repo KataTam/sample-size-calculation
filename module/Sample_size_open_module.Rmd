@@ -174,12 +174,16 @@ For clinical trials of medicines, the International Council for Harmonisation (I
 ::: {.teaching-illustration .ritual}
 Common misconception: A sample size calculation is a formality required to obtain ethical approval.
 
-<img src="../figures/ethical-review-offering.png" alt="A harried researcher offers a protocol to three floating figures. It highlights 80% power, alpha 0.05, a two-sided test and 100 participants. She pleads, ‘Oh gods, let this be enough...’" />
+```{r ethical-review-offering, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="The ritual of sample size calculation.", fig.alt="A harried researcher offers a protocol to three floating figures. It highlights 80% power, alpha 0.05, a two-sided test and 100 participants. She pleads, 'Oh gods, let this be enough...'"}
+knitr::include_graphics("../figures/ethical-review-offering.png")
+```
+
+<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
 :::
 
-In the neuropathic pain trial, the researchers want to know whether more patients achieve pain relief with neravixa than with duloxetine. They base their sample size on the difference they want to detect between the two percentages.
+It is tempting to regard the sample size calculation as a hurdle to overcome when applying for ethical approval (Figure \@ref(fig:ethical-review-offering)). Once approval has been obtained, the calculation may disappear into the study protocol, never to be consulted again.
 
-Suppose that after ethical approval the team decides to compare mean pain scores instead. The team now needs to specify a worthwhile difference in mean scores and estimate how much scores vary among patients. Would the planned sample still be large enough? The researchers need to revisit the calculation before committing to the new analysis.
+Yet the assumptions made at this stage remain relevant throughout the study. If recruitment falls behind schedule, how many participants can you afford to lose? If fewer participants complete the study than anticipated, what does this mean for your ability to detect a clinically worthwhile difference? When interpreting the results, what was the study designed to detect in the first place?
 
 Review procedures depend on the country and study type. Your institution's research office or ethics committee should help identify the applicable requirements. The following are regional and national examples:
 
@@ -823,18 +827,18 @@ The normal approximation gives 58.4 patients per group, which rounds upward to 5
 ::: {.teaching-illustration .coin}
 Methodology and statistical analysis are two sides of the same coin.
 
-<img src="../figures/study-coin.png" alt="The same coin turns from Methodology, powering the study with a t-test, to Statistics, analysing the results with a t-test." />
+```{r study-coin, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="The statistical test used to power a study should correspond to the planned primary analysis.", fig.alt="The same coin turns from Methodology, powering the study with a t-test, to Statistics, analysing the results with a t-test."}
+knitr::include_graphics("../figures/study-coin.png")
+```
 
-The coin shows the same t-test twice. In the rehabilitation study, the researchers plan to compare mean changes in mobility at six weeks using a pooled two-sample t-test. Its assumptions determine the calculation above. The primary analysis should follow that plan. A reader should be able to trace the same outcome, assessment time and comparison from the protocol through to the results.
+<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
 :::
 
-<details class="model-answer">
-<summary>What if the paper reports only the percentage of patients who improved?</summary>
+In the rehabilitation study, the researchers calculated the required sample size for a two-sample t-test comparing mean changes in mobility. They should therefore use a two-sample t-test for their primary analysis, as specified in the protocol (Figure \@ref(fig:study-coin)).
 
-A gain of one point and a gain of ten points could both count as improvement. The analysis now compares proportions and discards information about the size of each gain. The original calculation gives no assurance of 90% power for that comparison.
+Consider the neuropathic pain trial. Suppose the researchers calculated the sample size to compare the percentages of patients achieving pain relief, but subsequently decided to compare mean pain scores instead. Would the original sample size still be sufficient?
 
-If the primary question changes during planning, specify the new outcome and analysis and revisit the calculation. If a change becomes necessary later, document when and why it was made and explain its consequences. Distinguish the planned analysis from exploratory comparisons.
-</details>
+The answer depends on the difference in mean pain scores they wish to detect and the variability of those scores. The original calculation provides no assurance that the study has sufficient power for the revised analysis.
 
 ```{r t-test-planning}
 # Plan the pooled two-sample t test with the same inputs.
@@ -2781,7 +2785,11 @@ cat(readLines("../student-materials/common-mistakes.md", warn = FALSE, encoding 
 
 ## Acknowledgments {-}
 
-This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The author remains fully responsible for the content and accuracy of the teaching materials and software.
+This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026].
+
+OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)) and the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
+
+The author remains fully responsible for the content and accuracy of the teaching materials and software.
 
 ## About this resource {-}
 

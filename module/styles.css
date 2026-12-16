@@ -439,7 +439,10 @@ body.color-theme-1 table thead th, .book.color-theme-1 .page-inner table thead t
 .teaching-illustration { background: #f7f5ef; border: 1px solid #ddd7c8; }
 .teaching-illustration img { display: block; width: auto; max-width: 100%; max-height: 480px; margin: 1em auto; }
 .teaching-illustration.coin img { max-height: 420px; }
-.teaching-illustration > p:last-child { margin-bottom: 0 !important; }
+.teaching-illustration .figure { margin: 0; }
+.teaching-illustration .figure p.caption { margin: .6em 0 .35em !important; text-align: left; }
+.teaching-illustration > p:last-child { margin: 0 !important; }
+.teaching-illustration .illustration-credit { display: block; font-size: .85em; line-height: 1.45; text-align: left; }
 .appraisal-list li { margin-bottom: .35em; }
 @media print {
   .teaching-illustration img, .teaching-illustration.coin img { max-height: 106mm; }
