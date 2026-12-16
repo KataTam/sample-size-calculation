@@ -128,7 +128,7 @@ const {saveReportPair} = require('./report_test_helpers.cjs');
     assert.match(await page.locator('#report').innerText(), /Retention among enrolled participants/);
     await page.locator('#plan-identity').evaluate(el=>el.open=true);
     await page.locator('#plan-basis').selectOption('pain');if(await page.locator('#replace-plan-dialog').isVisible())await page.locator('#replace-plan').click();
-    await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('Neuropathic pain example selected'));
+    await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('Neuropathic pain trial selected'));
     await openSections();
     for (const id of ['expected','planning','clinical','counts','recruitment']) assert.notEqual(await page.locator('#'+id).inputValue(),'');
     assert.match(await page.locator('#question').inputValue(), /neravixa.*duloxetine/);

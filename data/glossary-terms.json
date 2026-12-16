@@ -35,7 +35,7 @@
       "difference observed in the pilot",
       "observed pilot difference"
     ],
-    "definition": "The treatment difference calculated from an earlier sample. The neuropathic pain pilot showed a difference of 40 percentage points."
+    "definition": "The treatment difference calculated from an earlier sample. The pilot for the neuropathic pain trial showed a difference of 40 percentage points."
   },
   {
     "id": "target-difference",
@@ -43,7 +43,7 @@
     "aliases": [
       "target difference"
     ],
-    "definition": "The treatment difference used to calculate sample size at the chosen power. The neuropathic pain calculation uses 30 percentage points."
+    "definition": "The treatment difference used to calculate sample size at the chosen power. The calculation for the neuropathic pain trial uses 30 percentage points."
   },
   {
     "id": "clinical-threshold",

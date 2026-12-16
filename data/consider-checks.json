@@ -178,7 +178,7 @@
     },
     {
       "id": "consider-pilot-progression",
-      "chapter": "estimation-planning",
+      "chapter": "study-designs",
       "question": "Do both 32 of 40 and 80 of 100 retained participants meet the rule requiring 80% observed retention and a lower 95% confidence limit above 70%?",
       "answer": false,
       "feedback": "Both have 80% observed retention. Their lower 95% confidence limits are 65.2% and 71.1%, respectively. Only 80 of 100 meets both numerical criteria. Acceptable delivery is also required.",

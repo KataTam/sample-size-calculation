@@ -3,7 +3,7 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
 (async()=>{const b=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});try{
  const p=await b.newPage({viewport:{width:1400,height:1000}});
  const order=JSON.parse(fs.readFileSync('module/chapter-order.json','utf8')).map(x=>x.id);
- const expected={power:[],calculations:[],feasibility:[],curves:['critical-observed-difference','alpha-beta','available-sample','a-fixed-total-of-70-patients'],simulation:['precision-of-a-simulation','discharge-simulation'], 'estimation-planning':['plan-for-precision','dataset-reuse','pilot-feasibility'], 'study-designs':['rare-diseases'],appendix:['own-study','software-support','gpower-assumptions']};
+ const expected={power:[],calculations:[],feasibility:[],curves:['critical-observed-difference','alpha-beta','available-sample','a-fixed-total-of-70-patients'],simulation:['precision-of-a-simulation','discharge-simulation'], 'estimation-planning':['plan-for-precision','dataset-reuse'], 'study-designs':['pilot-feasibility','rare-diseases'],appendix:['own-study','software-support','gpower-assumptions']};
  for(const [i,chapter] of order.entries()){
   await p.goto(base+'/book/'+chapter+'.html',{waitUntil:'networkidle'});
   const heading=p.locator('.page-inner .section.level1 > h1');
@@ -29,13 +29,13 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   assert.equal(await p.locator('.page-inner h1 .header-section-number').count(),0);
   assert.equal(await p.locator('.page-inner .learning-goals, .page-inner .chapter-recap').count(),0);
  }
- for(const [old,anchor,chapter] of [['power','alpha-beta','curves'],['power','eq:mcse','simulation'],['calculations','plan-for-precision','estimation-planning'],['feasibility','dataset-reuse','estimation-planning'],['calculations','discharge','exercises'],['exercises','own-study','appendix'],['calculations','gpower-assumptions','appendix'],['calculations','tab:gpower-effect-sizes','appendix']]){
+ for(const [old,anchor,chapter] of [['estimation-planning','pilot-feasibility','study-designs'],['estimation-planning','activity-pilot_feasibility','study-designs'],['power','alpha-beta','curves'],['power','eq:mcse','simulation'],['calculations','plan-for-precision','estimation-planning'],['feasibility','dataset-reuse','estimation-planning'],['calculations','discharge','exercises'],['exercises','own-study','appendix'],['calculations','gpower-assumptions','appendix'],['calculations','tab:gpower-effect-sizes','appendix']]){
   await p.goto(base+'/book/'+old+'.html#'+anchor);
   await p.waitForURL('**/'+chapter+'.html#'+anchor);
   assert(await p.locator('[id="'+anchor+'"]').isVisible());
  }
  const menu=require('../module/activity-contents.json');
- for(const [activity,chapter] of [['mean_precision','estimation-planning'],['pilot_feasibility','estimation-planning'],['alpha_beta','curves'],['own_study','appendix']]){
+ for(const [activity,chapter] of [['mean_precision','estimation-planning'],['pilot_feasibility','study-designs'],['alpha_beta','curves'],['own_study','appendix']]){
   const entries=menu.flatMap(c=>c.activities.filter(a=>a.path.endsWith('#activity-'+activity)||a.path.endsWith('/?activity='+activity)).map(a=>({...a,chapter:c.chapter})));
   assert.equal(entries.length,1);assert.equal(entries[0].chapter,chapter);
  }

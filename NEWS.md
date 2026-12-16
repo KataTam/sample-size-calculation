@@ -6,6 +6,7 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Restored the clinical introduction to the neuropathic pain trial and simplified the roadmap. Moved pilot and feasibility studies to Chapter 7 and clarified what a nonsignificant trial result can establish.
 - Shortened the voluntary session questionnaires to focus on learning goals and feedback. Each chapter now ends with a quiz. The cumulative quiz offers new examples and a short review with eight questions.
 - Added guidance on choosing an analysis and made it easier to save unfinished activities.
 - Retitled the tutorial *How many participants are enough?* and connected critical reading of published studies with preparing one sample size calculation report. Added a printable checklist and guidance on observational studies, existing data and completed analyses.

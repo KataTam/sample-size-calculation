@@ -353,7 +353,7 @@
         if(title)title.textContent='Estimate one population';
         if(intro)intro.textContent='Choose a confidence interval width for a population mean or percentage, then explore repeated samples.';
       }else{
-        if(title)title.textContent=document.documentElement.classList.contains('pain-focus')?'Pain relief: one trial and repeated trials':'Sample size reasoning lab';
+        if(title)title.textContent=document.documentElement.classList.contains('pain-focus')?'Simulating the neuropathic pain trial':'Sample size reasoning lab';
         if(intro)intro.textContent='Explore how trial results vary with the sample size and population assumptions.';
       }
     });
@@ -368,7 +368,7 @@
       if(payload.combine)moveCoreControl(fixedControls,settings,true);else restoreCoreControl(fixedControls);
       const title=document.querySelector('.app-title'), intro=document.querySelector('.app-intro');
       const estimating=document.documentElement.classList.contains('single-population-mode');
-      if(title) title.textContent=estimating?'Estimate one population':payload.combine?'Pain relief: one trial and repeated trials':'Sample size reasoning lab';
+      if(title) title.textContent=estimating?'Estimate one population':payload.combine?'Simulating the neuropathic pain trial':'Sample size reasoning lab';
       if(intro) intro.textContent=estimating?'Choose a confidence interval width for a population mean or percentage, then explore repeated samples.':payload.combine
         ?'Follow patients through a simulated trial, then compare repeated trials under equal and different population relief probabilities.'
         :'You can calculate sample size or assess power and precision for two-group comparisons, then simulate trials to see how results vary.';

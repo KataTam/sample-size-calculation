@@ -7,7 +7,7 @@ Use this file when registering or sharing the resource through GitHub, SURFshare
 | Field | Suggested entry |
 |---|---|
 | Title | How many participants are enough? |
-| Subtitle | Sample size, statistical power and precision in medical research |
+| Subtitle | Sample size and statistical power in medical research |
 | Author | Katalin Tamasi |
 | Institution | UMCG |
 | Resource type | Open educational resource; interactive module; teaching package |

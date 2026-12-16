@@ -35,7 +35,7 @@ For the core route assess criteria 1, 2, 4, 5, 7 and 10. Evidence appraisal and 
 | Simulated trial (chapter 6) | State generating process and analysis; report operating characteristics and uncertainty | 4, 7, 8, 9 |
 | Precision planning (chapter 4, Extensions) | Choose a useful interval-width criterion; distinguish anticipated and realized width | 1, 8 |
 | Unequal losses and treatment switching (chapter 7, Extensions) | Examine additional recruitment assumptions and consequences | 3, 5, 6 |
-| Pilot retention (chapter 4, Extensions) | Connect retention precision with justified progression criteria | 1, 8, 10 |
+| [Pilot and feasibility studies](../book/study-designs.html#pilot-feasibility) (chapter 7, Extensions) | Match sample size to a practical question and justify the criteria for proceeding | 1, 8, 10 |
 | Prevalence estimation (chapter 4) | Identify the population, denominator, confidence level and useful margin of error | 1, 8 |
 
 Use prepared results from the same book when apps are unavailable. The content and assessment expectations are the same.

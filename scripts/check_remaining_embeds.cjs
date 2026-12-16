@@ -5,7 +5,7 @@ const routes=[
  ['calculations','rehabilitation_calculation','two_means','#delta','2','#interpretation','#allocation_plot',/target difference of 2 units/],
  ['calculations','recruitment','dropout_adjustment','#dropout-number','10','#recruitment_interpretation','#dropout_plot',/63 per group \(126 in total\)/],
  ['estimation-planning','prevalence','prevalence_precision','#anticipated_p-number','30','#precision_text','#sample_plot',/323 completed assessments/],
- ['estimation-planning','pilot_feasibility','prevalence_precision','#fixed_n','100','#precision_text','#sample_plot',/With 100 participants/],
+ ['study-designs','pilot_feasibility','prevalence_precision','#fixed_n','100','#precision_text','#sample_plot',/With 100 participants/],
  ['estimation-planning','mean_precision','power_explorer','#precision-sd','6','#precision-interpretation','#precision-curve',/SD of 6 units/],
  ['curves','pain_curves','power_explorer','#fixed_n','60','#overview_text','#planning_plot',/With 60 analyzable participants per group/],
  ['curves','alpha_beta','sampling_distributions','#n-number','100','#explanation','#distributions',/With 100 observations/],

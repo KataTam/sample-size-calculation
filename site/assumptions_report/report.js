@@ -453,7 +453,7 @@
     const answers = PlanCalculationRecord.answers(value, examples(value), answerFormats(value));
     for (const field of fields) if (active(field, value) && answers[field[0]]) value[field[0]] = answers[field[0]];
     apply(value);
-    status.textContent = 'Neuropathic pain example selected. The example answers are filled in and can be edited.';
+    status.textContent = 'Neuropathic pain trial selected. The example answers are filled in and can be edited.';
   }
   document.getElementById('example').addEventListener('click', () => {
     if (fields.some(([id]) => form.elements[id].value.trim()) && !confirm('Reload the example answers? This replaces your current entries.')) return;

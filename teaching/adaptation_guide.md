@@ -39,7 +39,7 @@ The main principle is simple: if you change the teaching context, update the exa
 
 ## Adapting Clinical Cases
 
-To replace the neuropathic pain example:
+To replace the neuropathic pain trial:
 
 1. Choose a clinical context students will recognize.
 2. Decide whether the primary outcome is binary or continuous.
@@ -55,7 +55,7 @@ Keep the case specific. A case such as "a new treatment improves recovery" is to
 
 ## Changing App Defaults
 
-The app defaults should match the example students see in the module or in class. Matched activities are maintained in `R/teaching_cases.R`; their narrative and prepared outputs should be updated together. The written report activity reads this registry when loading the pain-relief example. The main tutorial remains in `module/Sample_size_open_module.Rmd`.
+The app defaults should match the example students see in the module or in class. Matched activities are maintained in `R/teaching_cases.R`; their narrative and prepared outputs should be updated together. The written report activity reads this registry when loading the neuropathic pain trial. The main tutorial remains in `module/Sample_size_open_module.Rmd`.
 
 The standalone two-group calculators use `basic_calculator_ui()` in `R/basic_calculator.R`. For the binary calculator, `pi2` starts at 0.30 for standard treatment, `pi1` at 0.60 for novel treatment, `alpha` at 0.05 and `power` at 0.90. The controls display these probabilities as percentages. Changing a matched lab activity requires editing its case record as well as any corresponding narrative or prepared figures.
 

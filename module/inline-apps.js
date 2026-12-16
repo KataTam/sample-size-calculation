@@ -16,12 +16,12 @@
   // Track them in this page's runtime rather than in a copied DOM attribute.
   const bound = new WeakSet();
   function appURL(card) {
-    // Book chapters and the complete online HTML live in /book/. The RStudio
-    // standalone preview and a downloaded file use the published app instead.
+    // Both the book and its standalone design guide use sibling app folders.
+    // Downloaded copies link to the published app.
     const here = new URL(location.href);
-    const base = /^https?:$/.test(here.protocol) && here.pathname.includes('/book/')
-      ? new URL(here.pathname.slice(0, here.pathname.indexOf('/book/') + 1), here.origin)
-      : new URL('https://katatam.github.io/sample-size-calculation/');
+    const local = /^https?:$/.test(here.protocol) &&
+      /\/(?:book\/[^/]*|student-materials\/study-design-guide\.html)$/.test(here.pathname);
+    const base = local ? new URL('../', here) : new URL('https://katatam.github.io/sample-size-calculation/');
     return new URL(`${card.dataset.inlineApp}/?activity=${card.dataset.activity}`, base);
   }
   function owns(frame, source) {

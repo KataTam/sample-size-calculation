@@ -11,7 +11,7 @@ async function checkRoadmap(path) {
  const map=page.locator('.tutorial-roadmap'),tip=page.locator('#roadmap-tooltip');
  await map.evaluate(el=>el.scrollIntoView({block:'center'}));
  assert.equal(await map.locator('svg .map-link').count(),11);
- assert.equal(await map.locator('svg .map-core text').count(),12);
+ assert.equal(await map.locator('svg .map-core text').count(),6);
  assert.equal(await map.locator('.map-core[aria-description]').count(),3);
  assert.equal(await map.locator('.map-extension[aria-description]').count(),5);
  for(const link of await map.locator('a[aria-description]').all()){
@@ -95,8 +95,8 @@ async function checkRoadmap(path) {
 
  assert.equal(await page.locator('.book-summary ul.summary > li.chapter > a').first().evaluate(el=>getComputedStyle(el).fontSize),'14px');
  assert.equal(await page.locator('.book-summary .activity-toc a').first().evaluate(el=>getComputedStyle(el).fontSize),'13px');
- assert.match(await page.locator('.page-inner h2').first().innerText(), /How many patients do you need for your study\?/);
- assert.match(await page.locator('.reading-paper').first().innerText(), /painful diabetic peripheral neuropathy/i);
+ assert.match(await page.locator('.page-inner h2').first().innerText(), /The neuropathic pain trial: how many patients do you need\?/);
+ assert.match(await page.locator('.page-inner h2 + p').first().innerText(), /clinician caring for people with neuropathic pain associated with diabetic peripheral neuropathy/i);
  const misconceptionContext=await page.locator('#misconception-pilot-effect').evaluate(el=>({
   before:el.previousElementSibling.textContent,after:el.nextElementSibling.textContent,
   consecutive:Array.from(document.querySelectorAll('details.misconception')).some(box=>box.nextElementSibling?.matches('details.misconception'))

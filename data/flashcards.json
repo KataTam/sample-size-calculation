@@ -1073,21 +1073,21 @@
       "level": "advanced",
       "front": "What should determine a feasibility study's sample size?",
       "back": "Its feasibility objectives, the decisions they must support, useful precision, and available resources.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/estimation-planning.html#pilot-feasibility"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#pilot-feasibility"
     },
     {
       "id": "A060",
       "level": "advanced",
       "front": "What are progression criteria in a feasibility study?",
       "back": "Prespecified criteria for deciding whether and how to proceed to a larger study, informed by outcomes such as recruitment and retention.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/estimation-planning.html#pilot-feasibility"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#pilot-feasibility"
     },
     {
       "id": "A061",
       "level": "advanced",
       "front": "If 32 of 40 participants complete follow-up, what is the estimated retention percentage and its main limitation?",
       "back": "80%. With only 40 participants, uncertainty can remain substantial; the interval should be considered against the progression criterion.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/estimation-planning.html#pilot-feasibility"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#pilot-feasibility"
     },
     {
       "id": "A062",
@@ -1191,7 +1191,7 @@
       "id": "A076",
       "level": "advanced",
       "front": "How does assurance differ from power at one fixed treatment difference?",
-      "back": "Power evaluates a test at a specified true difference. Assurance averages the probability of meeting a stated success criterion across a distribution of uncertain assumptions. In the neuropathic pain example, power is about 90% at 30 points and assurance is about 74% for p < 0.05 across the four weighted scenarios.",
+      "back": "Power evaluates a test at a specified true difference. Assurance averages the probability of meeting a stated success criterion across a distribution of uncertain assumptions. In the neuropathic pain trial, power is about 90% at 30 points and assurance is about 74% for p < 0.05 across the four weighted scenarios.",
       "source": "https://katatam.github.io/sample-size-calculation/book/curves.html#further-planning-approaches"
     },
     {
@@ -1332,7 +1332,7 @@
       "level": "advanced",
       "front": "What are pilot progression criteria?",
       "back": "Conditions agreed before the pilot that guide proceeding, modifying procedures or stopping. Examples concern recruitment, retention and acceptable delivery. Specify how uncertainty and other evidence will inform the decision.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/estimation-planning.html#pilot-feasibility"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#pilot-feasibility"
     },
     {
       "id": "A101",

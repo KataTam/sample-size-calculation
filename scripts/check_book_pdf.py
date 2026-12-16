@@ -48,7 +48,7 @@ for heading,target,bookmark in zip(headings,target_pages,bookmarks[2:]):
  assert r.get_destination_page_number(bookmark)==target
 assert 'Draft version' in r.pages[0].extract_text()
 assert compact('How many participants are enough?') in compact(r.pages[0].extract_text())
-assert 'Sample size, statistical power and precision in medical research' in r.pages[0].extract_text()
+assert 'Sample size and statistical power in medical research' in r.pages[0].extract_text()
 assert len(r.outline)>=14
 assert 'Welcome' in r.pages[offset].extract_text()
 assert headings[chapter_indices[-1]]['title'] == 'Appendix: R code and output'

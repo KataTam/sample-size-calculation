@@ -36,10 +36,10 @@ The [neuropathic pain trial](#clinical-question) distinguishes the pilot estimat
 : A population parameter is a feature of the population you want to learn about, such as its mean, proportion, or treatment difference.
 
 <span id="sample-estimate">Sample estimate</span>
-: A sample estimate is calculated from the observations you obtained. In the pain pilot, 7/10 is a sample proportion, expressed as 70%. The treatment probability of 60% used in the sample size calculation is a planning assumption whose justification should draw on evidence and sensitivity analysis. A proportion such as 7/10 can also be written as 0.70 or expressed as a percentage, 70%.
+: A sample estimate is calculated from the observations you obtained. In the pilot for the neuropathic pain trial, 7/10 is a sample proportion, expressed as 70%. The treatment probability of 60% used in the sample size calculation is a planning assumption whose justification should draw on evidence and sensitivity analysis. A proportion such as 7/10 can also be written as 0.70 or expressed as a percentage, 70%.
 
 <span id="expected-difference">Difference observed in previous data</span>
-: The between-group difference calculated from an earlier sample, such as a pilot. It provides evidence for planning, with uncertainty. In the neuropathic pain pilot, 70% minus 30% gives an observed difference of 40 percentage points.
+: The between-group difference calculated from an earlier sample, such as a pilot. It provides evidence for planning, with uncertainty. In the pilot for the neuropathic pain trial, 70% minus 30% gives an observed difference of 40 percentage points.
 
 <span id="target-difference">Target difference</span>
 : The [target difference](#between-group-differences){.no-glossary-tooltip} is the between-group difference used in the sample size calculation, at which you calculate [power](#statistical-power).
@@ -265,7 +265,7 @@ A carryover effect occurs when an earlier treatment affects outcomes in a later 
 
 ### Simulation {#statistical-simulation .core-heading .unnumbered}
 
-A simulation is an experiment run on a computer to explore what a study could show. In the neuropathic pain example, the computer generates outcomes for 20 patients per group using relief probabilities of 30% and 60%. It analyzes those outcomes and repeats the trial. The resulting differences and test decisions show how trial results vary under the same assumptions.
+A simulation is an experiment run on a computer to explore what a study could show. In the neuropathic pain trial, the computer generates outcomes for 20 patients per group using relief probabilities of 30% and 60%. It analyzes those outcomes and repeats the trial. The resulting differences and test decisions show how trial results vary under the same assumptions.
 
 Generation can use a statistical model informed by pilot data, published studies or clinical knowledge. Another approach is to resample existing observations to create new datasets, as in a bootstrap. The sampling procedure should preserve relevant relationships, such as repeated measurements from the same patient. The [introductory activity](#activity-1-one-study-then-many) uses model-generated outcomes.
 
@@ -356,7 +356,7 @@ A continuity correction adjusts a continuous approximation for the fact that eve
 
 Assurance is the probability that a planned study will meet its stated success criterion, allowing for uncertainty about the true treatment difference or other assumptions. The success criterion defines the result required to support the intended conclusion. Examples are a two-sided p value below 0.05 or a posterior probability of benefit above 97.5%.
 
-For each possible population scenario, the probability of meeting the criterion is calculated. Those probabilities are averaged using the specified planning weights. In the [neuropathic pain example](#further-planning-approaches), 56 patients per group give approximately 90% power at a true 30-point difference and approximately 74% assurance for p < 0.05 across the four weighted scenarios. The criterion, distribution and weights are part of the calculation [@kunzmann2021review; @pezeshk2003].
+For each possible population scenario, the probability of meeting the criterion is calculated. Those probabilities are averaged using the specified planning weights. In the [neuropathic pain trial](#further-planning-approaches), 56 patients per group give approximately 90% power at a true 30-point difference and approximately 74% assurance for p < 0.05 across the four weighted scenarios. The criterion, distribution and weights are part of the calculation [@kunzmann2021review; @pezeshk2003].
 
 ### Hybrid planning {#hybrid-planning .advanced-heading .unnumbered}
 

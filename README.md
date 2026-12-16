@@ -1,6 +1,6 @@
 # How many participants are enough?
 
-Sample size, statistical power and precision in medical research
+Sample size and statistical power in medical research
 
 The [GitHub repository](https://github.com/KataTam/sample-size-calculation) is public. The [local build and preview](documentation/development/build-and-publish.md#build-locally) remains available for developing and reviewing the material.
 

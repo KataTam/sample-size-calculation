@@ -84,7 +84,7 @@ check_app_reports <- function() {
     session$setInputs(activity_request = list(activity = "pain_one_many", reset = FALSE, nonce = 1))
     stopifnot(import_status() == "Preserved on duplicate startup")
     session$setInputs(outcome = "proportions", goal = "fixed", fixed_n = 20, B = 5000, show_advanced = FALSE)
-    stopifnot(pain_report(), report_heading() == "Pain relief: simulation report")
+    stopifnot(pain_report(), report_heading() == "Neuropathic pain trial: simulation report")
     has(report_paragraphs(), "20 patients per group (40 in total)")
     has(report_paragraphs(), "30% with duloxetine and 60% with neravixa")
     has(report_paragraphs(), "No single trial")

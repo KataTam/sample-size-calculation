@@ -6,7 +6,7 @@
     "route": "Core material",
     "activities": [
       {
-        "label": "Neuropathic pain: one trial and repeated trials",
+        "label": "Simulating the neuropathic pain trial",
         "path": "book/clinical-question.html#activity-pain_one_many",
         "route": "Core material",
         "section": "activity-1-one-study-then-many"
@@ -20,7 +20,7 @@
     "route": "Core material",
     "activities": [
       {
-        "label": "Calculate a sample size: neuropathic pain",
+        "label": "Calculate a sample size: neuropathic pain trial",
         "path": "book/calculations.html#calculate-sample-size",
         "route": "Core material",
         "section": "two-proportions"
@@ -69,12 +69,6 @@
         "path": "book/estimation-planning.html#estimation-report-error-activity",
         "route": "Extensions",
         "section": "plan-for-precision"
-      },
-      {
-        "label": "Pilot study: estimate retention",
-        "path": "book/estimation-planning.html#activity-pilot_feasibility",
-        "route": "Extensions",
-        "section": "pilot-feasibility"
       }
     ],
     "title": "Sample size for estimation"
@@ -92,7 +86,7 @@
         "section": "alpha-beta"
       },
       {
-        "label": "Pain relief: a recruitment decision",
+        "label": "Neuropathic pain trial: a recruitment decision",
         "path": "book/curves.html#activity-pain_curves",
         "route": "Extensions",
         "section": "activity-2-can-the-feasible-study-answer-the-question"
@@ -112,7 +106,7 @@
     "route": "Extensions",
     "activities": [
       {
-        "label": "Simulate repeated neuropathic pain trials",
+        "label": "Simulate the neuropathic pain trial repeatedly",
         "path": "book/simulation.html#activity-pain_simulation",
         "route": "Extensions",
         "section": "activity-3-generate-analyze-repeat-summarize"
@@ -136,6 +130,12 @@
         "path": "book/study-designs.html#activity-design_questionnaire",
         "route": "Extensions",
         "section": "design-questionnaire"
+      },
+      {
+        "label": "Pilot study: estimate retention",
+        "path": "book/study-designs.html#activity-pilot_feasibility",
+        "route": "Extensions",
+        "section": "pilot-feasibility"
       },
       {
         "label": "Unequal losses and treatment switching",

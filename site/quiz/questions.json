@@ -16,7 +16,7 @@
       "level": "core",
       "section": "PICO and the sample size calculation report",
       "link": "clinical-question.html#how-do-you-determine-the-minimum-required-sample-size",
-      "question": "Which outcome matches the neravixa-versus-duloxetine trial?",
+      "question": "Which outcome matches the neuropathic pain trial?",
       "options": [
         "Relief at four weeks, assessed alike in both groups",
         "Improvement at each patient's most convenient follow-up visit",
@@ -39,7 +39,7 @@
       "level": "core",
       "section": "Difference observed in previous data, target difference and clinical threshold",
       "link": "clinical-question.html#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically",
-      "question": "The neravixa-versus-duloxetine pilot showed a 40-point difference. The trial is planned at 30 points and has a 20-point clinical threshold. At which true difference is its stated target power evaluated?",
+      "question": "The pilot for the neuropathic pain trial showed a 40-point difference. The trial is planned at 30 points and has a 20-point clinical threshold. At which true difference is its stated target power evaluated?",
       "options": [
         "20 percentage points",
         "40 percentage points",
@@ -150,7 +150,7 @@
       "level": "core",
       "section": "Hypotheses, error probabilities, and power",
       "link": "clinical-question.html#power",
-      "question": "The neravixa-versus-duloxetine plan specifies 90% power at a true 30-point difference. What does this mean?",
+      "question": "The plan for the neuropathic pain trial specifies 90% power at a true 30-point difference. What does this mean?",
       "options": [
         "The next study estimates the difference with 90% accuracy",
         "The alternative hypothesis is true with a probability of 90%",
@@ -173,7 +173,7 @@
       "level": "core",
       "section": "One trial and repeated trials",
       "link": "clinical-question.html#activity-1-one-study-then-many",
-      "question": "Two simulated neravixa-versus-duloxetine trials use the same population probabilities and sample size but give different observed treatment differences. What explains this?",
+      "question": "Two simulations of the neuropathic pain trial use the same population probabilities and sample size but give different observed treatment differences. What explains this?",
       "options": [
         "A change in the true difference between the populations",
         "An error in the code of one simulated trial",
@@ -760,10 +760,10 @@
     },
     {
       "id": "q24",
-      "chapter": "estimation-planning",
+      "chapter": "study-designs",
       "level": "advanced",
       "section": "Planning a pilot or feasibility study",
-      "link": "estimation-planning.html#pilot-feasibility",
+      "link": "study-designs.html#pilot-feasibility",
       "question": "What is an appropriate primary planning focus for a pilot studying retention?",
       "options": [
         "A conventional participant count used for all pilot studies",
@@ -1513,11 +1513,11 @@
     },
     {
       "id": "c13",
-      "chapter": "estimation-planning",
+      "chapter": "study-designs",
       "level": "advanced",
       "chapter_check": false,
-      "section": "Chapter 4: Sample size for estimation",
-      "link": "estimation-planning.html#pilot-feasibility",
+      "section": "Planning a pilot or feasibility study",
+      "link": "study-designs.html#pilot-feasibility",
       "question": "A pilot retains 82 of 100 participants, with a 95% interval of approximately 73%–88%. The rule requires at least 80% retention, a lower limit above 70%, and acceptable delivery. Delivery was unacceptable. What follows?",
       "options": [
         "All conditions for progression have been satisfied by the retention results",

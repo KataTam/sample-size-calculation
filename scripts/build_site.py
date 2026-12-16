@@ -172,6 +172,12 @@ def page(source, target):
         text = text.replace('<body class="learning-app flashcard-preview">', '<body class="learning-app flashcard-preview"><a class="skip-link" href="#flashcard-main">Skip to flashcards</a><main id="flashcard-main" tabindex="-1">')
         text = text.replace("</body>", "</main></body>")
     if source.name == "study-design-guide.md":
+        # The design guide also appears outside the book. Keep the same inline
+        # controls, dedicated app links and styling in both editions.
+        styles = (ROOT / "module/styles.css").read_text(encoding="utf-8")
+        activity_css = styles.split("/* Begin shared activity styles */", 1)[1].split("/* End shared activity styles */", 1)[0]
+        activity_js = (ROOT / "module/inline-apps.js").read_text(encoding="utf-8")
+        text = text.replace("</head>", f"<style>{activity_css}</style><script>{activity_js}</script></head>")
         text = re.sub(r'(<div class="sourceCode"[^>]*>.*?</div>)',
                       r'<details class="r-code-output"><summary>R code</summary>\1</details>', text, flags=re.S)
     # Website readers get HTML; repository readers keep Markdown links.

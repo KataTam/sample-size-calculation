@@ -113,7 +113,14 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   assert.equal(await page.locator('.consider-working:visible').count(),7);
   await page.emulateMedia({media:'screen'});
   await page.goto(base+'/student-materials/study-design-guide.html');
-  assert.equal(await page.locator('.consider-check[data-consider-ready]').count(),3);
+  assert.equal(await page.locator('.consider-check[data-consider-ready]').count(),bank.filter(q=>q.chapter==='study-designs').length);
+  assert.equal(await page.locator('#consider-pilot-progression').count(),1);
+  const pilot=page.locator('#activity-pilot_feasibility');
+  await pilot.locator('[data-inline-start]').click();
+  assert.equal(await pilot.locator('iframe').count(),1);
+  assert.match(await pilot.locator('iframe').getAttribute('src'),/prevalence_precision\/\?activity=pilot_feasibility&embedded=1/);
+  await pilot.getByRole('button',{name:'Close app window'}).click();
+  assert(await pilot.locator('[data-inline-start]').isVisible());
   await page.goto(base+'/book/clinical-question.html#model-answer-target-choice');
   await page.waitForURL('**/calculations.html#model-answer-target-choice');
   assert.equal(await page.locator('#model-answer-target-choice').count(),1);

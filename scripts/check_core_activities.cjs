@@ -13,15 +13,18 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
 
 for (const chapter of core) {
    await page.goto(`${base}/book/${chapter.chapter}.html`);
-   const reading=page.locator('.perspective.reading-paper').first(), report=page.locator('.perspective.report-prompt');
-   assert.match(await reading.innerText(),/Reading a research paper/);
-   assert.match(await report.innerText(),/Your sample size calculation report/);
-   assert(await reading.evaluate(el=>el.compareDocumentPosition(document.querySelector('.report-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING));
-   for(const box of [reading,report]) assert.match(await box.locator('p').first().evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/image\/svg/);
+   assert.equal(await page.locator('.perspective,.reading-paper,.report-prompt').count(),0);
+   if(chapter.chapter==='clinical-question'){
+    assert.match(await page.locator('.teaching-illustration.ritual + p').innerText(),/neuropathic pain trial/);
+    assert.doesNotMatch(await page.locator('.page-inner').innerText(),/researcher in the cartoon|cartoon leaves out/i);
+   }
    for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
   }
   assert.equal(await page.locator('.appraisal-list li').count(),11);
-  assert.match(await page.locator('.report-prompt').innerText(), /question most critically/);
+  assert.match(await page.locator('#complete-calculation-report').innerText(), /question most critically/);
+  const conclusion=await page.locator('#appraise-conclusions').innerText();
+  assert.match(conclusion,/insufficient evidence of a difference/);
+  assert.match(conclusion,/colleague’s claim/);
   await page.goto(base+'/book/calculations.html#calculate-sample-size');
   const choice=page.locator('#calculate-sample-size');
   assert.equal(await choice.locator('[data-inline-start][href*="activity=pain_calculation"]').count(),1);

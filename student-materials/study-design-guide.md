@@ -4,6 +4,7 @@
 After this chapter, you should be able to:
 
 - Match a research question to a design, planning goal and suitable methodological resource.
+- Justify the size of a pilot or feasibility study using the decision it needs to inform.
 - Identify design-specific requirements for dependence, restricted recruitment and testing strategies.
 - Explain how paired and clustered observations affect sample size and analysis.
 - Distinguish individual randomization within centers from randomization of whole centers and identify their planning requirements.
@@ -13,10 +14,11 @@ After this chapter, you should be able to:
 
 :::
 
-The neuropathic pain example assigns treatments to individual patients and measures one outcome per patient. A study that assigns whole clinics, measures the same patient repeatedly, or needs success on several outcomes requires additional planning decisions. This chapter identifies those decisions and the methods they call for. "Clinical," "retrospective," "diagnostic" and "within-subject" describe different aspects of a study and can apply together. A diagnostic study can be clinical and retrospective, and a preclinical experiment can have repeated measurements.
+The neuropathic pain trial assigns treatments to individual patients and measures one outcome per patient. A study that assigns whole clinics, measures the same patient repeatedly, or needs success on several outcomes requires additional planning decisions. This chapter identifies those decisions and the methods they call for. "Clinical," "retrospective," "diagnostic" and "within-subject" describe different aspects of a study and can apply together. A diagnostic study can be clinical and retrospective, and a preclinical experiment can have repeated measurements.
 
 Use the dimensions below and the [questionnaire](#design-questionnaire) to describe your study, then select the relevant route:
 
+- To test procedures before a larger study, start with [planning a pilot or feasibility study](#pilot-feasibility).
 - For paired, repeated or clustered observations, start with [units and dependence](#units-of-analysis). For several recruiting centers, continue to [multicenter planning](#multicenter-trials).
 - For treatment switching, rescue treatment or unavailable outcomes, use [treatment changes](#treatment-changes).
 - For a different definition of success, use [noninferiority and equivalence](#noninferiority-equivalence) or [multiple outcomes and comparisons](#multiple-outcomes-comparisons).
@@ -71,6 +73,59 @@ render_app_preview("design_questionnaire", "Describe your study aim, outcome and
 In the study design and analysis questionnaire, try two independent groups with a continuous outcome. Compare the suggestions before and after selecting baseline adjustment. Which SD would you need in each case? Record the primary method you intend to use and why. In the report, open My study to review your saved answers and copy the ones that fit.
 
 The [CDC Field Epidemiology Manual](https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html) discusses cohort and case-control design considerations [@jackson2024]. The reporting and sample-size sources below support the other routes.
+
+## Planning a pilot or feasibility study {#pilot-feasibility .advanced-heading}
+
+What needs to be tried out before the main study can begin? In the neuropathic pain trial, the clinics might need to find out how many eligible patients agree to take part each month. In an observational study of night shifts and sleep, the team might need to check whether duty rosters can be linked to sleep questionnaires. In a study that randomizes whole clinics, the first question might be how many clinics will agree to participate.
+
+A feasibility study investigates whether and how the main study can be done. A pilot study tries out all or part of that study on a smaller scale [@eldridge2016]. The sample size depends on what the team needs to learn and how the findings will change the design.
+
+### Detecting a practical problem {.advanced-heading}
+
+Suppose that an error in the system for linking duty rosters to questionnaires affects 10% of staff members independently. How many records should the team check to have a good chance of finding at least one error?
+
+The probability of finding at least one error in $n$ records is $1-(1-0.10)^n$. Checking 29 records gives at least a 95% chance of finding one. Rarer problems would require more records. If an error affects an entire department at once, the independence assumption needs reconsideration [@ying2025].
+
+### Deciding whether to proceed {.advanced-heading}
+
+A team testing a rehabilitation pathway can recruit 40 patients over three months. Before the pilot, the team agrees on [progression criteria](#progression-criteria) for moving to the main study. In this example, the team will proceed unchanged if at least 80% of enrolled patients complete follow up, the lower limit of the 95% confidence interval for retention exceeds 70%, and staff can deliver the pathway as planned. Otherwise, the team will investigate what needs to change before deciding whether to continue.
+
+For retention, the denominator is everyone enrolled. For the proportion who agree to take part, the denominator would be the eligible people approached. Suppose 32 of the 40 enrolled patients complete follow up. Table \@ref(tab:pilot-retention-formatted) shows how precisely this pilot estimates retention.
+
+```{r pilot-retention}
+# Estimate retention and its interval from 32 completions among 40 participants.
+pilot_retention <- single_proportion_interval(events = 32, n = 40,
+  confidence = .95)
+pilot_retention
+```
+
+```{r pilot-retention-formatted, echo=FALSE}
+knitr::kable(data.frame(`Completed follow-up`="32/40 (80%)", `95% Wilson confidence interval`=paste(percent(pilot_retention$lower), "to", percent(pilot_retention$upper)), check.names=FALSE), caption="Retention and its uncertainty in a 40-participant feasibility study.")
+```
+
+Table \@ref(tab:pilot-retention-formatted) shows that retention reaches 80%, but the lower confidence limit falls below 70%. The team should look into the reasons for missed visits before proceeding. The [calculation for one proportion in Chapter 4](#prevalence) explains how to plan for a narrower interval when the sample size can still be chosen.
+
+In the pilot retention activity, compare 40 and 100 participants with the same expected retention of 80%. Count everyone whose follow up status is known, including those who missed their visit.
+
+```{r pilot-app-preview, echo=FALSE, results='asis'}
+render_app_preview("pilot_feasibility", "Explore the information a pilot with a fixed number of participants can provide.")
+```
+
+```{r consider-pilot-progression, echo=FALSE, results="asis"}
+render_consider_check("consider-pilot-progression")
+```
+
+### Using pilot findings in the main study {.advanced-heading}
+
+The pilot in the neuropathic pain trial found relief in 7 of 10 patients receiving neravixa and 3 of 10 receiving duloxetine. One more patient experiencing relief in either group would change the estimate for that group by ten percentage points. [Choosing plausible assumptions in Chapter 5](#st01-expectations) shows how to combine preliminary findings with other evidence when planning the main study.
+
+<details class="misconception" id="misconception-pilot-goal">
+<summary>Common misconception: every pilot study must be sized to detect a treatment effect with high power</summary>
+
+If the aim is to find problems linking records, the team needs enough records to have a good chance of finding those problems. If the aim is to decide whether follow up is feasible, the team needs enough participants to judge retention against the agreed criteria. A small pilot can also help estimate variability, although such estimates can be uncertain [@ying2025; @albers2018].
+</details>
+
+Before writing the protocol, you should check relevant guidance and the current funder's requirements. For examples, [NIHR HTA guidance on feasibility and pilot studies](https://njl-admin.nihr.ac.uk/document/download/2023130) distinguishes feasibility questions from definitive efficacy questions. This is an archived guidance example. The [CONSORT extension for randomized pilot and feasibility trials](https://www.bmj.com/content/355/bmj.i5239) asks for a rationale for pilot numbers and criteria for progression [@nihrfeasibility; @eldridge2016]. Reporting guidance helps you document the design. The sample size method should match the study question and planned analysis.
 
 ## Units of randomization, measurement, and analysis {#units-of-analysis .advanced-heading}
 
@@ -231,7 +286,7 @@ Sample-size planning should specify both the margin and the assumed true between
 
 ## Multiple outcomes and comparisons {#multiple-outcomes-comparisons .advanced-heading}
 
-The neuropathic pain calculation assumes one primary comparison at one final assessment. Suppose the study also measures sleep quality and physical function. Before calculating a sample size, your plan should specify which findings would support its main conclusion. [Multiplicity](#multiplicity){.no-glossary-tooltip} concerns the opportunities to make false-positive claims across the planned tests. The success rule determines both error control and the relevant definition of power [@iche91998; @fong2026].
+The calculation for the neuropathic pain trial assumes one primary comparison at one final assessment. Suppose the study also measures sleep quality and physical function. Before calculating a sample size, your plan should specify which findings would support its main conclusion. [Multiplicity](#multiplicity){.no-glossary-tooltip} concerns the opportunities to make false-positive claims across the planned tests. The success rule determines both error control and the relevant definition of power [@iche91998; @fong2026].
 
 | Intended conclusion | Testing strategy | What sample size planning should address |
 |:--|:--|:--|
@@ -344,6 +399,7 @@ For a design beyond the basic calculations, the [own-study guide](#own-study) he
 ### Take-home points {.unnumbered}
 
 - The research goal, allocation structure and planned analysis determine which sample size method applies.
+- A pilot can test procedures, help uncover practical problems or inform a decision about proceeding. Each objective can lead to a different sample size.
 - Restricted recruitment in rare diseases calls for a justified objective, efficient design and appropriate specialist guidance.
 - Paired and clustered observations require assumptions about dependence and the independent units available.
 - Multicenter planning depends on whether patients or whole centers are randomized, recruitment within centers and the proposed analysis.
