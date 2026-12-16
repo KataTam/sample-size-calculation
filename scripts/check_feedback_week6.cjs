@@ -22,7 +22,9 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await trigger.click();await page.locator('#reference-preview button').click();
   assert.equal(await page.locator('#reference-preview').isVisible(),false);
   const quiz=page.locator('.chapter-quiz');
-  assert.equal(await quiz.locator('fieldset').count(),4,'Four distinct Chapter 2 applications');
+  for(const id of ['q11','w6-proportions','w6-means','w6-recruitment','smaller-benefit','changed-outcome']){
+   assert.equal(await quiz.locator('fieldset[data-question="'+id+'"]').count(),1,'Chapter 2 application '+id);
+  }
   await figure.screenshot({path:'build/week6-checks/normal-distances.png'});
   await page.goto(base+'/book/estimation-planning.html',{waitUntil:'networkidle'});
   const variability=page.locator('.figure').filter({has:page.locator('[id="fig:proportion-variability"]')});
@@ -55,6 +57,6 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await mobile.locator('#reference-preview button').tap();
   assert.equal(await mobile.locator('#reference-preview').isVisible(),false);
   assert.deepEqual(errors,[]);
-  console.log('Week 6: explicit keyboard/touch previews, four Chapter 2 questions, report cancellation, section changes and saved own/prepared answers passed.');
+  console.log('Week 6: explicit keyboard/touch previews, Chapter 2 applications, report cancellation, section changes and saved own/prepared answers passed.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1)});

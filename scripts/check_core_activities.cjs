@@ -41,7 +41,7 @@ for (const chapter of core) {
   assert.match(await page.locator('#glossary-tooltip').innerText(),/standard normal/);
   assert.equal(await page.locator('#discharge-error-activity').count(),0);
   await page.goto(base+'/book/reporting.html#check-reporting');
-  assert.equal(await page.locator('.chapter-quiz').count(),0);
+  assert.equal(await page.locator('.chapter-quiz#quiz-reporting').count(),1);
   assert.equal(await page.locator('#report-error-activity .spot-choice[data-error=true]').count(),4);
   for(const [old,target] of [['calculations.html#discharge','exercises.html#discharge'],['feasibility.html#recruitment-error-activity','study-designs.html#recruitment-error-activity'],['feasibility.html#treatment-switching','study-designs.html#treatment-switching']]){
    await page.goto(base+'/book/'+old);await page.waitForURL('**/book/'+target);await page.waitForLoadState('domcontentloaded');
@@ -74,7 +74,11 @@ for (const chapter of core) {
   assert.equal(await page.locator('#question').inputValue(),'My question answer');
   assert.equal(await page.locator('#evidence_review').inputValue(),'Evidence note to preserve across views');
   assert.equal(await page.locator('#resume-plan').isVisible(),false);
-  await page.goto(base+'/quiz/?chapter=reporting');await page.waitForURL('**/book/reporting.html#check-reporting');await page.waitForLoadState('domcontentloaded');
+  await page.goto(base+'/quiz/?chapter=reporting');
+  await page.waitForFunction(()=>!document.getElementById('start').disabled);
+  assert.equal(await page.locator('#chapter').inputValue(),'reporting');
+  await page.locator('#start').click();
+  assert(await page.locator('#questions fieldset').count()>0);
   fs.mkdirSync('build/core-route',{recursive:true});await page.screenshot({path:'build/core-route/report-review.png',fullPage:true});
   assert.deepEqual(errors,[]);
   console.log('Four core activities, calculation choice, four-error check, relocated links, optional practice and shared report-state preservation passed.');

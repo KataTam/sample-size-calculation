@@ -39,7 +39,7 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
     for(const source of q.adapted_from) assert.equal(await page.locator(`.chapter-quiz [data-question="${source}"]`).count(),0);
    }
    const selected=quiz.filter(q=>q.chapter===chapter&&q.chapter_check!==false&&!q.inline_check);
-   if(chapter!=='reporting') assert.equal(await page.locator('.chapter-quiz fieldset').count(),selected.length);
+   assert.equal(await page.locator('.chapter-quiz fieldset').count(),selected.length);
   }
   await page.goto(base+'/book/calculations.html');
   assert.equal(await page.locator('[id="fig:recruitment-counts"]').count(),0,'Removed recruitment figure stays absent');

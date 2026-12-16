@@ -1851,11 +1851,325 @@
         "The upper bound is 4 points.",
         "A larger study may improve precision. Its estimate need not increase."
       ]
+    },
+    {
+      "id": "mobility-threshold",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Defining improvement",
+      "link": "clinical-question.html#measuring-relief",
+      "question": "A study counted any improvement in mobility and found that 70% improved. A new study requires at least five points of improvement. Can the team use 70% directly?",
+      "options": [
+        "They should first check rates using the new definition.",
+        "Yes, both studies measured mobility.",
+        "Yes, if the first study was large.",
+        "Yes, if follow-up was equally long."
+      ],
+      "answer": 0,
+      "explanation": "Someone who improves by two points counts only under the first definition. Look for rates based on the five point threshold.",
+      "feedback": [
+        "Someone who improves by two points counts only under the first definition. Look for rates based on the five point threshold.",
+        "Both studies use the same scale, but a small improvement counts only in the first.",
+        "A large study can estimate the rate of any improvement precisely. The stricter threshold may yield a lower rate.",
+        "Matching the time of assessment still leaves two different definitions of improvement."
+      ]
+    },
+    {
+      "id": "paired-pressure",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Choosing an analysis",
+      "link": "clinical-question.html#choosing-an-analysis",
+      "question": "The same patients have their blood pressure measured before and after treatment. Which analysis tests whether their mean change differs from zero?",
+      "options": [
+        "A two-sample t-test for independent groups",
+        "A paired t-test",
+        "A test of two proportions",
+        "A test of association between two categories"
+      ],
+      "answer": 1,
+      "explanation": "Calculate one change per patient. A paired t-test compares the mean of those changes with zero.",
+      "feedback": [
+        "Each patient contributes both measurements. An independent groups test ignores that pairing.",
+        "Calculate one change per patient. A paired t-test compares the mean of those changes with zero.",
+        "The question concerns a mean change measured in blood pressure units. A proportion would require a yes or no outcome.",
+        "The two readings are numerical. Grouping them into categories would change the question."
+      ]
+    },
+    {
+      "id": "review-size",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Observational studies",
+      "link": "clinical-question.html#observational-size",
+      "question": "A researcher can choose how many existing hospital records to review. When should she consider how many she needs?",
+      "options": [
+        "Never, because the data already exist.",
+        "Only for a randomized trial.",
+        "Before the review, using the aim of the study.",
+        "After checking whether the result is significant."
+      ],
+      "answer": 2,
+      "explanation": "Before reviewing the records, decide what precision the estimate needs or what difference the comparison should detect.",
+      "feedback": [
+        "The records already exist, but the researcher can still choose how many to review.",
+        "An observational study may also need a sufficiently precise estimate or enough power to detect a relevant difference.",
+        "Before reviewing the records, decide what precision the estimate needs or what difference the comparison should detect.",
+        "Choosing the sample size in response to a p value can distort the results. Plan the review before examining outcomes."
+      ]
+    },
+    {
+      "id": "pilot-rates",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Using pilot findings",
+      "link": "clinical-question.html#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically",
+      "question": "In a small pilot, 8 of 10 patients improved with a new treatment and 4 of 10 with usual care. How should the team plan the larger trial?",
+      "options": [
+        "Use 80% and 40% as certain values.",
+        "Use the results only if statistically significant.",
+        "Check other evidence and try several plausible rates.",
+        "Ignore all studies with fewer than 30 patients per group."
+      ],
+      "answer": 2,
+      "explanation": "Each rate is based on just ten people. Compare the pilot with other evidence and see how the required sample changes across plausible rates.",
+      "feedback": [
+        "One more or one fewer patient improving changes either estimate by ten percentage points.",
+        "A significant pilot result can still give an imprecise estimate of the treatment difference.",
+        "Each rate is based on just ten people. Compare the pilot with other evidence and see how the required sample changes across plausible rates.",
+        "There is no general cutoff of 30 per group. Consider the uncertainty and how closely each study matches the planned trial."
+      ]
+    },
+    {
+      "id": "smaller-benefit",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Power for a smaller effect",
+      "link": "calculations.html#well-powered",
+      "question": "A trial has 90% power to detect a mean difference of 15 points. With the same sample size, variability and test, what is the power to detect 10 points?",
+      "options": [
+        "Above 90%",
+        "Below 90%",
+        "Exactly 90%",
+        "It can only be assessed after the trial."
+      ],
+      "answer": 1,
+      "explanation": "With the sample size and variability fixed, the smaller difference is harder to detect. The trial has less than 90% power for 10 points.",
+      "feedback": [
+        "A smaller difference is harder to distinguish from random variation.",
+        "With the sample size and variability fixed, the smaller difference is harder to detect. The trial has less than 90% power for 10 points.",
+        "The 90% applies to a particular difference. The effect size is an input to the power calculation.",
+        "Power can be calculated before the trial for each difference under consideration."
+      ]
+    },
+    {
+      "id": "changed-outcome",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Matching the analysis to the calculation",
+      "link": "calculations.html#well-powered",
+      "question": "A trial was powered to compare mean pain scores. The paper compares only the percentages who improved. Does the original power still apply?",
+      "options": [
+        "Yes, both outcomes concern pain.",
+        "Yes, if the team recruited the planned number.",
+        "Yes, percentages always need fewer patients.",
+        "It needs checking because the outcome changed."
+      ],
+      "answer": 3,
+      "explanation": "The calculation used means and variability. To assess power for proportions, check the improvement threshold, expected rates and planned test.",
+      "feedback": [
+        "A mean score uses the size of each change. The percentage improving depends on how improvement is defined.",
+        "Recruiting the planned number preserves one input. Power also depends on the outcome and the analysis.",
+        "The sample size for percentages depends on both assumed rates. There is no general rule that fewer patients suffice.",
+        "The calculation used means and variability. To assess power for proportions, check the improvement threshold, expected rates and planned test."
+      ]
+    },
+    {
+      "id": "recovery-equality",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Interpreting a nonsignificant result",
+      "link": "reporting.html#appraise-conclusions",
+      "question": "A trial found no statistically significant difference in recovery between two treatments. Does this show they work equally well?",
+      "options": [
+        "Yes, because the result was not significant.",
+        "Yes, if planned power was at least 80%.",
+        "No, an important difference may still be possible.",
+        "Yes, if both groups had equal numbers."
+      ],
+      "answer": 2,
+      "explanation": "Check which differences the interval still allows. Establishing equivalence requires justified margins specified in advance.",
+      "feedback": [
+        "A nonsignificant result can arise when the estimate is too imprecise to distinguish two treatments.",
+        "Planned power describes the chance of detecting a particular difference. It cannot establish equivalence.",
+        "Check which differences the interval still allows. Establishing equivalence requires justified margins specified in advance.",
+        "Equal group sizes say nothing about the range of differences compatible with the results."
+      ]
+    },
+    {
+      "id": "benefit-interval",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Reading a confidence interval",
+      "link": "reporting.html#appraise-conclusions",
+      "question": "The 95% confidence interval for a treatment benefit runs from minus 4 to plus 20 percentage points. A benefit of 15 points matters to patients. What does the interval tell you?",
+      "options": [
+        "A worthwhile benefit is certain.",
+        "Both treatments work equally well.",
+        "Both zero and a worthwhile benefit are possible.",
+        "A worthwhile benefit is ruled out."
+      ],
+      "answer": 2,
+      "explanation": "Both zero and 15 percentage points lie between minus 4 and plus 20. The results are compatible with no benefit and with a worthwhile benefit.",
+      "feedback": [
+        "The interval includes zero and even a small disadvantage, so a benefit is uncertain.",
+        "A benefit of 15 percentage points lies inside the interval. Equality has not been demonstrated.",
+        "Both zero and 15 percentage points lie between minus 4 and plus 20. The results are compatible with no benefit and with a worthwhile benefit.",
+        "The upper limit of 20 exceeds the threshold of 15 percentage points."
+      ]
+    },
+    {
+      "id": "completed-study",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Judging a completed study",
+      "link": "reporting.html#appraise-conclusions",
+      "question": "A completed study found no significant link between night shifts and sleep quality. What would help a reader judge the result?",
+      "options": [
+        "Calculate power from the observed effect.",
+        "Use a higher significance level.",
+        "Ignore uncertainty because the study was observational.",
+        "Examine the estimated effect and its confidence interval."
+      ],
+      "answer": 3,
+      "explanation": "Read the direction and size of the association, then check whether the interval includes differences that matter. Also assess bias and confounding.",
+      "feedback": [
+        "Power calculated from the observed effect adds little to the p value. Check how large an association the interval still allows.",
+        "Changing the significance level after seeing the results leaves the uncertainty in the estimate unchanged.",
+        "Sampling uncertainty still matters in an observational study. Bias and confounding also deserve scrutiny.",
+        "Read the direction and size of the association, then check whether the interval includes differences that matter. Also assess bias and confounding."
+      ]
+    },
+    {
+      "id": "c_paired",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Choosing an analysis",
+      "link": "clinical-question.html#choosing-an-analysis",
+      "question": "Patients walk for six minutes before and after rehabilitation. Which calculation fits a paired t-test of the mean change in distance?",
+      "options": [
+        "Two independent groups using the SD at baseline",
+        "One change per patient using the SD of the changes",
+        "Two proportions using the percentage who walk farther",
+        "One final distance per patient using the SD at follow up"
+      ],
+      "answer": 1,
+      "explanation": "The paired analysis uses each patient’s change. Planning needs a target mean change and the SD of those changes.",
+      "feedback": [
+        "Baseline and follow up measurements come from the same people. The baseline SD alone does not tell you how much the changes vary.",
+        "The paired analysis uses each patient’s change. Planning needs a target mean change and the SD of those changes.",
+        "The percentage who walk farther answers a different question about how many patients improve.",
+        "The final measurement alone loses the comparison with each patient’s starting distance."
+      ],
+      "chapter_check": false
+    },
+    {
+      "id": "c_pilot_rates",
+      "chapter": "clinical-question",
+      "level": "core",
+      "section": "Using pilot findings",
+      "link": "clinical-question.html#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically",
+      "question": "A pilot found that 9 of 12 people attended all sessions. A larger study will use attendance to plan recruitment. What would show how sensitive the plan is to this pilot estimate?",
+      "options": [
+        "Use 75% in every scenario.",
+        "Round 75% up to 80% for convenience.",
+        "Treat all 12 people as having attended.",
+        "Compare recruitment targets across plausible attendance rates."
+      ],
+      "answer": 3,
+      "explanation": "With only 12 people, the rate is uncertain. Try rates supported by the pilot and similar studies, including lower attendance.",
+      "feedback": [
+        "Repeating a single value hides the effect of uncertainty in that estimate.",
+        "Rounding up assumes better attendance and could leave too few people completing all sessions.",
+        "Three people missed sessions. Assuming perfect attendance would remove that information from the plan.",
+        "With only 12 people, the rate is uncertain. Try rates supported by the pilot and similar studies, including lower attendance."
+      ],
+      "chapter_check": false
+    },
+    {
+      "id": "c_raise_power",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Choosing target power",
+      "link": "calculations.html#how-error-rates-and-power-affect-sample-size",
+      "question": "A study needs 60 patients per group for 80% power. The team wants 90% power for the same mean difference, SD, allocation and significance level. How should the plan change?",
+      "options": [
+        "Recalculate with a larger sample per group.",
+        "Keep 60 per group and run more simulations.",
+        "Add exactly ten patients to each group.",
+        "Reduce the number per group."
+      ],
+      "answer": 0,
+      "explanation": "To detect the same difference more often, the team needs a larger sample. Recalculate to find the required increase.",
+      "feedback": [
+        "To detect the same difference more often, the team needs a larger sample. Recalculate to find the required increase.",
+        "More repetitions make the simulated estimate more precise. The trial would still have 60 patients per group.",
+        "An increase of ten percentage points in power does not translate into a fixed number of patients.",
+        "With the other inputs fixed, a smaller sample gives less power."
+      ],
+      "chapter_check": false
+    },
+    {
+      "id": "c_equivalence",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Assessing an equivalence claim",
+      "link": "reporting.html#appraise-conclusions",
+      "question": "A paper claims two treatments are equivalent because the test for a difference gave p = 0.41. What would you look for?",
+      "options": [
+        "The same number of patients in both groups",
+        "A second test for a difference at a lower significance level",
+        "A suitable confidence interval within prespecified equivalence limits",
+        "A power calculation using the observed difference"
+      ],
+      "answer": 2,
+      "explanation": "The limits should define differences small enough to accept in either direction. A suitable interval must fall entirely within these limits to support equivalence.",
+      "feedback": [
+        "Balanced recruitment can improve precision. It cannot establish that important differences have been excluded.",
+        "Making it harder to detect a difference cannot show that the treatments are sufficiently similar.",
+        "The limits should define differences small enough to accept in either direction. A suitable interval must fall entirely within these limits to support equivalence.",
+        "Power based on the observed difference cannot tell you whether important differences are excluded."
+      ],
+      "chapter_check": false
+    },
+    {
+      "id": "c_completed",
+      "chapter": "reporting",
+      "level": "core",
+      "section": "Reading an observational study",
+      "link": "reporting.html#appraise-conclusions",
+      "question": "A registry study reports an adjusted difference in sick leave of two days, with a 95% confidence interval from minus one to five days. A four day difference matters. What should the discussion address?",
+      "options": [
+        "Whether increasing the significance level would help",
+        "Whether the observed difference gives high power",
+        "Whether a registry always includes enough people",
+        "Which differences remain plausible and how confounding might affect the estimate"
+      ],
+      "answer": 3,
+      "explanation": "The interval includes both zero and four days. A meaningful association remains plausible, and adjustment may leave residual confounding.",
+      "feedback": [
+        "Changing the threshold would leave the size and uncertainty of the estimate unchanged.",
+        "The interval already shows the range of differences compatible with the data under the model.",
+        "A registry can still yield an imprecise or biased estimate.",
+        "The interval includes both zero and four days. A meaningful association remains plausible, and adjustment may leave residual confounding."
+      ],
+      "chapter_check": false
     }
   ],
   "chapter_checks": [
     "clinical-question",
     "calculations",
+    "reporting",
     "estimation-planning",
     "curves",
     "simulation",

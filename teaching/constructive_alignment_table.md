@@ -19,7 +19,7 @@ Use the same case and assumptions through the module, [lab](https://katatam.gith
 | Core: review and communicate the calculation | Identify four report problems, then check the continuing report | Consistent inputs, power interpretation, counts and loss adjustment | 4, 5, 10 |
 | Contribute an OER case | Adapt and review a case | Reviewed contribution, optional publication consent | Formative feedback |
 
-Use the [session questionnaires](pilot_learning_assessment.md) before and after the session. Summarize confidence and feedback separately from the five knowledge questions. The [print activity](static_activity.md) supports practice without live apps.
+Use the [session questionnaires](pilot_learning_assessment.md) before and after the session. Review learning goals and feedback by topic. The chapter quizzes and [cumulative quiz](../book/exercises.html#cumulative-quiz) give students feedback on their reasoning. The [print activity](static_activity.md) supports practice without live apps.
 
 For the core route assess criteria 1, 2, 4, 5, 7 and 10. Evidence appraisal and sensitivity scenarios add criteria 3 and 6; estimation adds criterion 8 and simulation uncertainty adds criterion 9. For estimation, pilot feasibility or dataset reuse, the treatment-difference fields are replaced by the relevant quantity, denominator and useful precision. The assessment should follow the selected learning route [Paskevicius (2017)](https://doi.org/10.5944/openpraxis.9.2.519).
 

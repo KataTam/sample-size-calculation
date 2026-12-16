@@ -5,6 +5,12 @@ const fs=require('node:fs');
 const base=process.argv[2] || 'http://127.0.0.1:8769';
 const bank=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8'));
 (async()=>{
+ const forms=JSON.parse(fs.readFileSync('data/pilot-forms.json','utf8'));
+ for(const form of Object.values(forms)){
+  assert(form.questions.every(q=>q.required===false),'All session questions are optional');
+  assert(!form.questions.some(q=>/how confident/i.test(q.title)||bank.questions.some(item=>item.question===q.title)));
+ }
+ assert.deepEqual(bank.chapter_checks,Object.keys(bank.chapters),'Every chapter has a quiz');
  assert.equal(new Set(bank.questions.map(q=>q.id)).size,bank.questions.length);
  for(const q of bank.questions){
   assert.equal(q.options.length,4);

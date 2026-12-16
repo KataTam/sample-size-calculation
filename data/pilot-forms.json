@@ -1,7 +1,7 @@
 {
   "before": {
     "title": "Before the session",
-    "introduction": "Tell us what you hope to learn and what you already know. Please answer without looking things up. Participation is voluntary. You can skip any question.",
+    "introduction": "Tell us about your experience with sample size calculations and what you hope to learn today. Participation is voluntary. You can skip any question.",
     "confirmation": "Thank you. You can now begin the tutorial.",
     "questions": [
       {
@@ -52,225 +52,15 @@
         "type": "text",
         "title": "What would you most like to learn today?",
         "required": false
-      },
-      {
-        "type": "choice",
-        "title": "How confident are you that you can judge whether a paper explains its sample size adequately?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "How confident are you that you can choose a suitable statistical analysis for a research question?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "How confident are you that you can prepare and explain a sample size calculation for your own study?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "A trial has 90% power to detect a 15 point difference. With the same sample and assumptions, what is the power to detect 10 points?",
-        "required": false,
-        "options": [
-          "Above 90%",
-          "Below 90%",
-          "Exactly 90%",
-          "It can only be assessed after the trial.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 1,
-        "explanation": "With the sample and variability fixed, a smaller difference is harder to detect."
-      },
-      {
-        "type": "choice",
-        "title": "In a small pilot, 8 of 10 patients improved with a new treatment and 4 of 10 with usual care. How should the team plan the larger trial?",
-        "required": false,
-        "options": [
-          "Use 80% and 40% as certain values.",
-          "Use the results only if statistically significant.",
-          "Check other evidence and try several plausible rates.",
-          "Ignore all studies with fewer than 30 patients per group.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 2,
-        "explanation": "With ten patients per group, the rates are uncertain. Other evidence and sensitivity analyses help assess their plausibility."
-      },
-      {
-        "type": "choice",
-        "title": "A trial was powered to compare mean pain scores. The paper compares only the percentages who improved. Does the original power still apply?",
-        "required": false,
-        "options": [
-          "Yes, both outcomes concern pain.",
-          "Yes, if the team recruited the planned number.",
-          "Yes, percentages always need fewer patients.",
-          "It needs checking because the outcome changed.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 3,
-        "explanation": "A difference in mean scores and a difference in response rates require different planning assumptions."
-      },
-      {
-        "type": "choice",
-        "title": "A trial found no statistically significant difference in recovery between two treatments. Does this show they work equally well?",
-        "required": false,
-        "options": [
-          "Yes, because the result was not significant.",
-          "Yes, if planned power was at least 80%.",
-          "No, an important difference may still be possible.",
-          "Yes, if both groups had equal numbers.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 2,
-        "explanation": "Inspect the confidence interval and any prespecified equivalence margins."
-      },
-      {
-        "type": "choice",
-        "title": "A researcher can choose how many existing hospital records to review. When should she consider how many she needs?",
-        "required": false,
-        "options": [
-          "Never, because the data already exist.",
-          "Only for a randomized trial.",
-          "Before the review, using the aim of the study.",
-          "After checking whether the result is significant.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 2,
-        "explanation": "When the number of records is a choice, plan for a useful precision or appropriate power before looking at results."
       }
     ],
     "url": "https://forms.cloud.microsoft/e/Ksdvf0upYR"
   },
   "after": {
     "title": "After the session",
-    "introduction": "Tell us what you learned and what could improve. Please answer without consulting the tutorial. Participation is voluntary. You can skip any question.",
+    "introduction": "Tell us what helped you and what could improve. Participation is voluntary. You can skip any question.",
     "confirmation": "Thank you for helping improve the tutorial.",
     "questions": [
-      {
-        "type": "choice",
-        "title": "How confident are you that you can judge whether a paper explains its sample size adequately?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "How confident are you that you can choose a suitable statistical analysis for a research question?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "How confident are you that you can prepare and explain a sample size calculation for your own study?",
-        "required": false,
-        "options": [
-          "Not confident yet",
-          "Somewhat confident",
-          "Confident"
-        ]
-      },
-      {
-        "type": "choice",
-        "title": "A team raises the target power from 80% to 90%. Everything else stays the same. What happens to the required sample size?",
-        "required": false,
-        "options": [
-          "It decreases.",
-          "It stays the same.",
-          "It increases.",
-          "It depends on the final p value.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 2,
-        "explanation": "Higher target power for the same effect and significance level generally requires more participants."
-      },
-      {
-        "type": "choice",
-        "title": "A study counted any improvement in mobility and found that 70% improved. A new study requires at least five points of improvement. Can the team use 70% directly?",
-        "required": false,
-        "options": [
-          "They should first check rates using the new definition.",
-          "Yes, both studies measured mobility.",
-          "Yes, if the first study was large.",
-          "Yes, if follow-up was equally long.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 0,
-        "explanation": "Changing the definition can change who counts as a responder."
-      },
-      {
-        "type": "choice",
-        "title": "The same patients have their blood pressure measured before and after treatment. Which analysis tests whether their mean change differs from zero?",
-        "required": false,
-        "options": [
-          "A two-sample t-test for independent groups",
-          "A paired t-test",
-          "A test of two proportions",
-          "A test of association between two categories",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 1,
-        "explanation": "A paired t-test uses the change within each person. The two measurements from one person are related."
-      },
-      {
-        "type": "choice",
-        "title": "The 95% confidence interval for a treatment benefit runs from minus 4 to plus 20 percentage points. A benefit of 15 points matters to patients. What does the interval tell you?",
-        "required": false,
-        "options": [
-          "A worthwhile benefit is certain.",
-          "Both treatments work equally well.",
-          "Both zero and a worthwhile benefit are possible.",
-          "A worthwhile benefit is ruled out.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 2,
-        "explanation": "Both zero and 15 percentage points lie within the interval."
-      },
-      {
-        "type": "choice",
-        "title": "A completed study found no significant link between night shifts and sleep quality. What would help a reader judge the result?",
-        "required": false,
-        "options": [
-          "Calculate power from the observed effect.",
-          "Use a higher significance level.",
-          "Ignore uncertainty because the study was observational.",
-          "Examine the estimated effect and its confidence interval.",
-          "I am not sure."
-        ],
-        "knowledge": true,
-        "answer": 3,
-        "explanation": "The interval shows which differences remain compatible with the findings. Check bias and confounding too."
-      },
       {
         "type": "choice",
         "title": "Which parts did you use? Select all that apply.",

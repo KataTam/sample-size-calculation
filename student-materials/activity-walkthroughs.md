@@ -17,7 +17,7 @@ The neuropathic pain case compares fictional neravixa with duloxetine for painfu
 
 The sidebar labels distinguish Core chapters from Extensions. Chapters 7 and 8 provide reading routes for selecting topics relevant to a study. The [simulation implementation](../book/simulation.html#simulation-reproducibility) is in Chapter 6, with links to runnable R code.
 
-The [published-calculation review](../book/estimation-planning.html#estimation-report-error-activity) follows the population-mean explanation. It uses Li et al.’s mobile phone intervention study to examine whether a sample size formula addresses the research question. The [software review](../book/appendix.html#software-error-activity) uses fatigue scores. Apply the method to these new settings before revealing the explanations. Fresh quiz attempts and retries shuffle questions and answer options. Reloading keeps the current attempt, and feedback letters match the order on screen.
+The [published-calculation review](../book/estimation-planning.html#estimation-report-error-activity) follows the population-mean explanation. It uses Li et al.’s mobile phone intervention study to examine whether a sample size formula addresses the research question. The [software review](../book/appendix.html#software-error-activity) uses fatigue scores. Apply the method to these new settings before revealing the explanations. Each chapter ends with a quiz. For more practice with new examples, choose eight questions or the full set in the [cumulative quiz](../book/exercises.html#cumulative-quiz). Fresh quiz attempts and retries shuffle questions and answer options. Reloading keeps the current attempt, and feedback letters match the order on screen.
 
 ## The four-activity core route
 
@@ -30,7 +30,7 @@ In Chapter 1, check how the researchers defined pain relief and specify your mea
 | 1. Research question and power | [Neuropathic pain: one trial and repeated trials](../book/clinical-question.html#activity-pain_one_many) | Question, assumptions and interpretation of power |
 | 2. Sample size, power and recruitment | [Calculate a sample size: neuropathic pain](../book/calculations.html#calculate-sample-size) | Inputs, procedure, software and analyzable counts |
 | 2. Sample size, power and recruitment | [Adjust recruitment](../book/calculations.html#activity-recruitment) using one shared loss percentage | Recruitment per group and in total, with a short justification |
-| 3. Evaluating and reporting a sample size calculation | [Review and complete a report](../book/reporting.html#check-reporting) | Four-error review followed by a consistency check of the learner's report |
+| 3. Evaluating and reporting a sample size calculation | [Review and complete a report](../book/reporting.html#check-reporting) | Find four errors, check your own report and try the [chapter quiz](../book/reporting.html#check-reporting-quiz) |
 
 Your report develops through these four activities in the same [report workspace](../assumptions_report/). The default core view asks for the essentials; “Additional report prompts” adds detailed supporting prompts to the same answers. Additional discharge practice is optional basic practice. The later simulations and independent planning are extensions.
 

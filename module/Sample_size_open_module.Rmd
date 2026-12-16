@@ -1240,7 +1240,7 @@ render_consider_check("consider-report-method")
 
 Computational reproducibility means that another researcher can use the recorded inputs, procedure and software to obtain consistent results. Keeping the calculation, its evidence and dated decisions makes that check possible. Sharing suitable code and methods also supports scrutiny and reuse [@nas2019; @unesco2021].
 
-## Check your understanding {#check-reporting .unnumbered}
+## Review a sample size justification {#check-reporting .unnumbered}
 
 The trial team is preparing its protocol for review. The draft below uses the same four headings as Example 3.1. Which statements would need correction before the sample size could be justified?
 
@@ -1309,6 +1309,12 @@ The [planning extension in Chapter 8](#extend-study-plan) develops alternative s
 - A review should check agreement between the narrative, saved calculations and planned analysis.
 
 </div>
+
+## Check your understanding {#check-reporting-quiz .unnumbered}
+
+```{r quiz-reporting, echo=FALSE, results="asis"}
+render_chapter_quiz("reporting")
+```
 
 # Sample size for estimation {#estimation-planning .advanced-heading}
 

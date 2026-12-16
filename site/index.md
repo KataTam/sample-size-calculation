@@ -1,12 +1,12 @@
 # How many participants are enough?
 
 <section class="pilot-intro pilot-green" aria-labelledby="pilot-session-title">
-  <h2 id="pilot-session-title">Medical statistics pilot students</h2>
-  <p>The two session forms are optional. If you use them, complete the first before you start. Select “Start here” to begin with the pain trial.</p>
-  <p>In Chapters 1–3, follow the magnifying glass to appraise a paper and the pencil to develop your report. Chapters 4–8 offer optional Extensions.</p>
-  <p>By the end of the session, you should have a draft sample size calculation report.</p>
-  <p>At the end, use the post-session form to share your experience.</p>
-  <p>Thank you for your participation and feedback!</p>
+  <h2 id="pilot-session-title">Medical statistics students</h2>
+  <p>Welcome to the practical session on sample size calculation!</p>
+  <p>This tutorial teaches you the most important concepts. Chapters 1–3 form the core material which guides you in asking critical questions about published studies and developing a sample size calculation report. Chapters 4–8 offer optional Extensions.</p>
+  <p>Please fill in the pre-session form first, then go to "Start here" for the tutorial.</p>
+  <p>Please leave 5 minutes at the end for the post-session form. Your feedback will be used to improve this resource.</p>
+  <p>Your participation and input is very much appreciated!</p>
 </section>
 
 <a class="pilot-form-link pilot-green" href="https://forms.cloud.microsoft/e/Ksdvf0upYR">Pre-session form</a>

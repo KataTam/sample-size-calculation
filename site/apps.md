@@ -52,7 +52,7 @@ The reasoning lab supports Core material and Extensions. Core activities start w
 
 ## Review and practice
 
-- [Quizzes](quiz/): chapter checks and a cumulative quiz. Results link to the relevant explanations; missed questions can be retried. Chapters 1–2 and the chapters in Extensions have embedded quizzes. Chapter 3 uses the [four-error report review](book/reporting.html#check-reporting). The [discharge exercise](book/exercises.html#discharge) offers additional basic calculation practice.
+- Each chapter ends with a [quiz](quiz/). Chapter 3 includes both a [report review](book/reporting.html#check-reporting) and a [chapter quiz](book/reporting.html#check-reporting-quiz). Try the [cumulative quiz](book/exercises.html#cumulative-quiz) for eight questions or the full set. Results link to explanations and you can retry missed questions. The [discharge exercise](book/exercises.html#discharge) offers additional calculation practice.
 - [Flashcard preview](student-materials/flashcards/cards.md): a question-and-answer table with filtering by tutorial part, search and optional hidden answers for self-testing. [Anki and Quizlet downloads](student-materials/flashcards/index.md) are available for review outside the tutorial.
 
 ## Activities within the tutorial
