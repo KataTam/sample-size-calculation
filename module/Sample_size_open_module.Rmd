@@ -572,9 +572,11 @@ draw_normal_cutoffs()
 
 In Figure \@ref(fig:normal-multiplier), the upper rejection boundary lies 1.96 standard errors above zero. To achieve approximately 90% power, the center of the lower distribution must lie another 1.28 standard errors beyond this boundary.
 
-Increasing the sample size reduces the [standard error](#standard-error), making a given treatment difference easier to detect. Figure \@ref(fig:normal-multiplier) uses a common standard error. The formula for two proportions allows different variability under the null and alternative hypotheses.
+Increasing the sample size reduces the [standard error](#standard-error), making a given treatment difference easier to detect.
 
 ## Two proportions {.core-heading}
+
+Figure \@ref(fig:normal-multiplier) uses a common standard error. The formula for two proportions allows different variability under the null and alternative hypotheses.
 
 Let $p_t$ and $p_c$ denote the probabilities of pain relief with neravixa and duloxetine, respectively, and let $\bar p=(p_t+p_c)/2$. For two independent groups of equal size, the approximate number of patients required per group is
 
