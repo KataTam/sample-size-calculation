@@ -172,7 +172,7 @@ ui <- fluidPage(
       actionButton("run_many", "Simulate 5000 trials", class = "btn-primary"),
       textOutput("many_status"),
       conditionalPanel("output.many_ready", tableOutput("many_summary"),
-        p(class = "caption", "Table 6. Summary of the saved simulation batch. Additional settings add coverage, interval-width targets and simulation uncertainty."),
+        p(class = "caption", "Table 6. Results across the saved trials. Each percentage counts the trials that meet the stated criterion."),
         textOutput("many_text"), tags$div(class="separate-many-figure", plotOutput("distribution", height = "300px")),
         uiOutput("sample_comparison"),
         p(class = "caption separate-many-figure", "Estimated treatment differences across independent trials. The dashed line marks the assumed population difference."),
@@ -462,7 +462,7 @@ server <- function(input, output, session) {
     x <- safe(study_spec(outcome = input$outcome, n = if (input$goal == "fixed") input$fixed_n else 60,
       delta = input$plan_delta, sd = input$plan_sd, p_control = input$plan_p0, p_treatment = input$plan_p1,
       alpha = input$alpha, threshold = if (input$outcome == "means") input$threshold_m else input$threshold_p,
-      width_target = if (input$outcome == "means") input$width_m else input$width_p, seed = input$seed, B = input$B))
+      width_target = if (input$outcome == "means") input$width_m else input$width_p, seed = input$seed, B = as.numeric(input$B)))
     x$n <- safe(plan_n(x, input$goal, input$target_power)); x
   })
   calculated_n <- reactive({
@@ -888,12 +888,18 @@ server <- function(input, output, session) {
     if (!is.null(many()$missing)) return(missing_outcome_summary(many()))
     if (input$goal == "precision") return(data.frame(Measure=c("Intervals containing the population difference", "Intervals meeting the width target"), Percentage=percent(c(mean(many()$results$cover),mean(many()$results$width_met)))))
     if (isTRUE(input$show_advanced)) display_simulation_summary(simulation_summary(many()))
+    else if (identical(current_activity(), "pain_simulation"))
+      display_simulation_summary(simulation_summary(many()))[1:2, c("Measure", "Percentage")]
     else data.frame(Measure = "Statistically significant simulated results", Percentage = percent(mean(many()$results$reject)), check.names = FALSE)
   })
   output$many_text <- renderText({
     x <- many(); r <- x$results
     if (!is.null(x$missing)) return(paste0("Available-case analysis; reference truth is the full recruited population difference. Performance percentages, mean estimates and widths use the ", sum(is.finite(r$estimate)), " studies with observed outcomes in both groups; ", sum(!is.finite(r$estimate)), " comparisons were unavailable. A high significance percentage can accompany biased estimates and poor coverage. The simulated truth is known only because these are generated data."))
     paste0(if (input$goal == "precision") "The simulations evaluate estimation under the selected population assumptions. " else if (abs(true_difference(x$spec)) < 1e-12) "No-difference scenario: the percentage of significant results estimates Type I error probability. " else "True-difference scenario: the percentage of significant results estimates power. ",
+      if (identical(current_activity(), "pain_simulation") && input$goal != "precision")
+        paste0("The entire ", format_percent(1-x$spec$alpha), " confidence interval must lie above ",
+          effect_text(x$spec$threshold, x$spec$outcome), " to establish a benefit beyond the clinical threshold. ",
+          "The target full width is ", effect_text(x$spec$width_target, x$spec$outcome), ". "),
       if (intervals_visible()) paste0("Mean full interval width = ", effect_text(mean(r$width), x$spec$outcome), "; ") else "", "Mean estimate = ", effect_text(mean(r$estimate), x$spec$outcome),
       "; truth = ", effect_text(true_difference(x$spec), x$spec$outcome), ". ",
       if (identical(current_activity(), "pain_one_many") && !is.null(x$illustrated_trial))
@@ -984,7 +990,10 @@ server <- function(input, output, session) {
     x <- one(); write.csv(export_rows(x$data, x$meta), file, row.names = FALSE)
   })
   output$download_many <- downloadHandler(filename = function() "study_replications.csv", content = function(file) {
-    x <- many(); write.csv(export_rows(x$results, x$meta), file, row.names = FALSE)
+    x <- many()
+    rows <- export_rows(x$results, x$meta)
+    if (x$meta$goal != "precision") rows$beyond_threshold <- interval_beyond_threshold(x$results, x$spec)
+    write.csv(rows, file, row.names = FALSE)
   })
   outputOptions(output, "download_one", suspendWhenHidden=FALSE)
   outputOptions(output, "download_many", suspendWhenHidden=FALSE)

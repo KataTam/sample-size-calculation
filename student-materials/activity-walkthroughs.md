@@ -198,11 +198,11 @@ Purpose: assess whether the feasible study can answer the intended question unde
 
 [Open activity](../book/simulation.html#activity-pain_simulation) · [Matching explanation](../book/simulation.html#activity-3-generate-analyze-repeat-summarize)
 
-Purpose: extend the core simulation from power to confidence interval coverage, interval width and simulation uncertainty.
+Compare the chance of detecting a difference with the chance of establishing a worthwhile benefit.
 
-1. The activity starts in “Many studies,” with 100 analyzable patients per group, relief probabilities 30% and 60%, 5,000 repetitions and target full interval width 30 percentage points.
-2. You can first visit “One trial” to inspect one generated dataset, its estimated difference, interval and test result.
-3. After simulating repeated trials, you can examine the rejection percentage, coverage of the specified true difference and percentage meeting the width target. These answer different questions.
+1. In *Repeated trials*, simulate 5,000 trials with 56 patients per group and relief probabilities of 60% and 30%. Compare the percentage of significant results with the percentage of intervals entirely above 20 percentage points.
+2. Increase the sample size to 100 per group and repeat. Use *One trial* to inspect an individual result.
+3. For the optional precision exercise, use 74 per group. How often is the full interval width at most 30 percentage points?
 4. A custom treatment probability of 45%, with control still 30%, tests the plan under a 15-point true difference. A no-effect scenario estimates the false-positive probability.
 5. You can vary the repetition count while leaving patients per group fixed. More repetitions reduce Monte Carlo uncertainty while each trial's design stays fixed. A report should retain the generating assumptions, analysis and repetition count.
 

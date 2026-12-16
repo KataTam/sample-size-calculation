@@ -50,7 +50,7 @@ display_probabilities <- function(x, probabilities = character(), points = chara
 }
 
 display_simulation_summary <- function(x) {
-  data.frame(Measure = c("Statistically significant simulated results", "Intervals containing the true effect (coverage)", "Intervals meeting the target width"), Percentage = percent(x$estimate),
+  data.frame(Measure = x$measure, Percentage = percent(x$estimate),
     `Simulation uncertainty: Monte Carlo SE (percentage points)` = formatC(100 * x$MCSE,
       format = "f", digits = 2),
     `95% lower limit` = percent(x$MC_lower_95),

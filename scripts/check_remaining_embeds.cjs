@@ -45,7 +45,7 @@ for(const [chapter,id,engine,input,value,result,figure,expected] of routes){
  }
  if(id==='pain_simulation'){
   await app.waitForFunction(()=>document.querySelector('#activity_choice').value==='pain_simulation' && Shiny.shinyapp.$inputValues.goal==='fixed');
-  await app.waitForFunction(()=>document.querySelector('#fixed_n').value==='100');
+  await app.waitForFunction(()=>document.querySelector('#fixed_n').value==='56');
   await app.locator('a[data-value="Many studies"]').click();
  }
  await app.waitForFunction(()=>!document.documentElement.classList.contains('shiny-busy'));
@@ -78,6 +78,11 @@ for(const [chapter,id,engine,input,value,result,figure,expected] of routes){
  await app.waitForFunction(([selector,pattern])=>new RegExp(pattern).test(document.querySelector(selector)?.textContent||''),[result,expected.source]).catch(async error=>{
   console.error(await app.evaluate(selector=>({text:document.querySelector(selector)?.textContent,n:document.querySelector('#fixed_n')?.value,activity:document.querySelector('#activity_choice')?.value,errors:[...document.querySelectorAll('.shiny-output-error')].map(e=>e.textContent)}),result));throw error;
  });
+ if(id==='pain_simulation'){
+  await app.locator('#many_summary').filter({hasText:'Entire confidence interval above the clinical threshold'}).waitFor();
+  assert.match(await app.locator('#many_summary').innerText(),/Intervals meeting the target width/);
+  assert.match(await app.locator('#many_status').innerText(),/Results match current inputs/);
+ }
  await app.locator(figure+' img').waitFor();
  await app.waitForFunction(selector=>{const i=document.querySelector(selector+' img');return i?.complete&&i.naturalWidth>0;},figure);
  const control=await app.locator(input).boundingBox(),plot=await app.locator(figure).boundingBox();

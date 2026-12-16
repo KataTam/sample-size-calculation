@@ -143,6 +143,17 @@ Figure \@ref(fig:allocation-units) compares three allocation structures. Here, a
 draw_allocation_units()
 ```
 
+<details class="optional-practice short-practice" id="repeated-measurements-practice">
+<summary>Can additional measurements compensate for a smaller sample?</summary>
+
+You can obtain 24 measurements per treatment group at each visit. Would you prefer six participants with four measurements each or twelve participants with two measurements each?
+
+Explore both designs using the [repeated measurements simulator](https://irblleida-biostatistics.shinyapps.io/LongitudinalReplicate/) developed by Sandoval and colleagues. The simulator uses an animal experiment as its example. In *Compare samples*, select *Generate new samples* for each design.
+
+How does increasing the variability between subjects (*Sigma for animals*) affect your choice?
+
+</details>
+
 ### Treatment assigned to groups {.advanced-heading}
 
 In a cluster-randomized trial, treatment is assigned to whole groups, such as hospitals or schools. This can be useful when an intervention changes clinic practice or when individual allocation could lead to contamination between treatment groups. Outcomes may still be measured in individual participants, but participants in the same cluster often have more similar outcomes than participants in different clusters. The analysis and sample size calculation should account for this dependence [@campbell2012consort].

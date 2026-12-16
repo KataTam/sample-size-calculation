@@ -30,11 +30,12 @@ The test rejects a zero difference. The interval excludes zero in the beneficial
 
 Table 2. Rejection, confidence interval coverage and full-width attainment across 1000 independent studies under the planned scenario. Monte Carlo intervals describe simulation uncertainty.
 
-|Measure                                         |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
-|:-----------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
-|Statistically significant simulated results     |79.8%      |1.27                                                       |77.2%           |82.2%           |
-|Intervals containing the true effect (coverage) |94.1%      |0.75                                                       |92.5%           |95.4%           |
-|Intervals meeting the target width              |31.5%      |1.47                                                       |28.7%           |34.4%           |
+|Measure                                                 |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
+|:-------------------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
+|Statistically significant simulated results             |79.8%      |1.27                                                       |77.2%           |82.2%           |
+|Entire confidence interval above the clinical threshold |16.7%      |1.18                                                       |14.5%           |19.1%           |
+|Intervals containing the true effect (coverage)         |94.1%      |0.75                                                       |92.5%           |95.4%           |
+|Intervals meeting the target width                      |31.5%      |1.47                                                       |28.7%           |34.4%           |
 
 Mean FULL interval width: 4.15 units.
 
@@ -64,11 +65,12 @@ The test does not reject a zero difference. The interval does not extend to the 
 
 Table 4. Rejection, confidence interval coverage and full-width attainment across 1000 independent studies under the null scenario. Monte Carlo intervals describe simulation uncertainty.
 
-|Measure                                         |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
-|:-----------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
-|Statistically significant simulated results     |5.9%       |0.75                                                       |4.6%            |7.5%            |
-|Intervals containing the true effect (coverage) |94.1%      |0.75                                                       |92.5%           |95.4%           |
-|Intervals meeting the target width              |31.5%      |1.47                                                       |28.7%           |34.4%           |
+|Measure                                                 |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
+|:-------------------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
+|Statistically significant simulated results             |5.9%       |0.75                                                       |4.6%            |7.5%            |
+|Entire confidence interval above the clinical threshold |0%         |0.00                                                       |0%              |0.4%            |
+|Intervals containing the true effect (coverage)         |94.1%      |0.75                                                       |92.5%           |95.4%           |
+|Intervals meeting the target width                      |31.5%      |1.47                                                       |28.7%           |34.4%           |
 
 Mean FULL interval width: 4.15 units.
 
@@ -98,11 +100,12 @@ The test does not reject a zero difference. The interval includes both zero or h
 
 Table 6. Rejection, confidence interval coverage and full-width attainment across 1000 independent studies under the smaller effect scenario. Monte Carlo intervals describe simulation uncertainty.
 
-|Measure                                         |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
-|:-----------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
-|Statistically significant simulated results     |16.7%      |1.18                                                       |14.5%           |19.1%           |
-|Intervals containing the true effect (coverage) |94.1%      |0.75                                                       |92.5%           |95.4%           |
-|Intervals meeting the target width              |31.5%      |1.47                                                       |28.7%           |34.4%           |
+|Measure                                                 |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
+|:-------------------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
+|Statistically significant simulated results             |16.7%      |1.18                                                       |14.5%           |19.1%           |
+|Entire confidence interval above the clinical threshold |0.2%       |0.14                                                       |0.1%            |0.7%            |
+|Intervals containing the true effect (coverage)         |94.1%      |0.75                                                       |92.5%           |95.4%           |
+|Intervals meeting the target width                      |31.5%      |1.47                                                       |28.7%           |34.4%           |
 
 Mean FULL interval width: 4.15 units.
 
@@ -132,11 +135,12 @@ The test does not reject a zero difference. The interval includes both zero or h
 
 Table 8. Rejection, confidence interval coverage and full-width attainment across 1000 independent studies under the higher variability scenario. Monte Carlo intervals describe simulation uncertainty.
 
-|Measure                                         |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
-|:-----------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
-|Statistically significant simulated results     |54.2%      |1.58                                                       |51.1%           |57.3%           |
-|Intervals containing the true effect (coverage) |94.1%      |0.75                                                       |92.5%           |95.4%           |
-|Intervals meeting the target width              |0.0%       |0.00                                                       |0.0%            |0.4%            |
+|Measure                                                 |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
+|:-------------------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
+|Statistically significant simulated results             |54.2%      |1.58                                                       |51.1%           |57.3%           |
+|Entire confidence interval above the clinical threshold |11.5%      |1.01                                                       |9.7%            |13.6%           |
+|Intervals containing the true effect (coverage)         |94.1%      |0.75                                                       |92.5%           |95.4%           |
+|Intervals meeting the target width                      |0%         |0.00                                                       |0%              |0.4%            |
 
 Mean FULL interval width: 5.81 units.
 
@@ -166,11 +170,12 @@ The test rejects a zero difference. The interval excludes zero in the beneficial
 
 Table 10. Rejection, confidence interval coverage and full-width attainment across 1000 independent studies under the binary scenario. Monte Carlo intervals describe simulation uncertainty.
 
-|Measure                                         |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
-|:-----------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
-|Statistically significant simulated results     |91.9%      |0.86                                                       |90.0%           |93.4%           |
-|Intervals containing the true effect (coverage) |95.6%      |0.65                                                       |94.1%           |96.7%           |
-|Intervals meeting the target width              |0.0%       |0.00                                                       |0.0%            |0.4%            |
+|Measure                                                 |Percentage |Simulation uncertainty: Monte Carlo SE (percentage points) |95% lower limit |95% upper limit |
+|:-------------------------------------------------------|:----------|:----------------------------------------------------------|:---------------|:---------------|
+|Statistically significant simulated results             |91.9%      |0.86                                                       |90%             |93.4%           |
+|Entire confidence interval above the clinical threshold |19.6%      |1.26                                                       |17.3%           |22.2%           |
+|Intervals containing the true effect (coverage)         |95.6%      |0.65                                                       |94.1%           |96.7%           |
+|Intervals meeting the target width                      |0%         |0.00                                                       |0%              |0.4%            |
 
 Mean FULL interval width: 32.8 percentage points.
 

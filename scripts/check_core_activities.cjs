@@ -38,6 +38,11 @@ for (const chapter of core) {
   const conclusion=await page.locator('#appraise-conclusions').innerText();
   assert.match(conclusion,/insufficient evidence of a difference/);
   assert.match(conclusion,/colleague’s claim/);
+  assert.match(conclusion,/11\.9 to 46\.1[\s\S]+21\.3 to 38\.7/);
+  const studyIntervals=page.locator('#appraise-conclusions img[src*="two-pain-intervals"]');
+  assert.match(await studyIntervals.getAttribute('alt'),/30\.4 percentage points/);
+  assert.equal(await page.locator('#appraise-conclusions .model-answer[open]').count(),0);
+  assert.match(await page.locator('[data-report-field="conclusion"]').first().innerText(),/clinical threshold of 20 percentage points[\s\S]*58%/);
   await page.goto(base+'/book/calculations.html#calculate-sample-size');
   const choice=page.locator('#calculate-sample-size');
   assert.equal(await choice.locator('[data-inline-start][href*="activity=pain_calculation"]').count(),1);

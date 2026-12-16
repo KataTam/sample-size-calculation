@@ -40,7 +40,11 @@ const ids=(process.argv[3]||'pain_one_many,pain_calculation,probiotics_calculati
      await app.locator('#sampling-journey svg').first().waitFor({state:'visible'});
      await app.waitForFunction(()=>document.querySelector('#journey-pause').disabled);
     }else if(id==='pain_simulation') {
-     await app.locator('#run_many').click();
+     // The lesson asks for a prediction first. Show the starting controls.
+     await app.locator('#run_many').waitFor({state:'visible'});
+     await app.waitForFunction(()=>document.querySelector('#activity_choice').value==='pain_simulation' &&
+       document.querySelector('#run_many').textContent.includes('5000') &&
+       !document.documentElement.classList.contains('shiny-busy'));
     }else if(id==='mean_precision'){
      await app.waitForFunction(()=>Shiny.shinyapp.$inputValues.goal==='precision' && document.documentElement.classList.contains('single-population-mode'));
      await app.locator('#precision-view a[data-value="Overview"]').click();
@@ -61,10 +65,10 @@ const ids=(process.argv[3]||'pain_one_many,pain_calculation,probiotics_calculati
     if(sidebar){
      const endSelector={two_means:'#interpretation',two_proportions:'#interpretation',prevalence_precision:'#precision_text',
       dropout_adjustment:'#recruitment_interpretation',sampling_distributions:'#explanation'}[record.app] ||
-      (id==='mean_precision'?'#precision-interpretation':id==='pain_curves'?'#comparison_text':id==='pain_simulation'?'#many_text':'#journey-reading');
+      (id==='mean_precision'?'#precision-interpretation':id==='pain_curves'?'#comparison_text':id==='pain_simulation'?'#run_many':'#journey-reading');
      const bottom=await app.evaluate(selector=>Math.max(...[...document.querySelectorAll('.shiny-plot-output,'+selector+',#sampling-journey')]
       .filter(el=>el.checkVisibility()).map(el=>el.getBoundingClientRect().bottom+scrollY+60)),endSelector);
-     clip={x:0,y:Math.floor(sidebar.y),width:1120,height:Math.ceil(Math.max(700,bottom-sidebar.y))};
+     clip={x:0,y:Math.floor(sidebar.y),width:1120,height:Math.ceil(Math.max(id==='pain_simulation'?420:700,bottom-sidebar.y))};
      await page.setViewportSize({width:1120,height:Math.ceil(clip.y+clip.height+30)});
      await page.waitForTimeout(400);
     }

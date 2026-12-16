@@ -13,6 +13,34 @@ check_simulation <- function() {
   x <- sample_size_two_means_details(10, 20, power = .8, dropout_rate = .15)
   stopifnot(x$total_with_dropout == 152)
 
+  # Clinical threshold exercise. Enumerate independent counts, with reference
+  # values checked against Pearson's statistic and uncorrected Wilson limits.
+  pain <- study_spec("proportions", n=56, threshold=.20, width_target=.30,
+                     p_treatment=.60, p_control=.30, B=5000, seed=20260921)
+  stopifnot(plan_n(pain, "testing", .90)==56, plan_n(pain, "precision")==74)
+  for (n in c(56,74,100)) {
+    pain$n <- n
+    g <- expand.grid(treated=0:n, standard=0:n)
+    w <- dbinom(g$treated,n,.60)*dbinom(g$standard,n,.30)
+    a <- analyse_binary(g$treated,g$standard,n,.05)
+    if (n==56) stopifnot(abs(sum(w[a$p_value < .05])-.895662896)<1e-8,
+      abs(sum(w[interval_beyond_threshold(a,pain)])-.175611246)<1e-8)
+    if (n==74) stopifnot(abs(anticipated_width(pain)-.2989570)<1e-7,
+      abs(sum(w[a$upper-a$lower <= .30])-.612019248)<1e-8)
+    batch <- simulate_trials(pain)
+    sm <- simulation_summary(batch)
+    stopifnot(isTRUE(all.equal(sm$estimate,c(mean(batch$results$p_value < .05),
+      mean(batch$results$lower > .20),mean(batch$results$cover),mean(batch$results$width <= .30)))))
+  }
+  boundary <- data.frame(lower=c(.20,.21,-.4,-.4),upper=c(.4,.4,-.20,-.21))
+  stopifnot(identical(interval_beyond_threshold(boundary,pain),c(FALSE,TRUE,FALSE,FALSE)))
+  pain$benefit_direction <- -1
+  stopifnot(identical(interval_beyond_threshold(boundary,pain),c(FALSE,FALSE,FALSE,TRUE)))
+  for (k in c(1,4)) {
+    ci <- analyse_binary(34*k,17*k,56*k,.05)
+    stopifnot(ci$p_value < .05, (ci$lower > .20)==(k==4))
+  }
+
   s <- study_spec(n = 45, B = 30000)
   one <- simulate_one_study(s)
   ref <- t.test(outcome ~ group, data = transform(one$data,
@@ -82,7 +110,7 @@ check_lab_server <- function() {
     session$setInputs(outcome = "means", goal = "testing", expected_m = 4, expected_p = .4, plan_delta = 3, plan_sd = 5,
       threshold_m = 2, width_m = 4, plan_p0 = .3, plan_p1 = .6, threshold_p = .2, width_p = .2,
       alpha = .05, target_power = .8, fixed_n = 60, dropout = .1, reality = "same",
-      true_delta = 1, true_sd = 7, true_p0 = .3, true_p1 = .4, seed = 20260914, B = 1000,
+      true_delta = 1, true_sd = 7, true_p0 = .3, true_p1 = .4, seed = 20260914, B = 1000L,
       run_one = 0, run_many = 0, recruit_cap = 200, justification = "A hypothetical test plan")
     stopifnot(planned()$n == 45)
     original_plan <- planned()
@@ -94,6 +122,8 @@ check_lab_server <- function() {
     stopifnot(!is.null(output$comparison_plot), !is.null(output$effect_plot))
     session$setInputs(run_one = 1, run_many = 1)
     stopifnot(nrow(one()$data) == 90, nrow(many()$results) == 1000)
+    # Browser number inputs can arrive as integers. A fresh batch must match them.
+    stopifnot(identical(many()$meta, snapshot()), grepl("Results match current inputs", output$many_status))
     stopifnot(one()$meta$expected_effect == 4, many()$meta$expected_effect == 4)
     stopifnot(!is.null(output$p_values))
     saved <- many(); session$setInputs(reality = "null")

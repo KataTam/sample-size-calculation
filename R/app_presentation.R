@@ -162,6 +162,8 @@ app_simulation_report <- function(saved, current, many = FALSE) {
   if (many) c(paste0(nrow(r), " simulated trials; ", sum(valid), " estimable comparisons. Significant results: ",
     format_percent(mean(r$reject[valid]), 1), "; intervals containing the true difference: ", format_percent(mean(r$cover[valid]), 1),
     "; intervals meeting the width target: ", format_percent(mean(r$width_met[valid]), 1), "."),
+    paste0("The entire confidence interval exceeded the clinical threshold for benefit in ",
+      format_percent(mean(interval_beyond_threshold(r, x)[valid]), 1), " of estimable comparisons."),
     paste0("Mean estimated difference: ", effect(mean(r$estimate[valid])), "; mean full interval width: ", effect(mean(r$width[valid])), "."),
     if (!is.null(saved$missing)) paste0("Mean retained per group, standard / novel: ",
       paste(round(c(mean(r$retained_control), mean(r$retained_treatment)), 1), collapse = " / "),

@@ -31,7 +31,7 @@ a { color: #17658a; } .tutorial-downloads { display: none; }
  h1, h2, h3, h4, summary, caption { break-after: avoid; break-inside: avoid; }
  table { font-size: 8pt; break-inside: avoid; } thead { display: table-header-group; } tr { break-inside: avoid; }
  .figure { break-inside: avoid; } .figure img { max-height: 210mm; object-fit: contain; }
- .learning-goals, .misconception { break-inside: avoid; }
+ .learning-goals, .misconception, details.short-practice { break-inside: avoid; }
  details > summary { list-style: none; font-weight: bold; }
  .reference-preview-button, .tutorial-downloads, .copy-to-clipboard-button { display: none !important; }
  details { break-inside: auto; }

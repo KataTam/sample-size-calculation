@@ -1145,10 +1145,58 @@ The interval includes zero. The two-sided test therefore gave insufficient evide
 
 To assess [equivalence](#noninferiority-equivalence), researchers would first specify how large a difference in either direction would still be acceptable. The confidence interval used for the equivalence analysis would need to lie entirely within those limits.
 
-<details class="model-answer">
-<summary>Would statistical significance settle the clinical question?</summary>
+Would statistical significance settle the clinical question? Consider two hypothetical trials comparing neravixa with duloxetine. Both report the same estimated benefit and a statistically significant difference in pain relief (Table \@ref(tab:two-pain-trials)).
 
-Imagine a 95% confidence interval from 2 to 28 percentage points. It excludes zero but includes benefits smaller and larger than the 20 point threshold. An interval from 22 to 42 points would lie entirely above that threshold. [Chapter 4](#interpret-a-confidence-interval-clinically) compares all three intervals.
+```{r two-pain-trials, echo=FALSE}
+# Calculate both the estimate and the interval before rounding for display.
+trial_sizes <- c(56, 224)
+relief_new <- c(34, 136)
+relief_standard <- c(17, 68)
+pain_comparison <- analyse_binary(relief_new, relief_standard, trial_sizes, .05)
+trial_column <- function(i) {
+  c(trial_sizes[i], percent(relief_new[i] / trial_sizes[i]),
+    percent(relief_standard[i] / trial_sizes[i]),
+    sprintf("%.1f", 100 * pain_comparison$estimate[i]),
+    sprintf("%.1f to %.1f", 100 * pain_comparison$lower[i], 100 * pain_comparison$upper[i]))
+}
+knitr::kable(data.frame(
+  Result = c("Patients per group", "Pain relief with neravixa", "Pain relief with duloxetine",
+    "Difference (percentage points)", "95% confidence interval (percentage points)"),
+  `Study A` = trial_column(1), `Study B` = trial_column(2), check.names = FALSE),
+  align = c("l", "r", "r"),
+  caption = "Pain relief at four weeks in two hypothetical trials. Differences were calculated before rounding the percentages.")
+```
+
+Both articles conclude that the additional benefit of neravixa exceeds the 20 percentage points patients consider worthwhile. Do the confidence intervals in Figure \@ref(fig:two-pain-intervals) support this conclusion?
+
+```{r two-pain-intervals, echo=FALSE, fig.width=8, fig.height=3.05, fig.cap="Estimated differences in pain relief and 95% confidence intervals for Studies A and B. The vertical lines mark zero and the smallest worthwhile benefit.", fig.alt="Both studies estimate a benefit of 30.4 percentage points. Study A spans 11.9 to 46.1 points. Study B spans 21.3 to 38.7 points. The clinical threshold is 20 points."}
+par(mar = c(3.7, 5.1, 2.3, .7), las = 1, bg = "white",
+    fg = "#26343d", col.axis = "#26343d", col.lab = "#26343d")
+plot(NA, xlim = c(-2, 52), ylim = c(.48, 2.67),
+  xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
+y <- c(2, 1)
+abline(h = y, col = "#e5e9ec")
+abline(v = 0, col = "#4b5560", lwd = 1.5)
+abline(v = 20, col = "#72428b", lwd = 2, lty = 2)
+axis(1, at = seq(0, 50, 10), cex.axis = .92)
+mtext("Neravixa minus duloxetine (percentage points)", side = 1, line = 2.35)
+text(c(0, 20), 2.85, c("No difference", "Clinical threshold"), cex = .9, xpd = NA)
+text(-3.2, y, c("Study A", "Study B"), adj = 1, xpd = NA)
+lo <- 100 * pain_comparison$lower
+hi <- 100 * pain_comparison$upper
+segments(lo, y, hi, y, col = "#17658a", lwd = 3, lend = "butt")
+for (limits in list(lo, hi)) {
+  segments(limits, y - .1, limits, y + .1, col = "#17658a", lwd = 2)
+  text(limits + ifelse(abs(limits - 20) < 2, .5, 0), y + .28, sprintf("%.1f", limits), cex = .91)
+}
+points(100 * pain_comparison$estimate, y, pch = 21, bg = "#17658a", col = "white", cex = 1.55)
+```
+
+<details class="model-answer">
+<summary>Show answer</summary>
+
+In Figure \@ref(fig:two-pain-intervals), Study A leaves open the possibility that the benefit is too small to justify the additional monitoring visits and side effects. In Study B, the entire confidence interval lies above the clinical threshold. The larger sample allows a more precise estimate of the treatment difference.
+
 </details>
 
 The planned power of the neuropathic pain trial describes how often a trial of this size would detect the chosen difference under the stated assumptions. To interpret the observed result, examine the estimate and its uncertainty. Check whether departures from the plan or missing outcomes could have biased the comparison.
@@ -1522,9 +1570,8 @@ A revised justification should identify the primary outcome and planned analysis
 
 ## Clinical interpretation of a confidence interval {#interpret-a-confidence-interval-clinically .advanced-heading}
 
-To interpret one trial, you can compare its confidence interval with both zero and the 20-percentage-point clinical threshold introduced for the neuropathic pain trial. Zero represents no population difference; the clinical threshold represents the between-group benefit judged worthwhile in this example.
-
-The neuropathic pain trial illustrates a further use of estimation: interpreting a between-group difference after a trial planned for power. The following three intervals show how the conclusion depends on the values compatible with the data.
+<span id="misconception-power-precision"></span>
+[Studies A and B](#appraise-conclusions) both found a statistically significant difference. Table \@ref(tab:clinical-intervals) also considers an interval that includes zero. Compare each interval with zero and with the clinical threshold of 20 percentage points.
 
 ```{r clinical-intervals, echo=FALSE}
 clinical_intervals <- data.frame(
@@ -1545,7 +1592,7 @@ knitr::kable(data.frame(
   caption = "Hypothetical 95% intervals for novel minus standard treatment, compared with zero and a 20-percentage-point clinical threshold.")
 ```
 
-Figure \@ref(fig:clinical-interval-plot) places the intervals in Table \@ref(tab:clinical-intervals) on the same scale. Positive differences favor the novel treatment. You can see whether each interval crosses zero, crosses the clinical threshold, or lies entirely below it.
+Figure \@ref(fig:clinical-interval-plot) places the intervals in Table \@ref(tab:clinical-intervals) on the same scale. Positive differences favor the novel treatment. Which intervals include benefits smaller than 20 percentage points?
 
 ```{r clinical-interval-plot, echo=FALSE, fig.width=8, fig.height=4.6, fig.cap="Three hypothetical 95% confidence intervals on a common scale. The solid vertical line marks no between-group difference; the dashed line marks the 20-percentage-point clinical threshold. Each horizontal bar spans the stated interval limits.", fig.alt="Three horizontal confidence intervals for novel minus standard treatment. The interval from 2 to 28 percentage points excludes zero but crosses the clinical threshold of 20. The interval from minus 8 to 32 crosses both zero and 20. The interval from 22 to 42 lies entirely above 20."}
 par(mar = c(5, 9.1, 4.3, 1), las = 1, bg = "white",
@@ -1579,13 +1626,6 @@ For a $100(1-\alpha)$% confidence interval and its corresponding two sided test,
 The confidence intervals in Figure \@ref(fig:clinical-interval-plot) concern the population difference between treatment groups. See [Between-group differences and individual benefit](#between-group-differences) for the implications for individual patients.
 
 Clinical interpretation also considers harms, burden, and the credibility of the study [@sandoval2025].
-
-<details class="misconception" id="misconception-power-precision">
-<summary>Common misconception: 90% power means the trial will show whether the pain relief is large enough to matter</summary>
-
-The neuropathic pain trial is planned to detect a difference if the true benefit is 30 additional patients with relief per 100 treated. Suppose its observed interval instead runs from 2 to 28 additional patients per 100, as in Figure \@ref(fig:clinical-interval-plot). That result supports a treatment difference, while leaving uncertainty about whether it exceeds the clinical threshold of 20 per 100. Planning for power and planning for a narrow interval answer different questions.
-
-</details>
 
 ## Reuse an existing dataset for a different question {#dataset-reuse .advanced-heading}
 
@@ -2108,14 +2148,14 @@ render_chapter_quiz("curves")
 After this chapter, you should be able to:
 
 - Generate and analyze one hypothetical trial.
-- Repeat the trial to assess rejection and interval coverage.
+- Compare how often trials detect a difference, establish a worthwhile benefit and meet a precision target.
 - Explain how [Monte Carlo uncertainty](#monte-carlo-error) differs from uncertainty in the planning assumptions.
 - Compare simulated performance with a planning approximation.
 - Assess how unavailable outcomes and selective losses affect estimates and coverage.
 - Describe how evaluating interim decisions and adaptations extends the simulation workflow.
 :::
 
-Suppose the neuropathic pain trial enrolls 100 analyzable patients per group, with population relief probabilities of 60% and 30%. A [simulation](#statistical-simulation) runs this experiment entirely on a computer, generating patient outcomes and analyzing each trial. Repeating the experiment produces different results under the same population assumptions. This chapter follows one trial through its analysis, then uses many trials to assess power and simulation uncertainty. Further examples examine missing outcomes and interim decisions.
+A [simulation](#statistical-simulation) lets you repeat the neuropathic pain trial on a computer. Each trial generates new patient outcomes under the same population assumptions. By analyzing many such trials you can see how often the results would support a particular conclusion.
 
 Simulation is useful when the planned analysis or dependence between observations makes a simple formula inadequate. A simulation study should specify its aims, data-generating mechanisms, estimands (quantities to estimate), methods and performance measures—the ADEMP framework [@morris2019; @pargent2024]. Here these are the relief probabilities, between-group difference, score test and confidence interval, and their performance across repeated trials.
 
@@ -2123,19 +2163,67 @@ The examples use R. The inline activity can run the supplied scenarios in the br
 
 ## Generating and analyzing repeated trials {#activity-3-generate-analyze-repeat-summarize .advanced-heading}
 
-Start with the study that is being planned: define its population, patient count and intended analysis, then generate outcomes under those assumptions [@superpowerbook2022; @morris2019]. The binary example uses the same score test as the [existing reasoning lab](https://katatam.github.io/sample-size-calculation/book/simulation.html#activity-pain_simulation).
+What can a well-powered study establish? Recall that the [neuropathic pain trial](#well-powered) requires 56 patients per group for 90% power. Suppose the researchers have correctly anticipated the relief percentages of 60% with neravixa and 30% with duloxetine.
 
+How often would the trial establish that the benefit exceeds the 20 percentage points patients consider worthwhile?
+
+Make a prediction, then simulate 5,000 trials in *Repeated trials*.
 
 ```{r simulation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_simulation", "Generate patient outcomes and examine results across repeated trials.")
+render_app_preview("pain_simulation", "Compare how often trials detect a difference and establish a worthwhile benefit.")
 ```
 
+```{r pain-trial-benchmarks, include=FALSE}
+# Weight every possible pair of counts by its joint binomial probability.
+# The resulting benchmarks do not depend on the simulation seed.
+pain_rates <- function(n) {
+  counts <- expand.grid(treated = 0:n, standard = 0:n)
+  pr <- dbinom(counts$treated, n, .60) * dbinom(counts$standard, n, .30)
+  result <- analyse_binary(counts$treated, counts$standard, n, .05)
+  c(significant = sum(pr[result$p_value < .05]),
+    worthwhile = sum(pr[result$lower > .20]),
+    precise = sum(pr[result$upper - result$lower <= .30]))
+}
+pain_56 <- pain_rates(56)
+pain_74 <- pain_rates(74)
+```
 
-This extends the core simulation: the question is now whether the analysis has useful power, confidence interval coverage and interval width under the specified population. The activity opens in *Repeated trials*. You can first select *One trial* to follow one generated dataset through its analysis, then return to *Repeated trials* and run 5,000 repetitions. Each trial contains 100 patients per group; the simulation repeats that trial 5,000 times.
+<details class="model-answer">
+<summary>Compare your simulation with the expected percentages</summary>
+
+```{r pain-trial-claims, echo=FALSE}
+knitr::kable(data.frame(
+  Result = c("Statistically significant difference",
+             "Entire 95% confidence interval above the clinical threshold"),
+  `Percentage of trials` = percent(pain_56[c("significant", "worthwhile")]),
+  check.names = FALSE), row.names = FALSE, align = c("l", "r"),
+  caption = "Expected results across repeated neuropathic pain trials with 56 patients per group. Percentages in a simulation of 5,000 trials will vary.")
+```
+
+In Table \@ref(tab:pain-trial-claims), about nine out of ten trials detect a treatment difference. Fewer than two out of ten establish that the benefit exceeds the clinical threshold.
+
+</details>
+
+In the repeated trials activity, increase *Analyzable participants per group* to 100 and run the simulation again. How do the two percentages change?
+
+<details class="optional-practice short-practice" id="precision-in-repeated-trials">
+<summary>How often does the study achieve the planned precision?</summary>
+
+With 74 patients per group, the anticipated width of the 95% confidence interval is 29.9 percentage points. Set the sample size to 74 per group and simulate 5,000 trials. What percentage of the intervals are no wider than 30 percentage points?
+
+<details class="model-answer">
+<summary>Show answer</summary>
+
+Approximately `r round(100 * pain_74["precise"])`%. The observed relief percentages vary between trials, and so does the width of the confidence interval.
+
+</details>
+</details>
+
+The worked example below uses 100 patients per group. To follow along in the activity, set the sample size to 100 and select *One trial*. Return to *Repeated trials* to summarize 5,000 repetitions [@superpowerbook2022; @morris2019].
 
 Figure \@ref(fig:simulation-loop) shows how these repetitions surround the generation and analysis of one trial. The population assumptions and analysis stay fixed while each repetition generates new patient outcomes.
 
-```{r simulation-loop, echo=FALSE, fig.width=8, fig.height=5.2, fig.cap="The simulation repeats a complete trial and its analysis 5,000 times. Each trial contains 100 patients per group. Changing the patients per group changes the study design; increasing the repetitions improves the precision of the estimated simulation performance.", fig.alt="A loop connects four steps. Generate one trial with 100 patients per group under standard and novel relief probabilities of 30% and 60%. Analyze its difference, confidence interval and p-value. Repeat generation and analysis for 5,000 independent trials. Summarize power, confidence interval coverage and width across those trials."}
+```{r simulation-loop, echo=FALSE, fig.width=8, fig.height=5.2, fig.cap="The simulation repeats a complete trial and its analysis 5,000 times. Each trial contains 100 patients per group. Changing the patients per group changes the study design; increasing the repetitions improves the precision of the estimated simulation performance.", fig.alt="A loop connects four steps. Generate one trial with 100 patients per group under standard and novel relief probabilities of 30% and 60%. Analyze its difference, confidence interval and p-value. Repeat generation and analysis for 5,000 independent trials. Summarize power, the percentage of intervals above the clinical threshold, coverage and interval width across those trials."}
 draw_simulation_loop()
 ```
 
@@ -2217,8 +2305,9 @@ knitr::kable(display_simulation_summary(simulation_summary(trials)),
   caption = "Performance across repeated studies, with Monte Carlo standard errors and 95% intervals.")
 ```
 
-The percentage of statistically significant simulated results estimates [power](#statistical-power) under these assumptions. Coverage is the percentage of [confidence intervals](#confidence-interval) containing the true population difference assumed in the simulation. The percentage meeting the width target counts intervals with a full width no greater than 30 [percentage points](#percentage-points). Full width is the upper limit minus the lower limit. An interval from 12 to 38 percentage points has width $38-12=26$ points and meets that target. Power, coverage and width attainment describe three separate properties.
+In Table \@ref(tab:trial-summary), the percentage of statistically significant results estimates [power](#statistical-power). To establish a benefit above the clinical threshold, the lower confidence limit must exceed 20 percentage points.
 
+Coverage describes how often the interval contains the true difference of 30 percentage points. An interval meets the width target when its two limits are at most 30 points apart. An interval from 12 to 38 points has a width of 26 points and meets that target.
 
 ```{r consider-coverage, echo=FALSE, results="asis"}
 render_consider_check("consider-coverage")
@@ -2231,7 +2320,7 @@ With 20 patients per group in every trial, adding simulations gives a more stabl
 
 </details>
 
-```{r trial-intervals, echo=FALSE, fig.height=6, fig.cap="Risk-difference confidence intervals from the first 30 simulated trials. Filled dots indicate rejection of zero. Reference lines mark the 20-percentage-point clinical threshold and the 30-percentage-point assumed population difference used for planning.", fig.alt="Intervals vary from trial to trial. Separate lines mark zero, the 20-point clinical threshold and the 30-point assumed population difference. The preceding table reports rejection, coverage and attainment of the full interval width target across all 5,000 trials."}
+```{r trial-intervals, echo=FALSE, fig.height=6, fig.cap="Risk-difference confidence intervals from the first 30 simulated trials. Filled dots indicate rejection of zero. Reference lines mark the 20-percentage-point clinical threshold and the 30-percentage-point assumed population difference used for planning.", fig.alt="Intervals vary from trial to trial. Separate lines mark zero, the 20-point clinical threshold and the 30-point assumed population difference. The preceding table reports significance, intervals above the clinical threshold, coverage and width attainment across all 5,000 trials."}
 plot_trial_intervals(trials$results, trial_spec)
 ```
 
@@ -2785,7 +2874,7 @@ cat(readLines("../student-materials/common-mistakes.md", warn = FALSE, encoding 
 
 ## Acknowledgments {-}
 
-This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026].
+This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. The simulation activities exploring statistical power, precision and clinical relevance were inspired by Sandoval et al. (2025) [@sandoval2025] and their [StudyDesign resources](https://www.biomodels.udl.cat/en/research-lines/study-design/).
 
 OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)) and the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
 

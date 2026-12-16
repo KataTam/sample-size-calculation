@@ -43,7 +43,8 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   assert(await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>
     nodes.length>0 && nodes.every(el=>el.parentElement.tagName==='P' && el.parentElement.querySelectorAll('[data-report-field]').length===1)),
     'Each labeled report entry has its own paragraph');
-  assert.equal(await chapter.locator('.page-inner table').count(),2,'One evidence record and one consolidated reporting checklist');
+  assert.equal(await chapter.locator('.page-inner table').count(),3,'Study comparison, evidence record and consolidated reporting checklist');
+  assert.equal(await chapter.locator('#appraise-conclusions table [id="tab:two-pain-trials"]').count(),1);
   assert.equal(await chapter.locator('[id="tab:report-annotations"]').count(),1,'The old table link remains available');
   assert.equal(await chapter.locator('#report-error-activity .spot-part').count(),4,'The review follows the same four report sections');
   await chapter.close();

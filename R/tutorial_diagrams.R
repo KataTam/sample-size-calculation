@@ -420,7 +420,7 @@ draw_simulation_loop <- function() {
   text(50, 36, "3  Repeat for 5,000 independent trials", cex = 1.04)
   diagram_arrow(50, 31, 50, 24)
   diagram_box(14, 3, 86, 24,
-    "4  Summarize across trials\nPower, confidence interval coverage and width",
+    "4  Summarize across trials\nPower, intervals above the clinical threshold,\ncoverage and interval width",
     fill = "#f4f0f8", border = "#72428b", cex = 1.04)
   text(50, 86, "Patients per group: n = 100", cex = .93)
 }

@@ -304,13 +304,18 @@
       scale: ['Feasibility outcome scale', 'Retention needs a denominator, such as all enrolled participants. Assessment time needs units, such as minutes per visit.', 'The feasibility outcome scale is', 'How will you express the feasibility outcome?'],
       expected: ['Anticipated feasibility outcome', 'Comparable recruitment or follow-up procedures can support the planning value. Your answer should identify the source and plausible uncertainty.', 'The anticipated feasibility outcome is', 'What feasibility result do you anticipate?']
     });
+    if (value.study_type === 'comparison' && ['testing', 'both'].includes(value.goal) && !AdvancedPlan.complex(value)) {
+      wording.conclusion = ['Intended conclusion and limitations',
+        'State the difference your calculation targets. Explain how a change in the assumption you question would affect your conclusion.',
+        'The study could establish',
+        'What could your study establish? What might remain uncertain even if you obtain a statistically significant result? Which assumption would you question most critically as a reader?'];
+    }
     Object.assign(wording, AdvancedPlan.wording(value));
     const answers = {...AdvancedPlan.formats, ...PlanCalculationRecord.answers(value, examples(value), answerFormats(value))};
     for (const field of fields) {
       const [id, title, help] = field, copy = wording[id];
       const coreHelp = value.plan_level==='core' && value.study_type==='comparison' && value.goal==='testing' ? {
         recruitment:'Your answer should give one expected loss percentage for both groups, its source, and the recruitment count per group and in total after dividing by the retained fraction and rounding upward.',
-        conclusion:'Your answer should explain what the planned comparison could establish at the target difference and note one remaining uncertainty. Which assumption in your sample size calculation would you question most critically if you encountered it in a published article? Explain why and describe how you would investigate its consequences.',
         planning:'Your answer should give the target between-group difference in outcome units or percentage points and briefly explain its justification in the supplied case.'
       } : {};
       const label = document.querySelector('label[for="' + id + '"]');

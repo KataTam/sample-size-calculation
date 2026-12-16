@@ -343,11 +343,21 @@ simulate_trials <- function(spec) {
   })
 }
 
+# A benefit must exceed the threshold across the entire confidence interval.
+interval_beyond_threshold <- function(results, spec) {
+  limit <- if (spec$benefit_direction == 1) results$lower else -results$upper
+  limit > spec$threshold
+}
+
 simulation_summary <- function(batch) {
   x <- batch$results; B <- nrow(x)
-  rates <- c(mean(x$reject), mean(x$cover), mean(x$width_met))
+  rates <- c(mean(x$reject), mean(interval_beyond_threshold(x, batch$spec)),
+             mean(x$cover), mean(x$width_met))
   intervals <- wilson_interval(rates, B)
-  data.frame(measure = c("Statistically significant simulated results", "CI coverage", "Full width target met"),
+  data.frame(measure = c("Statistically significant simulated results",
+    if (batch$spec$benefit_direction == 1) "Entire confidence interval above the clinical threshold"
+    else "Entire confidence interval below the clinical threshold",
+    "Intervals containing the true effect (coverage)", "Intervals meeting the target width"),
     estimate = rates, MCSE = sqrt(rates * (1 - rates) / B),
     MC_lower_95 = intervals[, 1], MC_upper_95 = intervals[, 2])
 }
@@ -655,8 +665,10 @@ missing_outcome_summary <- function(batch) {
     "Estimated bias: mean estimate minus truth (percentage points)",
     "Monte Carlo SE of estimated bias (percentage points)",
     "Intervals containing the true population difference (%)", "Statistically significant results (%)",
+    "Entire interval beyond the clinical threshold in the beneficial direction (%)",
     "Mean full interval width (percentage points)"),
     Value=c(nrow(r), B, round(mean(r$retained_control), 2), round(mean(r$retained_treatment), 2),
       round(100*c(truth, mean_effect, mean_effect-truth, effect_se,
-        mean(r$cover[valid]), mean(r$reject[valid]), mean(r$width[valid])), 2)))
+        mean(r$cover[valid]), mean(r$reject[valid]),
+        mean(interval_beyond_threshold(r, batch$spec)[valid]), mean(r$width[valid])), 2)))
 }
