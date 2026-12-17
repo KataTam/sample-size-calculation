@@ -14,7 +14,7 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   if(i>=3)assert.equal(await p.locator('.chapter-recap li').count(),3,chapter);
   if(chapter==='simulation')assert.equal(await p.locator('#simulation-reproducibility > details:not([open])').count(),3);
   if(chapter==='study-designs') {
-    const groups=p.locator('#match-the-question-to-a-method-and-resource > details:not([open])').filter({has:p.locator('table')});
+    const groups=p.locator('#match-the-question-to-a-method-and-resource > details:not(.optional-practice):not([open])').filter({has:p.locator('table')});
     assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(el=>el.querySelectorAll('tbody tr').length)),[6,3,2,6]);
     assert.equal(await p.locator('#speech-prediction-practice:not([open])').count(),1);
   }
@@ -26,10 +26,9 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   if(i<3) {
     const disclosures=p.locator('.page-inner details.advanced-explanation');
     const optional=undefined;
-    assert.equal(await disclosures.count(),chapter==='calculations'?2:chapter==='clinical-question'?1:0,'Optional explanations stay beside the relevant core concept or calculation');
+    assert.equal(await disclosures.count(),chapter==='clinical-question'?1:0,'Optional explanations stay beside the relevant core concept or calculation');
     if(chapter==='clinical-question')assert.equal(await disclosures.locator('summary').innerText(),'Why can more than one statistical test be appropriate?');
     for(const disclosure of await disclosures.all())assert.equal(await disclosure.getAttribute('open'),null,'Advanced explanation starts collapsed');
-    if(chapter==='calculations')assert.deepEqual(await disclosures.evaluateAll(nodes=>nodes.map(n=>n.closest('.optional-practice, .section').id)),['adherence','rehabilitation']);
     if(optional) {
       assert.equal(await disclosures.getAttribute('id'),optional);
       assert.equal(await disclosures.getAttribute('open'),null,'Advanced explanation starts collapsed');
@@ -56,10 +55,13 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
  assert(!(await p.locator('.summary a[href="calculations.html#adherence"]').isVisible()));
  assert.equal(await p.locator('.summary .activity-toc:visible').count(),0);
  await p.locator('.summary a[href="calculations.html#two-proportions"]').click();
- assert.equal(await p.locator('.summary a[href="calculations.html#adherence"]').count(),0,'Optional transfer practice stays outside the chapter contents');
+ assert.equal(await p.locator('#adherence,#rehabilitation').count(),0);
+ await p.goto(base+'/book/study-designs.html',{waitUntil:'networkidle'});
+ assert.deepEqual(await p.locator('.optional-practice details.advanced-explanation').evaluateAll(nodes=>nodes.map(n=>n.closest('.optional-practice').id)),['rehabilitation','adherence']);
+ assert.equal(await p.locator('.summary a[href="study-designs.html#adherence"]').count(),0,'Optional transfer practice stays outside the chapter contents');
  assert.equal(await p.locator('#adherence').getAttribute('open'),null);
  assert.equal(await p.locator('#adherence [data-activity="probiotics_calculation"]').count(),1);
- assert.equal(await p.locator('.summary a[href="calculations.html#rehabilitation"]').count(),0);
+ assert.equal(await p.locator('.summary a[href="study-designs.html#rehabilitation"]').count(),0);
  fs.mkdirSync('build/browser-checks',{recursive:true});
  await p.screenshot({path:'build/browser-checks/streamlined-contents.png'});
  await p.goto(base+'/book/Sample_size_open_module.html');

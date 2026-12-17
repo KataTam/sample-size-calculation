@@ -313,7 +313,7 @@
   "fujimoto_report": {
     "id": "fujimoto-report-review",
     "title": "Can the reported 80% power be checked?",
-    "title_level": 4,
+    "title_level": 3,
     "instructions": "Which statements provide useful information, and where are details missing? Selecting a passage opens its explanation.",
     "segments": [
       {
@@ -396,6 +396,50 @@
         "explanation": "The interval includes associations ranging from very close to no association (an odds ratio of 1) to more than twice the odds. That uncertainty should remain visible in the conclusions.",
         "link": "estimation-planning.html#interpret-a-confidence-interval-clinically",
         "section": "Interpreting a confidence interval clinically",
+        "break_before": true
+      }
+    ]
+  },
+  "colleague": {
+    "id": "colleague-review",
+    "title": "What did your colleague conclude?",
+    "title_level": 3,
+    "instructions": "Select the statement that goes beyond the evidence.",
+    "segments": [
+      {
+        "text": "The researchers planned for 90% power to detect a difference of 30 percentage points.",
+        "error": false,
+        "feedback_title": "This describes the planned power.",
+        "explanation": "The assumed relief percentages were 60% and 30%. Power would be lower for a smaller difference at the same sample size.",
+        "link": "calculations.html#well-powered",
+        "section": "Power for a smaller benefit",
+        "break_before": true
+      },
+      {
+        "text": "The observed difference in pain relief was 12 percentage points.",
+        "error": false,
+        "feedback_title": "This is the estimated treatment benefit.",
+        "explanation": "The estimate favors neravixa. The confidence interval shows how uncertain the size and direction of the benefit remain.",
+        "link": "reporting.html#pain-publication",
+        "section": "The published results",
+        "break_before": true
+      },
+      {
+        "text": "The difference was not statistically significant.",
+        "error": false,
+        "feedback_title": "The interval includes zero.",
+        "explanation": "A difference of zero is compatible with the results. Other differences are also compatible with them.",
+        "link": "reporting.html#pain-publication",
+        "section": "The published results",
+        "break_before": true
+      },
+      {
+        "text": "The two treatments are therefore equally effective.",
+        "error": true,
+        "feedback_title": "The trial did not establish equivalence.",
+        "explanation": "The confidence interval ranges from −8 to 32 percentage points. It includes zero and a benefit of 20 percentage points, which patients would consider worthwhile. The trial has therefore left an important clinical question unresolved. Establishing equivalence requires prespecified limits on the differences considered acceptable.",
+        "link": "study-designs.html#noninferiority-equivalence",
+        "section": "Noninferiority and equivalence trials",
         "break_before": true
       }
     ]

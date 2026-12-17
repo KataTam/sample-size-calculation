@@ -39,11 +39,31 @@ Suppose you compare hospital staff working at least four night shifts per month 
 
 How will you classify staff who change schedules? Which potential confounders should you measure? Could staff working on the same ward have correlated outcomes?
 
+The calculation depends on the difference in sleep scores you wish to detect, their variability, the relative numbers of night and day workers and the planned adjustment for confounding.
+
+<details class="model-answer">
+<summary>You can still recruit hospital staff. How would you plan the survey?</summary>
+
+Choose a worthwhile difference in sleep scores and a plausible standard deviation. Allow for the relative numbers working each schedule, the planned adjustment and nonresponse. Use a calculation or simulation suited to that analysis.
+</details>
+
+<details class="model-answer">
+<summary>The hospital has 2,000 records. Is that enough for the same question?</summary>
+
+Check eligibility, exposure, timing, missing scores and the numbers in each group. If all usable records are fixed, compare anticipated interval widths with the precision you need.
+</details>
+
+<details class="model-answer">
+<summary>The analysis found no significant association. Can poor sleep be ruled out as a concern?</summary>
+
+Check whether the interval for the adjusted difference still includes a meaningful worsening of sleep. Consider who responded and which confounders were measured. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
+</details>
+
 Compare the [planning questions in Chapter 1](#observational-size) with the [existing data example in Chapter 4](#dataset-reuse).
 
 ## How does the outcome shape the analysis? {#design-analysis .unnumbered .advanced-heading}
 
-In the rehabilitation study, mobility is measured at baseline and six weeks. Which comparison would answer your question?
+Suppose a rehabilitation trial measures mobility at baseline and six weeks. Which comparison would answer your question?
 
 | Question about mobility | Candidate method | Planning consequence |
 |:---|:---|:---|
@@ -56,6 +76,75 @@ In the rehabilitation study, mobility is measured at baseline and six weeks. Whi
 For a binary outcome, decide whether to use the [absolute difference](#absolute-difference), [risk ratio](#risk-ratio) or [odds ratio](#odds-ratio). For ordered outcomes, consider an ordinal model. For recurrent events, consider rates and person time.
 
 The [UCLA test selection table](https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/) links to worked examples in several software packages. The [Colorado State regression lesson](https://psy652.colostate.edu/modules/m10-simple-linear-regression.html) explains group indicators. [Vickers and Altman](https://pmc.ncbi.nlm.nih.gov/articles/PMC1121605/) illustrate adjustment for baseline measurements in trials.
+
+<details id="rehabilitation" class="optional-practice">
+<summary>Additional practice: rehabilitation</summary>
+
+Suppose you want to compare improvement in mobility after six weeks of rehabilitation. An earlier study reported a mean difference of four points between two treatment groups. Patients and clinicians consider a two-point difference worthwhile.
+
+You plan to detect a three-point difference with 90% power, assuming a common SD of five points and a two-sided significance level of 5%. How many patients would you need if the SD were seven points instead of five?
+
+```{r rehabilitation-case}
+# Load the rehabilitation example shared with the app.
+rehabilitation_case <- teaching_case("rehabilitation")
+rehabilitation_plan <- teaching_case_spec("rehabilitation")
+# Calculate patients per group from the difference, SD, error probability and power.
+rehabilitation_plan$n <- sample_size_two_means(
+  rehabilitation_case$inputs$plan_delta, rehabilitation_case$inputs$plan_sd,
+  rehabilitation_case$inputs$alpha, rehabilitation_case$inputs$target_power)
+# Report the analyzable requirement before allowing for missing outcomes.
+c(analyzable_per_group = rehabilitation_plan$n,
+  total = 2 * rehabilitation_plan$n)
+```
+
+<span id="tab:rehabilitation-case-formatted"></span>
+
+<details id="rehabilitation-report">
+<summary>Example report for the mean-score comparison</summary>
+
+<div class="annotated-report" role="group" aria-label="Sample size calculation report for the rehabilitation trial">
+
+<p class="report-part">Question and design</p>
+
+<span class="report-mark">Question and outcome:</span> The trial compares mean improvement in mobility scores six weeks after starting the novel or standard rehabilitation program. <span class="report-mark">Allocation and analysis unit:</span> Participants are individually randomized 1:1, with one improvement score per participant and independent treatment groups.
+
+<p class="report-part">Assumptions and evidence</p>
+
+<span class="report-mark">Target difference and variability:</span> The calculation uses a 3-unit difference and a common SD of 5 units, corresponding to a standardized difference of 0.60. The report should identify the clinical basis for three units and the studies supporting the SD on this outcome scale. <span class="report-mark">Sensitivity analysis:</span> An SD of 7 would increase the requirement to `r sample_size_two_means(3, 7, .05, .90)` patients per group, with the other inputs unchanged.
+
+<p class="report-part">Calculation</p>
+
+<span class="report-mark">Procedure:</span> A two-sided pooled two-sample t-test, with a 5% Type I error probability and 90% target power at a 3-unit difference. <span class="report-mark">Software:</span> R `r report_example$r_version`, stats `r report_example$stats_version`, and `power.t.test(delta=3, sd=5, sig.level=.05, power=.90, type="two.sample", alternative="two.sided", strict=TRUE)`. <span class="report-mark">Required sample:</span> Rounding upward gives `r rehabilitation_plan$n` analyzable patients per group, or `r 2*rehabilitation_plan$n` in total.
+
+<p class="report-part">Recruitment and conclusion</p>
+
+<span class="report-mark">Recruitment:</span> Allowing for 5% unavailable six-week outcomes gives `r ceiling(rehabilitation_plan$n/.95)` recruits per group (`r 2*ceiling(rehabilitation_plan$n/.95)` total). The loss assumption and recruitment period should be supported by follow-up and screening records. <span class="report-mark">Intended conclusion:</span> The trial evaluates whether mean improvement differs between the programs. The observed difference and its uncertainty will inform its clinical interpretation.
+
+</div>
+
+</details>
+
+<details class="model-answer" id="model-answer-rehabilitation-sd">
+<summary>Model answer</summary>
+
+The required sample increases from `r rehabilitation_plan$n` to `r sample_size_two_means(3, 7, .05, .90)` patients per group. Greater variability makes the same treatment difference harder to detect.
+
+</details>
+
+Although an improvement score uses before/after information within each patient, this example analyzes one score per patient across two independent groups. A single-group paired comparison, repeated-measures model, or baseline-adjusted analysis needs its own planning method.
+
+<details class="advanced-explanation">
+<summary>Simulate rehabilitation outcomes</summary>
+
+The [rehabilitation simulation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=rehabilitation) uses a t-test planning method. *One trial* generates independent, normally distributed improvement scores. Its test evaluates evidence against a zero population difference. *Repeated trials* shows how conclusions vary under the same population assumptions. This extension can be used after the core calculation.
+
+</details>
+
+```{r rehabilitation-app-preview, echo=FALSE, results='asis'}
+render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a target difference of 3 units on the same graph, then justify the scenario selected for your report.")
+```
+
+</details>
 
 ## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
 
@@ -362,12 +451,63 @@ In rare-disease studies, the Type I error probability and any alternative design
 
 | Example question | Planning focus | Resource |
 |:--|:--|:--|
-| Do two individually allocated rehabilitation programs differ on a continuous improvement score? | Difference, common SD, analysis, Type I error probability/power or interval width | [Rehabilitation case](#rehabilitation). The [two-means calculator](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-rehabilitation_calculation) applies under its assumptions |
-| Does probiotic supplementation reduce gestational diabetes in pregnant women with overweight or obesity? | Two event probabilities, allocation or observational exposure, diagnostic criteria, assessment time and effect scale | [Prevention trial](#adherence). The [two-proportions calculator](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-probiotics_calculation) applies to an individually randomized, independent-group comparison under its assumptions |
+| Do two individually allocated rehabilitation programs differ on a continuous improvement score? | Difference, common SD, analysis, Type I error probability/power or interval width | [Rehabilitation case](#rehabilitation). The [two-means calculator](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-rehabilitation_calculation) applies under its assumptions |
+| Does probiotic supplementation reduce gestational diabetes in pregnant women with overweight or obesity? | Two event probabilities, allocation or observational exposure, diagnostic criteria, assessment time and effect scale | [Prevention trial](#adherence). The [two-proportions calculator](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-probiotics_calculation) applies to an individually randomized, independent-group comparison under its assumptions |
 | Do speech measurements differ between OFF and ON medication states in the same patients with Parkinson's disease? | Within-person differences, repeated-measures analysis and correlation | [Units and dependence](#units-of-analysis). Both recordings belong to the same participant. For several visits, mixed-model simulation can represent the planned analysis [@pargent2024] |
 | Is a treatment sufficiently similar to an established treatment, or not worse by more than an acceptable margin? | Equivalence or noninferiority hypotheses, justified margin, analysis and error control | [Noninferiority and equivalence trials](#noninferiority-equivalence) explains the margins and planning assumptions. See @julious2023 |
 | Does treatment delay an event such as relapse? | Required events, effect over time, recruitment duration, follow-up and censoring | Time-to-event methods in @julious2023. Participant recruitment depends on how many events can be observed |
 | Does one treatment's effect depend on another treatment or on a patient characteristic? | The interaction to estimate, cell or subgroup sizes and planned model | Factorial-design examples in [Superpower](https://aaroncaldwell.us/SuperpowerBook/) [@superpowerbook2022]. Subgroup and interaction principles in ICH E9, Section 5.7 [@iche91998] |
+
+</details>
+
+<details id="adherence" class="optional-practice">
+<summary>Additional practice: preventing gestational diabetes</summary>
+
+Suppose gestational diabetes occurs in 20% of patients without probiotics and 10% with probiotics. How would you enter these assumptions if the calculator asks for the percentage remaining free of gestational diabetes?
+
+<details>
+<summary>Prevention trial design and outcome assessment</summary>
+
+In this hypothetical trial, pregnant women with a BMI of at least 25 kg/m^2^ are randomly assigned to probiotics or no probiotics, with otherwise comparable care. The protocol should specify the supplement, diagnostic criteria and timing of the 75 g oral glucose tolerance test. Testing between 20 and 24 weeks would need justification against applicable clinical guidance [@nicegdm].
+</details>
+
+| Outcome entered | Without probiotics | With probiotics |
+|:--|:--|:--|
+| Develops gestational diabetes | 20% | 10% |
+| Remains free of gestational diabetes | 80% | 90% |
+
+Table: (\#tab:gdm-outcome-direction) Two ways to express the same assumed effect of probiotics.
+
+The [probiotics calculator](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-probiotics_calculation) uses the second row of Table \@ref(tab:gdm-outcome-direction). Record which event you entered.
+
+```{r adherence-case}
+# Load the same example inputs used by the app.
+adherence_case <- teaching_case("adherence")
+adherence_plan <- teaching_case_spec("adherence")
+# Calculate patients per group for the example's target power.
+adherence_plan$n <- plan_n(adherence_plan, "testing",
+  adherence_case$inputs$target_power)
+# Display the analyzable count in each group and across both groups.
+c(analyzable_per_group = adherence_plan$n,
+  analyzable_total = 2 * adherence_plan$n,
+  planning_power = spec_power(adherence_plan))
+```
+
+```{r adherence-case-formatted, echo=FALSE}
+knitr::kable(data.frame(`Analyzable per group`=adherence_plan$n, `Analyzable total`=2*adherence_plan$n, `Planning power`=percent(spec_power(adherence_plan)),check.names=FALSE),
+  caption = "Analyzable sample size for the hypothetical gestational-diabetes prevention trial.")
+```
+
+```{r probiotics-app-preview, echo=FALSE, results='asis'}
+render_app_preview("probiotics_calculation", "Apply the calculation to a prevention trial, recording which event the percentages describe.")
+```
+
+<details class="advanced-explanation">
+<summary>Simulate the prevention trial</summary>
+
+The [probiotics simulation activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=adherence) also considers a recruitment ceiling of 240 and 15% unavailable outcomes. These assumptions give a requirement of `r 2 * adjust_for_dropout(adherence_plan$n, adherence_case$inputs$dropout)` recruits. The [feasibility discussion in Chapter 5](#stress-test-the-study-plan) explains how to assess such a shortfall.
+
+</details>
 
 </details>
 

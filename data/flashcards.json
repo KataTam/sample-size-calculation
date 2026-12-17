@@ -457,14 +457,14 @@
       "level": "core",
       "front": "In the prevention example, how are 20% versus 10% developing disease expressed as remaining disease-free?",
       "back": "80% versus 90% remaining disease-free. Both describe a 10-percentage-point benefit from treatment.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/calculations.html#adherence"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#adherence"
     },
     {
       "id": "C060",
       "level": "core",
       "front": "Why can two groups of patients' improvement scores be analyzed as independent groups?",
       "back": "Each patient contributes one improvement score, and different patients belong to the two groups. Dependence within each patient's original measurements is reflected in that score and its variability; independence between patients must still be justified.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/calculations.html#rehabilitation"
+      "source": "https://katatam.github.io/sample-size-calculation/book/study-designs.html#rehabilitation"
     },
     {
       "id": "A001",

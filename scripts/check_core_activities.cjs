@@ -30,7 +30,7 @@ for (const chapter of core) {
      assert.equal(await page.locator('#measuring-relief details.model-answer').count(),1);
      assert.doesNotMatch(prose,/researcher in the cartoon|cartoon leaves out|mean pain scores instead/i);
     }else{
-     assert.match(prose,/compare mean pain scores instead/);
+     assert.match(prose,/two-sample t-test comparing mean improvement in pain scores/);
      assert.doesNotMatch(prose,/What if the paper reports only the percentage of patients who improved/);
     }
    }
@@ -44,7 +44,14 @@ for (const chapter of core) {
   assert(await checklist.locator('.appraisal-list').isVisible());
   assert.match(await page.locator('#complete-calculation-report').innerText(), /question most critically/);
   const conclusion=await page.locator('#appraise-conclusions').innerText();
-  assert.match(conclusion,/insufficient evidence of a difference/);
+  const publication=await page.locator('#pain-publication').innerText();
+  assert.match(publication,/insufficient evidence of a difference/);
+  assert.match(publication,/−8 to 32 percentage points/);
+  assert.equal(await page.locator('#colleague-review .spot-choice[data-error=true]').count(),1);
+  assert.equal(await page.locator('#published-report-review').count(),0);
+  assert.equal(await page.locator('.teaching-illustration .illustration-credit a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count(),2);
+  assert.match(await page.locator('#record-assumptions .teaching-illustration .caption').innerText(),/A calculation can be reproducible/);
+  assert.match(await page.locator('#appraise-conclusions .teaching-illustration .caption').innerText(),/statistically significant benefit/);
   assert.match(conclusion,/colleague’s claim/);
   assert.match(conclusion,/11\.9 to 46\.1[\s\S]+21\.3 to 38\.7/);
   const studyIntervals=page.locator('#appraise-conclusions img[src*="two-pain-intervals"]');
@@ -58,10 +65,9 @@ for (const chapter of core) {
   assert.equal(await choice.locator('[data-inline-start][href*="activity=pain_calculation"]').count(),1);
   assert.equal(await choice.locator('[data-inline-dedicated][href*="activity=pain_calculation"]').count(),1);
   assert.equal(await choice.locator('a[href*="activity=rehabilitation_calculation"]').count(),0);
-  assert.equal(await page.locator('#rehabilitation > summary').innerText(),'Additional practice: rehabilitation');
-  assert.equal(await page.locator('#rehabilitation').getAttribute('open'),null);
-  assert.equal(await page.locator('#rehabilitation [data-inline-start][href*="activity=rehabilitation_calculation"]').count(),1);
-  assert.equal(await page.locator('#rehabilitation [data-inline-dedicated][href*="activity=rehabilitation_calculation"]').count(),1);
+  assert.equal(await page.locator('#rehabilitation,#adherence').count(),0);
+  for (const attr of ['data-inline-start','data-inline-dedicated'])
+   assert.equal(await page.locator('#two-means ['+attr+'][href*="activity=pain_means_calculation"]').count(),1);
   assert.equal(await page.locator('h2').filter({hasText:'Activity: Calculate a sample size'}).count(),0);
   const normalFigure=page.locator('[id="fig:normal-multiplier"]').locator('..');
   assert.equal(await normalFigure.locator('img').count(),1);
@@ -71,6 +77,11 @@ for (const chapter of core) {
   await page.locator('#glossary-tooltip').waitFor({state:'visible'});
   assert.match(await page.locator('#glossary-tooltip').innerText(),/standard normal/);
   assert.equal(await page.locator('#discharge-error-activity').count(),0);
+  await page.goto(base+'/book/study-designs.html');
+  assert.equal(await page.locator('#rehabilitation > summary').innerText(),'Additional practice: rehabilitation');
+  assert.equal(await page.locator('#rehabilitation').getAttribute('open'),null);
+  assert.equal(await page.locator('#rehabilitation [data-inline-start][href*="activity=rehabilitation_calculation"]').count(),1);
+  assert.equal(await page.locator('#rehabilitation [data-inline-dedicated][href*="activity=rehabilitation_calculation"]').count(),1);
   await page.goto(base+'/book/reporting.html#check-reporting');
   assert.equal(await page.locator('.chapter-quiz#quiz-reporting').count(),1);
   assert.equal(await page.locator('#report-error-activity .spot-choice[data-error=true]').count(),4);

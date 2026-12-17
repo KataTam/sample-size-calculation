@@ -51,7 +51,7 @@ report_example <- local({
 
 # Welcome {-}
 
-One of your colleagues has just read a paper about a trial comparing two treatments for neuropathic pain. “They work equally well,” she says. You look up the paper. The authors report that they found no statistically significant difference in the percentages of patients who experienced pain relief after four weeks.
+One of your colleagues has just read a [paper](#pain-publication) about a trial comparing two treatments for neuropathic pain. “They work equally well,” she says. You look up the paper. The authors report that they found no statistically significant difference in the percentages of patients who experienced pain relief after four weeks.
 
 What difference might the trial have missed? The researchers planned the neuropathic pain trial to have 90% power to detect a difference of 30 percentage points. Patients would already consider a difference of 20 percentage points worthwhile.
 
@@ -202,7 +202,7 @@ Table: (\#tab:pain-pico) The clinical question for the neuropathic pain trial, s
 
 Patients in this [randomized superiority trial](#randomized-superiority-trial) will be allocated individually in a 1:1 ratio to the treatments in Table \@ref(tab:pain-pico). The primary analysis will compare the percentages achieving pain relief in the two [independent groups](#independent-groups) using a [two-sided test](#two-sided-test) of proportions.
 
-For questions about an exposure, [PECO](#peco) provides a similar framework [@morgan2018peco]. For example, among hospital staff, is working nights associated with poorer sleep quality after six months than working days?
+Suppose you are also interested in whether patients who experience sleep difficulties before treatment are less likely to achieve pain relief at four weeks. Sleep difficulties are an exposure that you observe. You can formulate this question using [PECO](#peco) (Population, Exposure, Comparator, Outcome) [@morgan2018peco].
 
 <details>
 <summary>Which reporting guidelines apply to my study?</summary>
@@ -273,24 +273,24 @@ For a pilot or feasibility study, the appropriate sample size depends on what yo
 
 Can you still choose how many observations to include in an [observational study](#observational-study)? This is often possible even in a [retrospective study](#retrospective-study) [@strobe2007; @strobeexplanation].
 
-Consider the association between night shifts and sleep quality among hospital staff. The calculation depends on the difference in sleep scores you wish to detect, their variability, the relative numbers of night and day workers and the planned adjustment for confounding.
+Consider the additional research question introduced in [Section 1.3](#how-do-you-determine-the-minimum-required-sample-size). Are patients with sleep difficulties at baseline less likely to achieve pain relief at four weeks? Although the patients were randomly assigned to treatment, their sleep difficulties were observed. The association between sleep difficulties and pain relief is therefore observational.
 
 <details class="model-answer">
-<summary>You can still recruit hospital staff. How would you plan the survey?</summary>
+<summary>You are still planning the neuropathic pain trial. How many patients would you need?</summary>
 
-Choose a worthwhile difference in sleep scores and a plausible standard deviation. Allow for the relative numbers working each schedule, the planned adjustment and nonresponse. Use a calculation or simulation suited to that analysis. [Chapter 7](#night-shift-design) considers what must be recorded.
+Specify the difference in relief percentages you wish to detect between patients with and without sleep difficulties. Consider how common sleep difficulties are, which potential confounders you will measure and how you will account for treatment assignment. Would the sample size calculated for the primary treatment comparison also be sufficient for this question?
 </details>
 
 <details class="model-answer">
-<summary>The hospital has 2,000 records. Is that enough for the same question?</summary>
+<summary>The trial has already been completed. Can you answer the additional research question?</summary>
 
-Check eligibility, exposure, timing, missing scores and the numbers in each group. If all usable records are fixed, compare anticipated interval widths with the precision you need. [Chapter 4](#dataset-reuse) shows why the usable count matters.
+Check how many patients have information on both sleep difficulties and pain relief. How are they distributed between the two exposure groups? Consider the precision you could achieve with the available observations and whether it would be sufficient for your purpose. [Chapter 4](#dataset-reuse) shows why the usable count matters.
 </details>
 
 <details class="model-answer">
-<summary>The analysis found no significant association. Can poor sleep be ruled out as a concern?</summary>
+<summary>You find no statistically significant association. Can you rule out a clinically important association?</summary>
 
-Check whether the interval for the adjusted difference still includes a meaningful worsening of sleep. Consider who responded and which confounders were measured. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
+Examine the estimated association and its confidence interval. Does the interval still include a clinically important difference in pain relief? Consider whether missing observations or confounding could have affected the result. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
 </details>
 
 <details class="misconception" id="completed-study-power">
@@ -310,7 +310,7 @@ Estimates from small pilot studies can be highly uncertain. Comparable published
 <details class="misconception" id="misconception-pilot-effect">
 <summary>Common misconception: the treatment difference observed in a pilot is the true population difference</summary>
 
-Another pilot might find relief in 8 of 10 patients receiving neravixa and 3 of 10 receiving duloxetine. The observed difference would then be 50 percentage points. Both estimates are subject to [sampling variability](#sampling-variability).
+The pilot included only ten patients per group. One additional patient experiencing relief would change the observed percentage in that group by ten percentage points. How confident can you be that the observed difference of 40 percentage points will recur in the main trial?
 
 </details>
 
@@ -321,7 +321,7 @@ In this example, neravixa requires four additional monitoring visits and carries
 <details class="misconception" id="model-answer-pilot-threshold">
 <summary>Common misconception: the minimum clinically worthwhile benefit should equal the difference observed in a pilot</summary>
 
-If only 6 of 10 patients receiving neravixa had experienced relief, would the additional monitoring visits and side effects have become any less burdensome? The clinical threshold would remain 20 percentage points.
+The additional monitoring visits and risk of dizziness influence how much additional benefit patients would require. The number of patients who happened to experience relief in the pilot does not determine that threshold.
 
 </details>
 
@@ -426,6 +426,8 @@ knitr::asis_output(render_question_map())
 ```
 
 ## One trial and repeated trials {#activity-1-one-study-then-many .core-heading}
+
+Before calculating the required sample size for the main trial, consider what might happen if you conducted the neuropathic pain trial repeatedly with different numbers of patients.
 
 Suppose the true relief percentages are 60% with neravixa and 30% with duloxetine. These percentages are [population parameters](#population-parameter). Would three independent trials with 20 patients per group produce the same results?
 
@@ -650,6 +652,8 @@ For the neuropathic pain trial, 60% versus 30% relief requires 56 patients per g
 
 </details>
 
+Suppose the researchers are uncertain about the percentages of patients who will experience pain relief with either treatment. Table \@ref(tab:proportion-changes) shows how alternative assumptions affect the required sample size.
+
 ```{r proportion-changes}
 # Each row specifies a different set of assumptions.
 proportion_cases <- data.frame(
@@ -669,7 +673,7 @@ knitr::kable(display_probabilities(proportion_cases,
   caption = "Analyzable sample sizes under alternative binary-outcome assumptions, using the same normal planning approximation as the tutorial and apps.")
 ```
 
-Compare the last two rows of Table \@ref(tab:proportion-changes). Both assume a difference of 15 percentage points, yet one requires `r proportion_cases$per_group[2]` patients per group and the other `r proportion_cases$per_group[3]`. Why?
+In the last two rows of Table \@ref(tab:proportion-changes), the assumed benefit of neravixa is the same, 15 percentage points. Why do the required sample sizes differ?
 
 The variability of a binary outcome depends on the [event probability](#event-probability) in each group. Specifying the difference alone is insufficient.
 
@@ -697,62 +701,32 @@ How many patients would you need to restore power to 90%? Try the [neuropathic p
 The required sample increases from `r report_example$facts$analyzable` to `r report_example$facts$sensitivity_n` patients per group.
 </details>
 
-<details id="adherence" class="optional-practice">
-<summary>Additional practice: preventing gestational diabetes</summary>
+<details class="model-answer" id="pain-outcome-direction">
+<summary>Does it matter which outcome you enter?</summary>
 
-Suppose gestational diabetes occurs in 20% of patients without probiotics and 10% with probiotics. How would you enter these assumptions if the calculator asks for the percentage remaining free of gestational diabetes?
+The researchers expect 60% of patients receiving neravixa and 30% receiving duloxetine to achieve pain relief. Suppose the calculator asks for the percentage of patients who do *not* achieve pain relief. Which percentages should you enter? Would the required sample size change?
 
 <details>
-<summary>Prevention trial design and outcome assessment</summary>
+<summary>Model answer</summary>
 
-In this hypothetical trial, pregnant women with a BMI of at least 25 kg/m² are randomly assigned to probiotics or no probiotics, with otherwise comparable care. The protocol should specify the supplement, diagnostic criteria and timing of the 75 g oral glucose tolerance test. Testing at 20–24 weeks would need justification against applicable clinical guidance [@nicegdm].
-</details>
-
-| Outcome entered | Without probiotics | With probiotics |
-|:--|:--|:--|
-| Develops gestational diabetes | 20% | 10% |
-| Remains free of gestational diabetes | 80% | 90% |
-
-Table: (\#tab:gdm-outcome-direction) Two ways to express the same assumed effect of probiotics.
-
-The [probiotics calculator](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-probiotics_calculation) uses the second row of Table \@ref(tab:gdm-outcome-direction). Record which event you entered.
-
-```{r adherence-case}
-# Load the same example inputs used by the app.
-adherence_case <- teaching_case("adherence")
-adherence_plan <- teaching_case_spec("adherence")
-# Calculate patients per group for the example's target power.
-adherence_plan$n <- plan_n(adherence_plan, "testing",
-  adherence_case$inputs$target_power)
-# Display the analyzable count in each group and across both groups.
-c(analyzable_per_group = adherence_plan$n,
-  analyzable_total = 2 * adherence_plan$n,
-  planning_power = spec_power(adherence_plan))
-```
-
-```{r adherence-case-formatted, echo=FALSE}
-knitr::kable(data.frame(`Analyzable per group`=adherence_plan$n, `Analyzable total`=2*adherence_plan$n, `Planning power`=percent(spec_power(adherence_plan)),check.names=FALSE),
-  caption = "Analyzable sample size for the hypothetical gestational-diabetes prevention trial.")
-```
-
-```{r probiotics-app-preview, echo=FALSE, results='asis'}
-render_app_preview("probiotics_calculation", "Apply the calculation to a prevention trial, recording which event the percentages describe.")
-```
-
-<details class="advanced-explanation">
-<summary>Simulate the prevention trial</summary>
-
-The [probiotics simulation activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=adherence) also considers a recruitment ceiling of 240 and 15% unavailable outcomes. These assumptions give a requirement of `r 2 * adjust_for_dropout(adherence_plan$n, adherence_case$inputs$dropout)` recruits. The [feasibility discussion in Chapter 5](#stress-test-the-study-plan) explains how to assess such a shortfall.
-
+Enter 40% for neravixa and 70% for duloxetine. The direction of the difference reverses, but its absolute magnitude remains 30 percentage points. The two-sided calculation gives the same requirement of `r report_example$facts$analyzable` patients per group. Always specify which event the percentages describe.
 </details>
 
 </details>
 
 ## Two means {.core-heading}
 
-Suppose you want to compare improvement in mobility after six weeks of rehabilitation. An earlier study reported a [mean difference](#mean-difference) of four points between two treatment groups. Patients and clinicians consider a two-point difference worthwhile.
+So far, patients have been classified according to whether they achieved at least a 30% reduction in pain. The researchers could also ask how much their pain improved.
 
-You plan to detect an [effect size](#effect-size) of three points with 90% power, assuming a common [standard deviation](#standard-deviation) (SD) of five points and a two-sided significance level of 5%.
+Suppose the primary outcome were the change in average pain score from baseline to four weeks, measured on a scale from 0 to 10. A patient whose pain score decreased from 8 to 5 would have an improvement of three points.
+
+The researchers would now compare the mean improvement in pain scores between the neravixa and duloxetine groups. For this hypothetical calculation, assume a target [mean difference](#mean-difference) of three points between groups and a common [standard deviation](#standard-deviation) (SD) of five points. The desired power remains 90% and the two-sided significance level remains 5%.
+
+<details class="model-answer">
+<summary>Can you use the sample size of 56 patients per group calculated in Section 2.2?</summary>
+
+That calculation concerned the percentages of patients achieving pain relief. Comparing mean improvement requires information about the difference between group means and the variability of individual improvement scores. A separate calculation is needed.
+</details>
 
 For two equally sized independent groups, let $\delta$ denote the target difference between means and $\sigma$ the common standard deviation. The approximate number of patients per group is
 
@@ -797,11 +771,15 @@ knitr::include_graphics("../figures/study-coin.png")
 <span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
 :::
 
-In the rehabilitation study, the researchers calculated the required sample size for a two-sample t-test comparing mean changes in mobility. They should therefore use a two-sample t-test for their [primary analysis](#primary-analysis), as specified in the protocol (Figure \@ref(fig:study-coin)).
+Figure \@ref(fig:study-coin) illustrates the relationship between study planning and statistical analysis. The researchers have calculated the sample size for a two-sample t-test comparing mean improvement in pain scores. Their [primary analysis](#primary-analysis) should follow the same plan.
 
-Consider the neuropathic pain trial. Suppose the researchers calculated the sample size to compare the percentages of patients achieving pain relief, but subsequently decided to compare mean pain scores instead. Would the original sample size still be sufficient?
+Had they retained the original definition of pain relief, the calculation and primary analysis would both have concerned two proportions. Changing the primary outcome or statistical analysis requires reconsidering the sample size calculation.
 
-The answer depends on the difference in mean pain scores they wish to detect and the variability of those scores. The original calculation provides no assurance that the study has sufficient power for the revised analysis.
+<details>
+<summary>Which outcome would you choose?</summary>
+
+Comparing relief percentages tells you how many additional patients achieve a specified improvement per 100 treated. Comparing mean changes tells you how much more pain relief patients experience on average. Which question would be more useful to patients deciding between the two treatments?
+</details>
 
 ```{r t-test-planning}
 # Plan the pooled two-sample t-test with the same inputs.
@@ -814,8 +792,6 @@ n_per_group <- ceiling(t_plan$n)
 t_plan
 c(per_group = n_per_group, total = 2 * n_per_group)
 ```
-
-<span id="tab:rehabilitation-case-formatted"></span>
 
 ```{r means-formatted, echo=FALSE}
 knitr::kable(data.frame(`Analyzable per group`=n_per_group, `Analyzable total`=2*n_per_group, check.names=FALSE),
@@ -832,87 +808,34 @@ render_consider_check("consider-halve-difference")
 <details>
 <summary>Raw and standardized differences</summary>
 
-The target difference of 3 score units is a raw between-group difference. Dividing it by the common SD gives the standardized difference: $d=3/5=0.60$. If the SD were 10 units, the same 3-unit difference would give $d=0.30$. The clinical difference is unchanged, but it is smaller relative to patient-to-patient variation and requires more patients to detect. A standardized effect is therefore not, by itself, a measure of clinical importance. Keeping the difference in the outcome's original units helps you explain what it would mean clinically; standardized measures can help compare results across scales [@kallogjeri2023].
+The target difference of three points is expressed in the original pain score units. Dividing it by the common SD gives the standardized mean difference, Cohen's $d=3/5=0.60$. This [effect size](#effect-size) depends on both the treatment benefit and the variability of the outcome. Its magnitude alone cannot establish whether the benefit is clinically worthwhile [@kallogjeri2023].
 
 </details>
 
 <details>
 <summary>Where does the assumed SD come from?</summary>
 
-Previous studies can inform the assumed SD. The most relevant evidence uses similar patients, the same outcome scale and assessment time, and a compatible analysis. For an analysis of change scores, the required SD describes changes within patients. For an analysis of final scores, it describes those final scores. Reviews show that variability can differ substantially between studies, supporting examination of a plausible range [@bentin2026].
+Look for studies involving comparable patients, the same pain scale and a similar follow-up period. Because the researchers plan to compare improvements, they need the SD of individual changes in pain scores. Would the SD of pain scores measured at four weeks provide the information they need?
 
-Your sample size calculation report should document the source of the assumed SD and examine a plausible range using [Rehabilitation: calculate a mean-difference sample size](https://katatam.github.io/sample-size-calculation/book/calculations.html#activity-rehabilitation_calculation). This activity uses the [two-means calculator](https://katatam.github.io/sample-size-calculation/two_means/), which is also available on its own page.
+The variability of individual changes depends on the variability of baseline and follow-up scores and their correlation. The SD of the final scores alone is insufficient.
 
 </details>
 
-Your sample size calculation report should record the inputs, pooled two-sample t-test procedure, software, two-sided test, equal allocation, and rounded counts. The [software and statistical support guide in Chapter 8](#software-support) reviews calculation software and explains when early advice from a statistician is useful. Its [worked example in Chapter 8](#gpower-assumptions) shows how an effect-size input can change the result.
+Suppose the SD of improvement scores is seven points instead of five. How many patients would you need to detect the same three-point difference with 90% power?
 
-<details id="rehabilitation" class="optional-practice">
-<summary>Additional practice: rehabilitation</summary>
-
-Suppose the standard deviation is seven points instead of five. How many patients would you need to detect the same three-point difference?
-
-```{r rehabilitation-case}
-# Load the rehabilitation example shared with the app.
-rehabilitation_case <- teaching_case("rehabilitation")
-rehabilitation_plan <- teaching_case_spec("rehabilitation")
-# Calculate patients per group from the difference, SD, error probability and power.
-rehabilitation_plan$n <- sample_size_two_means(
-  rehabilitation_case$inputs$plan_delta, rehabilitation_case$inputs$plan_sd,
-  rehabilitation_case$inputs$alpha, rehabilitation_case$inputs$target_power)
-# Report the analyzable requirement before the recruitment adjustment in Chapter 2.
-c(analyzable_per_group = rehabilitation_plan$n,
-  total = 2 * rehabilitation_plan$n)
+```{r pain-means-app-preview, echo=FALSE, results='asis'}
+render_app_preview("pain_means_calculation", "Compare SDs of 5 and 7 points for the same difference in mean pain improvement.")
 ```
 
-<details id="rehabilitation-report">
-<summary>Example report for the mean-score comparison</summary>
-
-<div class="annotated-report" role="group" aria-label="Sample size calculation report for the rehabilitation trial">
-
-<p class="report-part">Question and design</p>
-
-<span class="report-mark">Question and outcome:</span> The trial compares mean improvement in mobility scores six weeks after starting the novel or standard rehabilitation program. <span class="report-mark">Allocation and analysis unit:</span> Participants are individually randomized 1:1, with one improvement score per participant and independent treatment groups.
-
-<p class="report-part">Assumptions and evidence</p>
-
-<span class="report-mark">Target difference and variability:</span> The calculation uses a 3-unit difference and a common SD of 5 units, corresponding to a standardized difference of 0.60. The report should identify the clinical basis for three units and the studies supporting the SD on this outcome scale. <span class="report-mark">Sensitivity analysis:</span> An SD of 7 would increase the requirement to `r sample_size_two_means(3, 7, .05, .90)` patients per group, with the other inputs unchanged.
-
-<p class="report-part">Calculation</p>
-
-<span class="report-mark">Procedure:</span> A two-sided pooled two-sample t-test, with a 5% Type I error probability and 90% target power at a 3-unit difference. <span class="report-mark">Software:</span> R `r report_example$r_version`, stats `r report_example$stats_version`, and `power.t.test(delta=3, sd=5, sig.level=.05, power=.90, type="two.sample", alternative="two.sided", strict=TRUE)`. <span class="report-mark">Required sample:</span> Rounding upward gives `r rehabilitation_plan$n` analyzable patients per group, or `r 2*rehabilitation_plan$n` in total.
-
-<p class="report-part">Recruitment and conclusion</p>
-
-<span class="report-mark">Recruitment:</span> Allowing for 5% unavailable six-week outcomes gives `r ceiling(rehabilitation_plan$n/.95)` recruits per group (`r 2*ceiling(rehabilitation_plan$n/.95)` total). The loss assumption and recruitment period should be supported by follow-up and screening records. <span class="report-mark">Intended conclusion:</span> The trial evaluates whether mean improvement differs between the programs. The observed difference and its uncertainty will inform its clinical interpretation.
-
-</div>
-
-</details>
-
-<details class="model-answer" id="model-answer-rehabilitation-sd">
+<details class="model-answer" id="model-answer-pain-means-sd">
 <summary>Model answer</summary>
 
-The required sample increases from `r rehabilitation_plan$n` to `r sample_size_two_means(3, 7, .05, .90)` patients per group. Greater variability makes the same treatment difference harder to detect.
-
+In the [two-means calculator](https://katatam.github.io/sample-size-calculation/two_means/), the required sample size increases from `r sample_size_two_means(3, 5, .05, .90)` to `r sample_size_two_means(3, 7, .05, .90)` patients per group. Greater variability makes the same treatment difference harder to detect.
 </details>
 
-Although an improvement score uses before/after information within each patient, this example analyzes one score per patient across two independent groups. A single-group paired comparison, repeated-measures model, or baseline-adjusted analysis needs its own planning method.
+For your sample size calculation report, specify whether you intend to compare relief percentages or mean improvement in pain scores. Record the assumptions required for your chosen analysis and explain where they came from. [Example 3.1](#sample-size-calculation-report) illustrates how these decisions can be documented.
 
-<details class="advanced-explanation">
-<summary>Simulate rehabilitation outcomes</summary>
-
-The [rehabilitation simulation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=rehabilitation) uses a t-test planning method. *One trial* generates independent, normally distributed improvement scores. Its test evaluates evidence against a zero population difference. *Repeated trials* shows how conclusions vary under the same population assumptions. This extension can be used after the core calculation.
-
-</details>
-
-```{r rehabilitation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a target difference of 3 units on the same graph, then justify the scenario selected for your report.")
-```
-
-</details>
-
-The [discharge exercise](#discharge) offers additional practice with a binary outcome.
+For the remainder of the neuropathic pain trial, the researchers retain their original primary outcome of at least a 30% reduction in pain at four weeks. They therefore require `r report_example$facts$analyzable` patients per group with available outcomes.
 
 <span id="feasibility"></span>
 
@@ -937,7 +860,7 @@ n_{\mathrm{recruit,arm}}=\left\lceil\frac{56}{1-0.05}\right\rceil
 
 Recruit 59 patients per group, or 118 in total, to obtain approximately 112 usable outcomes.
 
-Suppose 10 of 200 patients missed follow-up in a previous study. This suggests an expected loss of 5%. Before adopting this assumption, check whether the patients, treatments and follow-up procedures are comparable.
+Suppose an earlier neuropathic pain trial using the same four-week assessment obtained outcomes for 190 of its 200 participants. This suggests an expected loss of 5%. Before adopting this assumption, check whether the patients, treatments and follow-up procedures were comparable.
 
 ```{r recruitment}
 # Start with the 56 patients per group needed for analysis.
@@ -956,7 +879,7 @@ knitr::kable(data.frame(`Analyzable per group`=analyzable_per_group, `Recruit pe
 <details class="misconception" id="misconception-dropout-arithmetic">
 <summary>Common misconception: 10% expected dropout is covered by adding 10% to the required analyzable sample</summary>
 
-If you expect 10% of participants to be lost, approximately 90% will remain. You should therefore divide the required analyzable sample size by 0.90. For example, 100 analyzable participants require recruiting 112 participants after rounding up.
+Suppose the researchers anticipate losing 10% of participants instead of 5%. Adding 10% to the required 56 patients gives 61.6, rounded upward to 62 patients per group. Dividing by the expected retention proportion gives $56/0.90\approx62.22$, rounded upward to 63 patients per group. The researchers should therefore recruit 126 patients in total.
 
 </details>
 
@@ -983,7 +906,7 @@ Suppose patients with persistent pain are more likely to miss follow-up. The obs
 
 Treatment discontinuation, switching and rescue medication can affect the treatment difference used in planning. The section [Treatment changes and the outcome you want to compare](#treatment-changes) explains how these events enter the research question and calculation.
 
-Suppose the clinics recruit 104 of the planned 118 patients and obtain four-week outcomes from 88. The trial falls 24 outcomes short of its target. How much of this shortfall is attributable to recruitment, and how much to missing outcomes?
+Suppose recruitment and follow-up in the neuropathic pain trial go less well than anticipated. The clinics recruit 104 of the planned 118 patients and obtain four-week outcomes from 88. The trial falls 24 outcomes short of its target. How much of this shortfall is attributable to recruitment, and how much to missing outcomes?
 
 <details class="model-answer">
 <summary>Show answer</summary>
@@ -1069,16 +992,20 @@ Table: (\#tab:planning-assumptions) Checklist for the four parts of the sample s
 render_consider_check("consider-report-evidence")
 ```
 
-In a review of 185 breast reconstruction studies, only 17 reported a sample size calculation [@gallo2022]. Among 385 phase III oncology trials, only 41 cited previous clinical data supporting the assumed hazard ratio [@noticewala2025effects].
+::: {.teaching-illustration}
+```{r architect, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="A calculation can be reproducible even when its assumptions have little supporting evidence.", fig.alt="A researcher in a hard hat balances a model hospital on playing cards labelled Expected effect, Variability, Recruitment and Dropout. She says, 'The calculations are impeccable.'"}
+knitr::include_graphics("../figures/architect.png")
+```
 
-Could you assess the adequacy of a sample size calculation without knowing where its assumptions came from?
+<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
+:::
 
-<details>
-<summary>What else did the reviews reveal, and how can assumptions be supported?</summary>
+Figure \@ref(fig:architect) raises a question about the evidence behind the calculation. Suppose the authors of the neuropathic pain trial report that they assumed relief percentages of 60% and 30%. You reproduce their calculation and obtain exactly 56 patients per group.
 
-The breast reconstruction studies used the BREAST-Q Reconstruction Module. Only 71 reported the assessment time for the primary outcome, and 36 had questionnaire administration errors [@gallo2022].
+<details class="model-answer">
+<summary>What would you still need to know before accepting their justification?</summary>
 
-In one trial protocol, local data informed the control percentage and a systematic review informed the target risk ratio [@wang2024bep]. Record each source, its relevance and the alternatives considered.
+The pilot found relief in 70% and 30% of patients. Why did the researchers choose 60% for neravixa? How reliable was the pilot estimate? What evidence supports the assumed response to duloxetine? Would the study still have adequate power under less favorable assumptions?
 </details>
 
 ## Reading a published sample size calculation {#reading-a-publication .core-heading}
@@ -1110,21 +1037,47 @@ cat(paste0(seq_along(questions), ". ", questions, collapse = "
 
 </details>
 
-Try the checklist on one of these papers. In each case, write down the conclusion you would accept and the information you would still want.
+Return to the paper your colleague mentioned at the beginning of the tutorial. Read the extract below and apply the appraisal checklist. Which conclusions can you draw from the reported information? What would you still like to know?
 
-- [Fujimoto et al. (2024)](#published-report-review) report a power target in an animal experiment. Can you reproduce the calculation?
-- [Li et al. (2025)](#estimation-report-error-activity) describe a calculation for estimating a mean. Does it address the comparison between groups?
-- [Son et al. (2024)](#son-power-review) report power after examining the association. What does the confidence interval tell you about the strength of the association?
+::: {#pain-publication .annotated-report}
+Pain relief following treatment with neravixa or duloxetine in patients with diabetic peripheral neuropathy
+
+*Extract from a hypothetical publication*
+
+<p class="report-part">Methods</p>
+
+Adults with painful diabetic peripheral neuropathy were randomly assigned in equal proportions to receive neravixa or duloxetine. The primary outcome was pain relief at four weeks, defined as a reduction of at least 30% from baseline in average pain score. The sample size calculation assumed that 60% of patients receiving neravixa and 30% receiving duloxetine would experience pain relief. A sample of 56 patients per group was required to achieve 90% power at a two-sided significance level of 5%.
+
+<p class="report-part">Results</p>
+
+At four weeks, the proportion of patients experiencing pain relief was 12 percentage points higher in the neravixa group than in the duloxetine group (95% [confidence interval](#confidence-interval), −8 to 32 percentage points). The difference was not statistically significant.
+
+<p class="report-part">Conclusion</p>
+
+There was insufficient evidence of a difference in pain relief between neravixa and duloxetine at four weeks.
+:::
 
 ## Do the results support the authors’ conclusions? {#appraise-conclusions .core-heading}
 
-In the neuropathic pain trial, 12 additional patients per 100 experienced pain relief with neravixa compared with duloxetine. The 95% [confidence interval](#confidence-interval) for the difference ranged from −8 to 32 percentage points.
+Compare your colleague’s interpretation with the conclusion in the [publication extract](#pain-publication).
 
-The results are compatible with a disadvantage of eight percentage points, no difference and a clinically worthwhile benefit. There is insufficient evidence of a difference in pain relief, and your colleague’s claim that the treatments are equally effective remains unjustified.
+```{r colleague-review, echo=FALSE, results='asis'}
+render_error_activity("colleague")
+```
 
-Establishing [equivalence](#equivalence) requires prespecified limits on the differences considered acceptable.
+Your colleague’s claim that the treatments are equally effective goes beyond the evidence. Establishing [equivalence](#equivalence) requires prespecified limits on the differences considered acceptable.
 
-Would statistical significance settle the clinical question? Consider two hypothetical trials comparing neravixa with duloxetine. Both report the same estimated benefit and a statistically significant difference in pain relief (Table \@ref(tab:two-pain-trials)).
+Suppose the neuropathic pain trial had produced a statistically significant result. Would that establish that the additional benefit was clinically worthwhile?
+
+::: {.teaching-illustration}
+```{r tiny-trophy, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="A statistically significant benefit can be too small to justify the burdens of treatment.", fig.alt="Researchers celebrate a tiny trophy on a red cushion. It is so small they need magnifying glasses to see it. A patient asks, 'Yes, but will I feel any better?'"}
+knitr::include_graphics("../figures/tiny-trophy.png")
+```
+
+<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
+:::
+
+The patient in Figure \@ref(fig:tiny-trophy) wants to know whether the benefit would justify four additional visits and the risk of dizziness. Consider two alternative versions of the trial (Table \@ref(tab:two-pain-trials)). Both produce the same estimated treatment difference, but Study B includes four times as many patients as Study A.
 
 ```{r two-pain-trials, echo=FALSE}
 # Calculate both the estimate and the interval before rounding for display.
@@ -1268,23 +1221,6 @@ render_error_activity("report")
 
 The draft also needs the participant selection method, treatment regimens and permitted additional care, a defined pain-relief assessment, and evidence supporting the 5% loss assumption and recruitment forecast. Full references should identify the pilot and other supporting sources. These details can be requested from the trial team and recorded in the corresponding report entries.
 
-</details>
-
-<details id="published-report-review" class="additional-practice">
-<summary>Another report to review: Fujimoto et al. (2024)</summary>
-
-An animal experiment compared rats with neuropathic pain with control rats and measured pain responses, sleep and melatonin secretion. The passages below paraphrase its sample size statement and reported analysis. Is this information sufficient to reproduce the calculation? [@fujimoto2024]
-
-```{r fujimoto-report-review, echo=FALSE, results='asis'}
-render_error_activity("fujimoto_report")
-```
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-The sample size calculation cannot be reproduced from this description. A complete account should identify the primary outcome and assessment time, target difference, assumed variability, sources supporting those assumptions, calculation procedure and software version. The stated sample size alone does not establish whether the calculation was appropriate. The [ARRIVE 2.0 sample size guidance](https://arriveguidelines.org/arrive-guidelines/sample-size/2b/explanation) gives the reporting requirements for animal experiments [@arrive2020].
-
-</details>
 </details>
 
 ## Preparing your own sample size justification {#complete-calculation-report .core-heading}
@@ -1646,7 +1582,7 @@ Among patients with available information, 40% reported sleep difficulties, with
 
 Would this precision be sufficient for your research question? Could the 20 patients with missing information differ systematically from those who responded?
 
-Consider also whether the trial participants represent the population you wish to describe. The [night shift study](#observational-size) raises similar questions.
+Consider also whether the trial participants represent the population you wish to describe. The [analysis of sleep difficulties and pain relief](#observational-size) raises similar questions.
 
 Check that reuse is permitted and the required measurements are available. Identify analyses developed after inspecting the data as exploratory [@lakens2022; @consortee2025].
 
@@ -2071,7 +2007,7 @@ Which assumptions would you investigate further before committing to a recruitme
 <details>
 <summary>How should I report a sensitivity analysis?</summary>
 
-Record which alternatives affect your decision. The BEP protocol gives the main calculation in the text and alternative assumptions in a supplement [@wang2024bep; @consortee2025].
+In a trial of antenatal nutritional supplementation, local data informed the assumed control percentage and a systematic review informed the target risk ratio. The researchers presented their main calculation in the protocol and alternative assumptions in a supplement [@wang2024bep; @consortee2025]. Record the source of each assumption, its relevance to your study and how alternative values affect your conclusions.
 
 </details>
 
@@ -2547,6 +2483,12 @@ Sharing the protocol and code supports [computational reproducibility](#computat
 render_consider_check("consider-open-calculation")
 ```
 
+<details>
+<summary>How often are sample size assumptions adequately reported?</summary>
+
+In a review of 185 breast reconstruction studies, only 17 reported a sample size calculation [@gallo2022]. Among 385 phase III oncology trials, only 41 cited previous clinical data supporting the assumed hazard ratio [@noticewala2025effects].
+</details>
+
 ## Software and statistical support {#software-support .advanced-heading}
 
 Choose software that implements the procedure required for your planned analysis. Check its documentation and record the selected settings and software version.
@@ -2572,7 +2514,7 @@ Seek statistical advice while developing the protocol, particularly when observa
 
 ### Why does entering the same effect size give different sample sizes? {#gpower-assumptions .advanced-heading}
 
-Return to the [rehabilitation study](#two-means). The target difference is three points and the common SD is five points.
+Return to the [rehabilitation study](#rehabilitation). The target difference is three points and the common SD is five points.
 
 In [G\*Power](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower), an independent samples t-test requires the [standardized mean difference](#standardized-mean-difference), Cohen's $d$. A one-way analysis of variance (ANOVA) requires Cohen's $f$. What happens if you enter 0.60 in both procedures [@faul2007]?
 
@@ -2683,6 +2625,25 @@ When two programs disagree, check the statistical procedure, input definitions, 
 ```{r consider-software-difference, echo=FALSE, results="asis"}
 render_consider_check("consider-software-difference")
 ```
+
+<details id="published-report-review" class="additional-practice">
+<summary>Another report to review: Fujimoto et al. (2024)</summary>
+
+A publication reports the planned power and the number of animals required per group. Is this sufficient to reproduce the sample size calculation? Examine the following example from Fujimoto et al. (2024).
+
+An animal experiment compared rats with neuropathic pain with control rats and measured pain responses, sleep and melatonin secretion. The passages below paraphrase its sample size statement and reported analysis [@fujimoto2024].
+
+```{r fujimoto-report-review, echo=FALSE, results='asis'}
+render_error_activity("fujimoto_report")
+```
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The sample size calculation cannot be reproduced from this description. A complete account should identify the primary outcome and assessment time, target difference, assumed variability, sources supporting those assumptions, calculation procedure and software version. The stated sample size alone does not establish whether the calculation was appropriate. The [ARRIVE 2.0 sample size guidance](https://arriveguidelines.org/arrive-guidelines/sample-size/2b/explanation) gives the reporting requirements for animal experiments [@arrive2020].
+
+</details>
+</details>
 
 ## Protocols and supporting records {#reproducibility-record .advanced-heading}
 
@@ -2895,7 +2856,7 @@ cat(readLines("../student-materials/common-mistakes.md", warn = FALSE, encoding 
 
 This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. The simulation activities exploring statistical power, precision and clinical relevance were inspired by Sandoval et al. (2025) [@sandoval2025] and their [StudyDesign resources](https://www.biomodels.udl.cat/en/research-lines/study-design/).
 
-OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)) and the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
+OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)), the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)), support for assumptions (Figure \@ref(fig:architect)) and clinical importance (Figure \@ref(fig:tiny-trophy)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
 
 The author remains fully responsible for the content and accuracy of the teaching materials and software.
 

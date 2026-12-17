@@ -13,7 +13,7 @@ The current learner prose combines the author's original tutorial with explanati
 
 ## Illustration provenance
 
-Katalin Tamási developed the concepts for the ethical approval cartoon and the coin illustration, directed the compositions and revisions, and selected the final images. Both were generated in 2026 using OpenAI’s image generation tool through Codex. The [illustration credits](reuse-and-citation.md#illustration-credits) identify the files and provide the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) attribution for reuse.
+Katalin Tamási developed the concepts for the ethical approval, coin, architect and tiny trophy illustrations, directed the compositions and revisions, and selected the final images. All four were generated in 2026 using OpenAI’s image generation tool through Codex. The [illustration credits](reuse-and-citation.md#illustration-credits) identify the files and provide the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) attribution for reuse.
 
 ## References
 

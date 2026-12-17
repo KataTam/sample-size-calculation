@@ -2,7 +2,8 @@
 const {chromium}=require('playwright'), assert=require('node:assert/strict'),fs=require('node:fs');
 const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
 const routes=[
- ['calculations','rehabilitation_calculation','two_means','#delta','2','#interpretation','#allocation_plot',/target difference of 2 units/],
+ ['calculations','pain_means_calculation','two_means','#delta','2','#interpretation','#allocation_plot',/target difference of 2 units/],
+ ['study-designs','rehabilitation_calculation','two_means','#delta','2','#interpretation','#allocation_plot',/target difference of 2 units/],
  ['calculations','recruitment','dropout_adjustment','#dropout-number','10','#recruitment_interpretation','#dropout_plot',/63 per group \(126 in total\)/],
  ['estimation-planning','prevalence','prevalence_precision','#anticipated_p-number','30','#precision_text','#sample_plot',/323 completed assessments/],
  ['study-designs','pilot_feasibility','prevalence_precision','#fixed_n','100','#precision_text','#sample_plot',/With 100 participants/],
@@ -31,7 +32,7 @@ for(const [chapter,id,engine,input,value,result,figure,expected] of routes){
  await app.waitForFunction(()=>window.Shiny?.shinyapp?.$socket?.readyState===1 && document.documentElement.classList.contains('tutorial-embedded'));
  // The case arrives after the initial Shiny connection. Await its values
  // before editing, so a startup update cannot overwrite the test input.
- if(id==='rehabilitation_calculation')await app.waitForFunction(()=>document.querySelector('#delta').value==='3' && /target difference of 3 units/.test(document.querySelector('#interpretation').textContent));
+ if(['rehabilitation_calculation','pain_means_calculation'].includes(id))await app.waitForFunction(()=>document.querySelector('#delta').value==='3' && /target difference of 3 units/.test(document.querySelector('#interpretation').textContent));
  if(['prevalence_precision','sampling_distributions'].includes(engine))await app.waitForFunction(()=>/Loaded shared case:/.test(document.querySelector('#bridge_status')?.textContent||''));
  if(id==='pilot_feasibility')await app.waitForFunction(()=>document.querySelector('#fixed_n').value==='40');
  if(id==='mean_precision')await app.waitForFunction(()=>document.documentElement.classList.contains('single-population-mode'));

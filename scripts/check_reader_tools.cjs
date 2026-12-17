@@ -85,13 +85,17 @@ async function checkRoadmap(path) {
  assert(!(await page.locator('.book-summary a[href="calculations.html#adherence"]').isVisible()));
  await page.locator('.book-summary a[href="calculations.html#two-proportions"]').click();
  assert.equal(await page.locator('.book-summary a[href="calculations.html#adherence"]').count(),0,'Optional practice stays outside the chapter contents');
- assert.equal(await page.locator('#adherence').getAttribute('open'),null,'Optional probiotics practice starts collapsed');
- assert.equal(await page.locator('#adherence [data-activity="probiotics_calculation"]').count(),1);
+ assert.equal(await page.locator('#adherence').count(),0);
+ assert.equal(await page.locator('#two-means [data-activity="pain_means_calculation"]').count(),1);
  await page.locator('.book-summary .activity-toc a[href="../book/calculations.html#calculate-sample-size"]').waitFor({state:'visible'});
  assert(!(await page.locator('.book-summary a[href="clinical-question.html#record-assumptions"]').isVisible()));
  await page.locator('.book-summary > nav > ul.summary > li.chapter > a[href="clinical-question.html"]').click();
  await page.waitForURL('**/clinical-question.html');
- assert(!(await page.locator('.book-summary a[href="calculations.html#adherence"]').isVisible()));
+ await page.goto(base+'/book/study-designs.html',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('.book-summary a[href="study-designs.html#adherence"]').count(),0);
+ assert.equal(await page.locator('#adherence').getAttribute('open'),null,'Optional probiotics practice starts collapsed');
+ assert.equal(await page.locator('#adherence [data-activity="probiotics_calculation"]').count(),1);
+ await page.goto(base+'/book/clinical-question.html',{waitUntil:'networkidle'});
 
  assert.equal(await page.locator('.book-summary ul.summary > li.chapter > a').first().evaluate(el=>getComputedStyle(el).fontSize),'14px');
  assert.equal(await page.locator('.book-summary .activity-toc a').first().evaluate(el=>getComputedStyle(el).fontSize),'13px');

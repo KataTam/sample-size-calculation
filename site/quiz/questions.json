@@ -2164,6 +2164,29 @@
         "The interval includes both zero and four days. A meaningful association remains plausible, and adjustment may leave residual confounding."
       ],
       "chapter_check": false
+    },
+    {
+      "id": "c_event_direction",
+      "chapter": "calculations",
+      "level": "core",
+      "section": "Defining the event",
+      "link": "calculations.html#pain-outcome-direction",
+      "question": "A prevention trial assumes that gestational diabetes develops in 20% of participants receiving standard care and 10% receiving probiotics. The calculator asks for the percentage remaining free of gestational diabetes. Which values should be entered for standard care and probiotics, respectively?",
+      "options": [
+        "20% and 10%",
+        "80% and 90%",
+        "90% and 80%",
+        "10% and 20%"
+      ],
+      "answer": 1,
+      "explanation": "Subtract each event percentage from 100%. This gives 80% for standard care and 90% for probiotics.",
+      "feedback": [
+        "These are the percentages expected to develop gestational diabetes.",
+        "Subtract each event percentage from 100%. This gives 80% for standard care and 90% for probiotics.",
+        "These percentages describe remaining free of gestational diabetes, but the groups are reversed.",
+        "These percentages refer to developing gestational diabetes and reverse the order of the groups."
+      ],
+      "chapter_check": false
     }
   ],
   "chapter_checks": [

@@ -71,8 +71,27 @@ check_feedback_methods <- function() {
   expect_error(normal_sampling_operating_characteristics(sigma=0))
   expect_error(normal_sampling_operating_characteristics(sidedness="post-hoc"))
 
+  # Both codings of the event must give the same two-sided sample size.
+  stopifnot(sample_size_two_proportions(.60, .30) == 56,
+            sample_size_two_proportions(.40, .70) == 56,
+            ceiling(56 / .90) == 63)
+  # Cross-check the pain score activity and the report using the noncentral t distribution.
+  mean_power <- function(n, difference, sd) {
+    df <- 2 * n - 2
+    critical <- qt(.975, df)
+    ncp <- difference / sd * sqrt(n / 2)
+    pt(-critical, df, ncp) + pt(critical, df, ncp, lower.tail = FALSE)
+  }
+  for (sd in c(5, 7)) {
+    n <- sample_size_two_means(3, sd)
+    stopifnot(n == if (sd == 5) 60 else 116,
+              mean_power(n - 1, 3, sd) < .90, mean_power(n, 3, sd) >= .90)
+  }
+  stopifnot(2 * ceiling(60 / .95) == 128,
+            all(round(100 * mean_power(60, c(2, 3, 4, 3), c(5, 5, 5, 7)), 1) ==
+              c(58.4, 90.3, 99.1, 64.4)))
   cases <- teaching_cases()
-  required <- c("pain_calculation", "probiotics_calculation", "rehabilitation_calculation", "recruitment", "recruitment_advanced", "design_questionnaire","assumptions_report","pain_one_many","pain_curves","pain_simulation","mean_precision",
+  required <- c("pain_calculation", "pain_means_calculation", "probiotics_calculation", "rehabilitation_calculation", "recruitment", "recruitment_advanced", "design_questionnaire","assumptions_report","pain_one_many","pain_curves","pain_simulation","mean_precision",
     "own_study","rehabilitation","discharge","adherence","prevalence","pilot_feasibility","alpha_beta")
   stopifnot(setequal(names(cases),required), !anyDuplicated(names(cases)))
   for (id in names(cases)) {

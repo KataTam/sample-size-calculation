@@ -94,7 +94,7 @@ The tutorial includes selectable passages in these review activities: [discharge
 
 For the published-calculation review, the four passages cover the numerical assumptions, the single-mean formula, the recruitment allowance and the final group sizes. “Show calculation” reveals the arithmetic for the response allowance. The final model answer brings the study question and planning method together. No corrected trial sample size is supplied because the necessary assumptions were not reported.
 
-The existing [report review](../book/reporting.html#published-report-review) also contains a collapsed Fujimoto et al. (2024) example. Its four passages distinguish useful reporting from missing calculation inputs. In Chapter 5, the [Son et al. (2024) review](../book/curves.html#son-power-review) asks whether power calculated from an observed effect establishes sample size adequacy. Both provide immediate explanations and a final model answer.
+In Chapter 3, read the [neuropathic pain trial extract](../book/reporting.html#pain-publication) and select the statement in [your colleague’s interpretation](../book/reporting.html#colleague-review) that goes beyond the evidence. Does the interval exclude a benefit of 20 percentage points? The [Son et al. (2024) review](../book/curves.html#son-power-review) in Chapter 5 examines observed power. In Chapter 8, the [Fujimoto et al. (2024) review](../book/appendix.html#published-report-review) asks which inputs are needed to reproduce a calculation.
 
 <span id="type-i-and-type-ii-error-probabilities-and-power--advanced"></span>
 
@@ -136,9 +136,17 @@ Purpose: reproduce the binary-outcome sample size calculation. The calculator us
 3. In the recruitment activity, 5% unavailable outcomes gives 59 recruits per group, or 118 total. The annotated report in Chapter 3 brings these decisions together.
 4. “Compare two scenarios” retains the original 60% versus 30% plan while a revised 50% versus 30% scenario shows the requirement for a 20-point difference. In “Report,” the selected scenario and your written reason form the record. The evidence behind the chosen event percentages belongs in that reason.
 
+## Neuropathic pain trial with mean improvement as the outcome
+
+[Open activity](../book/calculations.html#activity-pain_means_calculation) · [Matching explanation](../book/calculations.html#two-means)
+
+1. Use a target difference of three points, 90% power and a two-sided significance level of 5%. A common SD of five points gives 60 analyzable patients per group.
+2. Keep the target difference fixed and increase the SD to seven points. The requirement rises to 116 per group.
+3. In the report application, select the neuropathic pain trial. Under Study settings, choose Continuous outcome. Compare the power for mean differences of two, three and four points.
+
 ## Additional practice: probiotics
 
-[Open activity](../book/calculations.html#activity-probiotics_calculation) · [Matching explanation](../book/calculations.html#adherence)
+[Open activity](../book/study-designs.html#activity-probiotics_calculation) · [Matching explanation](../book/study-designs.html#adherence)
 
 Purpose: calculate a sample size for a binary outcome and examine its sensitivity to the target difference.
 
@@ -163,7 +171,7 @@ Purpose: see how a target difference and between-patient variability determine a
 
 ## Additional practice: rehabilitation
 
-[Open activity](../book/calculations.html#activity-rehabilitation_calculation) · [Matching explanation](../book/calculations.html#rehabilitation)
+[Open activity](../book/study-designs.html#activity-rehabilitation_calculation) · [Matching explanation](../book/study-designs.html#rehabilitation)
 
 1. The target mean difference is 3 units and the common SD is 5. The two-sided Type I error probability is 5% and target power is 90%.
 2. With expected loss left at zero, the pooled two-sample t-test calculation gives 60 analyzable participants per group, or 120 total.

@@ -78,7 +78,7 @@ basic_calculator_server <- function(outcome) function(input, output, session) {
       updateSliderInput(session, "pi1", value = .90); updateSliderInput(session, "pi2", value = .80)
       updateSliderInput(session, "compare_pi1", value = .90); updateSliderInput(session, "dropout", value = 0)
       updateSliderInput(session, "power", value = .90); updateSliderInput(session, "alpha", value = .05)
-    } else if (identical(id, "rehabilitation_calculation") && means) {
+    } else if (isTRUE(id %in% c("pain_means_calculation", "rehabilitation_calculation")) && means) {
       updateNumericInput(session, "delta", value = 3); updateNumericInput(session, "sd", value = 5)
       updateNumericInput(session, "compare_delta", value = 3); updateSliderInput(session, "dropout", value = 0)
       updateNumericInput(session, "compare_sd", value = 7)

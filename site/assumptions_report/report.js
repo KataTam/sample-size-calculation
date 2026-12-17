@@ -144,21 +144,22 @@
     if (value.plan_basis !== 'pain' || AdvancedPlan.complex(value)) return answerFormats(value);
     const result = {...modelAnswers};
     if (value.outcome === 'continuous') Object.assign(result, {
-      question: 'Does neravixa improve the mean pain-improvement score at four weeks compared with duloxetine in adults with painful diabetic peripheral neuropathy?',
-      outcome_detail: 'Mean improvement in pain score from baseline to four weeks, using a prespecified scoring rule. Larger improvement means greater benefit.',
-      scale: 'The between-group mean difference in pain-improvement score, novel minus standard treatment, in score units.',
-      expected: 'An earlier study in this teaching example observed a 4-unit difference. Its population, outcome definition and uncertainty should inform whether it is useful for planning.',
+      question: 'Does neravixa produce greater mean improvement in pain scores at four weeks than duloxetine in adults with painful diabetic peripheral neuropathy?',
+      outcome_detail: 'Improvement in average pain score from baseline to four weeks on a scale from 0 to 10. Subtract the four-week score from the baseline score for each patient.',
+      scale: 'Mean improvement with neravixa minus mean improvement with duloxetine, in pain score points.',
+      expected: 'An earlier study in this teaching example observed a mean difference of four points. Check whether the patients, pain scale and follow-up period were comparable and how precise the estimate was.',
       clinical: '2 score units between groups, an illustrative threshold requiring patient and clinical justification.',
       planning: '3 score units, the target difference used for power. A smaller 2-unit benefit would have lower power at the same sample size.',
-      variation: 'A common SD of 5 score units is assumed for this teaching example; comparable patient data are needed to justify it.',
-      analysis: 'A two-sided comparison of independent group means with a 95% confidence interval for the mean difference. The analysis should reflect the distribution and design.',
-      software: 'The two-mean app plans a pooled two-sample t test using R stats::power.t.test with two-sided testing and both rejection tails included. The calculation record includes inputs, rounding and software versions.',
+      variation: 'The assumed common SD of five points refers to individual changes in pain scores. Evidence from comparable patients is needed to justify it.',
+      analysis: 'A two-sided pooled two-sample t-test will compare mean improvement between the independent groups. Report the mean difference and its 95% confidence interval.',
+      software: 'The two-means calculator uses R stats::power.t.test for a pooled two-sample t-test with both rejection tails included. The calculation record includes inputs, rounding and software versions.',
       power: 'A 5% Type I error probability and 90% target power at a between-group mean difference of 3 score units.',
       precision: 'A 95% confidence interval with a full width of 4 score units would have a margin of about 2 units. Its usefulness needs clinical justification.',
       counts: '60 analyzable patients per group, 120 total, using the pooled two-sample t-test calculation with a 3-unit target, SD 5, 5% Type I error probability and 90% power.',
       recruitment: 'With illustrative 5% expected losses, 60 / 0.95 rounds up to 64 patients per group (128 total). Missing outcomes and treatment changes also need an analysis plan.',
-      resources: 'At 20 eligible patients per month and 70% consent, recruitment of 126 would take about nine months, allowing only for whole months.',
-      sensitivity: 'Sensitivity analysis will assess power at 2-, 3-, and 4-unit differences and plausible SDs around 5, holding the sample fixed.',
+      resources: 'At the anticipated recruitment rate of 15 patients per month, recruiting 128 participants would take approximately nine months. Additional time should be allowed for opening study sites.',
+      sensitivity: 'With 60 analyzable patients per group and a common SD of five points, power is approximately 58.4%, 90.3% and 99.1% for mean differences of two, three and four points, respectively. If the SD increases to seven points, power to detect a three-point difference falls to 64.4%.',
+      conclusion: 'The trial has approximately 90% power to detect a mean difference of three points in pain improvement. A smaller clinically worthwhile difference of two points could remain undetected. The assumed variability of individual improvement scores requires particular scrutiny.',
       evidence_review: 'The analysis will compare baseline pain, background care, measurement and four-week follow-up across studies. Differences in these features and small samples leave the mean difference and SD uncertain; less favorable findings should inform the ranges.'
     });
     if (value.study_type === 'single') Object.assign(result, {
@@ -401,6 +402,7 @@
   });
   form.addEventListener('input', event => {
     if ((event.target.name==='study_type' && event.target.value==='other') || (event.target.name==='outcome' && ['survival','other'].includes(event.target.value))) form.elements.plan_level.value='advanced';
+    if (event.target.name === 'outcome') switchPainOutcome();
     PlanWorkflow.onEdit(event.target.name);render();
   });
   form.addEventListener('submit', event => event.preventDefault());
@@ -452,9 +454,24 @@
     } catch (error) { status.textContent = 'Entries were not changed. ' + error.message; }
     event.target.value = '';
   });
-  function loadPainExample() {
+  // Switch only untouched answers in the teaching example. Student entries,
+  // cleared fields and reports with attached calculations stay under learner control.
+  function switchPainOutcome() {
+    const value = snapshot();
+    if (value.plan_basis !== 'pain' || value.study_type !== 'comparison' || value.goal !== 'testing' ||
+        !['binary','continuous'].includes(value.outcome) || AdvancedPlan.complex(value) ||
+        (value.calculation_records && value.calculation_records !== '[]')) return;
+    const previous = {...value, outcome: value.outcome === 'continuous' ? 'binary' : 'continuous'};
+    const answersFor = v => PlanCalculationRecord.answers(v, examples(v), answerFormats(v));
+    const before = answersFor(previous), after = answersFor(value);
+    for (const [id] of fields) {
+      if (before[id] && value[id] === before[id] && after[id]) form.elements[id].value = after[id];
+    }
+    status.textContent = 'Example answers updated for the selected outcome. Check that your own entries still apply.';
+  }
+  function loadPainExample(outcome = 'binary') {
     const value = validate({plan_title:'neravixa versus duloxetine: neuropathic pain trial', plan_basis:'pain',
-      study_type:'comparison', outcome:'binary', goal:'testing'});
+      study_type:'comparison', outcome, goal:'testing'});
     const answers = PlanCalculationRecord.answers(value, examples(value), answerFormats(value));
     for (const field of fields) if (active(field, value) && answers[field[0]]) value[field[0]] = answers[field[0]];
     apply(value);
@@ -462,7 +479,7 @@
   }
   document.getElementById('example').addEventListener('click', () => {
     if (fields.some(([id]) => form.elements[id].value.trim()) && !confirm('Reload the example answers? This replaces your current entries.')) return;
-    loadPainExample();
+    loadPainExample(form.elements.outcome.value === 'continuous' ? 'continuous' : 'binary');
   });
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== parent) return;

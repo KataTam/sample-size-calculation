@@ -20,7 +20,7 @@ Calculators and simulations also open within the tutorial when you select their 
 
 - [Recruitment adjustment](book/calculations.html#activity-recruitment): apply one expected loss percentage to the analyzable count from your chosen calculation. [Tutorial explanation](book/calculations.html#account-for-expected-losses).
 
-The core [calculation activity](book/calculations.html#calculate-sample-size) uses the neuropathic pain trial. [Probiotics](book/calculations.html#adherence) and the [rehabilitation calculation](book/calculations.html#rehabilitation) provide optional practice applying the calculations to other outcomes. The fourth core activity is the embedded [report review and completion](book/reporting.html#check-reporting).
+The core [calculation activity](book/calculations.html#calculate-sample-size) uses the neuropathic pain trial. Compare [mean improvement in pain scores](book/calculations.html#activity-pain_means_calculation) to see how changing the outcome affects the calculation. In Chapter 7, [probiotics](book/study-designs.html#adherence) and the [rehabilitation calculation](book/study-designs.html#rehabilitation) provide optional practice applying the calculations to other outcomes. The fourth core activity is the embedded [report review and completion](book/reporting.html#check-reporting).
 
 <span id="explore-further"></span>
 

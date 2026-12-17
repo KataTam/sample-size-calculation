@@ -11,7 +11,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
    await context.route(`**/${engine}/**`,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>App routing fixture</title>'}));
   }
   const routes=await (await page.request.get(base+'/activity-routes.json')).json();
-  assert.equal(Object.values(routes).filter(path=>path.includes('#activity-')).length,14);
+  assert.equal(Object.values(routes).filter(path=>path.includes('#activity-')).length,15);
   for(const [id,path] of Object.entries(routes)){
    await page.goto(base+'/study/?activity='+id);
    await page.waitForURL(base+'/'+path);
