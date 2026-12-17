@@ -72,7 +72,7 @@
       "level": "core",
       "front": "What is the difference observed in previous data?",
       "back": "The between-group difference calculated from an earlier sample, such as a pilot. It is evidence that can inform the new study, with uncertainty.",
-      "source": "https://katatam.github.io/sample-size-calculation/book/glossary.html#expected-difference"
+      "source": "https://katatam.github.io/sample-size-calculation/book/glossary.html#observed-difference"
     },
     {
       "id": "C011",
@@ -483,7 +483,7 @@
     {
       "id": "A003",
       "level": "advanced",
-      "front": "What is a two-sided p-value?",
+      "front": "What is a two-sided p value?",
       "back": "Under the null hypothesis and statistical model, the probability of a test statistic at least as extreme as observed, in either direction.",
       "source": "https://katatam.github.io/sample-size-calculation/book/curves.html#critical-observed-difference"
     },

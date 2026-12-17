@@ -412,7 +412,7 @@ draw_simulation_loop <- function() {
   diagram_box(10, 52, 46, 80,
     "1  Generate one trial\n100 patients per group\n200 patients in total", cex = 1.04)
   diagram_box(56, 52, 91, 80,
-    "2  Analyze this trial\nDifference, confidence\ninterval and p-value", cex = 1.04)
+    "2  Analyze this trial\nDifference, confidence\ninterval and p value", cex = 1.04)
   diagram_arrow(46, 66, 56, 66)
   lines(c(91, 96, 96, 4, 4), c(66, 66, 43, 43, 66),
     col = "#72428b", lwd = 1.7, lty = 2)

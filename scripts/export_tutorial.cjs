@@ -107,7 +107,7 @@ let browser;
         const internal = chapter && (localChapter || url.href.startsWith(publicBase + '/book/'));
         a.setAttribute('href', internal ? (url.hash || '#tutorial-' + chapter[1]) :
           url.origin === location.origin ? publicBase + url.pathname + url.search + url.hash : url.href);
-        if (a.hasAttribute('data-inline-start') || internal && /^#activity-[a-z_]+$/.test(url.hash)) {
+        if (a.closest('#glossary-index') || a.hasAttribute('data-inline-start') || internal && /^#activity-[a-z_]+$/.test(url.hash)) {
           a.removeAttribute('target'); a.dataset.linkNavigation = 'same-tab';
         } else { a.target = '_blank'; a.rel = 'noopener'; }
       });
@@ -237,6 +237,8 @@ let browser;
       el.querySelector('summary')?.remove();
       el.replaceWith(...el.childNodes);
     });
+    // The PDF has a fully expanded, linked index in place of the search input.
+    document.querySelector('#glossary-index .glossary-search')?.remove();
     document.querySelectorAll('details').forEach(el => el.open=true);
     document.querySelectorAll('.spot-choice').forEach(el => {
       for (const attribute of ['role','tabindex','aria-expanded','aria-controls','aria-haspopup']) el.removeAttribute(attribute);

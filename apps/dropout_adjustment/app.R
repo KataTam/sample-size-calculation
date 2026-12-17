@@ -24,12 +24,12 @@ ui <- fluidPage(
     sidebarPanel(
       numericInput("n", "Starting participants needed for analysis, per group", 56, min = 1, step = 1),
       activity_help("Use the analyzable count from your sample-size calculation, before allowing for missing outcomes. Any treatment-switching allowance already included should be recorded below.", for_input = "n"),
-      percent_slider("dropout", "Expected loss to follow-up (%)", 0, .50, .05, step = .01),
+      percent_slider("dropout", "Expected missing outcomes (%)", 0, .50, .05, step = .01),
       activity_help("Use the percentage expected to lack the primary outcome at follow-up. This applies to both groups unless different losses are selected; then it applies to the novel-treatment group.", for_input = "dropout"),
       tags$details(id = "recruitment-advanced", class = "advanced-options", tags$summary("Unequal losses and treatment switching"),
       checkboxInput("different_losses", "Use different expected losses for the two groups", FALSE),
       conditionalPanel("input.different_losses",
-        percent_slider("loss_standard", "Expected loss: standard-treatment group (%)", 0, .50, .10, step = .01),
+        percent_slider("loss_standard", "Expected missing outcomes in the standard group (%)", 0, .50, .10, step = .01),
         activity_help("Use evidence specific to the standard-treatment group. Equal recruitment uses the larger group requirement so both can meet the analyzable target in expectation.", for_input = "loss_standard")),
       tags$details(class = "advanced-options", tags$summary("Allowing for treatment switching"),
         p("Treatment switching means receiving the other treatment after assignment. Follow-up should continue after a switch."),
@@ -173,7 +173,7 @@ server <- function(input, output, session) {
     labels <- c("Analyzable per group", if (switching_applied()) "After switching allowance", "Recruit per group")
     values <- c(x$starting, if (switching_applied()) round(x$after_switching, 2), x$per_group)
     tagList(tags$ol(class = "app-steps", `aria-label` = "Recruitment calculation",
-      lapply(seq_along(values), function(i) tags$li(tags$span(class = "app-label", labels[i]), tags$span(class = "app-value", values[i])))),
+      lapply(seq_along(values), function(i) tags$li(tags$span(class = "app-label", labels[i]), tags$span(class = "app value", values[i])))),
       tags$div(class="app-recruitment-arithmetic", lapply(seq_along(x$losses), function(i) tags$p(paste0(
         names(x$losses)[i], ": ", format(round(x$after_switching, 4),trim=TRUE), " / ", format(1-x$losses[i],trim=TRUE), " = ",
         sprintf("%.2f",x$unrounded_recruitment[i]), ", rounded upward to ", ceiling(x$unrounded_recruitment[i]), "."))),

@@ -91,7 +91,15 @@ Only the Welcome page offers the complete HTML/PDF download pair. The chapter-ba
 
 The complete PDF uses a serif print layout with a separate title page, a linked chapter/section contents list with page numbers, and PDF bookmarks. Install its Python dependencies with `python -m pip install -r scripts/pdf-requirements.txt`. `scripts/assemble_book_pdf.py` derives contents destinations from the browser-rendered PDF outline, so pagination is recalculated on each build. Front matter uses Roman page labels and the tutorial body starts at page 1. Set `PYTHON` to a specific interpreter when needed.
 
-The YAML date is evaluated during rendering, not on page visits. Rebuild and publish after edits; refresh an older browser tab if its date differs from the current build. The PDF cover uses the same rendered date. Glossary hover summaries are maintained in `data/glossary-terms.json`, with full definitions and stable anchors in `student-materials/glossary.md`. `scripts/render_resource.R` embeds the summaries and `module/glossary-tooltips.js` in both HTML editions; `node scripts/check_glossary_tools.cjs` checks hover, keyboard focus, dismissal and standalone behavior.
+The YAML date is evaluated during rendering. Rebuild and publish after edits. The PDF cover uses the same rendered date.
+
+### Maintaining the glossary
+
+Edit `data/glossary.json`. Each term has a stable key, level, preferred label, aliases, short definition and optional text, example or related links. The sections specify the order, comparison tables and figures. The `auto` list limits automatic links to unambiguous forms. Use an explicit Markdown link for terms whose meaning depends on context. Keep former identifiers as bookmarks when renaming entries.
+
+Run `python scripts/build_glossary.py` to generate `student-materials/glossary.md` and `data/glossary-terms.json`. The R render step also regenerates them. The book, complete HTML and standalone glossary share the same search terms and index. The site publishes a searchable data file at `student-materials/glossary-terms.json`.
+
+Run `python scripts/build_glossary.py --check` to check consistency. The browser check `node scripts/check_glossary_tools.cjs` verifies term links, tooltips, keyboard controls, alphabetical lookup, saved bookmarks and standalone references.
 
 ## Developing report and selected calculations
 

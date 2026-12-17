@@ -29,7 +29,7 @@ Use the following table and [questionnaire](#design-questionnaire) to identify t
 | Timing/data availability | Prospective collection, existing retrospective records | Determines whether recruitment can be chosen or the available sample must be assessed |
 | Dependency | Independent people, paired measurements, repeated visits, practices/wards | Determines how much independent information the observations supply |
 | Aim | Describe a prevalence, compare effects, assess diagnostic accuracy, study a risk factor, predict individual outcomes | Determines the target quantity and whether power, precision or predictive performance drives planning |
-| Outcome/analysis | Continuous, binary, time-to-event, counts; adjusted model or simple comparison | Determines the required distributional and modeling assumptions |
+| Outcome/analysis | Continuous, binary, [nominal](#nominal-outcome), [time to event](#time-to-event) or [count](#count-outcome) outcome. Adjusted model or simple comparison | Determines the required distributional and modeling assumptions |
 
 Table: Design dimensions that determine the appropriate planning method.
 
@@ -53,7 +53,7 @@ In the rehabilitation study, mobility is measured at baseline and six weeks. Whi
 | Did patients in one group improve on average? | Paired t-test on baseline and follow-up | Use the SD of within person changes. This cannot establish a difference between treatments. |
 | Do trajectories differ across several visits? | A mixed model with time, group and their interaction | Specify the contrast of interest, visit schedule, correlations and missing data assumptions. |
 
-For a binary outcome, decide whether to compare percentages, risks or odds. For ordered outcomes, consider an ordinal model. For recurrent events, consider rates and person time.
+For a binary outcome, decide whether to use the [absolute difference](#absolute-difference), [risk ratio](#risk-ratio) or [odds ratio](#odds-ratio). For ordered outcomes, consider an ordinal model. For recurrent events, consider rates and person time.
 
 The [UCLA test selection table](https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/) links to worked examples in several software packages. The [Colorado State regression lesson](https://psy652.colostate.edu/modules/m10-simple-linear-regression.html) explains group indicators. [Vickers and Altman](https://pmc.ncbi.nlm.nih.gov/articles/PMC1121605/) illustrate adjustment for baseline measurements in trials.
 
@@ -126,7 +126,7 @@ The [CONSORT extension for randomized pilot and feasibility trials](https://www.
 
 ## Units of randomization, measurement, and analysis {#units-of-analysis .advanced-heading}
 
-What is [randomized](#unit-of-randomization)? What is [measured](#unit-of-measurement)? Which observations contribute [independent information](#unit-of-analysis) to the treatment comparison?
+What is [randomized](#unit-of-randomization)? What is [measured](#unit-of-measurement)? At [what level](#unit-of-analysis) will the outcomes be analyzed, and how will the analysis account for dependence?
 
 ```{r allocation-units, echo=FALSE, fig.width=8, fig.height=6.2, fig.cap="Individual, cluster and within-person randomization. Treatments A and B are assigned to individual participants, whole hospitals, or body sites within participants, such as the two legs. The analysis and sample size calculation should reflect this allocation structure and dependence among measurements. The symbols are schematic; actual sample sizes require a design-specific calculation.", fig.alt="Three designs. In individual randomization, separate participants receive A or B and contribute independent outcomes. In cluster randomization, all illustrated participants in hospital 1 receive A and those in hospital 2 receive B; analysis accounts for dependence within hospitals. In within-person randomization, each participant has one site receiving A and another receiving B; the analysis compares outcomes within participant pairs."}
 draw_allocation_units()
@@ -147,7 +147,7 @@ How does increasing the variability between subjects (*Sigma for animals*) affec
 
 ### Treatment assigned to groups {.advanced-heading}
 
-In a [cluster randomized trial](#cluster-randomized-trial), patients treated at the same hospital may have similar outcomes. With positive correlation, recruiting more patients at a few hospitals may provide less information than recruiting the same total across more hospitals [@campbell2012consort].
+In a [cluster randomized trial](#cluster-randomized-trial), patients treated at the same hospital may have similar outcomes. These are [clustered observations](#clustered-observations). With positive correlation, recruiting more patients at a few hospitals may provide less information than recruiting the same total across more hospitals [@campbell2012consort].
 
 For a simple design with approximately equal cluster sizes, an approximate inflation factor is the [design effect](#design-effect) [@campbell2012consort]:
 
@@ -200,7 +200,7 @@ A patient assigned to neravixa stops treatment because of dizziness, switches to
 
 Is the patient's outcome missing? To which treatment group should the patient contribute?
 
-The outcome is available. The answer to the second question depends on the [treatment effect you intend to estimate](#estimand). If the study evaluates the effect of treatment assignment, the patient remains in the neravixa group [@iche9r1; @dodd2017].
+The outcome is available. The answer to the second question depends on the [treatment effect you intend to estimate](#estimand). If the study evaluates the effect of treatment assignment, the patient remains in the neravixa group. See [ICH E9(R1)](#ich-e9-r1) [@iche9r1; @dodd2017].
 
 | Anticipated event | Implication for planning |
 |:--|:--|
@@ -390,7 +390,7 @@ Allow for confounding and the planned adjustment when assessing an association.
 | Example question | Planning focus | Resource |
 |:--|:--|:--|
 | How accurately does a screening test identify disease? | Precision of sensitivity/specificity and enough reference-positive/reference-negative participants | [STARD 2015](https://www.bmj.com/content/351/bmj.h5527) for reporting. Obtain diagnostic-accuracy planning methods |
-| Do semantic or syntactic speech features predict medication state more accurately in Parkinson's disease? | Paired ON/OFF recordings, paired comparison of model performance, number of patients and predictor parameters, and evaluation without patient overlap | [Riley et al. (2020)](https://www.bmj.com/content/368/bmj.m441) gives general model-development planning guidance. The paired comparison needs additional methods. [TRIPOD+AI](https://www.tripod-statement.org/) supports reporting |
+| Do semantic or syntactic speech features predict medication state more accurately in Parkinson's disease? | Paired ON/OFF recordings, paired comparison of model performance, number of patients and predictor parameters, and evaluation without patient overlap | [Riley et al. (2020)](https://www.bmj.com/content/368/bmj.m441) gives general model-development planning guidance. The paired comparison needs additional methods. [TRIPOD+AI](#tripod-ai) provides a [reporting checklist](https://www.tripod-statement.org/) |
 
 Use participants with the condition to estimate sensitivity and participants without it to estimate specificity. Plan for enough participants in each group [@stard2015].
 
@@ -404,7 +404,7 @@ Use participants with the condition to estimate sensitivity and participants wit
 | Can a pathway recruit and retain enough patients for a future trial? | Feasibility outcomes, progression criteria and their precision | [Pilot case](#pilot-feasibility). [CONSORT pilot extension](https://www.bmj.com/content/355/bmj.i5239) for randomized pilots |
 | Does an intervention allocated to wards improve outcomes? | Number/size of clusters, within-cluster correlation and analysis | [Cluster planning](#treatment-assigned-to-groups). See [Hayes and Bennett (1999)](https://doi.org/10.1093/ije/28.2.319) |
 | What can a trial establish when a rare disease limits recruitment? | Recruitment ceiling, meaningful outcomes, valid comparison and attainable information | [Rare-disease planning](#rare-diseases). The sample size should follow the study objectives, recruitment ceiling and design-specific guidance |
-| How many units does an animal or laboratory experiment need? | Experimental unit, replication, allocation, outcome, variability and animal burden | [ARRIVE 2.0 sample-size guidance](https://arriveguidelines.org/arrive-guidelines/sample-size) and design-specific planning. The calculation should reflect dependence among repeated wells or measurements |
+| How many units does an animal or laboratory experiment need? | Experimental unit, replication, allocation, outcome, variability and animal burden | [ARRIVE](#arrive) 2.0 [sample size guidance](https://arriveguidelines.org/arrive-guidelines/sample-size) and design-specific planning. The calculation should reflect dependence among repeated wells or measurements |
 | Which outcomes or treatment comparisons must succeed? | Success rule, testing family, ordering and dependence | [Multiple outcomes and comparisons](#multiple-outcomes-comparisons) |
 | Can the trial stop early or revise its sample size? | Analysis timing, stopping boundaries, adaptation rules and final analysis | [Interim analyses](#interim-analyses-stopping), [re-estimation](#sample-size-re-estimation) and [simulation of decision rules](#simulating-decision-rules) |
 

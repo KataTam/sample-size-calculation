@@ -81,8 +81,8 @@ ui <- fluidPage(
     activity_help("A 90% target aims to detect the specified true difference in 90% of repeated trials, leaving a 10% false-negative probability. Higher targets require more participants.", for_input = "target_power")),
     conditionalPanel("input.goal == 'precision'", percent_slider("confidence", "Confidence level (%)", .90, .999, .95, step = .001),
       activity_help("For 95% confidence, about 95% of intervals across repeated trials contain the population value under the model assumptions.", for_input = "confidence")),
-    percent_slider("dropout", "Expected loss to follow-up in each group (%)", 0, .5, .1, step = .01),
-    activity_help("This percentage adjusts recruitment. For a fixed analyzable sample, the curve keeps the selected count. The missing-outcome settings simulate incomplete outcomes.", for_input = "dropout"),
+    percent_slider("dropout", "Expected missing outcomes (%)", 0, .5, .1, step = .01),
+    activity_help("This percentage applies to each group and adjusts recruitment. For a fixed analyzable sample, the curve keeps the selected count. The missing-outcome settings simulate incomplete outcomes.", for_input = "dropout"),
     tags$div(class = "lab-recruitment", numericInput("recruit_cap", "Maximum recruitment, across both groups", 200, min = 4, max = 200000, step = 2),
     activity_help("Enter total recruitment across both groups. In sample-size planning, this sets the graph's available count after expected losses. In fixed-sample mode, the graph uses the analyzable count entered above.", for_input = "recruit_cap")),
     conditionalPanel("input.show_advanced",
@@ -851,7 +851,7 @@ server <- function(input, output, session) {
   output$one_result <- renderTable({
     saved <- one(); x <- saved$result
     if (!is.finite(x$estimate)) return(data.frame(Result="Comparison unavailable: no observed outcome in at least one group."))
-    table <- data.frame(Measure = c("Effect estimate", "CI lower limit", "CI upper limit", "Two-sided p-value",
+    table <- data.frame(Measure = c("Effect estimate", "CI lower limit", "CI upper limit", "Two-sided p value",
       "Full interval width", "Reject zero", "Interval contains the true effect assumed for simulation", "Width target met"),
       Value = c(effect_text(unlist(x[1:3]), saved$spec$outcome), format(round(x$p_value, 4), nsmall = 4),
                 effect_text(x$width, saved$spec$outcome),
@@ -958,7 +958,7 @@ server <- function(input, output, session) {
     hist(x$results$p_value, breaks = seq(0,1,.025), col = "#d2e6e9", border = "white",
       xlab = "Two-sided p value", ylab = "Number of trials", main = paste(nrow(x$results), "trials in the latest batch"))
     abline(v = x$spec$alpha, lty = 2, lwd = 2, col = "#923d20")
-  }, alt = "Histogram of saved simulation p-values. The significance percentage is reported in the summary table.")
+  }, alt = "Histogram of saved simulation p values. The significance percentage is reported in the summary table.")
   output$p_value_interpretation <- renderText({
     x <- valid_many(); r <- x$results
     observed <- mean(r$reject)

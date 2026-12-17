@@ -1,0 +1,2350 @@
+{
+  "sections": [
+    {
+      "id": "research-questions-and-outcomes",
+      "title": "Research questions and outcomes",
+      "level": "Core",
+      "blocks": [
+        "pico",
+        "peco",
+        "primary-outcome",
+        "operationalization",
+        {
+          "columns": [
+            "Outcome",
+            "Definition",
+            "Example"
+          ],
+          "rows": [
+            "binary-outcome",
+            "continuous-outcome",
+            "ordinal-outcome",
+            "nominal-outcome",
+            "count-outcome",
+            "time-to-event"
+          ],
+          "after": "[Study design and analysis questionnaire](#design-questionnaire)"
+        },
+        "primary-analysis"
+      ],
+      "bookmarks": [
+        "research-question-and-sample-size-calculation-report"
+      ]
+    },
+    {
+      "id": "glossary-study-designs",
+      "title": "Study designs",
+      "level": "Core",
+      "blocks": [
+        "observational-study",
+        "prospective-study",
+        "retrospective-study",
+        "randomized-superiority-trial",
+        "cluster-randomized-trial",
+        "feasibility-study",
+        "pilot-study",
+        "progression-criteria",
+        "crossover-trial",
+        "carryover-effect",
+        "n-of-1"
+      ],
+      "bookmarks": [
+        "tests-and-designs"
+      ]
+    },
+    {
+      "id": "populations-samples-and-recruitment",
+      "title": "Populations, samples and recruitment",
+      "level": "Core",
+      "blocks": [
+        "population-parameter",
+        "sample-estimate",
+        "planning-assumption",
+        "sample-size",
+        "census",
+        "event-probability",
+        "observed-proportion",
+        "rate",
+        "prevalence-definition",
+        "allocation-ratio",
+        "analyzable-sample-size",
+        "recruitment-target",
+        "retention",
+        "lasagnas-law"
+      ],
+      "bookmarks": [
+        "population-sample-and-planning-values",
+        "counts-and-losses",
+        "probability-percentages-and-rates"
+      ]
+    },
+    {
+      "id": "treatment-differences-and-clinical-importance",
+      "title": "Treatment differences and clinical importance",
+      "level": "Core",
+      "blocks": [
+        {
+          "columns": [
+            "Term",
+            "Definition",
+            "Neuropathic pain trial"
+          ],
+          "rows": [
+            "observed-difference",
+            "target-difference",
+            "clinical-threshold"
+          ],
+          "after": "These values answer different questions. They may coincide or occur in a different numerical order in another study [@cook2018delta2]. See the [planning example](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically)."
+        },
+        "between-group-differences",
+        "percentage-points",
+        "relative-increase",
+        {
+          "columns": [
+            "Measure",
+            "Definition",
+            "60% versus 30% relief"
+          ],
+          "rows": [
+            "absolute-difference",
+            "risk-ratio",
+            "odds-ratio"
+          ],
+          "after": "The same two event probabilities produce different numerical effect measures. Check which measure the authors used for planning, analysis and interpretation."
+        },
+        "mean-difference",
+        "effect-size",
+        "standardized-mean-difference",
+        "standardized-treatment-effect",
+        {
+          "figure": "fig:standardized-difference",
+          "image": "../figures/standardized-difference.png",
+          "alt": "Two distributions with means 0 and 3. A separate purple bracket spans one standard deviation, from 3 to 8, above the curves.",
+          "caption": "Figure G.1. A mean difference of three score units corresponds to 0.60 standard deviations when the common SD is five."
+        }
+      ],
+      "bookmarks": [
+        "effect-scale-and-direction"
+      ]
+    },
+    {
+      "id": "variability-estimation-and-precision",
+      "title": "Variability, estimation and precision",
+      "level": "Core",
+      "blocks": [
+        {
+          "columns": [
+            "Term",
+            "Definition"
+          ],
+          "rows": [
+            "standard-deviation",
+            "standard-error",
+            "sampling-variability"
+          ],
+          "after": "Increasing the sample size reduces the standard error of the mean while the population SD remains unchanged. See [one trial and repeated trials](#activity-1-one-study-then-many)."
+        },
+        "variance",
+        "common-standard-deviation",
+        "pooled-standard-deviation",
+        "estimation",
+        "precision",
+        "bias",
+        "confidence-interval",
+        "confidence-level",
+        "coverage-probability",
+        {
+          "columns": [
+            "Term",
+            "Definition",
+            "Example"
+          ],
+          "rows": [
+            "full-width",
+            "margin-of-error"
+          ],
+          "before": "An estimated prevalence of 20% has a 95% confidence interval from 15% to 25%.",
+          "after": "For asymmetric intervals, the distances to the two limits may differ. See the [interval illustration in Figure 4.1](#estimation-foundations)."
+        },
+        "wald-interval",
+        "wilson-interval",
+        {
+          "figure": "fig:wald-wilson-intervals",
+          "image": "../figures/wald-wilson-intervals.png",
+          "alt": "Normal and Wilson 95% intervals for 50 of 100, 1 of 20, and 0 of 20 events. The normal interval extends below zero for 1 event and collapses to zero for no events. Wilson remains within 0% to 100%.",
+          "caption": "Figure G.2. Normal (Wald) and Wilson 95% confidence intervals calculated from the same patient counts. Dots mark the observed percentages. The intervals are similar for 50 events in 100 patients. With one event in 20, the normal lower limit is negative. With zero events in 20, the normal interval collapses to zero, while Wilson allows population percentages up to about 16%."
+        },
+        {
+          "note": "In Figure G.2, the Wilson interval still allows for events in the population when the sample contains none. See the [prevalence example](#estimation-report)."
+        }
+      ],
+      "bookmarks": [
+        "variation-and-uncertainty",
+        "estimation-precision-sampling-variability-and-bias"
+      ]
+    },
+    {
+      "id": "hypothesis-testing-and-statistical-power",
+      "title": "Hypothesis testing and statistical power",
+      "level": "Core",
+      "blocks": [
+        "null-hypothesis",
+        "alternative-hypothesis",
+        "statistical-significance",
+        "p-value",
+        {
+          "matrix": [
+            [
+              "No treatment difference",
+              "false-positive",
+              "true-negative"
+            ],
+            [
+              "Specified treatment difference exists",
+              "true-positive",
+              "false-negative"
+            ]
+          ],
+          "columns": [
+            "Population",
+            "Statistically significant result",
+            "Nonsignificant result"
+          ],
+          "bookmark": "testing-outcomes"
+        },
+        "alpha",
+        "beta",
+        "statistical-power",
+        {
+          "note": "A 5% Type I error probability does not mean that 5% of statistically significant findings are false positives. See [hypotheses and power](#power)."
+        },
+        "observed-power",
+        "power-curve",
+        "rejection-boundary",
+        "underpowered-study",
+        "two-sided-test",
+        "one-sided-test"
+      ],
+      "bookmarks": [
+        "hypotheses-type-i-error-probability-type-ii-error-probability-and-power"
+      ]
+    },
+    {
+      "id": "advanced-analysis-terms",
+      "title": "Statistical tests and analysis",
+      "level": "Core",
+      "blocks": [
+        {
+          "columns": [
+            "Method",
+            "What it examines"
+          ],
+          "rows": [
+            "two-sample-t-test",
+            "paired-t-test",
+            "two-proportions-test",
+            "linear-regression",
+            "logistic-regression"
+          ],
+          "after": "[Which analysis fits the question?](#choosing-an-analysis) and [How does the outcome shape the analysis?](#design-analysis) compare the planning requirements."
+        },
+        "confounding",
+        "covariate-adjustment",
+        "ancova",
+        "interaction",
+        "normal-approximation",
+        "z-value",
+        "quantile",
+        "score-test",
+        {
+          "note": "The [Wilson interval](#wilson-interval) for a single proportion is obtained by inverting the corresponding score test [@brown2001interval]. The neuropathic pain simulations use a Newcombe–Wilson interval for the difference between two proportions."
+        },
+        "continuity-correction"
+      ]
+    },
+    {
+      "id": "advanced-units-and-dependence",
+      "title": "Units and dependence",
+      "level": "Extensions",
+      "blocks": [
+        {
+          "columns": [
+            "Term",
+            "Definition"
+          ],
+          "rows": [
+            "independent-groups",
+            "paired-observations",
+            "clustered-observations",
+            "repeated-measurements"
+          ],
+          "after": "The sample size calculation and analysis should account for relationships between observations [@campbell2012consort; @pandis2017withinperson]. See [units and dependence](#units-of-analysis)."
+        },
+        {
+          "columns": [
+            "Term",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            "unit-of-randomization",
+            "unit-of-measurement",
+            "unit-of-analysis"
+          ],
+          "before": "Suppose hospitals are randomized to implement a new treatment protocol and pain relief is recorded for individual patients."
+        },
+        "experimental-unit",
+        "intracluster-correlation",
+        "design-effect"
+      ]
+    },
+    {
+      "id": "treatment-changes-and-missing-outcomes",
+      "title": "Treatment changes and missing outcomes",
+      "level": "Extensions",
+      "blocks": [
+        "missing-outcome",
+        "dropout",
+        "differential-dropout",
+        "treatment-crossover",
+        "treatment-contamination",
+        "estimand"
+      ]
+    },
+    {
+      "id": "advanced-simulation-terms",
+      "title": "Simulation and uncertainty",
+      "level": "Extensions",
+      "blocks": [
+        "statistical-simulation",
+        "planning-scenario",
+        "generating-scenario",
+        "simulation-repetitions",
+        "monte-carlo-error",
+        "monte-carlo-standard-error",
+        "random-seed",
+        "sensitivity-analysis",
+        "frequentist-methods",
+        "prior-distribution",
+        "posterior-distribution",
+        {
+          "columns": [
+            "Term",
+            "Definition"
+          ],
+          "rows": [
+            "assurance",
+            "hybrid-planning",
+            "bayesian-planning"
+          ],
+          "after": "In the [neuropathic pain example](#further-planning-approaches), 56 patients per group provide approximately 90% power at a true difference of 30 percentage points. Averaging over the four planning scenarios gives approximately 74% assurance for a statistically significant result.",
+          "compare": [
+            "statistical-power",
+            "The probability of detecting a specified true difference using the planned statistical test."
+          ]
+        },
+        "safeguard-power"
+      ]
+    },
+    {
+      "id": "advanced-testing-and-adaptation-terms",
+      "title": "Complex designs and decision rules",
+      "level": "Extensions",
+      "blocks": [
+        {
+          "columns": [
+            "Term",
+            "Definition"
+          ],
+          "rows": [
+            "superiority",
+            "noninferiority",
+            "noninferiority-margin",
+            "equivalence"
+          ],
+          "after": "A nonsignificant superiority test is insufficient to establish noninferiority or equivalence. Both require an appropriate study design, justified limits and a corresponding analysis. See [noninferiority and equivalence trials](#noninferiority-equivalence)."
+        },
+        "success-criterion",
+        "multiplicity",
+        "co-primary-outcomes",
+        "operating-characteristics",
+        "interim-analysis",
+        "futility",
+        "group-sequential-design",
+        "adaptive-design",
+        "sample-size-re-estimation-definition"
+      ]
+    },
+    {
+      "id": "research-documentation-and-reproducibility",
+      "title": "Research documentation and reproducibility",
+      "level": "Core",
+      "blocks": [
+        "sample-size-justification",
+        "study-protocol",
+        "statistical-analysis-plan",
+        "computational-reproducibility",
+        "replication",
+        "open-science"
+      ]
+    },
+    {
+      "id": "research-ethics-and-reporting-guidance",
+      "title": "Research ethics and reporting guidance",
+      "level": "Core",
+      "blocks": [
+        "research-ethics-committee",
+        "institutional-review-board",
+        {
+          "note": "The following three terms describe the Netherlands specifically."
+        },
+        "wmo",
+        "metc",
+        "ccmo",
+        {
+          "columns": [
+            "Guidance",
+            "Full name and source",
+            "Main purpose"
+          ],
+          "rows": [
+            "ich-e9",
+            "ich-e9-r1",
+            "spirit",
+            "consort",
+            "strobe",
+            "stard",
+            "delta2",
+            "tripod-ai",
+            "arrive"
+          ],
+          "bookmark": "statistical-and-reporting-guidance"
+        }
+      ],
+      "bookmarks": [
+        "research-ethics-review"
+      ]
+    }
+  ],
+  "terms": {
+    "pico": {
+      "label": "PICO",
+      "level": "Core",
+      "aliases": [],
+      "definition": "A framework for defining a research question about an intervention.",
+      "text": "Population, Intervention, Comparator and Outcome. These four elements help formulate a research question about an intervention. Specify when the outcome will be assessed [@richardson1995].",
+      "related": "[Defining the research question](#how-do-you-determine-the-minimum-required-sample-size)",
+      "auto": [
+        "PICO"
+      ]
+    },
+    "peco": {
+      "label": "PECO",
+      "level": "Core",
+      "aliases": [],
+      "definition": "A framework for defining a research question about an exposure.",
+      "text": "Population, Exposure, Comparator and Outcome. For example, a study might compare sleep quality among hospital staff working night shifts and those working daytime schedules.",
+      "related": "[Night shift example](#night-shift-design) | [Morgan and colleagues](https://doi.org/10.1016/j.envint.2018.07.015)"
+    },
+    "primary-outcome": {
+      "label": "Primary outcome",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The main outcome used to answer the research question and guide sample size planning.",
+      "text": "The main outcome chosen to answer the research question and guide the sample size calculation. In the neuropathic pain trial, it is pain relief at four weeks.",
+      "auto": [
+        "primary outcome"
+      ]
+    },
+    "operationalization": {
+      "label": "Operationalization",
+      "level": "Core",
+      "aliases": [
+        "operationalisation",
+        "operational definition",
+        "operationalized"
+      ],
+      "definition": "The rule used to turn a concept into a measurable outcome.",
+      "text": "Defining how a concept will be measured. In the neuropathic pain trial, relief means a reduction of at least 30% in average pain score from baseline to four weeks, measured on a scale from 0 to 10.",
+      "related": "[Measuring relief](#measuring-relief)"
+    },
+    "binary-outcome": {
+      "label": "Binary outcome",
+      "level": "Core",
+      "aliases": [
+        "binary outcomes"
+      ],
+      "definition": "An outcome with two possible categories.",
+      "example": "Pain relief achieved or not achieved",
+      "auto": [
+        "Binary outcome",
+        "binary outcomes"
+      ]
+    },
+    "continuous-outcome": {
+      "label": "Continuous outcome",
+      "level": "Core",
+      "aliases": [
+        "continuous outcomes"
+      ],
+      "definition": "A numerical measurement that can take values across a range.",
+      "example": "Systolic blood pressure",
+      "auto": [
+        "continuous outcome",
+        "continuous outcomes"
+      ]
+    },
+    "ordinal-outcome": {
+      "label": "Ordinal outcome",
+      "level": "Core",
+      "aliases": [
+        "ordered outcomes"
+      ],
+      "definition": "Categories with a meaningful order.",
+      "example": "Mild, moderate or severe pain",
+      "auto": [
+        "ordinal outcome",
+        "ordered outcomes"
+      ]
+    },
+    "nominal-outcome": {
+      "label": "Nominal outcome",
+      "level": "Core",
+      "aliases": [
+        "unordered categories"
+      ],
+      "definition": "Categories without a natural order.",
+      "example": "Discharge destination",
+      "auto": [
+        "Nominal outcome",
+        "unordered categories"
+      ]
+    },
+    "count-outcome": {
+      "label": "Count outcome",
+      "level": "Core",
+      "aliases": [
+        "counts",
+        "count outcomes"
+      ],
+      "definition": "The number of times an event occurs.",
+      "example": "Number of hospital admissions",
+      "auto": [
+        "count outcome",
+        "count outcomes"
+      ]
+    },
+    "time-to-event": {
+      "label": "Time to event",
+      "level": "Core",
+      "aliases": [
+        "time-to-event outcome",
+        "time-to-event"
+      ],
+      "definition": "The time from a defined starting point until an event occurs, allowing for incomplete follow-up.",
+      "example": "Time until relapse",
+      "auto": [
+        "Time to event",
+        "time-to-event outcome",
+        "time-to-event"
+      ]
+    },
+    "primary-analysis": {
+      "label": "Primary analysis",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The planned statistical analysis used to answer the main research question.",
+      "text": "The prespecified statistical analysis used to answer the main research question. In the neuropathic pain trial, it compares the percentages achieving relief in the two treatment groups using a two-sided test of proportions.",
+      "related": "[Matching the calculation to the analysis (Figure 2.3)](#fig:study-coin) | [Choosing an analysis](#choosing-an-analysis)",
+      "auto": [
+        "Primary analysis"
+      ]
+    },
+    "observational-study": {
+      "label": "Observational study",
+      "level": "Core",
+      "aliases": [
+        "observational studies"
+      ],
+      "definition": "Researchers observe exposures and outcomes without assigning the exposure.",
+      "text": "A study in which researchers observe exposures and outcomes without assigning the exposure. Examples include cohort, case-control and cross-sectional studies [@strobe2007]. See [sample size in observational studies](#observational-size).",
+      "auto": [
+        "Observational study",
+        "observational studies"
+      ]
+    },
+    "prospective-study": {
+      "label": "Prospective study",
+      "level": "Core",
+      "aliases": [
+        "prospective studies",
+        "prospective cohort study"
+      ],
+      "definition": "Participants are followed forward in time to observe outcomes that occur after the study begins.",
+      "text": "A study in which participants are followed forward in time to observe outcomes occurring after the study begins. See the [night shift example](#night-shift-design).",
+      "auto": [
+        "Prospective study",
+        "prospective studies",
+        "prospective cohort study"
+      ]
+    },
+    "retrospective-study": {
+      "label": "Retrospective study",
+      "level": "Core",
+      "aliases": [
+        "retrospective studies"
+      ],
+      "definition": "A study of events that have already occurred, often using medical records or registry data.",
+      "text": "A study that investigates events that have already occurred, often using existing medical records or registry data. See [choosing the number of records](#observational-size).",
+      "auto": [
+        "Retrospective study",
+        "retrospective studies"
+      ]
+    },
+    "randomized-superiority-trial": {
+      "label": "Randomized superiority trial",
+      "level": "Core",
+      "aliases": [
+        "randomized superiority trials",
+        "randomised superiority trial"
+      ],
+      "definition": "A trial that randomly assigns participants to groups to test whether one treatment produces better outcomes than another.",
+      "text": "A clinical trial in which participants are randomly assigned to treatment groups to investigate whether one treatment produces better outcomes than another. See the [neuropathic pain trial](#the-chronic-pain-study-how-many-patients-do-we-need).",
+      "auto": [
+        "Randomized superiority trial",
+        "randomized superiority trials",
+        "randomised superiority trial"
+      ]
+    },
+    "cluster-randomized-trial": {
+      "label": "Cluster randomized trial",
+      "level": "Extensions",
+      "aliases": [
+        "cluster-randomized trial",
+        "cluster randomized trials",
+        "cluster-randomized trials"
+      ],
+      "definition": "Entire groups are randomized to treatment.",
+      "text": "A trial in which groups of participants, such as hospitals, schools or general practices, are randomly assigned to interventions [@campbell2012consort]. See [treatment assigned to groups](#treatment-assigned-to-groups).",
+      "auto": [
+        "Cluster randomized trial",
+        "cluster-randomized trial",
+        "cluster randomized trials",
+        "cluster-randomized trials"
+      ]
+    },
+    "feasibility-study": {
+      "label": "Feasibility study",
+      "level": "Core",
+      "aliases": [
+        "feasibility studies"
+      ],
+      "definition": "A study assessing whether and how a proposed study can be carried out.",
+      "text": "A study examining whether and how a proposed study can be conducted. It may assess recruitment, retention, acceptability, procedures or resources [@eldridge2016].",
+      "auto": [
+        "Feasibility study",
+        "feasibility studies"
+      ]
+    },
+    "pilot-study": {
+      "label": "Pilot study",
+      "level": "Core",
+      "aliases": [
+        "pilot studies"
+      ],
+      "definition": "A smaller scale rehearsal of all or part of a planned main study.",
+      "text": "A feasibility study that tries out all or part of the planned main study on a smaller scale. Treatment effect estimates from small pilots can be highly uncertain [@eldridge2016].",
+      "auto": [
+        "Pilot study",
+        "pilot studies"
+      ]
+    },
+    "progression-criteria": {
+      "label": "Progression criteria",
+      "level": "Extensions",
+      "aliases": [
+        "progression criterion"
+      ],
+      "definition": "Conditions specified before a pilot starts to guide whether a main study should proceed, be modified or stop.",
+      "text": "Conditions specified before a pilot or feasibility study starts to guide whether to proceed, modify procedures or stop. Examples include recruitment, retention and acceptable delivery [@eldridge2016].",
+      "related": "[Planning pilot and feasibility studies](#pilot-feasibility)"
+    },
+    "crossover-trial": {
+      "label": "Crossover trial",
+      "level": "Extensions",
+      "aliases": [
+        "crossover design",
+        "crossover trials"
+      ],
+      "definition": "Participants receive different treatments in successive periods and contribute to their own comparison.",
+      "text": "A planned study design in which participants receive different treatments in successive periods, usually in randomized sequences. Each participant contributes to the treatment comparison [@dwan2019crossover]."
+    },
+    "carryover-effect": {
+      "label": "Carryover effect",
+      "level": "Extensions",
+      "aliases": [
+        "carryover",
+        "carryover effects"
+      ],
+      "definition": "An effect of an earlier treatment that persists into a subsequent treatment period.",
+      "auto": [
+        "Carryover effect",
+        "carryover",
+        "carryover effects"
+      ]
+    },
+    "n-of-1": {
+      "label": "N-of-1 trial",
+      "level": "Extensions",
+      "aliases": [
+        "N-of-1",
+        "n-of-1 design"
+      ],
+      "definition": "A prospective comparison of treatments within one person over repeated treatment periods, often with randomized sequences.",
+      "text": "A prospective comparison of treatments within one person over repeated periods, often with randomized treatment sequences. Consider whether treatment effects wear off between periods [@vohra2015cent]."
+    },
+    "population-parameter": {
+      "label": "Population parameter",
+      "level": "Core",
+      "aliases": [
+        "population parameters"
+      ],
+      "definition": "A numerical characteristic of a population.",
+      "text": "A numerical characteristic of a population, such as the percentage of patients who would experience relief with a particular treatment."
+    },
+    "sample-estimate": {
+      "label": "Sample estimate",
+      "level": "Core",
+      "aliases": [
+        "sample estimates",
+        "point estimate",
+        "sample proportion"
+      ],
+      "definition": "A value calculated from sample data to estimate an unknown population characteristic.",
+      "text": "A value calculated from sample data to estimate a population parameter. In the pilot study, 7 of 10 patients receiving neravixa experienced relief, giving an estimated percentage of 70%."
+    },
+    "planning-assumption": {
+      "label": "Planning assumption",
+      "level": "Core",
+      "aliases": [
+        "planning assumptions",
+        "planning values"
+      ],
+      "definition": "A value or condition assumed when planning a study.",
+      "text": "A value or condition adopted when designing a study, based on available evidence and judgment. The neuropathic pain calculation assumes relief in 60% of patients receiving neravixa and 30% receiving duloxetine.",
+      "related": "[Neuropathic pain trial](#clinical-question)",
+      "auto": [
+        "Planning assumption",
+        "planning assumptions",
+        "planning values"
+      ]
+    },
+    "sample-size": {
+      "label": "Sample size (n)",
+      "level": "Core",
+      "aliases": [
+        "sample size",
+        "sample sizes"
+      ],
+      "definition": "The number of observations or participants in a study, group or analysis, as specified.",
+      "index": [
+        "n"
+      ]
+    },
+    "census": {
+      "label": "Census",
+      "level": "Core",
+      "aliases": [
+        "censuses"
+      ],
+      "definition": "A study that includes every member of a defined population.",
+      "text": "A study that includes every member of a defined population. For example, a hospital may examine the records of all eligible patients treated during a specified year. See [using an existing dataset](#dataset-reuse).",
+      "auto": [
+        "Census",
+        "censuses"
+      ]
+    },
+    "event-probability": {
+      "label": "Event probability",
+      "level": "Core",
+      "aliases": [
+        "event probabilities"
+      ],
+      "definition": "How likely an event is within a specified period.",
+      "text": "The probability that a specified event occurs within a stated period. The neuropathic pain trial assumes a probability of 0.60, or 60%, of relief with neravixa at four weeks."
+    },
+    "observed-proportion": {
+      "label": "Observed proportion",
+      "level": "Core",
+      "aliases": [
+        "observed proportions",
+        "proportion"
+      ],
+      "definition": "The fraction of observations with a particular outcome.",
+      "text": "The number of observations with a particular outcome divided by the total number assessed. Seven successes among ten patients give an observed proportion of 0.70, or 70%."
+    },
+    "rate": {
+      "label": "Rate",
+      "level": "Core",
+      "aliases": [
+        "recruitment rate"
+      ],
+      "definition": "The frequency of events per unit of time or observation time.",
+      "text": "The frequency of events relative to a unit of time or observation time. Examples include 15 patients recruited per month and 12 new cases per 1,000 person years."
+    },
+    "prevalence-definition": {
+      "label": "Prevalence",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The proportion of a population with a condition at a specified time or during a specified period.",
+      "text": "The proportion of a defined population with a particular condition at a specified time or during a specified period. A prevalence survey estimates this proportion. See the [neuropathy survey](#prevalence).",
+      "auto": [
+        "prevalence"
+      ]
+    },
+    "allocation-ratio": {
+      "label": "Allocation ratio",
+      "level": "Core",
+      "aliases": [
+        "equal allocation",
+        "allocation ratios"
+      ],
+      "definition": "The planned relative numbers of participants assigned to each group.",
+      "text": "The planned relative numbers of participants assigned to each group. A 1:1 allocation assigns equal numbers to both groups. A 2:1 allocation assigns twice as many to one group.",
+      "auto": [
+        "Allocation ratio",
+        "equal allocation",
+        "allocation ratios"
+      ]
+    },
+    "analyzable-sample-size": {
+      "label": "Analyzable sample size",
+      "level": "Core",
+      "aliases": [
+        "analyzable sample",
+        "analyzable count",
+        "participants for analysis"
+      ],
+      "definition": "The number of participants contributing to the planned analysis.",
+      "text": "The number of participants contributing to the specified analysis. State whether the number refers to each group or the study total."
+    },
+    "recruitment-target": {
+      "label": "Recruitment target",
+      "level": "Core",
+      "aliases": [
+        "recruitment targets",
+        "recruitment count"
+      ],
+      "definition": "The number of participants to enroll after allowing for anticipated losses.",
+      "text": "The number of participants the researchers plan to enroll. If 56 analyzable participants are needed per group and 5% are expected to lack the primary outcome, the recruitment target is 59 per group, or 118 in total.",
+      "related": "[Allowing for missing outcomes](#account-for-expected-losses) | [Two group activity](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study)",
+      "auto": [
+        "recruitment target",
+        "recruitment targets"
+      ]
+    },
+    "retention": {
+      "label": "Retention",
+      "level": "Core",
+      "aliases": [
+        "retention proportion"
+      ],
+      "definition": "The proportion of participants who provide the required outcome at the specified time.",
+      "text": "The proportion of enrolled participants who provide the required outcome at the specified time. If 180 of 200 provide it, retention is 90%."
+    },
+    "lasagnas-law": {
+      "label": "Lasagna’s law",
+      "level": "Core",
+      "aliases": [
+        "lasagna's law"
+      ],
+      "definition": "The tendency to overestimate how many patients will be available and willing to join a study.",
+      "text": "The tendency to overestimate the number of patients available for recruitment when planning a clinical study. Eligibility criteria, competing studies, practical barriers and willingness to participate can substantially reduce the number enrolled [@lasagna1979]. See the [recruitment funnel](#recruitment-feasibility).",
+      "auto": [
+        "Lasagna’s law",
+        "lasagna's law"
+      ]
+    },
+    "observed-difference": {
+      "label": "Difference observed in previous data",
+      "level": "Core",
+      "aliases": [
+        "observed difference",
+        "difference observed in the pilot",
+        "observed pilot difference"
+      ],
+      "definition": "The treatment difference estimated from an earlier study or sample.",
+      "example": "40 percentage points, observed in the pilot",
+      "bookmarks": [
+        "expected-difference"
+      ]
+    },
+    "target-difference": {
+      "label": "Target difference",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The difference at which the study is designed to achieve its chosen power.",
+      "text": "The treatment difference at which the planned study should achieve its chosen power.",
+      "example": "30 percentage points, used in the sample size calculation",
+      "auto": [
+        "Target difference"
+      ]
+    },
+    "clinical-threshold": {
+      "label": "Clinical threshold",
+      "level": "Core",
+      "aliases": [
+        "minimum worthwhile benefit",
+        "clinically important difference"
+      ],
+      "definition": "The smallest treatment benefit judged worthwhile.",
+      "text": "The smallest benefit judged worthwhile, considering treatment burdens, risks and alternatives.",
+      "example": "20 percentage points, judged worthwhile by patients and clinicians",
+      "auto": [
+        "clinical threshold",
+        "minimum worthwhile benefit"
+      ],
+      "index": [
+        "Minimum worthwhile benefit"
+      ]
+    },
+    "between-group-differences": {
+      "label": "Between-group differences and individual benefit",
+      "level": "Core",
+      "aliases": [
+        "between-group difference",
+        "between-group differences"
+      ],
+      "definition": "A comparison of group averages or percentages. It does not predict an individual patient's benefit.",
+      "text": "In the neuropathic pain trial, an individual patient achieves relief if their pain score decreases by at least 30%. The treatment comparison concerns the percentages of patients achieving relief in each group.\n\nIf 60% achieve relief with neravixa and 30% with duloxetine, the difference is 30 percentage points. This corresponds to 30 additional patients experiencing relief per 100 treated with neravixa [@cook2019delta2].",
+      "related": "[Clinical interpretation examples](#interpret-a-confidence-interval-clinically)"
+    },
+    "percentage-points": {
+      "label": "Percentage points",
+      "level": "Core",
+      "aliases": [
+        "percentage-point"
+      ],
+      "definition": "The difference between two percentages, such as 16 percentage points from 80% to 96%.",
+      "text": "The absolute difference between two percentages. An increase from 80% to 96% is an increase of 16 percentage points."
+    },
+    "relative-increase": {
+      "label": "Relative increase",
+      "level": "Core",
+      "aliases": [
+        "20% relative increase"
+      ],
+      "definition": "The increase divided by the starting value, expressed as a percentage.",
+      "text": "The increase divided by the starting value. An increase from 80% to 96% represents a relative increase of (96 - 80)/80 = 20%.",
+      "related": "[Discharge exercise](#discharge)",
+      "auto": [
+        "relative increase"
+      ]
+    },
+    "absolute-difference": {
+      "label": "Absolute difference",
+      "level": "Core",
+      "aliases": [
+        "risk difference",
+        "difference in proportions"
+      ],
+      "definition": "The difference between two event probabilities.",
+      "example": "60% - 30% = 30 percentage points",
+      "auto": [
+        "absolute difference",
+        "risk difference"
+      ]
+    },
+    "risk-ratio": {
+      "label": "Risk ratio",
+      "level": "Core",
+      "aliases": [
+        "relative risk",
+        "risk ratios"
+      ],
+      "definition": "The event probability in one group divided by that in the comparison group.",
+      "example": "0.60 / 0.30 = 2.00",
+      "index": [
+        "RR"
+      ],
+      "auto": [
+        "risk ratio",
+        "risk ratios"
+      ]
+    },
+    "odds-ratio": {
+      "label": "Odds ratio",
+      "level": "Core",
+      "aliases": [
+        "odds ratios"
+      ],
+      "definition": "The odds of an event in one group divided by the odds in the comparison group.",
+      "text": "The odds of the event in one group divided by the odds in the comparison group. Odds equal p/(1 - p).",
+      "example": "(0.60 / 0.40) / (0.30 / 0.70) = 3.50",
+      "index": [
+        "OR"
+      ],
+      "auto": [
+        "odds ratio",
+        "odds ratios"
+      ]
+    },
+    "mean-difference": {
+      "label": "Mean difference",
+      "level": "Core",
+      "aliases": [
+        "difference in means",
+        "mean differences"
+      ],
+      "definition": "The difference between two group averages, in the outcome's original units. Here, novel treatment minus standard treatment.",
+      "text": "The difference between two group averages, expressed in the outcome's original units. The [reasoning lab](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study) uses novel treatment minus standard treatment. State which direction indicates benefit."
+    },
+    "effect-size": {
+      "label": "Effect size",
+      "level": "Core",
+      "aliases": [
+        "effect sizes"
+      ],
+      "definition": "A number describing the magnitude of a difference or association.",
+      "text": "A numerical description of the magnitude of a difference or association. Examples include a difference in relief percentages, a mean difference in mobility scores and an odds ratio."
+    },
+    "standardized-mean-difference": {
+      "label": "Standardized mean difference (Cohen's d)",
+      "level": "Core",
+      "aliases": [
+        "standardized mean difference",
+        "Cohen's d",
+        "Cohen’s d"
+      ],
+      "definition": "The difference between two group means divided by the common within-group standard deviation.",
+      "text": "A difference between group means expressed in standard deviation units. In the rehabilitation example, the expected mean difference is three points and the common SD is five points. Cohen's d is therefore 3/5 = 0.60.",
+      "index": [
+        "SMD"
+      ],
+      "auto": [
+        "Cohen's d",
+        "Cohen’s d",
+        "standardized mean difference"
+      ]
+    },
+    "standardized-treatment-effect": {
+      "label": "Standardized treatment effect",
+      "level": "Core",
+      "aliases": [
+        "standardized target effect",
+        "standardized effect"
+      ],
+      "definition": "A treatment effect expressed without the original measurement units.",
+      "text": "Standardization removes the original measurement units. Clinical importance still depends on what three points mean for patients [@rothwell2018targets].",
+      "related": "[Two means calculation](#two-means) | [Effect sizes in G*Power](#gpower-assumptions)",
+      "continuation": true,
+      "index": [
+        "Standardized effect"
+      ]
+    },
+    "standard-deviation": {
+      "label": "Standard deviation (SD)",
+      "level": "Core",
+      "aliases": [
+        "standard deviation",
+        "SD",
+        "standard deviations"
+      ],
+      "definition": "How much individual observations vary.",
+      "text": "Describes variation between individual observations in the outcome's original units. An SD of 15 mmHg describes the spread of individual blood pressure measurements.",
+      "index": [
+        "Variability"
+      ],
+      "auto": [
+        "standard deviation",
+        "standard deviations",
+        "SD"
+      ]
+    },
+    "standard-error": {
+      "label": "Standard error (SE)",
+      "level": "Core",
+      "aliases": [
+        "standard error",
+        "SE",
+        "standard errors"
+      ],
+      "definition": "How much an estimate varies across repeated samples.",
+      "text": "Describes how much an estimate varies across repeated samples. For an independent sample mean, $\\mathrm{SE}=\\mathrm{SD}/\\sqrt{n}$. With an SD of 15 mmHg, 25 patients give an SE of 3 mmHg and 100 patients give an SE of 1.5 mmHg.",
+      "auto": [
+        "standard error",
+        "standard errors",
+        "SE"
+      ]
+    },
+    "sampling-variability": {
+      "label": "Sampling variability",
+      "level": "Core",
+      "aliases": [
+        "sampling variation"
+      ],
+      "definition": "Variation in estimates between samples from the same population.",
+      "text": "Differences between estimates obtained from repeated samples of the same population. In the neuropathic pain trial, the observed relief percentages vary even when the underlying probabilities remain unchanged.",
+      "auto": [
+        "Sampling variability",
+        "sampling variation"
+      ]
+    },
+    "variance": {
+      "label": "Variance",
+      "level": "Extensions",
+      "aliases": [
+        "variances"
+      ],
+      "definition": "A measure of variability equal to the square of the standard deviation.",
+      "auto": [
+        "variance",
+        "variances"
+      ]
+    },
+    "common-standard-deviation": {
+      "label": "Common standard deviation",
+      "level": "Core",
+      "aliases": [
+        "common SD",
+        "equal SDs"
+      ],
+      "definition": "A population standard deviation assumed to be the same in both comparison groups.",
+      "auto": [
+        "common SD",
+        "common standard deviation"
+      ]
+    },
+    "pooled-standard-deviation": {
+      "label": "Pooled standard deviation",
+      "level": "Extensions",
+      "aliases": [
+        "pooled SD",
+        "pooled within-group SD"
+      ],
+      "definition": "A combined estimate of the common within-group standard deviation, calculated from the group sample variances.",
+      "auto": [
+        "Pooled standard deviation",
+        "pooled SD",
+        "pooled within-group SD"
+      ]
+    },
+    "estimation": {
+      "label": "Estimation",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Using sample data to estimate a population quantity.",
+      "text": "Using sample data to learn about an unknown population quantity. A point estimate gives a single value. An interval estimate expresses uncertainty about that value."
+    },
+    "precision": {
+      "label": "Precision",
+      "level": "Core",
+      "aliases": [],
+      "definition": "How narrowly a quantity is estimated.",
+      "text": "How narrowly a quantity is estimated. A 95% confidence interval from 18% to 22% is more precise than one from 15% to 25%.",
+      "auto": [
+        "Precision"
+      ]
+    },
+    "bias": {
+      "label": "Bias",
+      "level": "Core",
+      "aliases": [],
+      "definition": "A systematic tendency to overestimate or underestimate a quantity.",
+      "text": "A systematic tendency for estimates to differ from the quantity being estimated. For example, treatment benefit may be overestimated if patients with poor outcomes disproportionately miss follow-up. A large study can produce a precise but biased estimate.",
+      "related": "[Missing outcomes](#explore-missing-outcomes)"
+    },
+    "confidence-interval": {
+      "label": "Confidence interval",
+      "level": "Core",
+      "aliases": [
+        "confidence intervals",
+        "CI",
+        "CIs"
+      ],
+      "definition": "A range of population values compatible with the data and the assumptions of the interval procedure.",
+      "text": "An interval calculated from sample data to express uncertainty about a population quantity. For example, a survey might estimate neuropathy prevalence as 20%, with a 95% confidence interval from 15% to 25%.",
+      "related": "[Clinical interpretation](#interpret-a-confidence-interval-clinically) | [Methods](#tutorial-methods)",
+      "auto": [
+        "confidence interval",
+        "confidence intervals",
+        "CI",
+        "CIs"
+      ]
+    },
+    "confidence-level": {
+      "label": "Confidence level",
+      "level": "Core",
+      "aliases": [
+        "confidence levels"
+      ],
+      "definition": "The intended percentage of intervals that contain the true population value across repeated studies.",
+      "text": "The intended coverage probability of a confidence interval procedure. A 95% confidence level specifies a target coverage of 95%. The actual coverage can depend on the method, sample size and population characteristics.",
+      "auto": [
+        "confidence level",
+        "confidence levels"
+      ]
+    },
+    "coverage-probability": {
+      "label": "Coverage probability",
+      "level": "Extensions",
+      "aliases": [
+        "coverage"
+      ],
+      "definition": "How often intervals calculated in repeated studies contain the true population value.",
+      "text": "The probability that an interval procedure produces an interval containing the true population value. A procedure with 95% coverage would do so in approximately 950 of 1,000 repeated studies.",
+      "related": "[Simulated clinic surveys](#estimation-foundations)",
+      "auto": [
+        "coverage probability",
+        "coverage"
+      ]
+    },
+    "full-width": {
+      "label": "Full interval width",
+      "level": "Core",
+      "aliases": [
+        "full width",
+        "interval width"
+      ],
+      "definition": "The upper confidence limit minus the lower limit.",
+      "text": "Upper limit minus lower limit.",
+      "example": "25 - 15 = 10 percentage points",
+      "auto": [
+        "full interval width",
+        "full width"
+      ]
+    },
+    "margin-of-error": {
+      "label": "Margin of error",
+      "level": "Core",
+      "aliases": [
+        "half-width",
+        "half width"
+      ],
+      "definition": "For a symmetric interval, the distance from the estimate to either limit.",
+      "example": "25 - 20 = 5 percentage points",
+      "auto": [
+        "Margin of error",
+        "half-width",
+        "half width"
+      ]
+    },
+    "wald-interval": {
+      "label": "Wald interval",
+      "level": "Extensions",
+      "aliases": [
+        "Wald intervals"
+      ],
+      "definition": "A confidence interval calculated by adding and subtracting a multiple of the standard error from the estimate.",
+      "auto": [
+        "Wald interval",
+        "Wald intervals"
+      ]
+    },
+    "wilson-interval": {
+      "label": "Wilson score interval",
+      "level": "Extensions",
+      "aliases": [
+        "Wilson interval",
+        "Wilson limits",
+        "Wilson confidence interval",
+        "Wilson intervals"
+      ],
+      "definition": "A confidence interval for a population percentage based on an observed event count. Its limits stay between 0% and 100%.",
+      "text": "A confidence interval for a population proportion based on the observed number of events and sample size. Its limits remain between 0% and 100% and may be asymmetric around the observed proportion. It is particularly useful with small samples or percentages close to 0% or 100% [@brown2001interval; @nistbinomial].",
+      "bookmarks": [
+        "additional-planning-terms"
+      ],
+      "auto": [
+        "Wilson score interval",
+        "Wilson interval",
+        "Wilson limits",
+        "Wilson confidence interval",
+        "Wilson intervals"
+      ]
+    },
+    "null-hypothesis": {
+      "label": "Null hypothesis",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The statement tested against the data. In the pain trial it specifies equal relief percentages.",
+      "text": "The statement tested against the data. In the neuropathic pain trial, the null hypothesis states that the population relief percentages are equal. A nonsignificant result leaves the evidence for a difference inconclusive.",
+      "index": [
+        "H0"
+      ],
+      "auto": [
+        "Null hypothesis"
+      ]
+    },
+    "alternative-hypothesis": {
+      "label": "Alternative hypothesis",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The alternative to the null hypothesis. In the pain trial it allows a difference in either direction.",
+      "text": "The statement describing how the population quantity can differ from the null hypothesis. In the two-sided pain comparison, either treatment could yield more relief.",
+      "index": [
+        "H1"
+      ],
+      "auto": [
+        "Alternative hypothesis"
+      ]
+    },
+    "statistical-significance": {
+      "label": "Statistical significance",
+      "level": "Core",
+      "aliases": [
+        "statistically significant",
+        "significant result",
+        "significant results"
+      ],
+      "definition": "A result meeting the prespecified threshold for evidence against the null hypothesis.",
+      "text": "A result is statistically significant when it meets the prespecified threshold for evidence against the null hypothesis. In the neuropathic pain trial, this means a two-sided p value below 0.05. Clinical importance requires a separate assessment.",
+      "auto": [
+        "statistically significant",
+        "statistical significance",
+        "significant result",
+        "significant results"
+      ]
+    },
+    "p-value": {
+      "label": "P value",
+      "level": "Core",
+      "aliases": [
+        "p-value",
+        "p-values",
+        "p values"
+      ],
+      "definition": "Under the null hypothesis and model assumptions, the probability of a result at least as extreme as the one observed.",
+      "text": "Assuming the null hypothesis and statistical model are correct, the probability of obtaining a test statistic at least as extreme as the observed one.",
+      "auto": [
+        "p value",
+        "p values",
+        "p-value",
+        "p-values"
+      ]
+    },
+    "false-positive": {
+      "label": "False positive (Type I error)",
+      "level": "Core",
+      "aliases": [
+        "false positive",
+        "false positives"
+      ],
+      "definition": "A statistically significant treatment difference when the population outcomes are equal."
+    },
+    "false-negative": {
+      "label": "False negative (Type II error)",
+      "level": "Core",
+      "aliases": [
+        "false negative",
+        "false negatives"
+      ],
+      "definition": "A nonsignificant finding despite a specified true population difference."
+    },
+    "true-positive": {
+      "label": "True positive",
+      "level": "Core",
+      "aliases": [
+        "true positives"
+      ],
+      "definition": "A statistically significant finding when a population difference exists. Its probability at the specified true difference is power."
+    },
+    "true-negative": {
+      "label": "True negative",
+      "level": "Core",
+      "aliases": [
+        "true negatives"
+      ],
+      "definition": "A nonsignificant result when the null hypothesis is true."
+    },
+    "alpha": {
+      "label": "Type I error probability (α)",
+      "level": "Core",
+      "aliases": [
+        "Type I error probability",
+        "Type 1 error probability",
+        "α",
+        "alpha",
+        "significance level",
+        "false-positive probability"
+      ],
+      "definition": "The probability of rejecting the null hypothesis when it is true.",
+      "text": "The probability of rejecting a true null hypothesis. With a 5% significance level, approximately five of every 100 studies would detect a difference when the population relief percentages are equal.",
+      "index": [
+        "Type 1 error probability"
+      ],
+      "auto": [
+        "Type I error probability",
+        "Type 1 error probability",
+        "significance level"
+      ]
+    },
+    "beta": {
+      "label": "Type II error probability (β)",
+      "level": "Core",
+      "aliases": [
+        "Type II error probability",
+        "Type 2 error probability",
+        "β",
+        "beta",
+        "false-negative probability"
+      ],
+      "definition": "The probability of missing a specified true difference.",
+      "text": "The probability of missing a specified true difference. In the neuropathic pain trial, the planned Type II error probability is 10% at a true difference of 30 percentage points.",
+      "index": [
+        "Type 2 error probability"
+      ],
+      "auto": [
+        "Type II error probability",
+        "Type 2 error probability"
+      ]
+    },
+    "statistical-power": {
+      "label": "Statistical power (1 − β)",
+      "level": "Core",
+      "aliases": [
+        "statistical power",
+        "power",
+        "target power",
+        "true-positive probability"
+      ],
+      "definition": "The probability that the planned test detects a specified true difference. It equals 1 minus the Type II error probability.",
+      "text": "The probability that the planned test detects a specified true difference. The neuropathic pain trial has approximately 90% power at a difference of 30 percentage points.",
+      "auto": [
+        "statistical power",
+        "power",
+        "target power"
+      ]
+    },
+    "observed-power": {
+      "label": "Observed power",
+      "level": "Core",
+      "aliases": [
+        "observed post hoc power",
+        "post hoc power",
+        "post-hoc power"
+      ],
+      "definition": "Power calculated using the effect observed in a completed study. It provides little additional information for interpreting the result.",
+      "text": "Power calculated after a study using the observed treatment difference as the assumed true difference. For commonly used tests, it largely repeats information contained in the p value. Assess the estimated effect and its confidence interval when interpreting a completed study [@hoenig2001].",
+      "related": "[Completed studies](#completed-study-power) | [Published example](#available-sample)",
+      "auto": [
+        "observed power",
+        "post hoc power",
+        "observed post hoc power"
+      ],
+      "index": [
+        "Post hoc power"
+      ]
+    },
+    "power-curve": {
+      "label": "Power curve",
+      "level": "Extensions",
+      "aliases": [
+        "power curves"
+      ],
+      "definition": "A graph showing how power changes with the sample size or another study assumption.",
+      "text": "A graph showing how statistical power changes as a study assumption varies. It might show power at different true treatment differences for a fixed sample size, or at different sample sizes for a specified treatment difference.",
+      "related": "[Interactive power curves](#activity-2-can-the-feasible-study-answer-the-question)",
+      "auto": [
+        "Power curve",
+        "power curves"
+      ]
+    },
+    "rejection-boundary": {
+      "label": "Rejection boundary",
+      "level": "Core",
+      "aliases": [
+        "rejection boundaries",
+        "significance boundary"
+      ],
+      "definition": "The cutoff determining which test results lead to rejection of the null hypothesis.",
+      "text": "A cutoff separating results that lead to rejection of the null hypothesis from those that do not. It depends on the test and significance level. The boundary concerns an observed test result. The target difference concerns the population difference used in planning.",
+      "related": "[Observed significance boundaries](#critical-observed-difference)"
+    },
+    "underpowered-study": {
+      "label": "Underpowered study",
+      "level": "Extensions",
+      "aliases": [
+        "underpowered studies"
+      ],
+      "definition": "A study with a low probability of detecting the specified difference.",
+      "text": "A study with insufficient power to detect a specified treatment difference under the assumed conditions. A study may have sufficient power for one difference and insufficient power for a smaller one. See [decisions with limited recruitment](#underpowered-studies).",
+      "auto": [
+        "Underpowered study",
+        "underpowered studies"
+      ]
+    },
+    "two-sided-test": {
+      "label": "Two-sided test",
+      "level": "Core",
+      "aliases": [
+        "two-sided tests",
+        "two-sided comparison",
+        "two-tailed test"
+      ],
+      "definition": "A test that allows evidence of a difference in either direction: the novel treatment could perform better or worse than the comparator.",
+      "text": "A test that can reject the null hypothesis for sufficiently strong evidence of a difference in either direction. The [reasoning lab](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study) uses two-sided comparisons."
+    },
+    "one-sided-test": {
+      "label": "One-sided test",
+      "level": "Core",
+      "aliases": [
+        "one-tailed test"
+      ],
+      "definition": "A test that can reject the null hypothesis in one prespecified direction.",
+      "text": "A test with a directional rejection rule. For a positive alternative, the null includes zero and negative differences. Specify and justify the direction before examining results [@iche91998].",
+      "related": "[Sampling distribution illustration](#alpha-beta)",
+      "auto": [
+        "One-sided test",
+        "one-tailed test"
+      ]
+    },
+    "two-sample-t-test": {
+      "label": "Two-sample t-test",
+      "level": "Core",
+      "aliases": [
+        "pooled two-sample t-test",
+        "independent samples t-test",
+        "two-sample t test"
+      ],
+      "definition": "A test comparing the means of two independent groups.",
+      "text": "A test comparing the population means of two independent groups. The rehabilitation example assumes a common SD and uses a pooled two-sample t-test.",
+      "index": [
+        "T-test"
+      ],
+      "auto": [
+        "Two-sample t-test",
+        "pooled two-sample t-test",
+        "independent samples t-test",
+        "two-sample t test"
+      ]
+    },
+    "paired-t-test": {
+      "label": "Paired t-test",
+      "level": "Core",
+      "aliases": [
+        "paired t test"
+      ],
+      "definition": "A test of the mean difference between paired measurements.",
+      "text": "A test examining the mean of differences between paired measurements, such as pain scores recorded before and after treatment in the same patients.",
+      "auto": [
+        "Paired t-test",
+        "paired t test"
+      ]
+    },
+    "two-proportions-test": {
+      "label": "Test of two proportions",
+      "level": "Core",
+      "aliases": [
+        "two-proportion test",
+        "two-proportions test",
+        "test of proportions",
+        "two-sided test of proportions"
+      ],
+      "definition": "A test comparing two population proportions.",
+      "text": "A test comparing the probabilities of a binary outcome in two groups. The neuropathic pain trial uses a pooled score test for independent proportions.",
+      "auto": [
+        "Test of two proportions",
+        "two-proportion test",
+        "two-proportions test",
+        "test of proportions",
+        "two-sided test of proportions"
+      ]
+    },
+    "linear-regression": {
+      "label": "Linear regression",
+      "level": "Core",
+      "aliases": [],
+      "definition": "A model relating the mean of a numerical outcome to explanatory variables.",
+      "text": "A statistical model describing how the mean of a numerical outcome varies with one or more explanatory variables.",
+      "auto": [
+        "Linear regression"
+      ]
+    },
+    "logistic-regression": {
+      "label": "Logistic regression",
+      "level": "Core",
+      "aliases": [],
+      "definition": "A model for a binary outcome, often used to estimate odds ratios.",
+      "text": "A statistical model relating the probability of a binary outcome to explanatory variables. Its coefficients can be expressed as odds ratios by exponentiation.",
+      "auto": [
+        "Logistic regression"
+      ]
+    },
+    "confounding": {
+      "label": "Confounding",
+      "level": "Core",
+      "aliases": [
+        "confounder",
+        "confounders"
+      ],
+      "definition": "Distortion of an association by a factor influencing both the exposure and the outcome.",
+      "text": "Distortion of an association because another factor influences both the exposure and the outcome. For example, differences in age between night and day workers could affect a comparison of their sleep quality if age also influences sleep.",
+      "related": "[Night shift example](#night-shift-design) | [Covariate adjustment](#covariate-adjustment)",
+      "auto": [
+        "Confounding",
+        "confounder",
+        "confounders"
+      ]
+    },
+    "covariate-adjustment": {
+      "label": "Covariate adjustment",
+      "level": "Extensions",
+      "aliases": [
+        "baseline adjustment"
+      ],
+      "definition": "Using characteristics measured before treatment, such as baseline pain, in the analysis. These can help improve precision.",
+      "text": "Accounting for other variables in the analysis. In a randomized trial, adjusting for prespecified baseline characteristics that predict the outcome can improve precision [@fda2023covariates].",
+      "related": "[Design and analysis](#design-analysis) | [Ways to increase power](#increase-power) | [FDA guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adjusting-covariates-randomized-clinical-trials-drugs-and-biological-products)"
+    },
+    "ancova": {
+      "label": "Analysis of covariance (ANCOVA)",
+      "level": "Extensions",
+      "aliases": [
+        "ANCOVA",
+        "analysis of covariance"
+      ],
+      "definition": "A linear model comparing group means while adjusting for one or more covariates, such as the baseline outcome measurement.",
+      "auto": [
+        "Analysis of covariance (ANCOVA)",
+        "ANCOVA",
+        "analysis of covariance"
+      ]
+    },
+    "interaction": {
+      "label": "Interaction",
+      "level": "Extensions",
+      "aliases": [
+        "interactions"
+      ],
+      "definition": "A situation in which the effect of one variable depends on the value of another, on the specified effect scale.",
+      "auto": [
+        "Interaction",
+        "interactions"
+      ]
+    },
+    "normal-approximation": {
+      "label": "Normal approximation",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Using the normal distribution to simplify a statistical calculation.",
+      "text": "A calculation that uses the normal distribution to approximate another distribution. For example, the sample size formula for two proportions uses a normal approximation to describe variation in the observed percentages.",
+      "related": "[Two proportions](#two-proportions)",
+      "bookmarks": [
+        "normal-distribution-and-z-values"
+      ]
+    },
+    "z-value": {
+      "label": "Z-value",
+      "level": "Core",
+      "aliases": [
+        "z-values",
+        "z value",
+        "z values",
+        "standard normal distribution"
+      ],
+      "definition": "A position on the standard normal bell-shaped curve, measured in standard deviations from its center.",
+      "text": "A position on the standard normal curve, which has mean zero and standard deviation one. A z value of 1.96 is 1.96 standard deviations above the mean."
+    },
+    "quantile": {
+      "label": "Quantile",
+      "level": "Core",
+      "aliases": [
+        "quantiles"
+      ],
+      "definition": "A cutoff with a specified percentage of values below it. For example, 97.5% of the standard normal distribution lies below 1.96.",
+      "text": "A cutoff below which a specified proportion of a distribution lies. Approximately 97.5% of the standard normal distribution lies below 1.96.",
+      "related": "[How error probabilities and power affect sample size](#how-error-rates-and-power-affect-sample-size)"
+    },
+    "score-test": {
+      "label": "Score test",
+      "level": "Core",
+      "aliases": [
+        "pooled score test"
+      ],
+      "definition": "In the pain trial, this test compares two proportions using a common probability under the null hypothesis.",
+      "text": "A statistical test that evaluates the data using assumptions specified by the null hypothesis. For the neuropathic pain trial, the pooled score test assumes equal population relief probabilities and combines the event counts to estimate that common probability [@pass2022].",
+      "related": "[Calculation in R](#tab:independent-check-formatted) | [Methods table](#tutorial-methods)",
+      "auto": [
+        "Score test",
+        "pooled score test"
+      ]
+    },
+    "continuity-correction": {
+      "label": "Continuity correction",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "An adjustment for using a smooth distribution to approximate whole-number counts. It can change p values and required sample sizes.",
+      "text": "An adjustment when a continuous distribution approximates whole number counts. Some tests use a half count correction. The pooled score test used in this tutorial omits it. Record the choice when comparing software."
+    },
+    "independent-groups": {
+      "label": "Independent observations",
+      "level": "Core",
+      "aliases": [
+        "independent groups"
+      ],
+      "definition": "Observations assumed to provide independent information under the statistical model.",
+      "index": [
+        "Independent groups"
+      ]
+    },
+    "paired-observations": {
+      "label": "Paired observations",
+      "level": "Core",
+      "aliases": [
+        "paired comparisons"
+      ],
+      "definition": "Two linked observations, such as measurements from the two legs of the same patient."
+    },
+    "clustered-observations": {
+      "label": "Clustered observations",
+      "level": "Extensions",
+      "aliases": [
+        "clustered data"
+      ],
+      "definition": "Observations belonging to the same group, such as patients treated within a hospital, whose outcomes may be correlated.",
+      "auto": [
+        "clustered observations",
+        "clustered data"
+      ]
+    },
+    "repeated-measurements": {
+      "label": "Repeated measurements",
+      "level": "Extensions",
+      "aliases": [
+        "repeated measures",
+        "repeated visits"
+      ],
+      "definition": "Multiple observations collected from the same participant or experimental unit, often at different times.",
+      "auto": [
+        "Repeated measurements",
+        "repeated measures",
+        "repeated visits"
+      ]
+    },
+    "unit-of-randomization": {
+      "label": "Unit of randomization",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "What is assigned to a treatment: for example, a participant, hospital, or body site.",
+      "text": "What is assigned to treatment.",
+      "example": "Hospital"
+    },
+    "unit-of-measurement": {
+      "label": "Unit of measurement",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "What each recorded outcome describes: for example, a participant, lesion, or visit.",
+      "text": "What each recorded outcome describes.",
+      "example": "Patient"
+    },
+    "unit-of-analysis": {
+      "label": "Unit of analysis",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "What the analysis treats as a unit. The method must account for relationships among measurements from the same participant or group.",
+      "text": "The unit represented by each observation in the analysis.",
+      "example": "Patient in a model accounting for hospital clustering, or hospital in an analysis of hospital summaries"
+    },
+    "experimental-unit": {
+      "label": "Experimental unit",
+      "level": "Extensions",
+      "aliases": [
+        "experimental units"
+      ],
+      "definition": "The entity independently assigned to an intervention, such as a participant, cage or culture.",
+      "text": "The entity independently assigned to an intervention. In this example, it is the hospital. If treatment is assigned to cages, each cage is an experimental unit [@arrive2020].",
+      "related": "[Study design guide](#match-the-question-to-a-method-and-resource)"
+    },
+    "intracluster-correlation": {
+      "label": "Intracluster correlation coefficient (ICC)",
+      "level": "Extensions",
+      "aliases": [
+        "intracluster correlation coefficient",
+        "ICC",
+        "intracluster correlation"
+      ],
+      "definition": "A measure of how similar outcomes are within the same group, such as patients within a hospital.",
+      "text": "A measure of similarity between outcomes within a cluster. In a simple random intercept model, the ICC is the proportion of total outcome variance attributable to differences between clusters."
+    },
+    "design-effect": {
+      "label": "Design effect",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "A factor describing how a study design changes the variance of an estimate compared with a design using independent observations.",
+      "text": "The ratio of the variance of an estimate under the chosen design to that under a comparable design with independent observations. For equal cluster sizes $m$ and intracluster correlation $\\rho$, the design effect is approximately $1+(m-1)\\rho$."
+    },
+    "missing-outcome": {
+      "label": "Missing outcome",
+      "level": "Core",
+      "aliases": [
+        "missing outcomes",
+        "unavailable outcomes"
+      ],
+      "definition": "A required outcome measurement that is unavailable for analysis.",
+      "text": "An outcome required for the planned analysis that has not been recorded. A patient may discontinue treatment and still provide the outcome at the scheduled assessment.",
+      "auto": [
+        "Missing outcome",
+        "missing outcomes",
+        "unavailable outcomes"
+      ]
+    },
+    "dropout": {
+      "label": "Dropout",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Discontinuation of study participation before follow-up is complete.",
+      "text": "A participant ceases further participation in a study before the planned end of follow-up. Some outcomes may already have been collected.",
+      "auto": [
+        "Dropout"
+      ]
+    },
+    "differential-dropout": {
+      "label": "Differential dropout",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Different percentages of participants are lost from the study groups.",
+      "text": "The proportion of participants who drop out differs between study groups. Its implications depend on the reasons for missing outcomes and the analysis [@bell2013dropout].",
+      "related": "[Missing outcome scenarios](#explore-missing-outcomes)",
+      "auto": [
+        "Differential dropout"
+      ]
+    },
+    "treatment-crossover": {
+      "label": "Treatment switching",
+      "level": "Extensions",
+      "aliases": [
+        "treatment crossover"
+      ],
+      "definition": "A change from the assigned treatment to another treatment after randomization.",
+      "text": "A participant changes from the assigned treatment to another treatment after randomization. Compare with a planned [crossover trial](#crossover-trial).",
+      "related": "[Allowing for treatment switching](#treatment-switching)",
+      "index": [
+        "Treatment crossover"
+      ]
+    },
+    "treatment-contamination": {
+      "label": "Treatment contamination",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Participants assigned to the comparator receive some or all of the intervention being evaluated.",
+      "related": "[Treatment changes](#treatment-changes)"
+    },
+    "estimand": {
+      "label": "Estimand",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "The treatment effect or other population quantity the study aims to estimate, defined precisely.",
+      "text": "The population quantity a study aims to estimate. Its definition specifies the treatments, population, outcome, summary measure and handling of events such as treatment discontinuation [@iche9r1].\n\nFor example, researchers may ask about the effect of assigning neravixa or the effect patients would experience if they continued taking it throughout follow-up.",
+      "related": "[ICH E9(R1)](#ich-e9-r1)"
+    },
+    "statistical-simulation": {
+      "label": "Simulation",
+      "level": "Core",
+      "aliases": [
+        "simulations"
+      ],
+      "definition": "A computer experiment investigating study performance under specified assumptions.",
+      "text": "A computer experiment that generates data under specified assumptions and examines the resulting estimates and statistical decisions. The neuropathic pain examples simulate trials with different sample sizes to investigate power, precision and missing outcomes.",
+      "related": "[Introductory activity](#activity-1-one-study-then-many) | [Simulation walkthrough](#simulation)",
+      "auto": [
+        "Simulation",
+        "simulations"
+      ]
+    },
+    "planning-scenario": {
+      "label": "Planning scenario",
+      "level": "Extensions",
+      "aliases": [
+        "planning scenarios"
+      ],
+      "definition": "The assumptions used to choose the sample size.",
+      "auto": [
+        "Planning scenario",
+        "planning scenarios"
+      ]
+    },
+    "generating-scenario": {
+      "label": "Generating scenario",
+      "level": "Extensions",
+      "aliases": [
+        "generating scenarios",
+        "data generating scenario"
+      ],
+      "definition": "The population values used to generate simulated data.",
+      "auto": [
+        "Generating scenario",
+        "generating scenarios",
+        "data generating scenario"
+      ]
+    },
+    "simulation-repetitions": {
+      "label": "Simulation repetitions (B)",
+      "level": "Extensions",
+      "aliases": [
+        "simulation repetitions",
+        "simulation runs"
+      ],
+      "definition": "The number of independent simulated studies.",
+      "index": [
+        "B"
+      ],
+      "auto": [
+        "Simulation repetitions (B)",
+        "simulation repetitions",
+        "simulation runs"
+      ]
+    },
+    "monte-carlo-error": {
+      "label": "Monte Carlo error",
+      "level": "Extensions",
+      "aliases": [
+        "Monte Carlo uncertainty"
+      ],
+      "definition": "Random variation in simulation estimates caused by a limited number of repetitions.",
+      "text": "The difference between a simulation estimate and the quantity it estimates, arising from the limited number of simulation repetitions.",
+      "auto": [
+        "Monte Carlo error",
+        "Monte Carlo uncertainty"
+      ]
+    },
+    "monte-carlo-standard-error": {
+      "label": "Monte Carlo standard error (MCSE)",
+      "level": "Extensions",
+      "aliases": [
+        "Monte Carlo standard error",
+        "Monte Carlo standard errors",
+        "MCSE"
+      ],
+      "definition": "The typical amount a simulation estimate varies between independent batches of simulations.",
+      "text": "The standard deviation of a simulation estimate across independent repetitions of the simulation experiment. For estimated power of 80% based on 5,000 simulated trials, the MCSE is approximately 0.57 percentage points.",
+      "related": "[Precision of a simulation](#precision-of-a-simulation)",
+      "auto": [
+        "Monte Carlo standard error (MCSE)",
+        "Monte Carlo standard error",
+        "Monte Carlo standard errors",
+        "MCSE"
+      ]
+    },
+    "random-seed": {
+      "label": "Random seed",
+      "level": "Extensions",
+      "aliases": [
+        "random seeds"
+      ],
+      "definition": "A starting value used by a random number generator that helps reproduce a simulation when the algorithm and software settings are unchanged.",
+      "auto": [
+        "Random seed",
+        "random seeds"
+      ]
+    },
+    "sensitivity-analysis": {
+      "label": "Sensitivity analysis",
+      "level": "Core",
+      "aliases": [
+        "sensitivity analyses"
+      ],
+      "definition": "Checking how conclusions change when plausible assumptions are varied.",
+      "text": "Examining how results or conclusions change under alternative plausible assumptions. For example, calculate the required sample size for several treatment differences or examine power at those differences with a fixed sample size.",
+      "related": "[Planning assumptions](#stress-test-the-study-plan) | [Missing outcomes](#explore-missing-outcomes) | [Simulation activity](https://katatam.github.io/sample-size-calculation/book/simulation.html#activity-pain_simulation)",
+      "auto": [
+        "sensitivity analysis",
+        "sensitivity analyses"
+      ]
+    },
+    "frequentist-methods": {
+      "label": "Frequentist methods",
+      "level": "Extensions",
+      "aliases": [
+        "frequentist analysis",
+        "frequentist test"
+      ],
+      "definition": "Methods evaluated by how they perform across many repetitions of a study, such as how often they detect a true treatment difference.",
+      "text": "Methods evaluated by how they perform across repetitions of a study under specified population assumptions."
+    },
+    "prior-distribution": {
+      "label": "Prior distribution",
+      "level": "Extensions",
+      "aliases": [
+        "prior"
+      ],
+      "definition": "A distribution describing uncertainty about a quantity before the new study data are considered.",
+      "text": "A distribution describing uncertainty about a quantity before the new data are considered.",
+      "bookmarks": [
+        "prior-and-posterior-distributions"
+      ]
+    },
+    "posterior-distribution": {
+      "label": "Posterior distribution",
+      "level": "Extensions",
+      "aliases": [
+        "posterior"
+      ],
+      "definition": "A distribution describing uncertainty after a prior has been updated using the observed data and the statistical model."
+    },
+    "assurance": {
+      "label": "Assurance",
+      "level": "Extensions",
+      "aliases": [
+        "expected power"
+      ],
+      "definition": "The probability of meeting a success criterion, averaged over uncertainty in planning assumptions.",
+      "text": "The probability of meeting a specified success criterion, averaged over uncertainty in the planning assumptions [@kunzmann2021review; @pezeshk2003]."
+    },
+    "hybrid-planning": {
+      "label": "Hybrid planning",
+      "level": "Extensions",
+      "aliases": [
+        "hybrid approaches"
+      ],
+      "definition": "Averaging a frequentist test’s probability of success across plausible assumptions.",
+      "text": "Planning that averages the probability of success across plausible assumptions while retaining a frequentist analysis of the completed study [@kunzmann2021review]."
+    },
+    "bayesian-planning": {
+      "label": "Bayesian planning",
+      "level": "Extensions",
+      "aliases": [
+        "Bayesian approaches"
+      ],
+      "definition": "Evaluating how often future data would satisfy a prespecified Bayesian decision rule.",
+      "text": "Evaluating how often future observations would satisfy a specified Bayesian decision rule, given the planning distribution and analysis priors [@fda2010bayesian]."
+    },
+    "safeguard-power": {
+      "label": "Safeguard power",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Planning with a conservative confidence bound for a previously estimated effect.",
+      "text": "An approach to sample size planning that uses a conservative confidence bound for a previously estimated treatment effect [@perugini2014].",
+      "auto": [
+        "Safeguard power"
+      ]
+    },
+    "superiority": {
+      "label": "Superiority",
+      "level": "Extensions",
+      "aliases": [
+        "superiority comparison"
+      ],
+      "definition": "Establishing that one treatment produces a better outcome than another.",
+      "auto": [
+        "superiority"
+      ]
+    },
+    "noninferiority": {
+      "label": "Noninferiority",
+      "level": "Extensions",
+      "aliases": [
+        "non-inferiority"
+      ],
+      "definition": "Evidence that any loss of efficacy is smaller than a prespecified acceptable margin.",
+      "text": "Establishing that any loss of efficacy relative to the comparator is smaller than a prespecified acceptable margin [@piaggio2012consortni].",
+      "auto": [
+        "Noninferiority",
+        "non-inferiority"
+      ]
+    },
+    "noninferiority-margin": {
+      "label": "Noninferiority margin",
+      "level": "Extensions",
+      "aliases": [
+        "non-inferiority margin"
+      ],
+      "definition": "The largest acceptable loss of efficacy.",
+      "text": "The largest loss of efficacy considered acceptable for the new treatment, requiring clinical and statistical justification [@fda2016noninferiority].",
+      "auto": [
+        "noninferiority margin",
+        "non-inferiority margin"
+      ]
+    },
+    "equivalence": {
+      "label": "Equivalence",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Evidence that the treatment difference lies within prespecified acceptable limits.",
+      "text": "Establishing that the treatment difference lies within prespecified lower and upper limits of acceptable difference.",
+      "auto": [
+        "Equivalence"
+      ]
+    },
+    "success-criterion": {
+      "label": "Success criterion",
+      "level": "Extensions",
+      "aliases": [
+        "success criteria"
+      ],
+      "definition": "A prespecified rule determining whether the study has achieved its statistical objective.",
+      "text": "A prespecified rule determining whether the study has achieved its statistical objective. See [three planning approaches](#further-planning-approaches) for the same trial.",
+      "auto": [
+        "Success criterion",
+        "success criteria"
+      ]
+    },
+    "multiplicity": {
+      "label": "Multiplicity",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Multiple opportunities for false-positive claims across a specified set of tests. The intended claims determine the appropriate error control.",
+      "text": "Multiple opportunities to make false-positive claims across a specified set of tests, such as several outcomes, treatment comparisons or interim analyses. The intended claims and success rule determine the appropriate error control. See [multiple outcomes and comparisons](#multiple-outcomes-comparisons)."
+    },
+    "co-primary-outcomes": {
+      "label": "Co-primary outcomes",
+      "level": "Extensions",
+      "aliases": [
+        "co-primary endpoints"
+      ],
+      "definition": "Primary outcomes whose required tests must all succeed to support the intended joint claim.",
+      "text": "Two or more primary outcomes for which every required test must succeed to support the intended joint claim. Planning concerns the probability that all tests succeed, with their dependence taken into account. See [testing strategies](#multiple-outcomes-comparisons)."
+    },
+    "operating-characteristics": {
+      "label": "Operating characteristics",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "How a study design performs when repeated under specified assumptions.",
+      "text": "Measures describing how a statistical procedure or study design performs across repeated studies under specified assumptions. Examples include power, error probabilities and expected sample size. See [simulating interim decisions](#simulating-decision-rules).",
+      "auto": [
+        "Operating characteristics"
+      ]
+    },
+    "interim-analysis": {
+      "label": "Interim analysis",
+      "level": "Extensions",
+      "aliases": [
+        "interim analyses"
+      ],
+      "definition": "An analysis of accumulating trial results before the planned final analysis.",
+      "text": "An analysis of accumulating trial results before the planned final analysis. Its purpose, timing and possible consequences should be specified in advance. See [interim analyses and stopping guidelines](#interim-analyses-stopping)."
+    },
+    "futility": {
+      "label": "Futility",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "A low prospect of demonstrating the planned benefit under a specified decision rule and assumptions.",
+      "text": "A low prospect of demonstrating the planned benefit under the stated assumptions. A prespecified futility rule may support [stopping a trial early](#interim-analyses-stopping)."
+    },
+    "group-sequential-design": {
+      "label": "Group-sequential design",
+      "level": "Extensions",
+      "aliases": [
+        "group-sequential designs",
+        "group sequential design"
+      ],
+      "definition": "A trial with planned analyses and stopping opportunities, using a testing procedure that accounts for the repeated analyses.",
+      "text": "A trial design with planned analyses of accumulating data and prespecified opportunities to stop. Its testing procedure accounts for the repeated analyses to control the overall Type I error probability. See [interim analyses](#interim-analyses-stopping)."
+    },
+    "adaptive-design": {
+      "label": "Adaptive design",
+      "level": "Extensions",
+      "aliases": [
+        "adaptive designs"
+      ],
+      "definition": "A design allowing prespecified changes, such as revising sample size, in response to accumulating trial data.",
+      "text": "A design allowing prespecified changes in response to accumulating trial data, such as revising sample size or selecting treatment arms. The decision rules and final analysis are planned and evaluated together. See [sample-size re-estimation](#sample-size-re-estimation)."
+    },
+    "sample-size-re-estimation-definition": {
+      "label": "Sample size re-estimation",
+      "level": "Extensions",
+      "aliases": [
+        "sample-size re-estimation"
+      ],
+      "definition": "Revising sample size during a study according to a prespecified procedure.",
+      "text": "A planned procedure for reconsidering the sample size using information accumulated during an ongoing study [@fdaadaptive2019]. See [blinded and unblinded re-estimation](#sample-size-re-estimation).",
+      "auto": [
+        "Sample size re-estimation",
+        "sample-size re-estimation"
+      ]
+    },
+    "sample-size-justification": {
+      "label": "Sample size justification",
+      "level": "Core",
+      "aliases": [],
+      "definition": "An explanation of why the proposed or available sample size is appropriate for the research question.",
+      "text": "An explanation of why the proposed or available sample size is appropriate for the research question. It describes the assumptions, their supporting evidence, the statistical method and what the study is expected to establish.",
+      "related": "[Sample size calculation report](#complete-calculation-report)",
+      "auto": [
+        "Sample size justification"
+      ]
+    },
+    "study-protocol": {
+      "label": "Study protocol",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The written plan for a study, including its question, design, procedures and intended analysis.",
+      "text": "The written plan prepared before a study starts. It describes the question, design, participants, interventions, outcomes, sample size justification and analysis [@spiritconsort2025]."
+    },
+    "statistical-analysis-plan": {
+      "label": "Statistical analysis plan (SAP)",
+      "level": "Core",
+      "aliases": [
+        "statistical analysis plan",
+        "SAP"
+      ],
+      "definition": "The detailed plan for analyzing study data.",
+      "text": "A document specifying how the study data will be analyzed, including outcomes, statistical methods, analysis populations and handling of missing observations [@umcgsap]. See [protocols and supporting records](#reproducibility-record).",
+      "auto": [
+        "Statistical analysis plan (SAP)",
+        "statistical analysis plan",
+        "SAP"
+      ]
+    },
+    "computational-reproducibility": {
+      "label": "Computational reproducibility",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The ability to obtain consistent results using the same data, inputs, procedures and software.",
+      "text": "The ability to obtain consistent results using the same data, inputs, computational procedures and software. Record the code, settings and software versions [@nas2019; @unesco2021].",
+      "auto": [
+        "Computational reproducibility"
+      ]
+    },
+    "replication": {
+      "label": "Replication",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Investigating the same research question using new data.",
+      "text": "Investigating the same scientific question using newly collected data and examining whether the findings are consistent with previous research [@nas2019]. Compare with [computational reproducibility](#computational-reproducibility)."
+    },
+    "open-science": {
+      "label": "Open science",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Making research methods, materials and findings available for scrutiny and reuse.",
+      "text": "Practices that make research methods, materials and findings accessible for scrutiny and reuse, subject to appropriate ethical and confidentiality requirements [@unesco2021]. See [why reproducibility matters](#why-reproducibility-matters).",
+      "auto": [
+        "Open science"
+      ]
+    },
+    "research-ethics-committee": {
+      "label": "Research ethics committee (REC)",
+      "level": "Core",
+      "aliases": [
+        "research ethics committee",
+        "REC"
+      ],
+      "definition": "An independent committee that reviews a study's scientific justification and protection of participants. Its name and responsibilities vary by country.",
+      "text": "An independent committee that reviews research involving human participants, including its scientific justification and protection of participants. Names and legal responsibilities vary by country. The [Declaration of Helsinki](https://www.wma.net/policies-post/wma-declaration-of-helsinki/) describes the international ethical principles. Applicable national requirements determine the review process."
+    },
+    "institutional-review-board": {
+      "label": "Institutional review board (IRB)",
+      "level": "Core",
+      "aliases": [
+        "IRB",
+        "institutional review board"
+      ],
+      "definition": "The usual US term for a committee that reviews research involving human participants.",
+      "text": "The usual US term for a committee that reviews research involving human participants. Applicable Food and Drug Administration (FDA) or Department of Health and Human Services (HHS) rules define its responsibilities and the studies requiring review. See the [FDA guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/institutional-review-boards-frequently-asked-questions) and [HHS overview](https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/45-cfr-46/index.html)."
+    },
+    "wmo": {
+      "label": "WMO",
+      "level": "Core",
+      "aliases": [
+        "Medical Research Involving Human Subjects Act (WMO)"
+      ],
+      "definition": "The Medical Research Involving Human Subjects Act: Dutch legislation covering specified medical research involving people.",
+      "text": "The Medical Research Involving Human Subjects Act is Dutch legislation governing research within its scope. Such research needs prior ethical review. The applicable framework depends on the study. The [CCMO guidance](https://english.ccmo.nl/investigators) explains the review routes."
+    },
+    "metc": {
+      "label": "METC",
+      "level": "Core",
+      "aliases": [
+        "medical research ethics committee (METC, or MREC in English)",
+        "MREC"
+      ],
+      "definition": "An accredited medical research ethics committee in the Netherlands. It reviews studies assigned to it under the applicable rules.",
+      "text": "An accredited medical research ethics committee, or MREC in English, reviews most WMO research. Review considers scientific value, participant protection, and the balance of risks and potential benefits."
+    },
+    "ccmo": {
+      "label": "CCMO",
+      "level": "Core",
+      "aliases": [],
+      "definition": "The Central Committee on Research Involving Human Subjects in the Netherlands. It oversees ethics review and directly reviews specified categories of research.",
+      "text": "The Central Committee on Research Involving Human Subjects directly reviews specified categories of research and has national oversight responsibilities. The [official review guidance](https://english.ccmo.nl/investigators/primary-submission-to-the-review-committee) specifies which studies are reviewed by the CCMO and which by an accredited METC."
+    },
+    "ich-e9": {
+      "label": "ICH E9",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Statistical principles for clinical trials.",
+      "text": "[International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, E9](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9-statistical-principles-clinical-trials) [@iche91998].",
+      "example": "Statistical principles for clinical trials"
+    },
+    "ich-e9-r1": {
+      "label": "ICH E9(R1)",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Estimands and sensitivity analysis in clinical trials.",
+      "text": "[Addendum on Estimands and Sensitivity Analysis in Clinical Trials](https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf) [@iche9r1].",
+      "example": "Estimands and sensitivity analysis in clinical trials",
+      "auto": [
+        "ICH E9(R1)"
+      ]
+    },
+    "spirit": {
+      "label": "SPIRIT",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Preparing randomized trial protocols.",
+      "text": "[Standard Protocol Items: Recommendations for Interventional Trials](https://www.consort-spirit.org/) [@spiritconsort2025].",
+      "example": "Preparing randomized trial protocols"
+    },
+    "consort": {
+      "label": "CONSORT",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Reporting randomized trials.",
+      "text": "[Consolidated Standards of Reporting Trials](https://www.consort-spirit.org/) [@consortee2025].",
+      "example": "Reporting randomized trials"
+    },
+    "strobe": {
+      "label": "STROBE",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Reporting observational studies.",
+      "text": "[Strengthening the Reporting of Observational Studies in Epidemiology](https://www.strobe-statement.org/) [@strobe2007].",
+      "example": "Reporting observational studies",
+      "auto": [
+        "STROBE"
+      ]
+    },
+    "stard": {
+      "label": "STARD",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Reporting diagnostic accuracy studies.",
+      "text": "[Standards for Reporting Diagnostic Accuracy Studies](https://www.equator-network.org/reporting-guidelines/stard/) [@stard2015].",
+      "example": "Reporting diagnostic accuracy studies",
+      "auto": [
+        "STARD"
+      ]
+    },
+    "delta2": {
+      "label": "DELTA²",
+      "level": "Core",
+      "aliases": [],
+      "definition": "Choosing and justifying a target difference.",
+      "text": "[Difference ELicitation in TriAls, second guidance project](https://doi.org/10.3310/hta23600) [@cook2018delta2; @cook2019delta2].",
+      "example": "Choosing and justifying a target difference"
+    },
+    "tripod-ai": {
+      "label": "TRIPOD+AI",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Reporting clinical prediction model studies.",
+      "text": "[Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis, updated for regression and machine learning methods](https://www.tripod-statement.org/) [@tripodai2024].",
+      "example": "Reporting clinical prediction model studies",
+      "auto": [
+        "TRIPOD+AI"
+      ]
+    },
+    "arrive": {
+      "label": "ARRIVE",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Reporting animal research.",
+      "text": "[Animal Research: Reporting of In Vivo Experiments](https://arriveguidelines.org/arrive-guidelines/sample-size) [@arrive2020].",
+      "example": "Reporting animal research",
+      "auto": [
+        "ARRIVE"
+      ]
+    }
+  }
+}

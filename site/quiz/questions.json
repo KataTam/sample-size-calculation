@@ -632,7 +632,7 @@
       "question": "Which sequence describes a simulation-based power assessment?",
       "options": [
         "Generate and analyze each independent trial, then summarize rejections",
-        "Generate one trial, analyze it, report its p-value as power",
+        "Generate one trial, analyze it, report its p value as power",
         "Generate trials, keep significant results, average their estimated effects",
         "Generate larger trials, stop at significance, report that sample size"
       ],
@@ -746,7 +746,7 @@
         "The desired frequency of statistically significant study results",
         "The chance that the population quantity changes between studies",
         "A useful interval width at a chosen confidence level",
-        "A p-value cutoff for rejecting the zero-effect hypothesis"
+        "A p value cutoff for rejecting the zero-effect hypothesis"
       ],
       "answer": 2,
       "explanation": "Estimation concerns the population quantity. precision concerns uncertainty around its estimate. Interval width at a stated confidence level can guide planning.",
@@ -1058,7 +1058,7 @@
       "question": "What is computational reproducibility in this tutorial?",
       "options": [
         "Consistent results from the same inputs and procedures",
-        "The same p-value after collecting an independent patient sample",
+        "The same p value after collecting an independent patient sample",
         "A similar plot produced by a different unspecified calculation",
         "The preferred result obtained by repeatedly rerunning a calculation"
       ],
@@ -1104,7 +1104,7 @@
       "options": [
         "The final recruitment total, entered in the protocol and SAP",
         "The software name and target power, recorded before recruitment",
-        "The smallest observed p-value and the final number of patients",
+        "The smallest observed p value and the final number of patients",
         "Inputs, software, decision rules, planned analysis and dated protocol/SAP documents"
       ],
       "answer": 3,
@@ -1112,7 +1112,7 @@
       "feedback": [
         "The total omits the assumptions and decision procedure.",
         "The software name and power omit the settings, success rule and interim procedure.",
-        "A selected p-value does not document the planning process.",
+        "A selected p value does not document the planning process.",
         "The full decision procedure affects the calculation. Dated plans, software, code and inputs let another researcher check how the result and decisions were obtained."
       ]
     },
@@ -1387,7 +1387,7 @@
         "A conclusion that the treatments are identical following non-significance",
         "A noninferiority margin selected after inspecting the observed treatment effect",
         "A justified margin, hypothesis and corresponding interval assessment",
-        "An increased p-value cutoff applied to the original superiority result"
+        "An increased p value cutoff applied to the original superiority result"
       ],
       "answer": 2,
       "explanation": "Non-inferiority evaluates a prespecified unacceptable disadvantage, with its own margin and assumptions."
@@ -1455,7 +1455,7 @@
         "The power calculated from the single most favorable treatment percentage",
         "The number of simulation repetitions substituted for the required patient count",
         "Power at the planned count and required count at 20 points",
-        "The pilot p-value used as the only justification for the original plan"
+        "The pilot p value used as the only justification for the original plan"
       ],
       "answer": 2,
       "explanation": "These two views distinguish the performance of the chosen design from the requirement under a different planning assumption."

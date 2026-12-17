@@ -79,7 +79,7 @@ single_population_ui <- function(id) {
         activity_help("Use the expected percentage with the event in this one population, supported by earlier data. It determines variability for planning and supplies the probability used in the simulations.", for_input=ns("probability"))),
       percent_slider(ns("confidence"), "Confidence level (%)", .8, .99, .95),
       tags$details(tags$summary("Recruitment and simulation settings"),
-        percent_slider(ns("dropout"), "Expected loss to follow-up (%)", 0, .5, .1),
+        percent_slider(ns("dropout"), "Expected missing outcomes (%)", 0, .5, .1),
         conditionalPanel(sprintf("input['%s'] == 'means'", ns("outcome")),
           numericInput(ns("mean"), "Population mean used in simulation", 3),
           activity_help("This known mean lets you check the simulated intervals. With the SD and width target fixed, changing the mean leaves the required sample size unchanged.", for_input=ns("mean"))),

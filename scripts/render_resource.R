@@ -17,10 +17,14 @@ render_resource <- function(include_pdf = TRUE) {
   draw_three_pain_trials(preview_trials)
   dev.off()
   on.exit(setwd(root), add = TRUE)
+  glossary_python <- Sys.getenv("PYTHON", unset = if (nzchar(Sys.which("python3"))) "python3" else "python")
+  if (system2(glossary_python, "scripts/build_glossary.py") != 0L) stop("Glossary generation failed")
   glossary_json <- paste(readLines("data/glossary-terms.json", encoding = "UTF-8"), collapse = "\n")
   glossary_js <- paste(readLines("module/glossary-tooltips.js", encoding = "UTF-8"), collapse = "\n")
-  writeLines(paste0('<script type="application/json" id="glossary-definitions">', glossary_json,
-    '</script>\n<script>', glossary_js, '</script>'), "module/glossary-support.html", useBytes = TRUE)
+  index_js <- paste(readLines("module/glossary-index.js", encoding = "UTF-8"), collapse = "\n")
+  index_css <- paste(readLines("module/glossary-index.css", encoding = "UTF-8"), collapse = "\n")
+  writeLines(paste0('<style>', index_css, '</style><script type="application/json" id="glossary-definitions">', glossary_json,
+    '</script>\n<script>', glossary_js, '</script><script>', index_js, '</script>'), "module/glossary-support.html", useBytes = TRUE)
   menu_json <- paste(readLines("module/activity-contents.json", encoding = "UTF-8"), collapse = "\n")
   moved_json <- paste(readLines("module/moved-sections.json", encoding = "UTF-8"), collapse = "\n")
   reading_js <- paste(readLines("module/reading-support.js", encoding = "UTF-8"), collapse = "\n")

@@ -6,6 +6,8 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Reorganized the glossary into 13 topics, added an alphabetical index and search, and aligned 160 definitions with the examples, activities and tooltips. The standalone glossary now includes formatted references.
+
 - Shortened Chapters 4–8 and the discharge exercise. Added 14 glossary entries and tooltips, grouped study design resources by question and introduced a peer review of the calculation report.
 
 - Shortened Chapters 1–3, moved definitions into the glossary and added tooltips. The full appraisal checklist and supporting explanations remain available within the chapters.

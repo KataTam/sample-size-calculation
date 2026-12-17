@@ -63,7 +63,7 @@ for (const chapter of core) {
   assert.equal(await page.locator('h2').filter({hasText:'Activity: Calculate a sample size'}).count(),0);
   const normalFigure=page.locator('[id="fig:normal-multiplier"]').locator('..');
   assert.equal(await normalFigure.locator('img').count(),1);
-  assert.match(await page.locator('#two-means').innerText(),/pooled two-sample t-test accounts for estimating the common standard deviation from the data and requires 60 patients per group/);
+  assert.match(await page.locator('#two-means').innerText(),/normal approximation gives 59 patients per group after rounding\. The planned two-sample t-test uses the pooled standard deviation to estimate the common standard deviation and requires 60 patients per group/);
   const zLink=page.locator('a[data-glossary-term="z-value"]').first();
   await zLink.hover();
   await page.locator('#glossary-tooltip').waitFor({state:'visible'});

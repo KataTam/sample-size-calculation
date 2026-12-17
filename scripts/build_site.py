@@ -135,7 +135,7 @@ def page(source, target):
     reader = "markdown" if source.name in {"glossary.md", "common-mistakes.md", "study-design-guide.md"} else "gfm"
     citation_args = (["--citeproc", "--bibliography=" + str(ROOT / "module/references.bib"),
                       "--csl=" + str(ROOT / "module/apa.csl")]
-                     if source.name == "study-design-guide.md" else [])
+                     if source.name in {"study-design-guide.md", "glossary.md"} else [])
     # Reuse the chapter's evaluated prevalence example on the separate guide.
     rendered_source = ROOT / "build/study-design-guide.md" if source.name == "study-design-guide.md" else source
     if not rendered_source.is_file():
@@ -159,6 +159,15 @@ def page(source, target):
         "--metadata", "pagetitle=" + title, "--metadata", "lang=en", "--css", css, "--mathjax", "--output", str(target)],
         input=guide_text, text=True, encoding="utf-8", check=True)
     text = target.read_text(encoding="utf-8")
+    if source.name == "glossary.md":
+        css = (ROOT / "module/glossary-index.css").read_text(encoding="utf-8")
+        js = (ROOT / "module/glossary-index.js").read_text(encoding="utf-8")
+        entries = (ROOT / "data/glossary-terms.json").read_text(encoding="utf-8")
+        text = text.replace("</head>", f"<style>{css}</style></head>")
+        text = text.replace("</body>", f'<script type="application/json" id="glossary-definitions">{entries}</script><script>{js}</script></body>')
+        if "citation" not in text or "[@" in text or 'id="refs"' not in text:
+            raise RuntimeError("Standalone glossary references were not resolved")
+        shutil.copy2(ROOT / "data/glossary-terms.json", target.with_name("glossary-terms.json"))
     if source.name == "NEWS.md":
         text = text.replace('<body>', '<body class="updates-page"><main id="updates-main">').replace('</body>', '</main></body>')
     if 'class="activity consider-check"' in text:

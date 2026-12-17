@@ -63,7 +63,7 @@ ui <- fluidPage(
     app_input_group("Planning options", advanced = TRUE, collapsed = TRUE,
       checkboxInput("unknown_p", "Use 50% for conservative planning", FALSE),
       activity_details("Why use 50%?", p("In this approximation, 50% gives the largest sample requirement for a fixed width and confidence level. Simulations still use your anticipated percentage.")),
-      percent_slider("dropout", "Expected loss or nonresponse (%)", 0, .80, 0, step = .01),
+      percent_slider("dropout", "Expected missing outcomes (%)", 0, .80, 0, step = .01),
       activity_help("Allow for unavailable outcome status. When estimating retention, a known departure is an observed outcome; an additional allowance applies when retention status itself is unknown.", for_input = "dropout"),
       tags$details(tags$summary("Reproducibility settings"), numericInput("seed", "Random seed", 20260942, min = 0, max = 2147483647, step = 1), p("The random seed is a starting number for the simulation. Using the same seed with the same settings reproduces the same simulated sample in this app. Change it to generate another sample under those assumptions. It does not change the calculated sample size requirement.")))),
   mainPanel(width = 8, textOutput("case_title"), textOutput("bridge_status"), tabsetPanel(id = "precision_view",

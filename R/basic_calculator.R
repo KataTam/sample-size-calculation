@@ -27,7 +27,7 @@ basic_calculator_ui <- function(outcome) {
         activity_help("A 5% setting allows a 5% false-positive probability when the population outcomes are equal. A smaller setting generally requires more participants.", for_input = "alpha"),
         activity_help("A 90% setting aims to detect the target difference in 90% of repeated studies when that difference is true. Higher targets require more participants.", for_input = "power")),
       app_input_group("Recruitment", collapsed = TRUE,
-        percent_slider("dropout", "Expected loss to follow-up (%)", 0, .50, 0, step = .01),
+        percent_slider("dropout", "Expected missing outcomes (%)", 0, .50, 0, step = .01),
         activity_help("Use the percentage expected to lack the primary outcome at follow-up, supported by comparable studies. For 10% loss, recruitment is the analyzable count divided by 0.90, rounded up.", for_input = "dropout"))),
     mainPanel(width = 8, tabsetPanel(id = "calculator_view",
       tabPanel("Overview",

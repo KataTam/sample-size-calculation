@@ -1,0 +1,26 @@
+/* Index in the book, downloadable HTML and standalone glossary. */
+#glossary-index .glossary-letters {display:flex;flex-wrap:wrap;gap:.45em;align-items:flex-start}
+#glossary-index .glossary-letter {padding:0;margin:0;border:1px solid #96aebc;background:transparent;color:inherit;min-width:2.8em}
+#glossary-index .glossary-letter[open] {flex-basis:100%}
+#glossary-index .glossary-letter summary {padding:.4em .6em;min-height:44px;cursor:pointer}
+#glossary-index .glossary-entries {padding:.2em .8em .8em;line-height:2}
+#glossary-index .glossary-search {margin:.8em 0}
+#glossary-index .glossary-search input {display:block;width:100%;max-width:34em;font:inherit;color:inherit;background:transparent;border:1px solid #7790a3;border-radius:4px;padding:.45em}
+#glossary-index .glossary-search [role=status] {display:block;margin:.45em 0}
+#glossary-index [hidden] {display:none!important}
+#glossary-index a:focus-visible,#glossary-index input:focus-visible,#glossary-index summary:focus-visible {outline:3px solid #397ba5;outline-offset:2px}
+.glossary-related {font-size:.92em;margin:0 0 1.15em 1.6em}
+:is(#glossary,#tutorial-glossary) :is(td,th,dt,dd) {overflow-wrap:break-word}
+:is(#glossary,#tutorial-glossary) [id] {scroll-margin-top:5em}
+:is(#glossary,#tutorial-glossary) span:target {background:#ffe5a0;color:#332800}
+@media print {
+  #glossary-index .glossary-search {display:none}
+  #glossary-index .glossary-letters {display:block;font:9pt/1.35 Arial,sans-serif}
+  #glossary-index .glossary-letter {border:none;margin:.4em 0;break-inside:avoid}
+  #glossary-index .glossary-letter summary {padding:0;min-height:auto;display:inline}
+  #glossary-index .glossary-entries {display:inline;padding:0 0 0 .45em;line-height:1.35}
+  #tutorial-glossary dt {break-after:avoid}
+  #tutorial-glossary dd {break-inside:avoid}
+  #tutorial-glossary .glossary-related {break-before:avoid}
+  #tutorial-glossary table {break-inside:auto}
+}
