@@ -5,7 +5,7 @@
     "aliases": [
       "PICO"
     ],
-    "definition": "A framework for defining a research question about an intervention.",
+    "definition": "A way to frame a treatment question by specifying the population, intervention, comparator and outcome.",
     "level": "Core",
     "auto": [
       "PICO"
@@ -17,7 +17,7 @@
     "aliases": [
       "PECO"
     ],
-    "definition": "A framework for defining a research question about an exposure.",
+    "definition": "A way to frame a research question by specifying the population, exposure, comparator and outcome.",
     "level": "Core",
     "auto": []
   },
@@ -27,7 +27,7 @@
     "aliases": [
       "Primary outcome"
     ],
-    "definition": "The main outcome used to answer the research question and guide sample size planning.",
+    "definition": "The main measurement or event used to answer the study question and plan the sample size.",
     "level": "Core",
     "auto": [
       "primary outcome"
@@ -42,7 +42,7 @@
       "operational definition",
       "operationalized"
     ],
-    "definition": "The rule used to turn a concept into a measurable outcome.",
+    "definition": "Defining exactly how a concept will be measured, including what counts as an outcome and when it is assessed.",
     "level": "Core",
     "auto": []
   },
@@ -81,7 +81,7 @@
       "Ordinal outcome",
       "ordered outcomes"
     ],
-    "definition": "Categories with a meaningful order.",
+    "definition": "An outcome recorded in categories with a meaningful order, such as mild, moderate and severe pain.",
     "level": "Core",
     "auto": [
       "ordinal outcome",
@@ -95,7 +95,7 @@
       "Nominal outcome",
       "unordered categories"
     ],
-    "definition": "Categories without a natural order.",
+    "definition": "An outcome recorded in categories without a natural order, such as blood groups.",
     "level": "Core",
     "auto": [
       "Nominal outcome",
@@ -110,7 +110,7 @@
       "counts",
       "count outcomes"
     ],
-    "definition": "The number of times an event occurs.",
+    "definition": "The number of times an event occurs, such as the number of hospital admissions in a year.",
     "level": "Core",
     "auto": [
       "count outcome",
@@ -125,7 +125,7 @@
       "time-to-event outcome",
       "time-to-event"
     ],
-    "definition": "The time from a defined starting point until an event occurs, allowing for incomplete follow-up.",
+    "definition": "The time from a defined starting point to an event. If the event has yet to occur when observation ends, the time already observed still provides information.",
     "level": "Core",
     "auto": [
       "Time to event",
@@ -152,7 +152,7 @@
       "Observational study",
       "observational studies"
     ],
-    "definition": "Researchers observe exposures and outcomes without assigning the exposure.",
+    "definition": "A study in which researchers collect and analyze data without assigning participants to treatments or exposures.",
     "level": "Core",
     "auto": [
       "Observational study",
@@ -214,7 +214,7 @@
       "cluster randomized trials",
       "cluster-randomized trials"
     ],
-    "definition": "Entire groups are randomized to treatment.",
+    "definition": "A trial in which entire groups, such as clinics, are assigned to treatments by chance.",
     "level": "Extensions",
     "auto": [
       "Cluster randomized trial",
@@ -258,7 +258,7 @@
       "Progression criteria",
       "progression criterion"
     ],
-    "definition": "Conditions specified before a pilot starts to guide whether a main study should proceed, be modified or stop.",
+    "definition": "Rules set before a pilot study begins for deciding whether to start the main study, change the plan or stop.",
     "level": "Extensions",
     "auto": []
   },
@@ -270,7 +270,7 @@
       "crossover design",
       "crossover trials"
     ],
-    "definition": "Participants receive different treatments in successive periods and contribute to their own comparison.",
+    "definition": "A trial in which each participant receives different treatments in successive periods, allowing comparisons within the same person.",
     "level": "Extensions",
     "auto": []
   },
@@ -298,7 +298,7 @@
       "N-of-1",
       "n-of-1 design"
     ],
-    "definition": "A prospective comparison of treatments within one person over repeated treatment periods, often with randomized sequences.",
+    "definition": "A trial comparing treatments in one person over several treatment periods, often with the order chosen at random.",
     "level": "Extensions",
     "auto": []
   },
@@ -309,7 +309,7 @@
       "Population parameter",
       "population parameters"
     ],
-    "definition": "A numerical characteristic of a population.",
+    "definition": "A numerical characteristic of the entire population of interest, such as the percentage who experience pain relief.",
     "level": "Core",
     "auto": []
   },
@@ -334,7 +334,7 @@
       "planning assumptions",
       "planning values"
     ],
-    "definition": "A value or condition assumed when planning a study.",
+    "definition": "A value or condition used to plan a study, such as the percentage of patients expected to improve with standard treatment.",
     "level": "Core",
     "auto": [
       "Planning assumption",
@@ -351,7 +351,7 @@
       "sample sizes",
       "n"
     ],
-    "definition": "The number of observations or participants in a study, group or analysis, as specified.",
+    "definition": "The number of participants or observations in the whole study, in a group or in a particular analysis.",
     "level": "Core",
     "auto": []
   },
@@ -376,7 +376,7 @@
       "Event probability",
       "event probabilities"
     ],
-    "definition": "How likely an event is within a specified period.",
+    "definition": "The chance that a person will experience a particular event within a specified period.",
     "level": "Core",
     "auto": []
   },
@@ -388,7 +388,7 @@
       "observed proportions",
       "proportion"
     ],
-    "definition": "The fraction of observations with a particular outcome.",
+    "definition": "The number of people with a particular outcome divided by the number assessed.",
     "level": "Core",
     "auto": []
   },
@@ -399,7 +399,7 @@
       "Rate",
       "recruitment rate"
     ],
-    "definition": "The frequency of events per unit of time or observation time.",
+    "definition": "The number of events per unit of observation time, such as hospital admissions per 100 patient years of follow-up.",
     "level": "Core",
     "auto": []
   },
@@ -423,7 +423,7 @@
       "equal allocation",
       "allocation ratios"
     ],
-    "definition": "The planned relative numbers of participants assigned to each group.",
+    "definition": "The planned relative numbers of participants in the study groups. A ratio of 1 to 1 means equal group sizes.",
     "level": "Core",
     "auto": [
       "Allocation ratio",
@@ -493,7 +493,7 @@
       "difference observed in the pilot",
       "observed pilot difference"
     ],
-    "definition": "The treatment difference estimated from an earlier study or sample.",
+    "definition": "The difference measured between groups in an earlier study or sample.",
     "level": "Core",
     "auto": []
   },
@@ -503,7 +503,7 @@
     "aliases": [
       "Target difference"
     ],
-    "definition": "The difference at which the study is designed to achieve its chosen power.",
+    "definition": "The difference between groups that the study is designed to detect with a specified probability.",
     "level": "Core",
     "auto": [
       "Target difference"
@@ -518,7 +518,7 @@
       "clinically important difference",
       "Minimum worthwhile benefit"
     ],
-    "definition": "The smallest treatment benefit judged worthwhile.",
+    "definition": "The smallest treatment benefit that patients and clinicians consider worth the risks and burdens of treatment.",
     "level": "Core",
     "auto": [
       "clinical threshold",
@@ -533,7 +533,7 @@
       "between-group difference",
       "between-group differences"
     ],
-    "definition": "A comparison of group averages or percentages. It does not predict an individual patient's benefit.",
+    "definition": "A difference between group averages or percentages. It does not tell you how much an individual patient would benefit.",
     "level": "Core",
     "auto": []
   },
@@ -544,7 +544,7 @@
       "Percentage points",
       "percentage-point"
     ],
-    "definition": "The difference between two percentages, such as 16 percentage points from 80% to 96%.",
+    "definition": "The units used when subtracting one percentage from another. An increase from 30% to 60% is 30 percentage points.",
     "level": "Core",
     "auto": []
   },
@@ -569,7 +569,7 @@
       "risk difference",
       "difference in proportions"
     ],
-    "definition": "The difference between two event probabilities.",
+    "definition": "The result of subtracting the event probability in one group from that in another. For percentages, the result is in percentage points.",
     "level": "Core",
     "auto": [
       "absolute difference",
@@ -585,7 +585,7 @@
       "risk ratios",
       "RR"
     ],
-    "definition": "The event probability in one group divided by that in the comparison group.",
+    "definition": "The probability of an event in one group divided by the probability of the same event in the comparison group.",
     "level": "Core",
     "auto": [
       "risk ratio",
@@ -600,7 +600,7 @@
       "odds ratios",
       "OR"
     ],
-    "definition": "The odds of an event in one group divided by the odds in the comparison group.",
+    "definition": "The odds of an event in one group divided by the odds in another. Odds are the probability of the event divided by the probability of its absence.",
     "level": "Core",
     "auto": [
       "odds ratio",
@@ -615,7 +615,7 @@
       "difference in means",
       "mean differences"
     ],
-    "definition": "The difference between two group averages, in the outcome's original units. Here, novel treatment minus standard treatment.",
+    "definition": "The result of subtracting one group average from another, expressed in the original measurement units.",
     "level": "Core",
     "auto": []
   },
@@ -640,7 +640,7 @@
       "Cohen’s d",
       "SMD"
     ],
-    "definition": "The difference between two group means divided by the common within-group standard deviation.",
+    "definition": "The difference between two group averages expressed in units of the typical variation among individuals within each group. A value of 0.5 means half a standard deviation.",
     "level": "Core",
     "auto": [
       "Cohen's d",
@@ -657,7 +657,7 @@
       "standardized effect",
       "Standardized effect"
     ],
-    "definition": "A treatment effect expressed without the original measurement units.",
+    "definition": "A treatment difference expressed relative to the spread of the measurements so that it has no units.",
     "level": "Core",
     "auto": []
   },
@@ -671,7 +671,7 @@
       "standard deviations",
       "Variability"
     ],
-    "definition": "How much individual observations vary.",
+    "definition": "A measure of how widely individual measurements are spread around their average, in the same units as the measurements.",
     "level": "Core",
     "auto": [
       "standard deviation",
@@ -688,7 +688,7 @@
       "SE",
       "standard errors"
     ],
-    "definition": "How much an estimate varies across repeated samples.",
+    "definition": "The typical amount an estimate varies across repeated samples of the same size from the same population.",
     "level": "Core",
     "auto": [
       "standard error",
@@ -717,7 +717,7 @@
       "Variance",
       "variances"
     ],
-    "definition": "A measure of variability equal to the square of the standard deviation.",
+    "definition": "A measure of how widely observations are dispersed around their mean, expressed in squared units.",
     "level": "Extensions",
     "auto": [
       "variance",
@@ -732,7 +732,7 @@
       "common SD",
       "equal SDs"
     ],
-    "definition": "A population standard deviation assumed to be the same in both comparison groups.",
+    "definition": "The amount of variation in individual observations around their group mean, assumed to be the same in both populations.",
     "level": "Core",
     "auto": [
       "common SD",
@@ -747,7 +747,7 @@
       "pooled SD",
       "pooled within-group SD"
     ],
-    "definition": "A combined estimate of the common within-group standard deviation, calculated from the group sample variances.",
+    "definition": "A single estimate of the spread of individual measurements around their group means, calculated by combining information from both groups.",
     "level": "Extensions",
     "auto": [
       "Pooled standard deviation",
@@ -761,7 +761,7 @@
     "aliases": [
       "Estimation"
     ],
-    "definition": "Using sample data to estimate a population quantity.",
+    "definition": "Using sample data to put a value on an unknown quantity in a population, such as the percentage who experience pain relief.",
     "level": "Core",
     "auto": []
   },
@@ -771,7 +771,7 @@
     "aliases": [
       "Precision"
     ],
-    "definition": "How narrowly a quantity is estimated.",
+    "definition": "How narrowly a quantity is estimated. At the same confidence level, a narrower interval indicates greater precision.",
     "level": "Core",
     "auto": [
       "Precision"
@@ -796,7 +796,7 @@
       "CI",
       "CIs"
     ],
-    "definition": "A range of population values compatible with the data and the assumptions of the interval procedure.",
+    "definition": "A range of values for a population quantity that are compatible with the observed data under the assumptions used in the analysis.",
     "level": "Core",
     "auto": [
       "confidence interval",
@@ -812,7 +812,7 @@
       "Confidence level",
       "confidence levels"
     ],
-    "definition": "The intended percentage of intervals that contain the true population value across repeated studies.",
+    "definition": "The percentage of intervals intended to contain the true population value if the study were repeated many times using the same method.",
     "level": "Core",
     "auto": [
       "confidence level",
@@ -826,7 +826,7 @@
       "Coverage probability",
       "coverage"
     ],
-    "definition": "How often intervals calculated in repeated studies contain the true population value.",
+    "definition": "How often intervals calculated in repeated studies contain the true population value under specified conditions.",
     "level": "Extensions",
     "auto": [
       "coverage probability",
@@ -841,7 +841,7 @@
       "full width",
       "interval width"
     ],
-    "definition": "The upper confidence limit minus the lower limit.",
+    "definition": "The distance between the lower and upper ends of an interval. An interval from 12 to 38 points has a width of 26 points.",
     "level": "Core",
     "auto": [
       "full interval width",
@@ -856,7 +856,7 @@
       "half-width",
       "half width"
     ],
-    "definition": "For a symmetric interval, the distance from the estimate to either limit.",
+    "definition": "For a confidence interval centered on the estimate, the distance from the estimate to either limit.",
     "level": "Core",
     "auto": [
       "Margin of error",
@@ -871,7 +871,7 @@
       "Wald interval",
       "Wald intervals"
     ],
-    "definition": "A confidence interval calculated by adding and subtracting a multiple of the standard error from the estimate.",
+    "definition": "A range around an estimate calculated by adding and subtracting a multiple of its standard error, a measure of how much the estimate varies across samples.",
     "level": "Extensions",
     "auto": [
       "Wald interval",
@@ -888,7 +888,7 @@
       "Wilson confidence interval",
       "Wilson intervals"
     ],
-    "definition": "A confidence interval for a population percentage based on an observed event count. Its limits stay between 0% and 100%.",
+    "definition": "A method for calculating an interval of plausible population percentages using the number of events and the number assessed. The limits stay between 0% and 100%.",
     "level": "Extensions",
     "auto": [
       "Wilson score interval",
@@ -905,7 +905,7 @@
       "Null hypothesis",
       "H0"
     ],
-    "definition": "The statement tested against the data. In the neuropathic pain trial, it specifies equal relief percentages.",
+    "definition": "The statement a statistical test evaluates, such as the claim that the same percentage of patients would improve with either treatment.",
     "level": "Core",
     "auto": [
       "Null hypothesis"
@@ -918,7 +918,7 @@
       "Alternative hypothesis",
       "H1"
     ],
-    "definition": "A statement about how the true effect could differ from the null value. In the neuropathic pain trial, either treatment could provide more relief.",
+    "definition": "The possibility the researchers want the test to detect, such as a difference in pain relief between treatments in either direction.",
     "level": "Core",
     "auto": [
       "Alternative hypothesis"
@@ -933,7 +933,7 @@
       "significant result",
       "significant results"
     ],
-    "definition": "A result meeting the prespecified threshold for evidence against the null hypothesis.",
+    "definition": "A result that meets the chosen threshold for evidence against the hypothesis being tested.",
     "level": "Core",
     "auto": [
       "statistically significant",
@@ -951,7 +951,7 @@
       "p-values",
       "p values"
     ],
-    "definition": "Under the null hypothesis and model assumptions, the probability of a result at least as extreme as the one observed.",
+    "definition": "The probability of a result at least as extreme as the one observed, assuming the hypothesis being tested and the statistical model are correct.",
     "level": "Core",
     "auto": [
       "p value",
@@ -968,7 +968,7 @@
       "false positive",
       "false positives"
     ],
-    "definition": "A statistically significant treatment difference when the population outcomes are equal.",
+    "definition": "Concluding that a difference exists when there is no true difference in the population.",
     "level": "Core",
     "auto": []
   },
@@ -980,7 +980,7 @@
       "false negative",
       "false negatives"
     ],
-    "definition": "A nonsignificant finding despite a specified true population difference.",
+    "definition": "Failing to detect a difference that truly exists in the population.",
     "level": "Core",
     "auto": []
   },
@@ -991,7 +991,7 @@
       "True positive",
       "true positives"
     ],
-    "definition": "A statistically significant finding when a population difference exists. Its probability at the specified true difference is power.",
+    "definition": "Correctly detecting a difference that exists in the population.",
     "level": "Core",
     "auto": []
   },
@@ -1002,7 +1002,7 @@
       "True negative",
       "true negatives"
     ],
-    "definition": "A nonsignificant result when the null hypothesis is true.",
+    "definition": "Correctly finding no statistically significant difference when the population values are equal.",
     "level": "Core",
     "auto": []
   },
@@ -1018,7 +1018,7 @@
       "significance level",
       "false-positive probability"
     ],
-    "definition": "The probability of rejecting the null hypothesis when it is true.",
+    "definition": "The probability of detecting a difference when no true difference exists.",
     "level": "Core",
     "auto": [
       "Type I error probability",
@@ -1037,7 +1037,7 @@
       "beta",
       "false-negative probability"
     ],
-    "definition": "The probability of missing a specified true difference.",
+    "definition": "The probability of failing to detect a specified difference that truly exists.",
     "level": "Core",
     "auto": [
       "Type II error probability",
@@ -1054,13 +1054,14 @@
       "target power",
       "true-positive probability"
     ],
-    "definition": "The probability that the planned test detects a specified true difference. It equals 1 minus the Type II error probability.",
+    "definition": "The probability that a study will detect a specified difference if that difference truly exists in the population.",
     "level": "Core",
     "auto": [
       "statistical power",
       "power",
       "target power"
-    ]
+    ],
+    "tooltip_label": "Statistical power"
   },
   {
     "id": "observed-power",
@@ -1072,7 +1073,7 @@
       "post-hoc power",
       "Post hoc power"
     ],
-    "definition": "Power calculated using the effect observed in a completed study. It provides little additional information for interpreting the result.",
+    "definition": "An estimate of the chance of detecting a difference, calculated after a study by treating the observed difference as the true one.",
     "level": "Core",
     "auto": [
       "observed power",
@@ -1087,7 +1088,7 @@
       "Power curve",
       "power curves"
     ],
-    "definition": "A graph showing how power changes with the sample size or another study assumption.",
+    "definition": "A graph showing how the probability of detecting a true difference changes with sample size or another study assumption.",
     "level": "Extensions",
     "auto": [
       "Power curve",
@@ -1102,7 +1103,7 @@
       "rejection boundaries",
       "significance boundary"
     ],
-    "definition": "The cutoff determining which test results lead to rejection of the null hypothesis.",
+    "definition": "The cutoff beyond which the result of a statistical test is considered strong enough to reject the hypothesis being tested.",
     "level": "Core",
     "auto": []
   },
@@ -1113,7 +1114,7 @@
       "Underpowered study",
       "underpowered studies"
     ],
-    "definition": "A study with a low probability of detecting the specified difference.",
+    "definition": "A study with too little chance of detecting a difference of interest if that difference truly exists.",
     "level": "Extensions",
     "auto": [
       "Underpowered study",
@@ -1129,7 +1130,7 @@
       "two-sided comparison",
       "two-tailed test"
     ],
-    "definition": "A test that allows evidence of a difference in either direction: the novel treatment could perform better or worse than the comparator.",
+    "definition": "A test that can detect a difference in either direction. A new treatment could give better or worse results than the comparison treatment.",
     "level": "Core",
     "auto": []
   },
@@ -1140,7 +1141,7 @@
       "One-sided test",
       "one-tailed test"
     ],
-    "definition": "A test that can reject the null hypothesis in one prespecified direction.",
+    "definition": "A test designed to detect a difference in only one direction, chosen before examining the results.",
     "level": "Core",
     "auto": [
       "One-sided test",
@@ -1157,7 +1158,7 @@
       "two-sample t test",
       "T-test"
     ],
-    "definition": "A test comparing the means of two independent groups.",
+    "definition": "A test comparing the averages of two separate groups, such as patients assigned to different treatments.",
     "level": "Core",
     "auto": [
       "Two-sample t-test",
@@ -1173,7 +1174,7 @@
       "Paired t-test",
       "paired t test"
     ],
-    "definition": "A test of the mean difference between paired measurements.",
+    "definition": "A test that examines whether the average difference within pairs of measurements, such as scores before and after treatment, differs from a specified value, usually zero.",
     "level": "Core",
     "auto": [
       "Paired t-test",
@@ -1190,7 +1191,7 @@
       "test of proportions",
       "two-sided test of proportions"
     ],
-    "definition": "A test comparing two population proportions.",
+    "definition": "A test of whether the percentage experiencing a particular outcome differs between two populations.",
     "level": "Core",
     "auto": [
       "Test of two proportions",
@@ -1206,7 +1207,7 @@
     "aliases": [
       "Linear regression"
     ],
-    "definition": "A model relating the mean of a numerical outcome to explanatory variables.",
+    "definition": "A model that uses a straight line or a combination of linear terms to describe how the average outcome changes with patient or study characteristics.",
     "level": "Core",
     "auto": [
       "Linear regression"
@@ -1218,7 +1219,7 @@
     "aliases": [
       "Logistic regression"
     ],
-    "definition": "A model for a binary outcome, often used to estimate odds ratios.",
+    "definition": "A statistical model that relates the probability of an outcome with two possible categories, such as relief or no relief, to one or more characteristics.",
     "level": "Core",
     "auto": [
       "Logistic regression"
@@ -1232,7 +1233,7 @@
       "confounder",
       "confounders"
     ],
-    "definition": "Distortion of an association by a factor influencing both the exposure and the outcome.",
+    "definition": "An association can be distorted when a third factor influences both what is being compared and the outcome. For example, disease severity may affect treatment choice and recovery.",
     "level": "Core",
     "auto": [
       "Confounding",
@@ -1247,7 +1248,7 @@
       "Covariate adjustment",
       "baseline adjustment"
     ],
-    "definition": "Using characteristics measured before treatment, such as baseline pain, in the analysis. These can help improve precision.",
+    "definition": "Accounting for differences in characteristics such as age or baseline pain when comparing outcomes between groups.",
     "level": "Extensions",
     "auto": []
   },
@@ -1259,7 +1260,7 @@
       "ANCOVA",
       "analysis of covariance"
     ],
-    "definition": "A linear model comparing group means while adjusting for one or more covariates, such as the baseline outcome measurement.",
+    "definition": "A method for comparing group means while accounting for other characteristics, such as pain scores before treatment.",
     "level": "Extensions",
     "auto": [
       "Analysis of covariance (ANCOVA)",
@@ -1274,7 +1275,7 @@
       "Interaction",
       "interactions"
     ],
-    "definition": "A situation in which the effect of one variable depends on the value of another, on the specified effect scale.",
+    "definition": "The effect of one factor depends on the value of another. For example, a treatment benefit measured in percentage points may vary with age.",
     "level": "Extensions",
     "auto": [
       "Interaction",
@@ -1287,7 +1288,7 @@
     "aliases": [
       "Normal approximation"
     ],
-    "definition": "Using the normal distribution to simplify a statistical calculation.",
+    "definition": "Using a bell-shaped distribution to approximate how a measurement or estimate varies, making a calculation simpler.",
     "level": "Core",
     "auto": []
   },
@@ -1301,7 +1302,7 @@
       "z values",
       "standard normal distribution"
     ],
-    "definition": "A position on the standard normal bell-shaped curve, measured in standard deviations from its center.",
+    "definition": "A position on the standard normal curve, which has a mean of zero and a standard deviation of one. A positive value lies above the mean.",
     "level": "Core",
     "auto": []
   },
@@ -1312,7 +1313,7 @@
       "Quantile",
       "quantiles"
     ],
-    "definition": "A cutoff with a specified percentage of values below it. For example, 97.5% of the standard normal distribution lies below 1.96.",
+    "definition": "A cutoff marking a specified fraction of an ordered set of values. The median marks the halfway point.",
     "level": "Core",
     "auto": []
   },
@@ -1323,7 +1324,7 @@
       "Score test",
       "pooled score test"
     ],
-    "definition": "In the neuropathic pain trial, this test compares two proportions using a common probability under the null hypothesis.",
+    "definition": "A test that measures how far the data depart from what the hypothesis predicts, relative to the variation expected under that hypothesis.",
     "level": "Core",
     "auto": [
       "Score test",
@@ -1336,7 +1337,7 @@
     "aliases": [
       "Continuity correction"
     ],
-    "definition": "An adjustment for using a smooth distribution to approximate whole-number counts. It can change p values and required sample sizes.",
+    "definition": "An adjustment made when a calculation uses a smooth curve to approximate a distribution of whole numbers, such as patient counts.",
     "level": "Extensions",
     "auto": []
   },
@@ -1348,7 +1349,7 @@
       "independent groups",
       "Independent groups"
     ],
-    "definition": "Observations assumed to provide independent information under the statistical model.",
+    "definition": "Observations are independent when knowing one result gives no information about another under the study assumptions. Two measurements from the same patient often fail this condition.",
     "level": "Core",
     "auto": []
   },
@@ -1370,7 +1371,7 @@
       "Clustered observations",
       "clustered data"
     ],
-    "definition": "Observations belonging to the same group, such as patients treated within a hospital, whose outcomes may be correlated.",
+    "definition": "Measurements from people or items in the same group, such as patients from one clinic, whose outcomes may be more alike than those from different groups.",
     "level": "Extensions",
     "auto": [
       "clustered observations",
@@ -1385,7 +1386,7 @@
       "repeated measures",
       "repeated visits"
     ],
-    "definition": "Multiple observations collected from the same participant or experimental unit, often at different times.",
+    "definition": "Several measurements from the same person or item, often taken at different times.",
     "level": "Extensions",
     "auto": [
       "Repeated measurements",
@@ -1399,7 +1400,7 @@
     "aliases": [
       "Unit of randomization"
     ],
-    "definition": "What is assigned to a treatment: for example, a participant, hospital, or body site.",
+    "definition": "The person, group or other unit assigned by chance to a treatment, such as a patient or an entire hospital.",
     "level": "Extensions",
     "auto": []
   },
@@ -1409,7 +1410,7 @@
     "aliases": [
       "Unit of measurement"
     ],
-    "definition": "What each recorded outcome describes: for example, a participant, lesion, or visit.",
+    "definition": "The person or item each measurement describes, such as a patient, a lesion or a visit.",
     "level": "Extensions",
     "auto": []
   },
@@ -1419,7 +1420,7 @@
     "aliases": [
       "Unit of analysis"
     ],
-    "definition": "What the analysis treats as a unit. The method must account for relationships among measurements from the same participant or group.",
+    "definition": "What one observation in the analysis represents. For example, an analysis of one average score per patient uses the patient as its unit.",
     "level": "Extensions",
     "auto": []
   },
@@ -1430,7 +1431,7 @@
       "Experimental unit",
       "experimental units"
     ],
-    "definition": "The entity independently assigned to an intervention, such as a participant, cage or culture.",
+    "definition": "The unit assigned independently to a treatment, such as a patient, a cage or a cell culture.",
     "level": "Extensions",
     "auto": []
   },
@@ -1443,7 +1444,7 @@
       "ICC",
       "intracluster correlation"
     ],
-    "definition": "A measure of how similar outcomes are within the same group, such as patients within a hospital.",
+    "definition": "A number describing how closely outcomes from members of the same group, such as patients in one hospital, tend to resemble each other.",
     "level": "Extensions",
     "auto": []
   },
@@ -1453,7 +1454,7 @@
     "aliases": [
       "Design effect"
     ],
-    "definition": "A factor describing how a study design changes the variance of an estimate compared with a design using independent observations.",
+    "definition": "A factor describing how a study design changes the variability of an estimate across repeated samples. A value of 2 means the variance doubles compared with a sample of unrelated observations.",
     "level": "Extensions",
     "auto": []
   },
@@ -1491,7 +1492,7 @@
     "aliases": [
       "Differential dropout"
     ],
-    "definition": "Different percentages of participants are lost from the study groups.",
+    "definition": "Study groups lose different percentages of their participants during follow-up.",
     "level": "Extensions",
     "auto": [
       "Differential dropout"
@@ -1505,7 +1506,7 @@
       "treatment crossover",
       "Treatment crossover"
     ],
-    "definition": "A change from the assigned treatment to another treatment after randomization.",
+    "definition": "A participant changes from the treatment assigned at the start of the trial to another treatment.",
     "level": "Extensions",
     "auto": []
   },
@@ -1515,7 +1516,7 @@
     "aliases": [
       "Treatment contamination"
     ],
-    "definition": "Participants assigned to the comparator receive some or all of the intervention being evaluated.",
+    "definition": "Participants in the comparison group receive some or all of the treatment being evaluated.",
     "level": "Extensions",
     "auto": []
   },
@@ -1525,7 +1526,7 @@
     "aliases": [
       "Estimand"
     ],
-    "definition": "The treatment effect or other population quantity the study aims to estimate, defined precisely.",
+    "definition": "The precise quantity a study aims to estimate, including which patients, treatments and outcomes it concerns and how events such as treatment changes are handled.",
     "level": "Extensions",
     "auto": []
   },
@@ -1536,7 +1537,7 @@
       "Simulation",
       "simulations"
     ],
-    "definition": "A computer experiment investigating study performance under specified assumptions.",
+    "definition": "A computer experiment that generates data under specified assumptions to examine how a study or analysis would perform.",
     "level": "Core",
     "auto": [
       "Simulation",
@@ -1550,7 +1551,7 @@
       "Planning scenario",
       "planning scenarios"
     ],
-    "definition": "The assumptions used to choose the sample size.",
+    "definition": "The set of assumptions used to choose a sample size, such as the percentages expected to improve in each treatment group.",
     "level": "Extensions",
     "auto": [
       "Planning scenario",
@@ -1565,7 +1566,7 @@
       "generating scenarios",
       "data generating scenario"
     ],
-    "definition": "The population values used to generate simulated data.",
+    "definition": "The values used to generate simulated patient data. These can differ from the values used to plan the study.",
     "level": "Extensions",
     "auto": [
       "Generating scenario",
@@ -1582,7 +1583,7 @@
       "simulation runs",
       "B"
     ],
-    "definition": "The number of independent simulated studies.",
+    "definition": "The number of times a computer generates and analyzes a new study under the same assumptions.",
     "level": "Extensions",
     "auto": [
       "Simulation repetitions (B)",
@@ -1597,7 +1598,7 @@
       "Monte Carlo error",
       "Monte Carlo uncertainty"
     ],
-    "definition": "Random variation in simulation estimates caused by a limited number of repetitions.",
+    "definition": "The random difference between a simulation result and the value it would approach with infinitely many repetitions.",
     "level": "Extensions",
     "auto": [
       "Monte Carlo error",
@@ -1613,7 +1614,7 @@
       "Monte Carlo standard errors",
       "MCSE"
     ],
-    "definition": "The typical amount a simulation estimate varies between independent batches of simulations.",
+    "definition": "The typical amount a simulation estimate would vary if the entire simulation were repeated independently using the same settings.",
     "level": "Extensions",
     "auto": [
       "Monte Carlo standard error (MCSE)",
@@ -1629,7 +1630,7 @@
       "Random seed",
       "random seeds"
     ],
-    "definition": "A starting value used by a random number generator that helps reproduce a simulation when the algorithm and software settings are unchanged.",
+    "definition": "A starting value that allows a computer to reproduce the same sequence of random numbers when the method and software settings stay the same.",
     "level": "Extensions",
     "auto": [
       "Random seed",
@@ -1643,7 +1644,7 @@
       "Sensitivity analysis",
       "sensitivity analyses"
     ],
-    "definition": "Checking how conclusions change when plausible assumptions are varied.",
+    "definition": "Repeating a calculation or analysis with other plausible assumptions to see whether the conclusion changes.",
     "level": "Core",
     "auto": [
       "sensitivity analysis",
@@ -1658,7 +1659,7 @@
       "frequentist analysis",
       "frequentist test"
     ],
-    "definition": "Methods evaluated by how they perform across many repetitions of a study, such as how often they detect a true treatment difference.",
+    "definition": "Statistical methods evaluated by how they perform across repeated studies, such as how often they detect a true treatment difference.",
     "level": "Extensions",
     "auto": []
   },
@@ -1669,7 +1670,7 @@
       "Prior distribution",
       "prior"
     ],
-    "definition": "A distribution describing uncertainty about a quantity before the new study data are considered.",
+    "definition": "A description of which values of an unknown quantity are more or less plausible before examining the new study data.",
     "level": "Extensions",
     "auto": []
   },
@@ -1680,7 +1681,7 @@
       "Posterior distribution",
       "posterior"
     ],
-    "definition": "A distribution describing uncertainty after a prior has been updated using the observed data and the statistical model.",
+    "definition": "A description of how plausible different values of an unknown quantity are after combining earlier information with the study data using a statistical model.",
     "level": "Extensions",
     "auto": []
   },
@@ -1691,7 +1692,7 @@
       "Assurance",
       "expected power"
     ],
-    "definition": "The probability of meeting a success criterion, averaged over uncertainty in planning assumptions.",
+    "definition": "The overall chance that a study will meet its goal after allowing for uncertainty in assumptions such as the true treatment benefit.",
     "level": "Extensions",
     "auto": []
   },
@@ -1702,7 +1703,7 @@
       "Hybrid planning",
       "hybrid approaches"
     ],
-    "definition": "Averaging a frequentist test’s probability of success across plausible assumptions.",
+    "definition": "A way to plan a study that averages the chance of success across plausible assumptions while keeping a conventional statistical test for the final analysis.",
     "level": "Extensions",
     "auto": []
   },
@@ -1713,7 +1714,7 @@
       "Bayesian planning",
       "Bayesian approaches"
     ],
-    "definition": "Evaluating how often future data would satisfy a prespecified Bayesian decision rule.",
+    "definition": "Planning a study by predicting how often the combination of earlier information and new data would meet a chosen decision rule.",
     "level": "Extensions",
     "auto": []
   },
@@ -1723,7 +1724,7 @@
     "aliases": [
       "Safeguard power"
     ],
-    "definition": "Planning with a conservative confidence bound for a previously estimated effect.",
+    "definition": "Choosing the sample size using a cautious estimate of benefit taken from the less favorable end of an interval around a previous study result.",
     "level": "Extensions",
     "auto": [
       "Safeguard power"
@@ -1736,7 +1737,7 @@
       "Superiority",
       "superiority comparison"
     ],
-    "definition": "Establishing that one treatment produces a better outcome than another.",
+    "definition": "Evidence that one treatment produces a better outcome than another.",
     "level": "Extensions",
     "auto": [
       "superiority"
@@ -1749,7 +1750,7 @@
       "Noninferiority",
       "non-inferiority"
     ],
-    "definition": "Evidence that any loss of efficacy is smaller than a prespecified acceptable margin.",
+    "definition": "Evidence that a new treatment is no worse than the comparison treatment by more than an amount judged acceptable before the study.",
     "level": "Extensions",
     "auto": [
       "Noninferiority",
@@ -1763,7 +1764,7 @@
       "Noninferiority margin",
       "non-inferiority margin"
     ],
-    "definition": "The largest acceptable loss of efficacy.",
+    "definition": "The largest loss of benefit that would be acceptable when comparing a new treatment with an established one.",
     "level": "Extensions",
     "auto": [
       "noninferiority margin",
@@ -1776,7 +1777,7 @@
     "aliases": [
       "Equivalence"
     ],
-    "definition": "Evidence that the treatment difference lies within prespecified acceptable limits.",
+    "definition": "Evidence that the true difference between treatments lies within limits judged acceptable before the study.",
     "level": "Core",
     "auto": [
       "Equivalence"
@@ -1789,7 +1790,7 @@
       "Success criterion",
       "success criteria"
     ],
-    "definition": "A prespecified rule determining whether the study has achieved its statistical objective.",
+    "definition": "A rule chosen in advance for deciding whether the study has achieved its statistical goal.",
     "level": "Extensions",
     "auto": [
       "Success criterion",
@@ -1802,7 +1803,7 @@
     "aliases": [
       "Multiplicity"
     ],
-    "definition": "Multiple opportunities for false-positive claims across a specified set of tests. The intended claims determine the appropriate error control.",
+    "definition": "Testing several claims can increase the chance of finding at least one apparently convincing result by chance when all the claims are false.",
     "level": "Extensions",
     "auto": []
   },
@@ -1813,7 +1814,7 @@
       "Co-primary outcomes",
       "co-primary endpoints"
     ],
-    "definition": "Primary outcomes whose required tests must all succeed to support the intended joint claim.",
+    "definition": "Two or more main outcomes that must each meet the study's requirements for the researchers to claim success.",
     "level": "Extensions",
     "auto": []
   },
@@ -1823,7 +1824,7 @@
     "aliases": [
       "Operating characteristics"
     ],
-    "definition": "How a study design performs when repeated under specified assumptions.",
+    "definition": "Measures of how a study design would perform across repeated studies, such as how often it would detect a benefit or stop early.",
     "level": "Extensions",
     "auto": [
       "Operating characteristics"
@@ -1836,7 +1837,7 @@
       "Interim analysis",
       "interim analyses"
     ],
-    "definition": "An analysis of accumulating trial results before the planned final analysis.",
+    "definition": "An analysis of results collected so far, carried out before the planned final analysis of a study.",
     "level": "Extensions",
     "auto": []
   },
@@ -1846,7 +1847,7 @@
     "aliases": [
       "Futility"
     ],
-    "definition": "A low prospect of demonstrating the planned benefit under a specified decision rule and assumptions.",
+    "definition": "A low chance that continuing a study will demonstrate the planned benefit, judged using a rule chosen in advance.",
     "level": "Extensions",
     "auto": []
   },
@@ -1858,7 +1859,7 @@
       "group-sequential designs",
       "group sequential design"
     ],
-    "definition": "A trial with planned analyses and stopping opportunities, using a testing procedure that accounts for the repeated analyses.",
+    "definition": "A study design with planned opportunities to analyze results and stop early. The statistical method accounts for looking at the results more than once.",
     "level": "Extensions",
     "auto": []
   },
@@ -1869,7 +1870,7 @@
       "Adaptive design",
       "adaptive designs"
     ],
-    "definition": "A design allowing prespecified changes, such as revising sample size, in response to accumulating trial data.",
+    "definition": "A study design that allows changes, such as revising the sample size, in response to accumulating results according to rules set in advance.",
     "level": "Extensions",
     "auto": []
   },
@@ -1880,7 +1881,7 @@
       "Sample size re-estimation",
       "sample-size re-estimation"
     ],
-    "definition": "Revising sample size during a study according to a prespecified procedure.",
+    "definition": "Revising the number of participants needed during a study, using information collected so far and a procedure chosen in advance.",
     "level": "Extensions",
     "auto": [
       "Sample size re-estimation",
@@ -1931,7 +1932,7 @@
     "aliases": [
       "Computational reproducibility"
     ],
-    "definition": "The ability to obtain consistent results using the same data, inputs, procedures and software.",
+    "definition": "The ability to obtain consistent results by repeating an analysis with the same data, procedures and software.",
     "level": "Core",
     "auto": [
       "Computational reproducibility"
@@ -1979,7 +1980,7 @@
       "IRB",
       "institutional review board"
     ],
-    "definition": "The usual US term for a committee that reviews research involving human participants.",
+    "definition": "The usual US term for an independent committee that reviews research involving people and safeguards participants' rights and welfare.",
     "level": "Core",
     "auto": []
   },
@@ -1990,7 +1991,7 @@
       "WMO",
       "Medical Research Involving Human Subjects Act (WMO)"
     ],
-    "definition": "The Medical Research Involving Human Subjects Act: Dutch legislation covering specified medical research involving people.",
+    "definition": "The Medical Research Involving Human Subjects Act, a Dutch law governing ethics review and participant protection in specified types of medical research.",
     "level": "Core",
     "auto": []
   },
@@ -2002,7 +2003,7 @@
       "medical research ethics committee (METC, or MREC in English)",
       "MREC"
     ],
-    "definition": "An accredited medical research ethics committee in the Netherlands. It reviews studies assigned to it under the applicable rules.",
+    "definition": "An accredited medical research ethics committee in the Netherlands that reviews study plans and safeguards participants.",
     "level": "Core",
     "auto": []
   },
@@ -2012,7 +2013,7 @@
     "aliases": [
       "CCMO"
     ],
-    "definition": "The Central Committee on Research Involving Human Subjects in the Netherlands. It oversees ethics review and directly reviews specified categories of research.",
+    "definition": "The Dutch Central Committee on Research Involving Human Subjects. It oversees research ethics review and directly reviews certain types of studies.",
     "level": "Core",
     "auto": []
   },
@@ -2022,7 +2023,7 @@
     "aliases": [
       "ICH E9"
     ],
-    "definition": "Statistical principles for clinical trials.",
+    "definition": "International guidance on statistical principles for designing, conducting and analyzing clinical trials.",
     "level": "Core",
     "auto": []
   },
@@ -2032,7 +2033,7 @@
     "aliases": [
       "ICH E9(R1)"
     ],
-    "definition": "Estimands and sensitivity analysis in clinical trials.",
+    "definition": "International guidance on defining the treatment effect a trial aims to estimate and checking how conclusions depend on assumptions.",
     "level": "Extensions",
     "auto": [
       "ICH E9(R1)"
@@ -2044,7 +2045,7 @@
     "aliases": [
       "SPIRIT"
     ],
-    "definition": "Preparing randomized trial protocols.",
+    "definition": "Guidance on what to include in a written plan for a randomized trial.",
     "level": "Core",
     "auto": []
   },
@@ -2054,7 +2055,7 @@
     "aliases": [
       "CONSORT"
     ],
-    "definition": "Reporting randomized trials.",
+    "definition": "Guidance on what to report when publishing the results of a randomized trial.",
     "level": "Core",
     "auto": []
   },
@@ -2064,7 +2065,7 @@
     "aliases": [
       "STROBE"
     ],
-    "definition": "Reporting observational studies.",
+    "definition": "Guidance on reporting studies in which researchers observe outcomes without assigning treatments or exposures.",
     "level": "Core",
     "auto": [
       "STROBE"
@@ -2076,7 +2077,7 @@
     "aliases": [
       "STARD"
     ],
-    "definition": "Reporting diagnostic accuracy studies.",
+    "definition": "Guidance on reporting how well a diagnostic test identifies whether people have a particular condition.",
     "level": "Extensions",
     "auto": [
       "STARD"
@@ -2088,7 +2089,7 @@
     "aliases": [
       "DELTA²"
     ],
-    "definition": "Choosing and justifying a target difference.",
+    "definition": "Guidance on choosing and justifying the treatment difference a trial should be designed to detect.",
     "level": "Core",
     "auto": []
   },
@@ -2098,7 +2099,7 @@
     "aliases": [
       "TRIPOD+AI"
     ],
-    "definition": "Reporting clinical prediction model studies.",
+    "definition": "Guidance on reporting studies that develop or evaluate models for predicting a person's diagnosis or future health outcome.",
     "level": "Extensions",
     "auto": [
       "TRIPOD+AI"
@@ -2110,7 +2111,7 @@
     "aliases": [
       "ARRIVE"
     ],
-    "definition": "Reporting animal research.",
+    "definition": "Guidance on reporting research involving animals.",
     "level": "Extensions",
     "auto": [
       "ARRIVE"

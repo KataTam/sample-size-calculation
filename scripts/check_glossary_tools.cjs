@@ -66,7 +66,7 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
  await page.screenshot({path:'build/browser-checks/glossary-tooltip.png'});
  const definitions=JSON.parse(fs.readFileSync('data/glossary-terms.json','utf8'));
  const additions={
-  'clinical-question':['pilot-study','randomized-superiority-trial','census','observational-study','prospective-study','retrospective-study','observed-difference','population-parameter','sample-estimate','research-ethics-committee','true-positive','true-negative','false-positive','false-negative','statistical-significance'],
+  'clinical-question':['statistical-power','pilot-study','randomized-superiority-trial','census','observational-study','prospective-study','retrospective-study','observed-difference','population-parameter','sample-estimate','research-ethics-committee','true-positive','true-negative','false-positive','false-negative','statistical-significance'],
   calculations:['lasagnas-law','event-probability','mean-difference','effect-size','quantile','primary-analysis'],
   reporting:['equivalence','computational-reproducibility','delta2','sensitivity-analysis'],
   'estimation-planning':['prevalence-definition','coverage-probability','estimation','confidence-level'],
@@ -99,6 +99,11 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
    const tooltip=page.locator('#glossary-tooltip:not([hidden])');
    await tooltip.waitFor();
    assert.equal(await tooltip.locator('p').innerText(),definitions.find(t=>t.id===id).definition);
+   if(id==='statistical-power'){
+    assert.equal(await tooltip.locator('strong').innerText(),'Statistical power');
+    assert.doesNotMatch(await tooltip.innerText(),/Type II|β/);
+   }
+   if(id==='observational-study')assert.match(await tooltip.innerText(),/without assigning participants to treatments or exposures/);
    await page.keyboard.press('Escape');
    await term.focus();
    assert(await tooltip.isVisible());
@@ -119,6 +124,7 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
     return terms.filter(({id})=>ids.filter(v=>v===id).length!==1 || !targets.has(id)).map(e=>e.id);
   },terms);
   assert.deepEqual(invalid,[],path+' has a unique definition and alphabetical link for every term');
+  assert.match(await page.locator('span[id="statistical-power"]').innerText(),/1 − β/);
   assert.equal(await page.locator('#expected-difference').count(),1);
   assert.equal(await page.locator('#observed-difference').count(),1);
   await index.locator('> summary').click();

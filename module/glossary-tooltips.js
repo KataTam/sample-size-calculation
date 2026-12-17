@@ -26,7 +26,7 @@
       popup.addEventListener('mouseleave', later);
       document.body.append(popup);
     }
-    const title = document.createElement('strong'); title.textContent = entry.label;
+    const title = document.createElement('strong'); title.textContent = entry.tooltip_label || entry.label;
     const text = document.createElement('p'); text.textContent = entry.definition;
     popup.replaceChildren(title, text); popup.hidden = false;
     link.setAttribute('aria-describedby', popup.id);

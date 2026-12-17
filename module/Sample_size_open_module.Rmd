@@ -273,22 +273,24 @@ For a pilot or feasibility study, the appropriate sample size depends on what yo
 
 Can you still choose how many observations to include in an [observational study](#observational-study)? This is often possible even in a [retrospective study](#retrospective-study) [@strobe2007; @strobeexplanation].
 
-Consider the additional research question introduced in [Section 1.3](#how-do-you-determine-the-minimum-required-sample-size). Are patients with sleep difficulties at baseline less likely to achieve pain relief at four weeks? Although the patients were randomly assigned to treatment, their sleep difficulties were observed. The association between sleep difficulties and pain relief is therefore observational.
+The neuropathic pain trial was designed to compare neravixa with duloxetine. Suppose the researchers also want to investigate whether patients with sleep difficulties at baseline are less likely to achieve pain relief at four weeks, as proposed in [Section 1.3](#how-do-you-determine-the-minimum-required-sample-size).
+
+Treatment was randomly assigned, but sleep difficulties were observed. This additional research question is therefore observational. Would the sample size calculated for the treatment comparison also be sufficient to investigate this association?
 
 <details class="model-answer">
-<summary>You are still planning the neuropathic pain trial. How many patients would you need?</summary>
+<summary>How would you determine the sample size needed to investigate the association between sleep difficulties and pain relief?</summary>
 
-Specify the difference in relief percentages you wish to detect between patients with and without sleep difficulties. Consider how common sleep difficulties are, which potential confounders you will measure and how you will account for treatment assignment. Would the sample size calculated for the primary treatment comparison also be sufficient for this question?
+Specify the difference in relief percentages you wish to detect between patients with and without sleep difficulties. Consider how common sleep difficulties are, which potential confounders you will measure and how you will account for treatment assignment. Compare the resulting sample size requirement with that for the primary treatment comparison.
 </details>
 
 <details class="model-answer">
-<summary>The trial has already been completed. Can you answer the additional research question?</summary>
+<summary>The trial has already been completed. Are enough observations available to investigate this association?</summary>
 
 Check how many patients have information on both sleep difficulties and pain relief. How are they distributed between the two exposure groups? Consider the precision you could achieve with the available observations and whether it would be sufficient for your purpose. [Chapter 4](#dataset-reuse) shows why the usable count matters.
 </details>
 
 <details class="model-answer">
-<summary>You find no statistically significant association. Can you rule out a clinically important association?</summary>
+<summary>You find no statistically significant association between sleep difficulties and pain relief. Can you rule out a clinically important association?</summary>
 
 Examine the estimated association and its confidence interval. Does the interval still include a clinically important difference in pain relief? Consider whether missing observations or confounding could have affected the result. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
 </details>
@@ -406,7 +408,17 @@ The calculation assumes that the population relief percentages are 60% and 30%. 
 
 A [statistically significant](#statistical-significance) result leads to rejection of the null hypothesis. When the test correctly detects a difference, the result is a [true positive](#true-positive). When the treatments have equal relief probabilities and the result is nonsignificant, it is a [true negative](#true-negative).
 
-A [false positive](#false-positive) could contribute to adopting a treatment that adds burden without improving pain relief. A [false negative](#false-negative) could delay recognition of a worthwhile benefit. These consequences, alongside methodological and regulatory guidance, inform the chosen error probabilities.
+Suppose the researchers incorrectly conclude that neravixa is more effective than duloxetine. Such a [false positive](#false-positive) could influence regulatory approval, treatment guidelines and prescribing decisions. Patients might receive a treatment that requires additional monitoring and causes dizziness without providing any additional pain relief.
+
+A [false negative](#false-negative) could delay access to a more effective treatment.
+
+In confirmatory clinical trials, particularly those informing regulatory decisions, stricter protection against false positives is customary. The Type I error probability is usually set at 5% or less, whereas a Type II error probability of 10% or 20% is commonly accepted, corresponding to 90% or 80% power, respectively [@iche91998].
+
+<details class="model-answer" id="why-not-one-percent">
+<summary>Why not set both error probabilities at 1%?</summary>
+
+Reducing either error probability increases the required sample size, all else being equal. Researchers must weigh the consequences of both errors against the additional participants, time and resources required.
+</details>
 
 <details class="misconception" id="misconception-Type I error probability-meaning">
 <summary>Common misconception: a significant result has only a 5% probability of being a false positive</summary>
@@ -513,18 +525,24 @@ With more patients per group, the estimates cluster more closely around the true
 
 Increasing the number of patients improves the study's power. Increasing the number of simulations improves the precision with which you estimate that power.
 
-Start with 20 patients per group. Compare the results when the treatments are equally effective and when the true benefit is 30 percentage points. Then increase the number of patients per group and repeat the simulation [@superpowerbook2022; @thiesmeier2024; @rudolph2021].
+What happens to the Type I error probability and power if you increase the sample size from 20 to 50 patients per group? Make a prediction before running the simulation.
 
-<details>
-<summary>Why are there gaps in the distribution of p values?</summary>
-
-In Scenario 1 ($H_0$ is true), the p values have spikes and gaps because relief counts are whole numbers. Equal counts, such as 6 of 20 patients in each group, give p = 1. At these population settings, equal counts occur in about 14 of every 100 trials. Increasing the number of simulated trials makes this pattern clearer. Increasing the patients per group allows a finer range of p values.
-</details>
+1. Start with 20 patients per group and select *Simulate 5000 trials*. In Step 4, compare the percentage of false positives when both treatments provide relief to 30% of patients (Scenario 1) with the percentage of true positives when the relief percentages are 60% and 30% (Scenario 2).
+2. Open *Settings*, change the number of patients per group to 50 and simulate 5,000 trials again. Keep the other settings unchanged.
+3. Try 80 patients per group or choose another number. Which percentage changes most as you increase the sample size? [@superpowerbook2022; @thiesmeier2024; @rudolph2021]
 
 ```{r pain-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_one_many", "Simulate further trials and compare different sample sizes.",
+render_app_preview("pain_one_many", "Compare the Type I error probability and power with 20, 50 and 80 patients per group.",
   image = "../figures/pain-trials-preview.png")
 ```
+
+<details class="model-answer" id="sample-size-and-errors">
+<summary>What should you see in Step 4 of the neuropathic pain simulation?</summary>
+
+In Scenario 1, the percentage of false positives stays close to the chosen 5% significance level. In Scenario 2, power to detect the 30 percentage point difference increases from about 46% with 20 patients per group to 88% with 50 and 97% with 80. Your simulated percentages may differ slightly.
+
+Larger groups give more precise estimates, making a true difference easier to detect. The significance level stays at 5% unless you change it.
+</details>
 
 For your report, describe who is eligible, which treatments you will compare and how and when you will measure the outcome. State the smallest difference between groups that would matter to patients and give the reason for your choice.
 
@@ -2274,6 +2292,8 @@ Figure \@ref(fig:p-values) uses the simulated trials from [Chapter 1](#activity-
 par(mfrow = c(3, 1), mar = c(4, 4, 2, 1))
 for (batch in batches) plot_p_values(batch)
 ```
+
+The gaps in Figure \@ref(fig:p-values) arise because the number of patients experiencing relief must be a whole number. With 20 patients per group, equal counts give $p=1$. The next highest possible p value is about 0.75. Larger groups allow more possible p values. Simulating more trials at the same sample size makes the pattern clearer.
 
 ```{r simulation-monte-carlo-table, echo=FALSE}
 knitr::kable(data.frame(

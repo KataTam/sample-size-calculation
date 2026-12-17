@@ -138,6 +138,8 @@ def make_artifacts():
                 raise ValueError(f"Ambiguous term {label} in {key}")
         definitions.append(dict(id=key, label=item["label"], aliases=labels, definition=item["definition"],
                                 level=item["level"], auto=item.get("auto", [])))
+        if item.get("tooltip_label"):
+            definitions[-1]["tooltip_label"] = item["tooltip_label"]
     # Protect Greek characters in nested Markdown read by knitr on Windows.
     for ch in "αβ−–²·’":
         markdown = markdown.replace(ch, f"&#{ord(ch)};")

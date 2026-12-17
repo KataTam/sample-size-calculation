@@ -114,10 +114,10 @@ See also [Measuring relief](#measuring-relief)
 |:--|:--|:--|
 | <span id="binary-outcome">Binary outcome</span> | An outcome with two possible categories. | Pain relief achieved or not achieved |
 | <span id="continuous-outcome">Continuous outcome</span> | A numerical measurement that can take values across a range. | Systolic blood pressure |
-| <span id="ordinal-outcome">Ordinal outcome</span> | Categories with a meaningful order. | Mild, moderate or severe pain |
-| <span id="nominal-outcome">Nominal outcome</span> | Categories without a natural order. | Discharge destination |
-| <span id="count-outcome">Count outcome</span> | The number of times an event occurs. | Number of hospital admissions |
-| <span id="time-to-event">Time to event</span> | The time from a defined starting point until an event occurs, allowing for incomplete follow-up. | Time until relapse |
+| <span id="ordinal-outcome">Ordinal outcome</span> | An outcome recorded in categories with a meaningful order, such as mild, moderate and severe pain. | Mild, moderate or severe pain |
+| <span id="nominal-outcome">Nominal outcome</span> | An outcome recorded in categories without a natural order, such as blood groups. | Discharge destination |
+| <span id="count-outcome">Count outcome</span> | The number of times an event occurs, such as the number of hospital admissions in a year. | Number of hospital admissions |
+| <span id="time-to-event">Time to event</span> | The time from a defined starting point to an event. If the event has yet to occur when observation ends, the time already observed still provides information. | Time until relapse |
 
 [Study design and analysis questionnaire](#design-questionnaire)
 
@@ -135,7 +135,7 @@ See also [Matching the calculation to the analysis (Figure 2.3)](#fig:study-coin
 <span id="tests-and-designs"></span>
 
 <span id="observational-study">Observational study</span>
-: A study in which researchers observe exposures and outcomes without assigning the exposure. Examples include cohort, case-control and cross-sectional studies [@strobe2007]. See [sample size in observational studies](#observational-size).
+: A study in which researchers collect and analyze data without assigning participants to treatments or exposures. The aim may be to describe a population, estimate how frequently a condition occurs or investigate associations between characteristics, treatments and outcomes. Examples include cohort, case-control and cross-sectional studies [@strobe2007]. See [sample size in observational studies](#observational-size).
 
 <span id="prospective-study">Prospective study</span>
 : A study in which participants are followed forward in time to observe outcomes occurring after the study begins. See the [night shift example](#night-shift-design).
@@ -193,7 +193,7 @@ See also [Neuropathic pain trial](#clinical-question)
 </div>
 
 <span id="sample-size">Sample size (n)</span>
-: The number of observations or participants in a study, group or analysis, as specified.
+: The number of participants or observations in the whole study, in a group or in a particular analysis.
 
 <span id="census">Census</span>
 : A study that includes every member of a defined population. For example, a hospital may examine the records of all eligible patients treated during a specified year. See [using an existing dataset](#dataset-reuse).
@@ -237,8 +237,8 @@ See also [Allowing for missing outcomes](#account-for-expected-losses) &#183; [T
 
 | Term | Definition | Neuropathic pain trial |
 |:--|:--|:--|
-| <span id="expected-difference"></span><span id="observed-difference">Difference observed in previous data</span> | The treatment difference estimated from an earlier study or sample. | 40 percentage points, observed in the pilot |
-| <span id="target-difference">Target difference</span> | The treatment difference at which the planned study should achieve its chosen power. | 30 percentage points, used in the sample size calculation |
+| <span id="expected-difference"></span><span id="observed-difference">Difference observed in previous data</span> | The difference measured between groups in an earlier study or sample. | 40 percentage points, observed in the pilot |
+| <span id="target-difference">Target difference</span> | The difference between groups that the study is designed to detect with a specified probability. | 30 percentage points, used in the sample size calculation |
 | <span id="clinical-threshold">Clinical threshold</span> | The smallest benefit judged worthwhile, considering treatment burdens, risks and alternatives. | 20 percentage points, judged worthwhile by patients and clinicians |
 
 These values answer different questions. They may coincide or occur in a different numerical order in another study [@cook2018delta2]. See the [planning example](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically).
@@ -268,8 +268,8 @@ See also [Discharge exercise](#discharge)
 
 | Measure | Definition | 60% versus 30% relief |
 |:--|:--|:--|
-| <span id="absolute-difference">Absolute difference</span> | The difference between two event probabilities. | 60% - 30% = 30 percentage points |
-| <span id="risk-ratio">Risk ratio</span> | The event probability in one group divided by that in the comparison group. | 0.60 / 0.30 = 2.00 |
+| <span id="absolute-difference">Absolute difference</span> | The result of subtracting the event probability in one group from that in another. For percentages, the result is in percentage points. | 60% - 30% = 30 percentage points |
+| <span id="risk-ratio">Risk ratio</span> | The probability of an event in one group divided by the probability of the same event in the comparison group. | 0.60 / 0.30 = 2.00 |
 | <span id="odds-ratio">Odds ratio</span> | The odds of the event in one group divided by the odds in the comparison group. Odds equal p/(1 - p). | (0.60 / 0.40) / (0.30 / 0.70) = 3.50 |
 
 The same two event probabilities produce different numerical effect measures. Check which measure the authors used for planning, analysis and interpretation.
@@ -309,13 +309,13 @@ See also [Two means calculation](#two-means) &#183; [Effect sizes in G*Power](#g
 Increasing the sample size reduces the standard error of the mean while the population SD remains unchanged. See [one trial and repeated trials](#activity-1-one-study-then-many).
 
 <span id="variance">Variance</span>
-: A measure of variability equal to the square of the standard deviation.
+: A measure of how widely observations are dispersed around their mean, expressed in squared units. It equals the square of the standard deviation.
 
 <span id="common-standard-deviation">Common standard deviation</span>
-: A population standard deviation assumed to be the same in both comparison groups.
+: The amount of variation in individual observations around their group mean, assumed to be the same in both populations.
 
 <span id="pooled-standard-deviation">Pooled standard deviation</span>
-: A combined estimate of the common within-group standard deviation, calculated from the group sample variances.
+: A single estimate of the spread of individual measurements around their group means, calculated by combining information from both groups. It is the square root of the weighted average of the group variances, weighted by their degrees of freedom.
 
 <span id="estimation">Estimation</span>
 : Using sample data to learn about an unknown population quantity. A point estimate gives a single value. An interval estimate expresses uncertainty about that value.
@@ -358,12 +358,12 @@ An estimated prevalence of 20% has a 95% confidence interval from 15% to 25%.
 | Term | Definition | Example |
 |:--|:--|:--|
 | <span id="full-width">Full interval width</span> | Upper limit minus lower limit. | 25 - 15 = 10 percentage points |
-| <span id="margin-of-error">Margin of error</span> | For a symmetric interval, the distance from the estimate to either limit. | 25 - 20 = 5 percentage points |
+| <span id="margin-of-error">Margin of error</span> | For a confidence interval centered on the estimate, the distance from the estimate to either limit. | 25 - 20 = 5 percentage points |
 
 For asymmetric intervals, the distances to the two limits may differ. See the [interval illustration in Figure 4.1](#estimation-foundations).
 
 <span id="wald-interval">Wald interval</span>
-: A confidence interval calculated by adding and subtracting a multiple of the standard error from the estimate.
+: A range around an estimate calculated by adding and subtracting a multiple of its standard error, a measure of how much the estimate varies across samples.
 
 <span id="additional-planning-terms"></span><span id="wilson-interval">Wilson score interval</span>
 : A confidence interval for a population proportion based on the observed number of events and sample size. Its limits remain between 0% and 100% and may be asymmetric around the observed proportion. It is particularly useful with small samples or percentages close to 0% or 100% [@brown2001interval; @nistbinomial].
@@ -405,7 +405,7 @@ In Figure G.2, the Wilson interval still allows for events in the population whe
 : The probability of missing a specified true difference. In the neuropathic pain trial, the planned Type II error probability is 10% at a true difference of 30 percentage points.
 
 <span id="statistical-power">Statistical power (1 &#8722; &#946;)</span>
-: The probability that the planned test detects a specified true difference. The neuropathic pain trial has approximately 90% power at a difference of 30 percentage points.
+: The probability that the planned statistical test will detect a specified true difference. In the neuropathic pain trial, 90% power means that approximately 90 of 100 comparable trials would detect a difference if the true relief percentages were 60% and 30%. Statistical power equals 1 &#8722; &#946;, where &#946; is the [Type II error probability](#beta).
 
 A 5% Type I error probability does not mean that 5% of statistically significant findings are false positives. See [hypotheses and power](#power).
 
@@ -482,10 +482,10 @@ See also [Design and analysis](#design-analysis) &#183; [Ways to increase power]
 </div>
 
 <span id="ancova">Analysis of covariance (ANCOVA)</span>
-: A linear model comparing group means while adjusting for one or more covariates, such as the baseline outcome measurement.
+: A method for comparing group means while accounting for other characteristics, such as pain scores before treatment.
 
 <span id="interaction">Interaction</span>
-: A situation in which the effect of one variable depends on the value of another, on the specified effect scale.
+: The effect of one factor depends on the value of another. For example, a treatment benefit measured in percentage points may vary with age.
 
 <span id="normal-distribution-and-z-values"></span><span id="normal-approximation">Normal approximation</span>
 : A calculation that uses the normal distribution to approximate another distribution. For example, the sample size formula for two proportions uses a normal approximation to describe variation in the observed percentages.
@@ -526,10 +526,10 @@ The [Wilson interval](#wilson-interval) for a single proportion is obtained by i
 
 | Term | Definition |
 |:--|:--|
-| <span id="independent-groups">Independent observations</span> | Observations assumed to provide independent information under the statistical model. |
+| <span id="independent-groups">Independent observations</span> | Knowing the outcome for one patient gives no information about the outcome for another under the study assumptions. In the neuropathic pain trial, different patients are individually randomized to the two treatments. Two measurements from the same patient may be related. |
 | <span id="paired-observations">Paired observations</span> | Two linked observations, such as measurements from the two legs of the same patient. |
-| <span id="clustered-observations">Clustered observations</span> | Observations belonging to the same group, such as patients treated within a hospital, whose outcomes may be correlated. |
-| <span id="repeated-measurements">Repeated measurements</span> | Multiple observations collected from the same participant or experimental unit, often at different times. |
+| <span id="clustered-observations">Clustered observations</span> | Measurements from people or items in the same group, such as patients from one clinic, whose outcomes may be more alike than those from different groups. |
+| <span id="repeated-measurements">Repeated measurements</span> | Several measurements from the same person or item, often taken at different times. |
 
 The sample size calculation and analysis should account for relationships between observations [@campbell2012consort; @pandis2017withinperson]. See [units and dependence](#units-of-analysis).
 
@@ -583,7 +583,7 @@ See also [Allowing for treatment switching](#treatment-switching)
 </div>
 
 <span id="treatment-contamination">Treatment contamination</span>
-: Participants assigned to the comparator receive some or all of the intervention being evaluated.
+: Participants in the comparison group receive some or all of the treatment being evaluated.
 
 <div class="glossary-related">
 
@@ -614,13 +614,13 @@ See also [Introductory activity](#activity-1-one-study-then-many) &#183; [Simula
 </div>
 
 <span id="planning-scenario">Planning scenario</span>
-: The assumptions used to choose the sample size.
+: The set of assumptions used to choose a sample size, such as the percentages expected to improve in each treatment group.
 
 <span id="generating-scenario">Generating scenario</span>
-: The population values used to generate simulated data.
+: The values used to generate simulated patient data. These can differ from the values used to plan the study.
 
 <span id="simulation-repetitions">Simulation repetitions (B)</span>
-: The number of independent simulated studies.
+: The number of times a computer generates and analyzes a new study under the same assumptions.
 
 <span id="monte-carlo-error">Monte Carlo error</span>
 : The difference between a simulation estimate and the quantity it estimates, arising from the limited number of simulation repetitions.
@@ -635,7 +635,7 @@ See also [Precision of a simulation](#precision-of-a-simulation)
 </div>
 
 <span id="random-seed">Random seed</span>
-: A starting value used by a random number generator that helps reproduce a simulation when the algorithm and software settings are unchanged.
+: A starting value that allows a computer to reproduce the same sequence of random numbers when the method and software settings stay the same.
 
 <span id="sensitivity-analysis">Sensitivity analysis</span>
 : Examining how results or conclusions change under alternative plausible assumptions. For example, calculate the required sample size for several treatment differences or examine power at those differences with a fixed sample size.
@@ -653,7 +653,7 @@ See also [Planning assumptions](#stress-test-the-study-plan) &#183; [Missing out
 : A distribution describing uncertainty about a quantity before the new data are considered.
 
 <span id="posterior-distribution">Posterior distribution</span>
-: A distribution describing uncertainty after a prior has been updated using the observed data and the statistical model.
+: A description of how plausible different values of an unknown quantity are after combining earlier information with the study data using a statistical model.
 
 | Term | Definition |
 |:--|:--|
@@ -671,7 +671,7 @@ In the [neuropathic pain example](#further-planning-approaches), 56 patients per
 
 | Term | Definition |
 |:--|:--|
-| <span id="superiority">Superiority</span> | Establishing that one treatment produces a better outcome than another. |
+| <span id="superiority">Superiority</span> | Evidence that one treatment produces a better outcome than another. |
 | <span id="noninferiority">Noninferiority</span> | Establishing that any loss of efficacy relative to the comparator is smaller than a prespecified acceptable margin [@piaggio2012consortni]. |
 | <span id="noninferiority-margin">Noninferiority margin</span> | The largest loss of efficacy considered acceptable for the new treatment, requiring clinical and statistical justification [@fda2016noninferiority]. |
 | <span id="equivalence">Equivalence</span> | Establishing that the treatment difference lies within prespecified lower and upper limits of acceptable difference. |

@@ -71,6 +71,23 @@ check_feedback_methods <- function() {
   expect_error(normal_sampling_operating_characteristics(sigma=0))
   expect_error(normal_sampling_operating_characteristics(sidedness="post-hoc"))
 
+  # Enumerate all pairs of relief counts for the Chapter 1 simulation.
+  # Check the two-sided test independently using Pearson's chi-square statistic.
+  for (n in c(20, 50, 80)) {
+    counts <- expand.grid(a = 0:n, b = 0:n)
+    a <- counts$a
+    b <- counts$b
+    p <- analyse_binary(a, b, n, .05)$p_value
+    unequal <- a != b
+    chi_sq <- (a - b)^2 / ((a + b) * (1 - (a + b) / (2 * n)))
+    stopifnot(all(p[!unequal] == 1),
+              max(abs(p[unequal] - pchisq(chi_sq[unequal], 1, lower.tail = FALSE))) < 1e-10)
+    if (n == 20) stopifnot(round(max(p[unequal]), 2) == .75)
+    detection <- function(relief) sum((p < .05) * dbinom(a, n, .30) * dbinom(b, n, relief))
+    stopifnot(round(100 * detection(.30)) == 5,
+              round(100 * detection(.60)) == c(46, 88, 97)[match(n, c(20, 50, 80))])
+  }
+
   # Both codings of the event must give the same two-sided sample size.
   stopifnot(sample_size_two_proportions(.60, .30) == 56,
             sample_size_two_proportions(.40, .70) == 56,

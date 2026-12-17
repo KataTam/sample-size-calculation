@@ -6,6 +6,8 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
+- Clarified observational research questions and the consequences of false positives and false negatives. Revised glossary tooltips throughout the tutorial and added a simulation exercise comparing error rates and power at different sample sizes.
+
 - Used the neuropathic pain trial throughout Chapters 1–3. Added a comparison of mean improvement, a publication extract and an interpretation exercise. Moved further practice to the Extensions and updated the report example for continuous outcomes.
 
 - Reorganized the glossary into 13 topics, added an alphabetical index and search, and aligned 160 definitions with the examples, activities and tooltips. The standalone glossary now includes formatted references.

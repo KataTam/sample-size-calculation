@@ -61,6 +61,8 @@
   function draw(progress) {
     const host=el('sampling-journey');if(!host||!data)return;
     frameProgress=progress;
+    const gaps=el('journey-p-values');
+    if(gaps)gaps.hidden=data.event!=='achieved pain relief'||(!data.batch&&data.trials.length<2);
     host.classList.toggle('journey-comparison',!!data.comparison);
     host.replaceChildren();
     // Keep the null scenario on the left and the treatment difference on the right.
@@ -258,7 +260,7 @@
     [0,.5,1].forEach(p=>node(svg,'text',{x:px(p),y:pAxis+19,'text-anchor':'middle',style:'font-size:14px'},p));
     node(svg,'text',{x:width/2,y:pAxis+43,'text-anchor':'middle',style:'font-size:14px'},'Two-sided p value');
     y=text(`The test considers differences in either direction. A sufficiently large positive or negative difference produces a small p value. Results below ${data.alpha} reject the hypothesis of equal population ${pain ? 'relief percentages' : 'event percentages'}.`,12,pAxis+69);
-    if(isNull(data) && data.batch) y=text(`Whole-patient counts create repeated p values. Equal ${pain?'relief':'event'} counts in both groups give p = 1 (${values.filter(p=>p===1).length} of ${values.length} trials). More simulated trials make this pattern clearer.`,12,y+24);
+    if(isNull(data) && data.batch) y=text(`Equal ${pain?'relief':'event'} counts in both groups give p = 1 (${values.filter(p=>p===1).length} of ${values.length} trials).`,12,y+24);
     y=text(`Completed trials: ${values.length}`,12,y+24);
     decisionSummary(data,decisions).forEach((line,i)=>{y=text(line,12,align('decision-'+i,y+23));});
     y=text(isNull(data)?`Planned Type I error probability: ${pct(data.alpha)}`:`Approximate power for these population assumptions: ${pct(data.expected)}`,12,align('benchmark',y+23));
@@ -318,7 +320,10 @@
   }
   function stop(){generation++;cancelAnimationFrame(raf);last=0;}
   function play(){stop();drawnIndex=-1;paused=false;el('journey-finish').disabled=false;el('journey-pause').textContent='Pause';el('journey-pause').disabled=false;status();const token=generation;raf=requestAnimationFrame(now=>tick(now,token));}
-  function clear(){stop();data=null;index=0;elapsed=0;paused=false;stale=false;el('sampling-journey').replaceChildren();el('sampling-journey').classList.remove('journey-comparison');el('journey-description').textContent='';el('journey-reading').textContent='Patient outcomes produce an estimated difference and a p value. Repeated trials show how often the test detects a difference.';['journey-pause','journey-replay','journey-finish'].forEach(id=>el(id).disabled=true);el('journey-pause').textContent='Pause';el('journey-status').textContent='Simulation results cleared. The population and sample settings are retained.';}
+  function clear(){
+    const gaps=el('journey-p-values');
+    if(gaps){gaps.hidden=true;gaps.open=false;}
+    stop();data=null;index=0;elapsed=0;paused=false;stale=false;el('sampling-journey').replaceChildren();el('sampling-journey').classList.remove('journey-comparison');el('journey-description').textContent='';el('journey-reading').textContent='Patient outcomes produce an estimated difference and a p value. Repeated trials show how often the test detects a difference.';['journey-pause','journey-replay','journey-finish'].forEach(id=>el(id).disabled=true);el('journey-pause').textContent='Pause';el('journey-status').textContent='Simulation results cleared. The population and sample settings are retained.';}
   window.addEventListener('resize',()=>{if(data)draw(data.batch?1:Math.min(1,elapsed/duration()));});
   function setup() {
     if(!window.Shiny || !el('journey-pause')) return setTimeout(setup,100);
