@@ -905,7 +905,7 @@
       "Null hypothesis",
       "H0"
     ],
-    "definition": "The statement tested against the data. In the pain trial it specifies equal relief percentages.",
+    "definition": "The statement tested against the data. In the neuropathic pain trial, it specifies equal relief percentages.",
     "level": "Core",
     "auto": [
       "Null hypothesis"
@@ -918,7 +918,7 @@
       "Alternative hypothesis",
       "H1"
     ],
-    "definition": "The alternative to the null hypothesis. In the pain trial it allows a difference in either direction.",
+    "definition": "A statement about how the true effect could differ from the null value. In the neuropathic pain trial, either treatment could provide more relief.",
     "level": "Core",
     "auto": [
       "Alternative hypothesis"
@@ -1323,7 +1323,7 @@
       "Score test",
       "pooled score test"
     ],
-    "definition": "In the pain trial, this test compares two proportions using a common probability under the null hypothesis.",
+    "definition": "In the neuropathic pain trial, this test compares two proportions using a common probability under the null hypothesis.",
     "level": "Core",
     "auto": [
       "Score test",

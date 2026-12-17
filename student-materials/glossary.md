@@ -383,7 +383,7 @@ In Figure G.2, the Wilson interval still allows for events in the population whe
 : The statement tested against the data. In the neuropathic pain trial, the null hypothesis states that the population relief percentages are equal. A nonsignificant result leaves the evidence for a difference inconclusive.
 
 <span id="alternative-hypothesis">Alternative hypothesis</span>
-: The statement describing how the population quantity can differ from the null hypothesis. In the two-sided pain comparison, either treatment could yield more relief.
+: A statement about how the population quantity could differ from the value specified by the null hypothesis. In the neuropathic pain trial, the two-sided alternative allows either treatment to have a higher percentage of patients with pain relief.
 
 <span id="statistical-significance">Statistical significance</span>
 : A result is statistically significant when it meets the prespecified threshold for evidence against the null hypothesis. In the neuropathic pain trial, this means a two-sided p value below 0.05. Clinical importance requires a separate assessment.
