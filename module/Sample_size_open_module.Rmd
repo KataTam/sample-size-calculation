@@ -561,8 +561,7 @@ What happens to the Type I error probability and power if you increase the sampl
 3. Try 80 patients per group or choose another number. Compare the changes in the two percentages. [@superpowerbook2022; @thiesmeier2024; @rudolph2021]
 
 ```{r pain-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_one_many", "Compare the Type I error probability and power with 20, 50 and 80 patients per group.",
-  image = "../figures/pain-trials-preview.png")
+render_app_preview("pain_one_many")
 ```
 
 <details class="model-answer" id="sample-size-and-errors">
@@ -733,7 +732,7 @@ In [Neuropathic pain trial: calculate a sample size](#activity-pain_calculation)
 <div id="calculate-sample-size">
 
 ```{r calculation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_calculation", "Change only the target power. Compare the counts per group before allowing for missing outcomes.")
+render_app_preview("pain_calculation")
 ```
 
 </div>
@@ -878,7 +877,7 @@ Could the researchers use the SD of pain scores at four weeks to plan a comparis
 They need the SD of individual changes in pain scores. Look for a study with similar patients, the same pain scale and a comparable follow-up period. The SD of changes depends on the spread of both baseline and final scores and on their correlation. The final SD alone is insufficient.
 </details>
 
-Now use the two means calculator below to check the effect of halving the target difference. Then try a separate change to the SD. How many patients per group does the two-sample t-test require in each case?
+Use the two means calculator below to compare a smaller benefit with greater variation in pain improvement. How many patients per group does the two-sample t-test require in each case?
 
 ```{r pain-means-app-preview, echo=FALSE, results='asis'}
 render_app_preview("pain_means_calculation", "Keep power at 90% and the two-sided significance level at 5%. Change the target difference from 3 to 1.5 with SD 5. Reset the difference to 3 before increasing the SD to 7.")
@@ -943,7 +942,7 @@ Use the recruitment calculator below to compare 5% and 10% expected loss. Keep t
 
 
 ```{r recruitment-app-preview, echo=FALSE, results='asis'}
-render_app_preview("recruitment", "Use the same expected loss in both groups. Compare the total recruitment targets.")
+render_app_preview("recruitment")
 ```
 
 <details class="model-answer">
@@ -1287,7 +1286,7 @@ render_consider_check("consider-report-counts")
 ```
 
 ```{r plan-app-preview, echo=FALSE, results='asis'}
-render_app_preview("assumptions_report", "Develop your question, assumptions and calculation in one continuing report.")
+render_app_preview("assumptions_report")
 ```
 
 
@@ -1745,7 +1744,7 @@ A smaller benefit can still produce a statistically significant result. How ofte
 In the [Sample size reasoning lab](#activity-pain_curves), follow the curve for a benefit of 20 percentage points. At 100 patients per group, what power does the trial have? Increase the available sample until the curve reaches 90% power. How many more patients per group does that take?
 
 ```{r power-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_curves", "Start at 100 patients per group and keep duloxetine relief at 30%. Compare the vertical line for sample size with the horizontal line for 90% power.")
+render_app_preview("pain_curves")
 ```
 
 <details class="model-answer">
@@ -1903,7 +1902,7 @@ Which shaded area in Figure \@ref(fig:sampling-distribution-figure) represents t
 
 
 ```{r errors-app-preview, echo=FALSE, results='asis'}
-render_app_preview("alpha_beta", "Use the one-sided test for an increase above 120 mmHg. Set the alternative mean to 125, SD to 15 and sample size to 25. Find the area below the cutoff under the alternative curve.")
+render_app_preview("alpha_beta", "Use the one-sided test for an increase above 120 mmHg. Set the alternative mean to 125, SD to 15 and sample size to 25. Compare the areas on either side of the rejection boundary.")
 ```
 
 
@@ -2218,7 +2217,7 @@ How often would it establish that the benefit exceeds the 20 percentage points p
 Predict how often the trial will detect a difference and how often the entire confidence interval will exceed 20 percentage points. In *Repeated trials*, simulate 5,000 trials with 56 patients per group and relief of 60% versus 30%.
 
 ```{r simulation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_simulation", "Compare how often trials detect a difference and establish a worthwhile benefit.")
+render_app_preview("pain_simulation")
 ```
 
 ```{r pain-trial-benchmarks, include=FALSE}

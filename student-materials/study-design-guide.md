@@ -139,7 +139,7 @@ c(analyzable_per_group = rehabilitation_plan$n,
 In the rehabilitation calculator, open *Compare two scenarios*. Keep the difference at three points and compare SDs of five and seven. How many patients per group would you need with the larger SD?
 
 ```{r rehabilitation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a target difference of 3 units on the same graph, then justify the scenario selected for your report.")
+render_app_preview("rehabilitation_calculation")
 ```
 
 <details class="model-answer" id="model-answer-rehabilitation-sd">
@@ -163,7 +163,7 @@ The [rehabilitation simulation](https://katatam.github.io/sample-size-calculatio
 ## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
 
 ```{r preview-study-design, echo=FALSE, results='asis'}
-render_app_preview("design_questionnaire", "Describe your study aim, outcome and observations to explore suitable designs and the decisions needed for sample size planning.")
+render_app_preview("design_questionnaire")
 ```
 
 In the study design and analysis questionnaire, select two independent groups and a continuous outcome. How do the suggested analyses change when you select baseline adjustment? Which SD would you need for each calculation?
@@ -357,7 +357,7 @@ Suppose the assumed relief percentages of 60% and 30% already account for antici
 ### Recruitment adjustments for these scenarios {#recruitment-extensions .advanced-heading}
 
 ```{r recruitment-extension-app-preview, echo=FALSE, results='asis'}
-render_app_preview("recruitment_advanced", "Start with 56 outcomes per group. Set loss to 10% for duloxetine and 20% for neravixa, with no switching. Compare recruitment in the two groups.")
+render_app_preview("recruitment_advanced", "Start with 56 outcomes per group. Select different losses for the two groups. Enter 10% for duloxetine (standard) and 20% for neravixa (novel). Leave treatment switching off.")
 ```
 
 

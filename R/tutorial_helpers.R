@@ -1,5 +1,5 @@
 # Presentation helpers; statistical methods live in sample_size_functions.R.
-render_app_preview <- function(ids, description, image = NULL) {
+render_app_preview <- function(ids, description = NULL) {
   # Activity previews start in place on demand. Print and offline readers keep links.
   cases <- lapply(ids, teaching_case)
   previews <- lapply(cases, function(case) {
@@ -11,6 +11,7 @@ render_app_preview <- function(ids, description, image = NULL) {
       return(htmltools::tags$aside(class = "app-preview inline-activity", id = paste0("activity-", case$id), `data-inline-app` = engine,
         `data-activity` = case$id, `aria-label` = case$title,
         htmltools::tags$p(class = "app-preview-title", paste0("Activity: ", case$title)),
+        if (!is.null(description)) htmltools::tags$p(class = "app-instructions", description),
         htmltools::tags$a(href = url, `data-inline-start` = "", `data-link-navigation` = "same-tab",
           `aria-label` = paste0("Start ", case$title, " here"),
           htmltools::tags$img(class = "app-preview-image",

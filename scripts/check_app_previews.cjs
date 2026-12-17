@@ -14,6 +14,26 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   assert.match(await page.locator('#tab\\:pain-pico').evaluate(el=>el.closest('table').innerText),/diabetes mellitus/);
   assert.equal(await page.locator('.app-preview iframe').count(),0);
   assert.equal(await page.locator('.app-preview pre').count(),0,'Preview markup renders as content');
+  const instructions = {
+   calculations:{pain_means_calculation:'Reset the difference to 3 before increasing the SD to 7'},
+   'estimation-planning':{prevalence:'full width from 10 to 5',mean_precision:'full width to 4'},
+   curves:{alpha_beta:'SD to 15 and sample size to 25'},
+   'study-designs':{recruitment_advanced:'10% for duloxetine',pilot_feasibility:'threshold of 70%',probiotics_calculation:'Change both percentages'}
+  };
+  const prompts=await context.newPage();
+  for(const [chapter,activities] of Object.entries(instructions)){
+   await prompts.goto(base+'/book/'+chapter+'.html');
+   for(const [id,words] of Object.entries(activities)){
+    const card=prompts.locator('#activity-'+id);
+    await card.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+    for(const media of ['screen','print']){
+     await prompts.emulateMedia({media});
+     const instruction=card.locator('.app-instructions');
+     assert(await instruction.isVisible() && (await instruction.innerText()).includes(words),id+' instructions in '+media);
+    }
+   }
+  }
+  await prompts.close();
   const preview=page.locator('.app-preview').first();
   await preview.scrollIntoViewIfNeeded();
   await preview.locator('img').evaluate(img=>img.decode());
