@@ -231,6 +231,9 @@ let browser;
         if(answer.querySelector('.quiz-correct-option').textContent!==label)throw Error('PDF quiz answer label mismatch: '+el.dataset.question);
       });
     });
+    // The reader adds preview buttons back when the complete HTML loads.
+    // Keep the linked figure and table references in print, without the buttons.
+    document.querySelectorAll('button.reference-preview-button').forEach(button => button.remove());
     // The PDF has a fully expanded, linked index in place of the search input.
     document.querySelector('#glossary-index .glossary-search')?.remove();
     document.querySelectorAll('details').forEach(el => el.open=true);
@@ -253,7 +256,7 @@ let browser;
       if (!box.open || getComputedStyle(box).display === 'none') throw Error('Hidden PDF disclosure');
       for (const child of box.children) {
         if (child.tagName !== 'SCRIPT' && child.textContent.trim() && getComputedStyle(child).display === 'none') {
-          throw Error('Hidden PDF disclosure content: '+box.querySelector('summary')?.textContent);
+          throw Error('Hidden PDF disclosure content in '+box.parentElement.id+': '+child.outerHTML.slice(0,200));
         }
       }
     }
