@@ -1,4 +1,15 @@
 # Prepared teaching calculation. Runtime records from apps are saved separately.
+pain_sensitivity <- function(n, alpha) {
+  # Vary the benefit first, then vary the standard response at a 20 point benefit.
+  duloxetine <- c(30, 30, 30, 10, 50)
+  neravixa <- c(50, 60, 70, 30, 70)
+  power <- mapply(function(d, t) {
+    stats::power.prop.test(n = n, p1 = t / 100, p2 = d / 100,
+      sig.level = alpha, alternative = "two.sided", strict = TRUE)$power
+  }, duloxetine, neravixa)
+  data.frame(duloxetine, neravixa, benefit = neravixa - duloxetine, power)
+}
+
 pain_report_record <- function() {
   p_novel <- .60; p_standard <- .30; alpha <- .05; power <- .90; loss <- .05
   fit <- stats::power.prop.test(p1 = p_novel, p2 = p_standard,
@@ -7,8 +18,10 @@ pain_report_record <- function() {
   recruit <- ceiling(n / (1 - loss))
   alternative_n <- ceiling(stats::power.prop.test(p1 = .50, p2 = p_standard,
     sig.level = alpha, power = power, alternative = "two.sided", strict = TRUE)$n)
-  alternative_power <- stats::power.prop.test(n = n, p1 = .50, p2 = p_standard,
-    sig.level = alpha, alternative = "two.sided", strict = TRUE)$power
+  scenarios <- pain_sensitivity(n, alpha)
+  sensitivity_code <- deparse(pain_sensitivity, width.cutoff = 64)
+  sensitivity_code[1] <- paste0("pain_sensitivity <- ", sensitivity_code[1])
+  sensitivity_code <- c(sensitivity_code, "pain_sensitivity(analyzable_per_group, alpha = 0.05)")
   revision <- system2("git", c("rev-parse", "HEAD"), stdout = TRUE)
   dirty <- length(system2("git", c("diff", "--name-only", "--", "R/pain_report_record.R"), stdout = TRUE)) > 0
   tracked <- length(system2("git", c("ls-files", "--", "R/pain_report_record.R"), stdout = TRUE)) > 0
@@ -22,12 +35,19 @@ pain_report_record <- function() {
     "# Extract the count per group and round up to a whole patient.",
     "analyzable_per_group <- ceiling(plan$n)",
     "# Divide by the expected retained fraction to allow for 5% missing outcomes.",
-    "recruit_per_group <- ceiling(analyzable_per_group / 0.95)"), collapse = "\n")
+    "recruit_per_group <- ceiling(analyzable_per_group / 0.95)",
+    "# Keep the analyzable count fixed across all five scenarios.",
+    sensitivity_code), collapse = "\n")
   # Parse the shared JSON object without evaluating browser code.
   shared <- paste(readLines("site/assumptions_report/teaching-example.js", encoding = "UTF-8"), collapse = "\n")
   shared <- sub("^[\\s\\S]*?window\\.PainReportExample = ", "", shared, perl = TRUE)
   shared <- sub(";[[:space:]]*$", "", shared)
   example <- jsonlite::fromJSON(shared, simplifyVector = FALSE)
+  # Reject a stale report even when the learner uses the standalone form.
+  printed <- regmatches(example$answers$sensitivity,
+    gregexpr("[0-9]+\\.[0-9]%", example$answers$sensitivity))[[1]]
+  stopifnot(identical(printed, sprintf("%.1f%%", 100 * scenarios$power)),
+    grepl(paste(n, "analyzable patients per group"), example$answers$sensitivity, fixed = TRUE))
   example$answers$software <- paste0("Normal approximation using stats::power.prop.test(), two-sided with strict = TRUE. R ",
     getRversion(), ", stats ", utils::packageVersion("stats"), ". Both rejection tails are included.")
   list(title = "Prepared neuropathic pain calculation", kind = "calculation", source = "tutorial-example",
@@ -36,7 +56,8 @@ pain_report_record <- function() {
     facts = list(outcome = "binary", study_type = "comparison", goal = "testing",
       p_treatment = p_novel, p_control = p_standard, alpha = alpha, power = power,
       raw_n = fit$n, analyzable = n, dropout = loss, recruitment = recruit,
-      sensitivity_n = alternative_n, sensitivity_power = alternative_power),
+      sensitivity_n = alternative_n, sensitivity_power = scenarios$power[1]),
+    sensitivity_scenarios = scenarios, sensitivity_code = sensitivity_code,
     r_version = as.character(getRversion()), stats_version = as.character(utils::packageVersion("stats")),
     source_version = source_version, code = command,
     lines = c(

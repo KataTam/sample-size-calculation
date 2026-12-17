@@ -51,7 +51,7 @@ report_example <- local({
 
 # Welcome {-}
 
-A colleague has just read a paper about a trial comparing two treatments for neuropathic pain. “They work equally well,” she says. You look up the paper. The authors report that they found no statistically significant difference in the percentages of patients who experienced pain relief after four weeks.
+One of your colleagues has just read a paper about a trial comparing two treatments for neuropathic pain. “They work equally well,” she says. You look up the paper. The authors report that they found no statistically significant difference in the percentages of patients who experienced pain relief after four weeks.
 
 What difference might the trial have missed? The researchers planned the neuropathic pain trial to have 90% power to detect a difference of 30 percentage points. Patients would already consider a difference of 20 percentage points worthwhile.
 
@@ -1226,6 +1226,24 @@ c(unrounded_per_group = plan$n,
   analyzable_total = 2 * analyzable_per_group,
   recruit_per_group = recruit_per_group,
   recruit_total = 2 * recruit_per_group)
+```
+
+The sensitivity analysis in Example 3.1 keeps the sample at 56 analyzable patients per group and uses the same two-sided test at the 5% significance level.
+
+```{r report-sensitivity, echo=FALSE}
+report_scenarios <- report_example$sensitivity_scenarios
+knitr::kable(data.frame(
+  Duloxetine = paste0(report_scenarios$duloxetine, "%"),
+  Neravixa = paste0(report_scenarios$neravixa, "%"),
+  `Benefit (percentage points)` = report_scenarios$benefit,
+  Power = sprintf("%.1f%%", 100 * report_scenarios$power),
+  check.names = FALSE),
+  caption = "Power under five assumptions about pain relief at four weeks.")
+```
+
+The first three rows of Table \@ref(tab:report-sensitivity) vary the treatment benefit. Compare the first row with the last two. Which pair of response percentages gives the most power for the same benefit of 20 percentage points? [Chapter 5](#stress-test-the-study-plan) explores how both percentages affect power.
+
+```{r report-sensitivity-code, code=report_example$sensitivity_code, results='hide'}
 ```
 
 The [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=calculation) includes the prepared calculation's software record when the neuropathic pain trial is selected. An attached calculator result retains the inputs and software used for that result. [Chapter 8](#reproducibility-record) explains how to document the calculation for [computational reproducibility](#computational-reproducibility).

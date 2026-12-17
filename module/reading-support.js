@@ -215,9 +215,9 @@
   if(document.getElementById('report-link')) return;
   const root=location.protocol==='file:' || location.pathname==='blank' || location.href==='about:blank'
     ? 'https://katatam.github.io/sample-size-calculation/' : new URL('../',location.href).href;
-  const link=document.createElement('a'); link.id='report-link'; link.textContent='Report';
+  const link=document.createElement('a'); link.id='report-link'; link.textContent='Write your report';
   link.href=new URL('assumptions_report/',root).href; link.target='_blank'; link.rel='noopener';
-  link.setAttribute('aria-label','Sample size calculation report');
+  link.setAttribute('aria-label','Write your report on sample size calculation');
   if(!generalFeedbackEnabled) link.style.right='18px';
   const feedback=document.getElementById('feedback-link');
   if(feedback) feedback.before(link); else (header||document.body).append(link);

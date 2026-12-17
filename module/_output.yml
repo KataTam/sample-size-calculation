@@ -11,7 +11,7 @@ bookdown::gitbook:
       collapse: section
       scroll_highlight: true
       before: |
-        <li><a href="./">Sample size for clinical studies</a></li>
+        <li><a href="./">Sample size in medical research</a></li>
     search: true
     sharing: false
     download: [["Sample_size_open_module.html", "Standalone HTML"], ["Sample_size_open_module.pdf", "Printable PDF"]]

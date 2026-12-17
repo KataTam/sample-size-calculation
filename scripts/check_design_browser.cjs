@@ -44,7 +44,7 @@ assert.equal(await page.locator('#result a[href*="appraise-conclusions"]').count
 assert.equal(await page.locator('#result a[href*="activity=prevalence"]').count(),0);
 
 await page.goto(base+'/book/study-designs.html');assert(await page.locator('#design-questionnaire a[href*="activity=design_questionnaire"]').count());
-assert.equal(await page.locator('#report-link').innerText(),'Report');assert(await page.locator('#activity-design_questionnaire').count());
+assert.equal(await page.locator('#report-link').innerText(),'Write your report');assert(await page.locator('#activity-design_questionnaire').count());
 await page.goto(base+'/design_questionnaire/');
 await page.locator('#start-again').click();
 await page.locator('#question').fill('How does mobility change?');

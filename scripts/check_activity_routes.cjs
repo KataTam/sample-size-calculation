@@ -32,7 +32,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await link.click();await page.locator('#activity-pain_curves iframe').waitFor();
   assert.equal(context.pages().length,1,'A prose link uses the current lesson');
   assert.equal(await page.locator('#activity-menu-button').count(),0);
-  assert.equal(await page.locator('#report-link').innerText(),'Report');
+  assert.equal(await page.locator('#report-link').innerText(),'Write your report');
   const popupPromise=context.waitForEvent('page');await page.locator('#report-link').click();
   const reportPage=await popupPromise;await reportPage.waitForLoadState('domcontentloaded');
   assert.match(reportPage.url(),/assumptions_report\//);await reportPage.close();

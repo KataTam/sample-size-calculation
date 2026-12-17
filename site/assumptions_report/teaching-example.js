@@ -115,7 +115,7 @@ window.PainReportExample = {
     "planning": "30 percentage points, selected as a clinically worthwhile difference below the 40-point pilot estimate to allow for uncertainty in that small study.",
     "variation": "30% pain relief with duloxetine and 60% with neravixa.",
     "evidence_review": "The pilot included only ten patients per group. The assumed relief percentages should be checked against larger studies involving comparable patients, treatments and outcome definitions.",
-    "sensitivity": "Sensitivity analysis will assess power at 20-, 30-, and 40-point benefits with the sample fixed, then vary standard-treatment relief over an evidence-supported range.",
+    "sensitivity": "With 56 analyzable patients per group and 30% experiencing relief with duloxetine, power is 58.1%, 90.2% and 99.3% for benefits of 20, 30 and 40 percentage points, respectively. For a benefit of 20 percentage points, power is 76.1% if relief increases from 10% to 30%, and 58.1% if it increases from 50% to 70%. These alternative duloxetine response rates are illustrative. Evidence from comparable studies is needed to justify a plausible range.",
     "progression": "Retention at four weeks would inform feasibility. The proceed, amend, and stop thresholds remain to be agreed before data collection.",
     "analysis": "A two-sided pooled score test for independent proportions without continuity correction.",
     "software": "The normal approximation in stats::power.prop.test(), with a two-sided test and strict = TRUE. Software versions are recorded with the calculation.",

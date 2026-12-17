@@ -26,6 +26,8 @@ const {saveReportPair}=require('./report_test_helpers.cjs');
   await page.waitForFunction(()=>!document.getElementById('example-calculation').hidden);
   assert.match(await page.locator('#example-calculation').textContent(),/R stats|Software: R/);
   assert.match(await page.locator('#example-calculation').textContent(),/stats \d+\.\d+\.\d+/);
+  assert.match(await page.locator('#example-calculation').textContent(),/pain_sensitivity\(analyzable_per_group/);
+  assert.match(await page.locator('#sensitivity').inputValue(),/56 analyzable.*58\.1%.*90\.2%.*99\.3%.*76\.1%.*58\.1%.*illustrative/s);
   assert.match(await page.locator('#recruitment').getAttribute('data-example-answer'),/5%.*59 per group.*118 total/);
   assert.match(await page.locator('#software').getAttribute('data-example-answer'),/power.prop.test.*stats/);
   assert.match(await page.locator('#software').inputValue(),/power\.prop\.test.*R \d+\.\d+.*stats/);

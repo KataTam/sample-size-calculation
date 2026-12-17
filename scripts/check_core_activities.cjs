@@ -50,6 +50,8 @@ for (const chapter of core) {
   const studyIntervals=page.locator('#appraise-conclusions img[src*="two-pain-intervals"]');
   assert.match(await studyIntervals.getAttribute('alt'),/30\.4 percentage points/);
   assert.equal(await page.locator('#appraise-conclusions .model-answer[open]').count(),0);
+  assert.match(await page.locator('[data-report-field="sensitivity"]').innerText(),/56 analyzable.*58\.1%.*90\.2%.*99\.3%.*76\.1%.*58\.1%.*illustrative/s);
+  assert.deepEqual(await page.locator('#sample-size-report-methods table tbody tr td:last-child').allTextContents(),['58.1%','90.2%','99.3%','76.1%','58.1%']);
   assert.match(await page.locator('[data-report-field="conclusion"]').first().innerText(),/clinical threshold of 20 percentage points[\s\S]*58%/);
   await page.goto(base+'/book/calculations.html#calculate-sample-size');
   const choice=page.locator('#calculate-sample-size');
