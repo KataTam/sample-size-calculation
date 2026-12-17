@@ -112,7 +112,9 @@ async function checkRoadmap(path) {
  assert.equal(await page.locator('.page-inner p').first().evaluate(el=>getComputedStyle(el).fontWeight),'400');
  assert(Number(await page.locator('table th').first().evaluate(el=>getComputedStyle(el).fontWeight)) >= 600);
  assert(Number(await page.locator('.page-inner h1').evaluate(el=>getComputedStyle(el).fontWeight))>=500);
- assert(Number(await page.locator('details summary').first().evaluate(el=>getComputedStyle(el).fontWeight))>=500);
+ assert(Number(await page.locator('details.misconception > summary').first().evaluate(el=>getComputedStyle(el).fontWeight))>=500);
+ const answerWeights=await page.locator('details.model-answer > summary').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontWeight));
+ assert(answerWeights.length && answerWeights.every(weight=>weight==='400'),'Model answer controls use regular text');
  assert(!(await page.locator('.page-inner').innerText()).includes('analysable'));
  for(const pre of await page.locator('details.r-code-output pre').all()) assert.equal(await pre.isVisible(),false);
  // Immediately preceding/following figures and tables need no duplicate preview.
