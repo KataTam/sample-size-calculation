@@ -62,7 +62,7 @@
     choice.classList.toggle('spot-checked',selected&&!error);
     if(error){total++;if(selected)found++;}
    });
-   root.querySelector('.spot-status').textContent=`${found} of ${total} problem areas found.`;
+   root.querySelector('.spot-status').textContent=`${found} of ${total} problem ${total===1?'area':'areas'} found.`;
   }
   function close(restoreFocus=false) {
    clearTimeout(closeTimer);
