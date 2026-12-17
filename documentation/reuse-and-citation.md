@@ -42,14 +42,12 @@ Suggested attribution:
 
 ### Illustration credits
 
-The four illustrations below are part of the teaching materials. Keep the credit and license link with the illustration when reusing it. Describe any changes you make.
+The two illustrations below are part of the teaching materials. Keep the credit and license link with the illustration when reusing it. Describe any changes you make.
 
 - [The ritual of sample size calculation](../figures/ethical-review-offering.png) accompanies the [discussion of ethical review](../book/clinical-question.html#fig:ethical-review-offering).
 - [Methodology and statistical analysis are two sides of the same coin](../figures/study-coin.png) accompanies the [discussion of the planned primary analysis](../book/calculations.html#fig:study-coin).
-- [The architect](../figures/architect.png) accompanies the [discussion of evidence for the assumptions](../book/reporting.html#fig:architect).
-- [The tiny trophy](../figures/tiny-trophy.png) accompanies the [discussion of clinical importance](../book/reporting.html#fig:tiny-trophy).
 
-Suggested credit for each illustration
+Suggested credit for either illustration
 
 > Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

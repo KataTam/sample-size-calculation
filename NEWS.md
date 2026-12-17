@@ -6,7 +6,7 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
-- Used the neuropathic pain trial throughout Chapters 1–3. Added a comparison of mean improvement, a publication extract, an interpretation exercise and two illustrations. Moved further practice to the Extensions and updated the report example for continuous outcomes.
+- Used the neuropathic pain trial throughout Chapters 1–3. Added a comparison of mean improvement, a publication extract and an interpretation exercise. Moved further practice to the Extensions and updated the report example for continuous outcomes.
 
 - Reorganized the glossary into 13 topics, added an alphabetical index and search, and aligned 160 definitions with the examples, activities and tooltips. The standalone glossary now includes formatted references.
 

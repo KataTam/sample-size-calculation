@@ -49,9 +49,7 @@ for (const chapter of core) {
   assert.match(publication,/−8 to 32 percentage points/);
   assert.equal(await page.locator('#colleague-review .spot-choice[data-error=true]').count(),1);
   assert.equal(await page.locator('#published-report-review').count(),0);
-  assert.equal(await page.locator('.teaching-illustration .illustration-credit a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count(),2);
-  assert.match(await page.locator('#record-assumptions .teaching-illustration .caption').innerText(),/A calculation can be reproducible/);
-  assert.match(await page.locator('#appraise-conclusions .teaching-illustration .caption').innerText(),/statistically significant benefit/);
+  assert.equal(await page.locator('.teaching-illustration').count(),0,'The reporting chapter has no additional illustrations');
   assert.match(conclusion,/colleague’s claim/);
   assert.match(conclusion,/11\.9 to 46\.1[\s\S]+21\.3 to 38\.7/);
   const studyIntervals=page.locator('#appraise-conclusions img[src*="two-pain-intervals"]');

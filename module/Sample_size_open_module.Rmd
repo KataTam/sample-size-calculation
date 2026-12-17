@@ -992,15 +992,7 @@ Table: (\#tab:planning-assumptions) Checklist for the four parts of the sample s
 render_consider_check("consider-report-evidence")
 ```
 
-::: {.teaching-illustration}
-```{r architect, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="A calculation can be reproducible even when its assumptions have little supporting evidence.", fig.alt="A researcher in a hard hat balances a model hospital on playing cards labelled Expected effect, Variability, Recruitment and Dropout. She says, 'The calculations are impeccable.'"}
-knitr::include_graphics("../figures/architect.png")
-```
-
-<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
-:::
-
-Figure \@ref(fig:architect) raises a question about the evidence behind the calculation. Suppose the authors of the neuropathic pain trial report that they assumed relief percentages of 60% and 30%. You reproduce their calculation and obtain exactly 56 patients per group.
+Suppose the authors of the neuropathic pain trial report that they assumed relief percentages of 60% and 30%. You reproduce their calculation and obtain exactly 56 patients per group.
 
 <details class="model-answer">
 <summary>What would you still need to know before accepting their justification?</summary>
@@ -1069,15 +1061,7 @@ Your colleague’s claim that the treatments are equally effective goes beyond t
 
 Suppose the neuropathic pain trial had produced a statistically significant result. Would that establish that the additional benefit was clinically worthwhile?
 
-::: {.teaching-illustration}
-```{r tiny-trophy, echo=FALSE, out.width=NULL, fig.align="default", fig.cap="A statistically significant benefit can be too small to justify the burdens of treatment.", fig.alt="Researchers celebrate a tiny trophy on a red cushion. It is so small they need magnifying glasses to see it. A patient asks, 'Yes, but will I feel any better?'"}
-knitr::include_graphics("../figures/tiny-trophy.png")
-```
-
-<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
-:::
-
-The patient in Figure \@ref(fig:tiny-trophy) wants to know whether the benefit would justify four additional visits and the risk of dizziness. Consider two alternative versions of the trial (Table \@ref(tab:two-pain-trials)). Both produce the same estimated treatment difference, but Study B includes four times as many patients as Study A.
+Consider two alternative versions of the trial (Table \@ref(tab:two-pain-trials)). Both produce the same estimated treatment difference, but Study B includes four times as many patients as Study A.
 
 ```{r two-pain-trials, echo=FALSE}
 # Calculate both the estimate and the interval before rounding for display.
@@ -2856,7 +2840,7 @@ cat(readLines("../student-materials/common-mistakes.md", warn = FALSE, encoding 
 
 This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. The simulation activities exploring statistical power, precision and clinical relevance were inspired by Sandoval et al. (2025) [@sandoval2025] and their [StudyDesign resources](https://www.biomodels.udl.cat/en/research-lines/study-design/).
 
-OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)), the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)), support for assumptions (Figure \@ref(fig:architect)) and clinical importance (Figure \@ref(fig:tiny-trophy)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
+OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)) and the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
 
 The author remains fully responsible for the content and accuracy of the teaching materials and software.
 
