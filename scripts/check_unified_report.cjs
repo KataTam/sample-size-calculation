@@ -24,7 +24,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await page.waitForFunction(()=>/R \d+\.\d+\.\d+/.test(document.getElementById('software').value));
   assert.equal(await page.locator('#references').inputValue(),'');
   const teaching=await saveReportPair(page,page,'#save','#save-word','unified-teaching-report');
-  for(const field of ['question','clinical','planning','variation','power','counts','software','recruitment']){
+  for(const field of ['question','clinical','planning','variation','power','counts','software','recruitment','sensitivity']){
    const answer=await page.locator('#'+field).inputValue();
    const count=teaching.model.blocks.filter(b=>b.runs?.map(r=>r.text).join('').includes(answer)).length;
    assert.equal(count,1,field+' appears once');
@@ -43,7 +43,9 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   assert(await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>
     nodes.length>0 && nodes.every(el=>el.parentElement.tagName==='P' && el.parentElement.querySelectorAll('[data-report-field]').length===1)),
     'Each labeled report entry has its own paragraph');
-  assert.equal(await chapter.locator('.page-inner table').count(),3,'Study comparison, evidence record and consolidated reporting checklist');
+  const tableIds=await chapter.locator('.page-inner table').evaluateAll(tables=>
+    tables.map(table=>table.querySelector('caption [id^="tab:"]')?.id));
+  assert.deepEqual(tableIds,['tab:planning-assumptions','tab:two-pain-trials','tab:report-evidence','tab:report-sensitivity']);
   assert.equal(await chapter.locator('#appraise-conclusions table [id="tab:two-pain-trials"]').count(),1);
   assert.equal(await chapter.locator('[id="tab:report-annotations"]').count(),1,'The old table link remains available');
   assert.equal(await chapter.locator('#report-error-activity .spot-part').count(),4,'The review follows the same four report sections');
