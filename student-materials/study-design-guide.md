@@ -39,22 +39,34 @@ Suppose you compare hospital staff working at least four night shifts per month 
 
 How will you classify staff who change schedules? Which potential confounders should you measure? Could staff working on the same ward have correlated outcomes?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
+For example, define groups by the roster at enrollment and record changes during follow-up. Measure potential confounders such as age, job role and baseline sleep quality. Staff on the same ward share working conditions, so allow for possible correlation within wards.
+</details>
+
 The calculation depends on the difference in sleep scores you wish to detect, their variability, the relative numbers of night and day workers and the planned adjustment for confounding.
 
+You can still recruit hospital staff. How would you plan the survey?
+
 <details class="model-answer">
-<summary>You can still recruit hospital staff. How would you plan the survey?</summary>
+<summary>Model answer</summary>
 
 Choose a worthwhile difference in sleep scores and a plausible standard deviation. Allow for the relative numbers working each schedule, the planned adjustment and nonresponse. Use a calculation or simulation suited to that analysis.
 </details>
 
+The hospital has 2,000 records. Is that enough for the same question?
+
 <details class="model-answer">
-<summary>The hospital has 2,000 records. Is that enough for the same question?</summary>
+<summary>Model answer</summary>
 
 Check eligibility, exposure, timing, missing scores and the numbers in each group. If all usable records are fixed, compare anticipated interval widths with the precision you need.
 </details>
 
+The analysis found no significant association. Can poor sleep be ruled out as a concern?
+
 <details class="model-answer">
-<summary>The analysis found no significant association. Can poor sleep be ruled out as a concern?</summary>
+<summary>Model answer</summary>
 
 Check whether the interval for the adjusted difference still includes a meaningful worsening of sleep. Consider who responded and which confounders were measured. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
 </details>
@@ -82,7 +94,7 @@ The [UCLA test selection table](https://stats.oarc.ucla.edu/other/mult-pkg/whats
 
 Suppose you want to compare improvement in mobility after six weeks of rehabilitation. An earlier study reported a mean difference of four points between two treatment groups. Patients and clinicians consider a two-point difference worthwhile.
 
-You plan to detect a three-point difference with 90% power, assuming a common SD of five points and a two-sided significance level of 5%. How many patients would you need if the SD were seven points instead of five?
+You plan to detect a three-point difference with 90% power, assuming a common SD of five points and a two-sided significance level of 5%.
 
 ```{r rehabilitation-case}
 # Load the rehabilitation example shared with the app.
@@ -110,7 +122,7 @@ c(analyzable_per_group = rehabilitation_plan$n,
 
 <p class="report-part">Assumptions and evidence</p>
 
-<span class="report-mark">Target difference and variability:</span> The calculation uses a 3-unit difference and a common SD of 5 units, corresponding to a standardized difference of 0.60. The report should identify the clinical basis for three units and the studies supporting the SD on this outcome scale. <span class="report-mark">Sensitivity analysis:</span> An SD of 7 would increase the requirement to `r sample_size_two_means(3, 7, .05, .90)` patients per group, with the other inputs unchanged.
+<span class="report-mark">Target difference and variability:</span> The calculation uses a 3-unit difference and a common SD of 5 units, corresponding to a standardized difference of 0.60. The report should identify the clinical basis for three units and the studies supporting the SD on this outcome scale. <span class="report-mark">Sensitivity analysis:</span> The [alternative calculation](#model-answer-rehabilitation-sd) examines the effect of greater variability.
 
 <p class="report-part">Calculation</p>
 
@@ -123,6 +135,12 @@ c(analyzable_per_group = rehabilitation_plan$n,
 </div>
 
 </details>
+
+In the rehabilitation calculator, open *Compare two scenarios*. Keep the difference at three points and compare SDs of five and seven. How many patients per group would you need with the larger SD?
+
+```{r rehabilitation-app-preview, echo=FALSE, results='asis'}
+render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a target difference of 3 units on the same graph, then justify the scenario selected for your report.")
+```
 
 <details class="model-answer" id="model-answer-rehabilitation-sd">
 <summary>Model answer</summary>
@@ -140,10 +158,6 @@ The [rehabilitation simulation](https://katatam.github.io/sample-size-calculatio
 
 </details>
 
-```{r rehabilitation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("rehabilitation_calculation", "Compare SDs of 5 and 7 for a target difference of 3 units on the same graph, then justify the scenario selected for your report.")
-```
-
 </details>
 
 ## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
@@ -154,21 +168,27 @@ render_app_preview("design_questionnaire", "Describe your study aim, outcome and
 
 In the study design and analysis questionnaire, select two independent groups and a continuous outcome. How do the suggested analyses change when you select baseline adjustment? Which SD would you need for each calculation?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
+For an unadjusted comparison of improvements, a two-sample t-test uses the SD of individual changes. With baseline adjustment, a linear regression can compare six week scores at the same baseline value. Plan for the residual SD, the variation in final scores remaining after adjustment.
+</details>
+
 The [CDC Field Epidemiology Manual](https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html) discusses cohort and case-control design considerations [@jackson2024].
 
 ## Planning a pilot or feasibility study {#pilot-feasibility .advanced-heading}
 
-What do you need to establish before proceeding with the main study?
-
-Can the clinics recruit enough patients? Can the research team deliver the intervention? Will sufficient participants complete follow-up?
-
-The answer determines how large the [pilot study](#pilot-study) or [feasibility study](#feasibility-study) should be [@eldridge2016].
+A [pilot study](#pilot-study) or [feasibility study](#feasibility-study) can check whether clinics can recruit enough patients, deliver the intervention or complete follow-up. Choose the sample size to address the uncertainty that matters for the main study [@eldridge2016].
 
 ### Detecting a practical problem {.advanced-heading}
 
-Suppose that an error in the system for linking duty rosters to questionnaires affects 10% of staff members independently. How many records should the team check to have a good chance of finding at least one error?
+Suppose that an error in the system for linking duty rosters to questionnaires affects 10% of staff members independently. How many records should the team check to have at least a 95% chance of finding at least one error?
 
-The probability of finding at least one error in $n$ records is $1-(1-0.10)^n$. Checking 29 records gives at least a 95% chance of finding one. Rarer problems would require more records. If an error affects an entire department at once, the independence assumption needs reconsideration [@ying2025].
+<details class="model-answer">
+<summary>Model answer</summary>
+
+With a 10% error rate, the chance of finding at least one error in $n$ independent records is $1-0.90^n$. Checking 28 records gives 94.8% and checking 29 gives 95.3%, so the team needs 29 records. Rarer problems would require more records. Errors that affect a whole department together would call for a different calculation.
+</details>
 
 ### Deciding whether to proceed {.advanced-heading}
 
@@ -176,7 +196,7 @@ Suppose 32 of 40 patients in a pilot of a rehabilitation pathway complete follow
 
 Before the pilot, the team agreed to proceed unchanged if retention reached 80%, the lower limit of the 95% confidence interval exceeded 70% and the intervention could be delivered as planned.
 
-Does the pilot meet these [progression criteria](#progression-criteria)?
+Check the first pilot against these [progression criteria](#progression-criteria), then compare it with a larger pilot.
 
 ```{r pilot-retention}
 # Estimate retention and its interval from 32 completions among 40 participants.
@@ -189,12 +209,10 @@ pilot_retention
 knitr::kable(data.frame(`Completed follow-up`="32/40 (80%)", `95% Wilson confidence interval`=paste(percent(pilot_retention$lower), "to", percent(pilot_retention$upper)), check.names=FALSE), caption="Retention and its uncertainty in a 40-participant feasibility study.")
 ```
 
-Table \@ref(tab:pilot-retention-formatted) shows that the observed retention percentage meets the target. The lower confidence limit falls below 70%. The team should investigate the reasons for missed visits before deciding whether to proceed.
-
-In the pilot retention activity, compare 40 and 100 participants with the same expected retention of 80%. Include everyone enrolled in the denominator. How does the [precision](#precision) change?
+Use Table \@ref(tab:pilot-retention-formatted) and the pilot retention activity below to compare 40 and 100 participants. Keep retention at 80% and include everyone enrolled in the denominator. Look at the [precision](#precision) of each estimate before applying the progression rule.
 
 ```{r pilot-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pilot_feasibility", "Explore the information a pilot with a fixed number of participants can provide.")
+render_app_preview("pilot_feasibility", "Compare the lower limits of the two 95% intervals with the threshold of 70%.")
 ```
 
 ```{r consider-pilot-progression, echo=FALSE, results="asis"}
@@ -204,6 +222,12 @@ render_consider_check("consider-pilot-progression")
 ### Using pilot findings in the main study {.advanced-heading}
 
 Would you use the treatment difference from the [neuropathic pain pilot in Chapter 1](#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically) to plan the main trial? Consider the [evidence supporting your assumptions](#st01-expectations).
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The ten patients per group in the pain pilot provide little information about the size of the benefit. Use the pilot to check procedures and draw on larger, comparable studies to justify a plausible treatment difference.
+</details>
 
 <details class="misconception" id="misconception-pilot-goal">
 <summary>Common misconception: every pilot study must be sized to detect a treatment effect with high power</summary>
@@ -215,7 +239,7 @@ The [CONSORT extension for randomized pilot and feasibility trials](https://www.
 
 ## Units of randomization, measurement, and analysis {#units-of-analysis .advanced-heading}
 
-What is [randomized](#unit-of-randomization)? What is [measured](#unit-of-measurement)? At [what level](#unit-of-analysis) will the outcomes be analyzed, and how will the analysis account for dependence?
+Use the examples in the figure below to identify what is [randomized](#unit-of-randomization), what is [measured](#unit-of-measurement) and how observations are related at the [analysis level](#unit-of-analysis).
 
 ```{r allocation-units, echo=FALSE, fig.width=8, fig.height=6.2, fig.cap="Individual, cluster and within-person randomization. Treatments A and B are assigned to individual participants, whole hospitals, or body sites within participants, such as the two legs. The analysis and sample size calculation should reflect this allocation structure and dependence among measurements. The symbols are schematic; actual sample sizes require a design-specific calculation.", fig.alt="Three designs. In individual randomization, separate participants receive A or B and contribute independent outcomes. In cluster randomization, all illustrated participants in hospital 1 receive A and those in hospital 2 receive B; analysis accounts for dependence within hospitals. In within-person randomization, each participant has one site receiving A and another receiving B; the analysis compares outcomes within participant pairs."}
 draw_allocation_units()
@@ -223,14 +247,26 @@ draw_allocation_units()
 
 In Figure \@ref(fig:allocation-units), consider a study involving 30 patients, each contributing measurements from two legs. If one leg receives each treatment, the study provides 30 [paired comparisons](#paired-observations). How would the calculation change if entire hospitals were assigned to treatment?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The hospital would be the unit of randomization. Plan for the number of hospitals, their sizes and the correlation between patients in each hospital. If both legs are measured, also account for the relationship between measurements on the same patient.
+</details>
+
 <details class="optional-practice short-practice" id="repeated-measurements-practice">
-<summary>Can additional measurements compensate for a smaller sample?</summary>
+<summary>Additional practice with repeated measurements</summary>
 
 You can obtain 24 measurements per treatment group at each visit. Would you prefer six participants with four measurements each or twelve participants with two measurements each?
 
 Explore both designs using the [repeated measurements simulator](https://irblleida-biostatistics.shinyapps.io/LongitudinalReplicate/) developed by Sandoval and colleagues. The simulator uses an animal experiment as its example. In *Compare samples*, select *Generate new samples* for each design.
 
 How does increasing the variability between subjects (*Sigma for animals*) affect your choice?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+For a comparison of group means, twelve people with two measurements each generally give more information when participants differ substantially. Four measurements help estimate each person’s mean more precisely, but still provide only six independent people per group. Increase *Sigma for animals* while keeping measurement noise fixed to see why the advantage of enrolling more people grows.
+</details>
 
 </details>
 
@@ -272,9 +308,11 @@ Does recruiting patients from several hospitals automatically require a calculat
 draw_multicenter_allocation()
 ```
 
-Compare the two designs in Figure \@ref(fig:multicenter-allocation). In one, patients are randomized within hospitals. In the other, entire hospitals are randomized.
+<details class="model-answer">
+<summary>Model answer</summary>
 
-With individual randomization, consider recruitment and treatment balance within each hospital and how the analysis will account for differences between hospitals. With hospital randomization, also account for the number and sizes of independent clusters and the correlation within each cluster [@vierron2009design].
+No. In Figure \@ref(fig:multicenter-allocation), the unit assigned to treatment determines the design. With individual randomization, consider recruitment and treatment balance within each hospital and how the analysis will account for differences between hospitals. With hospital randomization, also account for the number and sizes of independent clusters and the correlation within each cluster [@vierron2009design].
+</details>
 
 <details>
 <summary>Which methods account for differences between centers?</summary>
@@ -289,7 +327,11 @@ A patient assigned to neravixa stops treatment because of dizziness, switches to
 
 Is the patient's outcome missing? To which treatment group should the patient contribute?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
 The outcome is available. The answer to the second question depends on the [treatment effect you intend to estimate](#estimand). If the study evaluates the effect of treatment assignment, the patient remains in the neravixa group. See [ICH E9(R1)](#ich-e9-r1) [@iche9r1; @dodd2017].
+</details>
 
 | Anticipated event | Implication for planning |
 |:--|:--|
@@ -315,12 +357,18 @@ Suppose the assumed relief percentages of 60% and 30% already account for antici
 ### Recruitment adjustments for these scenarios {#recruitment-extensions .advanced-heading}
 
 ```{r recruitment-extension-app-preview, echo=FALSE, results='asis'}
-render_app_preview("recruitment_advanced", "Explore unequal losses and treatment switching.")
+render_app_preview("recruitment_advanced", "Start with 56 outcomes per group. Set loss to 10% for duloxetine and 20% for neravixa, with no switching. Compare recruitment in the two groups.")
 ```
 
 
 
-Use the [recruitment adjustment app](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-recruitment_advanced) to explore separate loss percentages and treatment switching.
+How many patients should the clinics recruit in each group if the [recruitment adjustment app](#activity-recruitment_advanced) allows for these losses separately?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+For duloxetine, divide 56 by 0.90 and round up to 63. For neravixa, divide 56 by 0.80 to obtain 70. This gives 133 recruits if unequal allocation is possible. To maintain equal allocation while meeting both targets, recruit 70 per group.
+</details>
 
 <details class="advanced-explanation" id="treatment-switching">
 <summary>Allowing for treatment switching</summary>
@@ -364,9 +412,15 @@ render_error_activity("recruitment")
 
 Suppose a new treatment is easier to administer and causes fewer adverse effects. How much loss of efficacy would patients consider acceptable in exchange for these advantages?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The information given cannot establish an acceptable loss. Ask patients which tradeoffs they would accept, then check whether the proposed margin would preserve enough of the established treatment’s benefit.
+</details>
+
 A [noninferiority](#noninferiority) trial addresses this question using a prespecified [noninferiority margin](#noninferiority-margin). An [equivalence](#equivalence) trial uses two limits [@schumi2011lookingglass].
 
-The 20 percentage points in the neuropathic pain trial describe a worthwhile improvement. An acceptable loss needs its own justification, including evidence of the established treatment's benefit [@fda2016noninferiority].
+The 20 percentage points in the neuropathic pain trial describe a worthwhile improvement.
 
 For an outcome such as pain relief, where higher percentages are better and the difference is novel minus standard treatment, noninferiority requires the lower confidence limit to lie above the prespecified lower boundary. Equivalence requires the entire confidence interval to lie within the two equivalence boundaries. The confidence level should match the planned test and Type I error probability. A nonsignificant superiority result alone cannot establish either conclusion [@piaggio2012consortni].
 
@@ -374,7 +428,7 @@ Specify both the margin and the assumed treatment difference. The calculation al
 
 ## Multiple outcomes and comparisons {#multiple-outcomes-comparisons .advanced-heading}
 
-Suppose neravixa improves pain relief and sleep quality. Must the study demonstrate improvement in both outcomes, or would improvement in either outcome be sufficient?
+Suppose neravixa could improve both pain relief and sleep quality. The protocol must state whether success requires improvement in both outcomes or whether either one is sufficient.
 
 The success rule determines how to address [multiplicity](#multiplicity) and evaluate power [@iche91998; @fong2026].
 
@@ -387,7 +441,7 @@ The success rule determines how to address [multiplicity](#multiplicity) and eva
 
 Table: Success rules and their implications for planning several outcomes. Further treatment groups, doses, assessment times and subgroup claims can also create multiple testing opportunities.
 
-For two independent [co-primary tests](#co-primary-outcomes) with 90% power each, the probability that both succeed is $0.90\times0.90=0.81$, or 81%. With correlated outcomes, calculate joint power under plausible correlations. Requiring both tests to succeed for one claim does not itself require splitting the Type I error probability. Separate claims need their own error control [@fdamultiple2022].
+For [co-primary tests](#co-primary-outcomes), check the probability of meeting both requirements. If the outcomes are correlated, examine plausible correlations when calculating joint power.
 
 The [FDA multiple-endpoints guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/multiple-endpoints-clinical-trials) describes methods including Bonferroni, Holm, fixed sequence testing and gatekeeping [@fdamultiple2022].
 
@@ -400,9 +454,13 @@ render_consider_check("consider-coprimary")
 
 Suppose the neuropathic pain trial can stop early if the evidence of benefit becomes sufficiently convincing. How should the calculation account for the additional opportunity to declare success?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
 Prespecify when each [interim analysis](#interim-analysis) will take place and the boundaries for stopping. A [group sequential design](#group-sequential-design) can control the overall Type I error probability across analyses [@iche91998; @fdaadaptive2019].
 
 Distinguish maximum recruitment from expected recruitment. Early stopping for benefit or [futility](#futility) may reduce the expected sample, even if the maximum increases. Specify who reviews unblinded data and makes stopping decisions in the [design record](#complex-design-record).
+</details>
 
 
 ```{r consider-interim, echo=FALSE, results="asis"}
@@ -413,20 +471,28 @@ render_consider_check("consider-interim")
 
 Suppose the variability in mobility improvement is greater than anticipated. Can the researchers increase the sample size while the trial is underway?
 
-The method for [sample size re-estimation](#sample-size-re-estimation-definition) depends on the information used [@fdaadaptive2019].
+<details class="model-answer">
+<summary>Model answer</summary>
+
+A planned revision may be possible. The method for [sample size re-estimation](#sample-size-re-estimation-definition) depends on the information used [@fdaadaptive2019].
 
 - Blinded re-estimation uses information without treatment-group comparisons, such as a pooled estimate of variability. Its effect on the false-positive probability depends on the procedure and design.
 - Unblinded re-estimation can use an interim treatment difference. The final testing and estimation procedures must account for this data-dependent adaptation.
 
 Prespecify the reason, timing, decision rule, limits and final analysis [@iche91998; @fdaadaptive2019]. [Chapter 6](#simulating-decision-rules) explains how to evaluate an [adaptive design](#adaptive-design).
+</details>
 
 ## What if the disease is rare? {#rare-diseases .advanced-heading}
 
 Suppose only 60 eligible patients can realistically be recruited across all participating centers. What could a study of this size establish?
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
 Use registries and clinical networks to assess recruitment feasibility. Examine the [power](#available-sample) and [precision](#estimation-planning) available for the proposed comparison. Consider whether repeated measurements or another suitable design could provide more information from each patient [@emasmall2006; @fdarare2023].
 
 The choice of design, comparator and statistical criteria requires justification in relation to the disease and research question.
+</details>
 
 <details>
 <summary>Which alternatives could be considered?</summary>
@@ -463,13 +529,20 @@ In rare-disease studies, the Type I error probability and any alternative design
 <details id="adherence" class="optional-practice">
 <summary>Additional practice: preventing gestational diabetes</summary>
 
-Suppose gestational diabetes occurs in 20% of patients without probiotics and 10% with probiotics. How would you enter these assumptions if the calculator asks for the percentage remaining free of gestational diabetes?
+Suppose gestational diabetes occurs in 20% of patients without probiotics and 10% with probiotics. How would you enter these assumptions if the calculator asks for the percentage remaining free of gestational diabetes? Would the sample size change?
 
 <details>
 <summary>Prevention trial design and outcome assessment</summary>
 
 In this hypothetical trial, pregnant women with a BMI of at least 25 kg/m^2^ are randomly assigned to probiotics or no probiotics, with otherwise comparable care. The protocol should specify the supplement, diagnostic criteria and timing of the 75 g oral glucose tolerance test. Testing between 20 and 24 weeks would need justification against applicable clinical guidance [@nicegdm].
 </details>
+
+```{r probiotics-app-preview, echo=FALSE, results='asis'}
+render_app_preview("probiotics_calculation", "Compare the percentages with and without gestational diabetes. Change both percentages and keep the power and significance level fixed.")
+```
+
+<details class="model-answer">
+<summary>Model answer</summary>
 
 | Outcome entered | Without probiotics | With probiotics |
 |:--|:--|:--|
@@ -478,7 +551,7 @@ In this hypothetical trial, pregnant women with a BMI of at least 25 kg/m^2^ are
 
 Table: (\#tab:gdm-outcome-direction) Two ways to express the same assumed effect of probiotics.
 
-The [probiotics calculator](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-probiotics_calculation) uses the second row of Table \@ref(tab:gdm-outcome-direction). Record which event you entered.
+The [probiotics calculator](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-probiotics_calculation) uses the second row of Table \@ref(tab:gdm-outcome-direction). Record which event you entered. Both percentages change to their complements. The absolute difference and the sample size for the two-sided test stay the same.
 
 ```{r adherence-case}
 # Load the same example inputs used by the app.
@@ -497,10 +570,7 @@ c(analyzable_per_group = adherence_plan$n,
 knitr::kable(data.frame(`Analyzable per group`=adherence_plan$n, `Analyzable total`=2*adherence_plan$n, `Planning power`=percent(spec_power(adherence_plan)),check.names=FALSE),
   caption = "Analyzable sample size for the hypothetical gestational-diabetes prevention trial.")
 ```
-
-```{r probiotics-app-preview, echo=FALSE, results='asis'}
-render_app_preview("probiotics_calculation", "Apply the calculation to a prevention trial, recording which event the percentages describe.")
-```
+</details>
 
 <details class="advanced-explanation">
 <summary>Simulate the prevention trial</summary>
@@ -560,7 +630,7 @@ Patients with Parkinson's disease aged 18 to 75 are interviewed in both OFF and 
 How would you separate the data used to develop the models from those used to evaluate them?
 
 <details class="model-answer">
-<summary>Show answer</summary>
+<summary>Model answer</summary>
 
 Keep each patient's paired recordings together when splitting the data. Specify the timing, predictors, models and performance measure in advance. Allow for paired predictions, event frequency, the number of predictor parameters, overfitting and the precision needed in new patients. A fixed rule of ten events per variable cannot capture all these requirements [@peduzzi1996; @riley2020; @tripodai2024].
 

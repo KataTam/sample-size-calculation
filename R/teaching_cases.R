@@ -26,7 +26,7 @@ teaching_cases <- function() {
       "Calculate the analyzable requirement for neravixa versus duloxetine using 60% and 30% relief, 90% power and a two-sided Type I error probability of 5%. Record the method and counts before allowing for unavailable outcomes in the recruitment activity.",
       "calculate-sample-size", list(outcome = "proportions", plan_p0 = .30, plan_p1 = .60, target_power = .90, dropout = 0), app = "two_proportions"),
     pain_means_calculation = case("pain_means_calculation", "Neuropathic pain trial: comparing mean improvement",
-      "How many patients per group are needed to detect a three-point difference in mean pain improvement at four weeks? Compare a common SD of five points with an SD of seven points, keeping power at 90% and the two-sided significance level at 5%.",
+      "Compare mean pain improvement at four weeks. Start with a difference of 3 points and SD 5. Change one input at a time, keeping power at 90% and the two-sided significance level at 5%.",
       "two-means", list(plan_delta = 3, plan_sd = 5, target_power = .90, dropout = 0), app = "two_means"),
     probiotics_calculation = case("probiotics_calculation", "Probiotics: calculate a binary-outcome sample size",
       "This optional calculation applies the two-proportion method to preventing gestational diabetes. Entering 80% and 90% remaining disease-free gives the same requirement as 20% and 10% developing the disease. Your report should identify the event and the analyzable counts.",

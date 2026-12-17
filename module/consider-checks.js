@@ -35,9 +35,7 @@
       let saved={};
       try{saved=JSON.parse(localStorage.getItem(key))||{};}catch(_){}
       const save=()=>{try{localStorage.setItem(key,JSON.stringify(saved));}catch(_){}};
-      const feedback = root.querySelector('.consider-answer');
-      feedback.hidden = true;
-      root.querySelectorAll('.consider-calculation').forEach(details => {details.open = false;});
+      const feedback = root.querySelector('details.model-answer');
       root.querySelector('.consider-choices').hidden = false;
       root.querySelectorAll('input[type=radio]').forEach(input => {
         input.checked = false;
@@ -46,7 +44,7 @@
           const correct = input.value === root.dataset.correct;
           root.dataset.result = correct ? 'correct' : 'incorrect';
           root.querySelector('.consider-result').textContent = correct ? 'Correct.' : 'Incorrect.';
-          feedback.hidden = false;
+          feedback.open = true;
         });
         if(saved.choice===input.value){input.checked=true;input.dispatchEvent(new Event('change'));}
       });

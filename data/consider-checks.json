@@ -38,7 +38,7 @@
       "chapter": "clinical-question",
       "question": "Can two trials with the same population relief probabilities and sample sizes produce different observed treatment differences?",
       "answer": true,
-      "feedback": "Different patients contribute different outcomes. This sampling variability produces different estimates even when the population assumptions remain unchanged.",
+      "feedback": "The three trials give differences ranging from 25 to 40 percentage points. Different patients contribute different outcomes even when the underlying chances of relief stay the same.",
       "adapted_from": [
         "q07"
       ],
@@ -47,7 +47,7 @@
     {
       "id": "consider-smaller-target",
       "chapter": "calculations",
-      "question": "With standard-treatment relief kept at 30%, would achieving 90% power for a 20-point difference require more patients than achieving it for a 30-point difference?",
+      "question": "In the neuropathic pain calculator, restore 90% power and keep duloxetine at 30%. Change neravixa from 60% to 50%. Does detecting this smaller benefit require more than 56 patients per group?",
       "answer": true,
       "feedback": "At a 5% Type I error probability, the requirement increases from 56 to 124 analyzable patients per group. Detecting a smaller difference with the same power requires more information.",
       "adapted_from": [],
@@ -58,16 +58,17 @@
     {
       "id": "consider-halve-difference",
       "chapter": "calculations",
-      "question": "Under the normal approximation, would halving the target mean difference halve the required sample size?",
+      "question": "Suppose the pain trial needs to detect a difference of 1.5 points in mean improvement instead of 3 points. Keep SD 5, power 90% and the significance level 5%. Would the normal approximation give half as many patients per group?",
       "answer": false,
-      "feedback": "Halving the target difference increases the unrounded sample size requirement fourfold. A smaller difference is harder to distinguish from variation between patients.",
+      "feedback": "A smaller benefit is harder to distinguish from variation between patients. Halving the target difference quadruples the unrounded sample size.",
       "adapted_from": [
         "q10"
       ],
       "aliases": [],
       "calculator": {
-        "working": "(3 / 1.5)^2 = 4 times the original unrounded requirement.",
-        "round_up": false
+        "working": "(3 / 1.5)^2 = 2² = 4.",
+        "round_up": false,
+        "instruction": "Enter (3 / 1.5)^2 to compare the new sample size with the original. A result of 0.5 would mean half as many patients."
       }
     },
     {
@@ -75,14 +76,15 @@
       "chapter": "calculations",
       "question": "If 56 analyzable patients are needed per group and 5% loss is expected, is the recruitment target 118 patients in total?",
       "answer": true,
-      "feedback": "Allowing for the expected loss gives a recruitment target of 59 patients per group, or 118 in total.",
+      "feedback": "Round up in each group before adding the two groups. This preserves equal allocation.",
       "adapted_from": [
         "q21"
       ],
       "aliases": [],
       "calculator": {
         "working": "56 / 0.95 = 58.947… Round upward to 59 per group. Then 2 × 59 = 118 in total.",
-        "round_up": true
+        "round_up": true,
+        "instruction": "Enter 56 / 0.95 for one group. Select Round up, then multiply that result by 2 to check the total."
       }
     },
     {
@@ -90,14 +92,15 @@
       "chapter": "calculations",
       "question": "With 30 eligible and available patients each month and half consenting, would four months be enough to recruit 118 participants?",
       "answer": false,
-      "feedback": "Expected recruitment is 15 patients per month. Recruiting 118 would take approximately eight months at that rate.",
+      "feedback": "The clinics need about eight months at this rate.",
       "adapted_from": [
         "q42"
       ],
       "aliases": [],
       "calculator": {
         "working": "30 × 0.50 = 15 recruits per month. 118 / 15 ≈ 7.9 months.",
-        "round_up": true
+        "round_up": true,
+        "instruction": "Enter 118 / (30 × 0.50) to find the number of months. Round up to a whole month and compare it with four months."
       }
     },
     {
@@ -138,12 +141,13 @@
       "chapter": "estimation-planning",
       "question": "For an estimate of 20% with an interval from 15% to 25%, is the margin of error 5 percentage points?",
       "answer": true,
-      "feedback": "Each limit is 5 points from the estimate. The full interval width is 10 points.",
+      "feedback": "The margin of error is half the width of this symmetric interval.",
       "adapted_from": [],
       "aliases": [],
       "calculator": {
         "working": "The full width is 25 − 15 = 10 percentage points. Half of that width is 5 points.",
-        "round_up": false
+        "round_up": false,
+        "instruction": "Enter (25 − 15) / 2. Compare the result in percentage points with the proposed margin."
       }
     },
     {
@@ -162,9 +166,9 @@
     {
       "id": "consider-reuse-precision",
       "chapter": "estimation-planning",
-      "question": "Does this sleep dataset estimate the percentage with sleep difficulty within 2 percentage points at 95% confidence?",
+      "question": "The estimated percentage with sleep difficulties is 40% (95% confidence interval 33.1% to 47.3%). Is the estimate precise enough if both limits must be within 2 percentage points of it?",
       "answer": false,
-      "feedback": "The estimate is 40%, with an interval from 33.1% to 47.3%. The uncertainty extends approximately 7 points on either side. The report should also identify the population represented by the original trial and the 20 patients with missing sleep information.",
+      "feedback": "Both limits are farther than two percentage points from the estimate. Also consider who entered the original trial and the 20 patients with missing sleep information.",
       "adapted_from": [
         "q43"
       ],
@@ -173,7 +177,8 @@
       ],
       "calculator": {
         "working": "The distances from the estimate to the limits are 40 − 33.1 = 6.9 points and 47.3 − 40 = 7.3 points.",
-        "round_up": false
+        "round_up": false,
+        "instruction": "Enter 40 − 33.1 and then 47.3 − 40. Compare each distance with 2."
       }
     },
     {
@@ -181,7 +186,7 @@
       "chapter": "study-designs",
       "question": "Do both 32 of 40 and 80 of 100 retained participants meet the rule requiring 80% observed retention and a lower 95% confidence limit above 70%?",
       "answer": false,
-      "feedback": "Both have 80% observed retention. Their lower 95% confidence limits are 65.2% and 71.1%, respectively. Only 80 of 100 meets both numerical criteria. Acceptable delivery is also required.",
+      "feedback": "Only the larger pilot meets both numerical criteria. Its lower limit is 71.1%, compared with 65.2% in the smaller pilot. Treatment delivery also needs to be acceptable.",
       "adapted_from": [
         "q24"
       ],
@@ -189,8 +194,9 @@
         "model-answer-pilot-progression"
       ],
       "calculator": {
-        "working": "32 / 40 × 100 = 80%. Also, 80 / 100 × 100 = 80%. The confidence limits are given in the pilot example above.",
-        "round_up": false
+        "working": "32 / 40 × 100 = 80% and 80 / 100 × 100 = 80%.",
+        "round_up": false,
+        "instruction": "Enter 32 / 40 × 100 and then 80 / 100 × 100. Check each percentage against 80% and each lower confidence limit against 70%."
       }
     },
     {
@@ -283,14 +289,15 @@
       "chapter": "study-designs",
       "question": "If both independent primary outcomes must succeed and each has 90% power, is the probability of success on both also 90%?",
       "answer": false,
-      "feedback": "Under independence, the probability of success on both outcomes is 81%. Correlation between outcomes changes the calculation.",
+      "feedback": "Both outcomes must succeed, so multiply their probabilities when the outcomes are independent. Correlation would change the calculation.",
       "adapted_from": [
         "q46"
       ],
       "aliases": [],
       "calculator": {
-        "working": "0.90 × 0.90 = 0.81, or 81%.",
-        "round_up": false
+        "working": "0.90 × 0.90 × 100 = 81%.",
+        "round_up": false,
+        "instruction": "Enter 0.90 × 0.90 × 100 to find the percentage of trials in which both outcomes succeed. Compare it with 90%."
       }
     },
     {

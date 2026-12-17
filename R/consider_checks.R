@@ -13,16 +13,17 @@ render_consider_check <- function(id) {
   answer <- if (isTRUE(q$answer)) "Yes" else "No"
   calculator <- if (!is.null(q$calculator)) tags$form(class = "consider-calculator", hidden = NA,
     tags$p(class = "consider-calculator-title", "Mini calculator"),
+    tags$p(class = "consider-instruction", id = paste0(id, "-instruction"), text(q$calculator$instruction)),
     tags$label(`for` = paste0(id, "-expression"), "Calculation"),
     tags$div(class = "consider-calculator-controls",
       tags$input(id = paste0(id, "-expression"), type = "text", maxlength = 160,
         value = "", autocomplete = "off", spellcheck = "false",
-        `aria-describedby` = paste0(id, "-calculator-help")),
+        `aria-describedby` = paste0(id, "-instruction ", id, "-calculator-help")),
       tags$button(type = "submit", "Calculate"),
       if (isTRUE(q$calculator$round_up)) tags$button(type = "button", class = "consider-round", disabled = NA, "Round up"),
       tags$button(type = "button", class = "consider-clear", "Clear")),
     tags$p(class = "consider-calculator-help", id = paste0(id, "-calculator-help"),
-      "For multiplication, use ×, x or *. For division, use ÷ or /. For example, enter 2 x 59 or 56 / 0.95. 5% = 0.05. Use ^ for powers."),
+      "Use * to multiply, / to divide and ^ for powers."),
     tags$output(class = "consider-calculator-result", `for` = paste0(id, "-expression"), `aria-live` = "polite"))
   widget <- tags$div(class = "activity consider-check", id = id,
     `data-correct` = tolower(answer),
@@ -34,11 +35,11 @@ render_consider_check <- function(id) {
       tags$legend(class = "consider-sr-only", "Choose Yes or No"),
       lapply(c("Yes", "No"), function(choice) tags$label(
         tags$input(type = "radio", name = paste0(id, "-choice"), value = tolower(choice)), text(choice)))),
-    tags$div(class = "consider-answer", role = "status", `aria-live` = "polite", `aria-atomic` = "true",
-      tags$p(class = "consider-result"),
-      tags$p(class = "consider-explanation", text(paste0(answer, ". ", q$feedback))),
-      if (!is.null(q$calculator)) tags$details(class = "consider-calculation",
-        tags$summary("Show calculation"),
-        tags$p(class = "consider-working", text(paste0("Calculation: ", q$calculator$working))))))
+    tags$details(class = "model-answer",
+      tags$summary("Model answer"),
+      tags$div(class = "consider-answer", role = "status", `aria-live` = "polite", `aria-atomic` = "true",
+        tags$p(class = "consider-result"),
+        tags$p(class = "consider-explanation", text(paste0(answer, ". ", q$feedback))),
+        if (!is.null(q$calculator)) tags$p(class = "consider-working", text(q$calculator$working)))))
   cat(gsub("[\r\n]+[ ]*", "", as.character(widget)), "\n\n", sep = "")
 }

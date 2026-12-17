@@ -2,7 +2,7 @@
 
 These walkthroughs connect each activity to the question it helps answer. The clinical values are hypothetical teaching assumptions. The simulations generate hypothetical patient outcomes from specified population assumptions.
 
-Green “Question to consider” boxes offer Yes and No choices with immediate feedback. Numerical checks include a blank mini calculator using +, −, ×, ÷, ^, parentheses and percentages. After calculating a recruitment requirement per group, “Round up” places the whole-patient result in the calculation field, ready to multiply by the number of groups. The question retains its stated values. After answering, “Show calculation” reveals the worked steps.
+Green “Question to consider” boxes offer Yes and No choices with immediate feedback. Numerical checks include a blank mini calculator using +, −, ×, ÷, ^, parentheses and percentages. After calculating a recruitment requirement per group, “Round up” places the whole-patient result in the calculation field, ready to multiply by the number of groups. The question retains its stated values. “Model answer” opens the explanation and worked steps at any time. Choosing Yes or No opens it automatically.
 
 Before changing an input, you can predict what the result will do and identify the quantities you will keep fixed. After exploring, your explanation should compare the result with your prediction and note what it means for the sample size calculation report.
 
@@ -94,7 +94,15 @@ The tutorial includes selectable passages in these review activities: [discharge
 
 For the published-calculation review, the four passages cover the numerical assumptions, the single-mean formula, the recruitment allowance and the final group sizes. “Show calculation” reveals the arithmetic for the response allowance. The final model answer brings the study question and planning method together. No corrected trial sample size is supplied because the necessary assumptions were not reported.
 
-In Chapter 3, read the [neuropathic pain trial extract](../book/reporting.html#pain-publication) and select the statement in [your colleague’s interpretation](../book/reporting.html#colleague-review) that goes beyond the evidence. Does the interval exclude a benefit of 20 percentage points? The [Son et al. (2024) review](../book/curves.html#son-power-review) in Chapter 5 examines observed power. In Chapter 8, the [Fujimoto et al. (2024) review](../book/appendix.html#published-report-review) asks which inputs are needed to reproduce a calculation.
+In Chapter 3, read the [neuropathic pain trial extract](../book/reporting.html#pain-publication) and select the statement in [your colleague’s interpretation](../book/reporting.html#colleague-review) that goes beyond the evidence. Does the interval exclude a benefit of 20 percentage points?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+No. The interval ranges from −8 to 32 percentage points and includes 20. The results remain compatible with a benefit patients consider worthwhile.
+</details>
+
+The [Son et al. (2024) review](../book/curves.html#son-power-review) in Chapter 5 examines observed power. In Chapter 8, the [Fujimoto et al. (2024) review](../book/appendix.html#published-report-review) asks which inputs are needed to reproduce a calculation.
 
 <span id="type-i-and-type-ii-error-probabilities-and-power--advanced"></span>
 
@@ -214,6 +222,12 @@ Compare the chance of detecting a difference with the chance of establishing a w
 4. A custom treatment probability of 45%, with control still 30%, tests the plan under a 15-point true difference. A no-effect scenario estimates the false-positive probability.
 5. You can vary the repetition count while leaving patients per group fixed. More repetitions reduce Monte Carlo uncertainty while each trial's design stays fixed. A report should retain the generating assumptions, analysis and repetition count.
 
+<details class="model-answer">
+<summary>Model answer</summary>
+
+With 74 patients per group and relief of 60% versus 30%, about 61% of intervals are no wider than 30 percentage points. The exact percentage varies between runs.
+</details>
+
 Within the same activity, *Settings* → *Additional settings* reveals *Explore missing outcomes*:
 
 1. You can select *Complete outcomes* and keep recruitment at 100 per group as a reference.
@@ -306,7 +320,13 @@ Purpose: compare three sample size plans for a hypothetical trial of discharge w
 2. For Plan A, the 20% relative increase gives 96% discharge with the new program (80% × 1.20), a 16-point target difference. In “Settings,” the two planning percentages should be 80% and 96%, with target power 80%. “Overview” shows the analyzable counts per group and in total.
 3. For Plan B, the novel-treatment percentage becomes 90%, giving a 10-point target difference; power stays at 80%. How does the required sample compare with Plan A?
 4. For Plan C, the novel-treatment percentage returns to 96%, and power increases to 90%. How does the required sample compare with Plan A?
-5. Your explanation should compare A with B to discuss the target difference, and A with C to discuss power. The worked answer in the tutorial shows all three calculations.
+5. Compare A with B to discuss the target difference, and A with C to discuss power.
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+Plan A requires 64 patients per group. Plan B requires 199 because the benefit is smaller. Plan C requires 85 because it raises power to 90% for the original benefit.
+</details>
 
 For optional simulation exploration, “One trial” shows possible discharge counts and “Repeated trials” estimates the test's power under the selected assumptions. A no-effect scenario examines false positives. The [discharge simulation app](../power_explorer/?activity=discharge) allows this comparison near 100%, with an explanation in [Evaluating the discharge calculation](../book/simulation.html#discharge-simulation).
 

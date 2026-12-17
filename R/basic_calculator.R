@@ -109,17 +109,17 @@ basic_calculator_server <- function(outcome) function(input, output, session) {
         format_percent(x$dropout_rate), " expected loss. Analysis requires ", x$n_per_group, " per group (", x$total_n, " total).")
       else paste0(x$n_per_group, " standard + ", x$n_per_group, " novel = ", x$total_n, " participants for analysis in total · ", format_percent(x$power), " target power · ",
         format_percent(x$alpha), " Type I error probability")),
-      tags$div(class="app-recruitment-arithmetic",
+      if (x$dropout_rate > 0) tags$div(class="app-recruitment-arithmetic",
         tags$p(paste0("Required for analysis: ", x$n_per_group, " per group. Expected retention: ", format_percent(1-x$dropout_rate), ".")),
         tags$p(paste0("Recruitment: ", x$n_per_group, " / ", format(1-x$dropout_rate, trim=TRUE), " = ", sprintf("%.2f", x$n_per_group/(1-x$dropout_rate)),
           ", rounded upward to ", x$total_with_dropout/2, " per group. Total recruitment: 2 × ", x$total_with_dropout/2, " = ", x$total_with_dropout, "."))))
   })
   output$interpretation <- renderText({
     x <- result()
-    paste0("Power is evaluated at ", if (means) paste0("a target difference of ", x$delta, " units with common SD ", x$sd)
-      else paste0("a target difference of ", round(100*x$difference, 2), " percentage points (", format_percent(x$pi1), " versus ", format_percent(x$pi2), ")"),
-      ". At ", format_percent(x$power), " power, the calculation requires ", x$n_per_group, " analyzable participants per group (", x$total_n, " in total).",
-      if (x$dropout_rate > 0) paste0(" Allowing for ", format_percent(x$dropout_rate), " loss gives ", x$total_with_dropout/2, " recruits per group (", x$total_with_dropout, " in total).") else "")
+    if (means) paste0("The calculation uses a target difference of ", x$delta,
+      " units between group means. The SD of ", x$sd, " units describes variation within each group.")
+    else paste0("The event percentages of ", format_percent(x$pi1), " and ", format_percent(x$pi2),
+      " give a target difference of ", round(100*x$difference, 2), " percentage points.")
   })
   output$assumptions <- renderTable(assumptions(), striped = TRUE)
   draw_curve <- function() {
@@ -157,8 +157,12 @@ basic_calculator_server <- function(outcome) function(input, output, session) {
       Original = as.character(c(if (means) c(original$delta, original$sd) else format_percent(c(original$pi2, original$pi1)), original$n_per_group, original$total_n, original$total_with_dropout)),
       Revised = as.character(c(if (means) c(updated$delta, updated$sd) else format_percent(c(updated$pi2, updated$pi1)), updated$n_per_group, updated$total_n, updated$total_with_dropout)))
   }, striped = TRUE)
-  comparison_interpretation <- reactive({
+  comparison_interpretation <- function(full = TRUE) {
     a <- result(); b <- revised_result()
+    explanation <- if (means && a$delta == b$delta && b$sd > a$sd) "Greater variation between patients makes the same mean difference harder to detect." else
+      if (means && a$delta == b$delta && b$sd < a$sd) "Less variation between patients makes the same mean difference easier to detect." else
+      "Choose the plan supported by the evidence for your study population."
+    if (!full) return(explanation)
     paste0(if (means) paste0("The original plan uses a difference of ", a$delta, " units and SD ", a$sd,
       ". The revised plan uses ", b$delta, " units and SD ", b$sd, ". ") else
       paste0("With the standard-treatment event probability fixed at ", format_percent(a$pi2),
@@ -166,11 +170,9 @@ basic_calculator_server <- function(outcome) function(input, output, session) {
         " changes the absolute target difference from ", round(100*a$difference,2), " to ", round(100*b$difference,2), " percentage points. "),
       "At ", format_percent(a$power), " target power, the analyzable requirement changes from ", a$n_per_group,
       " to ", b$n_per_group, " per group (", a$total_n, " to ", b$total_n, " in total). ",
-      if (means && a$delta == b$delta && b$sd > a$sd) "Greater variation between patients makes the same mean difference harder to detect." else
-      if (means && a$delta == b$delta && b$sd < a$sd) "Less variation between patients makes the same mean difference easier to detect." else
-      "The evidence for the assumptions should inform the choice of plan.")
-  })
-  output$comparison_interpretation <- renderText(comparison_interpretation())
+      explanation)
+  }
+  output$comparison_interpretation <- renderText(comparison_interpretation(full = FALSE))
   output$comparison_plot <- renderPlot({
     a <- result(); b <- revised_result(); app_plot_style()
     selected <- if (means) c(a$delta,b$delta) else 100*c(a$difference,b$difference)

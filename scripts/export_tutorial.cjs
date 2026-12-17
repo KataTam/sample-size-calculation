@@ -231,12 +231,6 @@ let browser;
         if(answer.querySelector('.quiz-correct-option').textContent!==label)throw Error('PDF quiz answer label mismatch: '+el.dataset.question);
       });
     });
-    document.querySelectorAll('.consider-check .consider-answer').forEach(el => el.hidden=false);
-    // The printed answer includes its working directly, without an interactive prompt.
-    document.querySelectorAll('.consider-calculation').forEach(el => {
-      el.querySelector('summary')?.remove();
-      el.replaceWith(...el.childNodes);
-    });
     // The PDF has a fully expanded, linked index in place of the search input.
     document.querySelector('#glossary-index .glossary-search')?.remove();
     document.querySelectorAll('details').forEach(el => el.open=true);

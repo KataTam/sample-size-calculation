@@ -34,6 +34,7 @@ p.caption { color: #505b64; font-size: .92em; margin: 10px 0 24px; }
 .book.color-theme-2 .learning-goals strong { color: inherit; }
 details { border: 1px solid var(--line); padding: 12px 18px; margin: 20px 0; }
 summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+details.model-answer > summary, details.quiz-answer-key > summary { font-weight: 400; }
 details.misconception { border: 0; border-left: 4px solid #b7790b; background: #ffe7ac; color: #513600; padding: 12px 18px; }
 details.misconception summary { display: list-item; color: #694900; line-height: 1.5; }
 details.misconception p:last-child { margin-bottom: 0; }

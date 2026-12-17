@@ -14,7 +14,7 @@ Short question-and-answer cards accompany the tutorial. Core covers the Core mat
 1. Download the Core `.apkg` file.
 2. In Anki Desktop, choose File → Import and select the file. The package includes its question-and-answer layout; no column mapping is needed.
 3. Open Sample size tutorial → Core, then choose Study Now.
-4. Think of your answer, choose Show Answer, and rate how well you recalled it. Anki schedules the next review from your response.
+4. Think of your answer, reveal the answer, and rate how well you recalled it. Anki schedules the next review from your response.
 
 Anki may initially show fewer new cards than the full deck contains because of its daily study limit. The Browse window shows all imported cards.
 

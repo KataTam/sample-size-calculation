@@ -13,16 +13,23 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   for(const chapter of [...new Set(bank.map(x=>x.chapter))]){
    await page.goto(base+'/book/'+chapter+'.html');
    const expected=bank.filter(x=>x.chapter===chapter);
+   const labels=await page.locator('.page-inner details.model-answer > summary').allTextContents();
+   assert(labels.length && labels.every(label => label.trim()==='Model answer'),chapter+' uses consistent model answer labels');
    assert.equal(await page.locator('.consider-check').count(),expected.length,chapter);
    for(const q of expected){
     const root=page.locator('#'+q.id);
     await root.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
     assert.equal(await root.locator('.consider-question').innerText(),q.question);
     assert.equal(await root.locator('.consider-answer').isVisible(),false);
-    assert.equal(await root.locator('details').count(),q.calculator?1:0);
+    const disclosure=root.locator('details.model-answer > summary');
+    assert.equal(await disclosure.innerText(),'Model answer');
+    await disclosure.click();
+    assert.equal(await root.locator('.consider-answer').isVisible(),true);
+    await disclosure.click();
+    assert.equal(await root.locator('.consider-answer').isVisible(),false);
     if(q.calculator){
      assert.equal(await root.locator('.consider-calculator input').inputValue(),'');
-     assert.equal(await root.getByText('Show calculation',{exact:true}).isVisible(),false);
+     assert.equal(await root.locator('.consider-instruction').innerText(),q.calculator.instruction);
     }
     for(const value of [!q.answer,q.answer]){
      await root.locator(`input[type=radio][value=${value?'yes':'no'}]`).check();
@@ -31,8 +38,7 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
      assert((await root.locator('.consider-explanation').innerText()).includes(q.feedback));
     }
     if(q.calculator){
-     assert.equal(await root.locator('.consider-working').isVisible(),false);
-     await root.getByText('Show calculation',{exact:true}).click();
+     assert.equal(await root.locator('.consider-working').isVisible(),true);
      assert((await root.locator('.consider-working').innerText()).includes(q.calculator.working));
      assert.equal(await root.locator('.consider-calculator input').inputValue(),'','Revealing the answer does not fill the learner calculation');
     }
@@ -43,9 +49,11 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   }
   await page.goto(base+'/book/calculations.html');
   assert.equal(await page.locator('[id="fig:recruitment-counts"]').count(),0,'Removed recruitment figure stays absent');
+  assert.match(await page.locator('#model-answer-pain-means-sd').textContent(),/235 per group[\s\S]*116 per group \(232 in total\)/);
+  assert.match(await page.locator('#misconception-dropout-arithmetic').textContent(),/63 per group, or 126 in total/);
   const root=page.locator('#consider-recruitment'),calculator=root.locator('.consider-calculator');
   const input=calculator.locator('input'),output=calculator.locator('output');
-  assert.match(await calculator.locator('.consider-calculator-help').innerText(),/2 x 59/);
+  assert.equal(await calculator.locator('.consider-calculator-help').innerText(),'Use * to multiply, / to divide and ^ for powers.');
   assert.equal(await output.innerText(),'');
   assert.equal(await input.inputValue(),'');
   assert.equal(await calculator.getByRole('button',{name:'Round up',exact:true}).isDisabled(),true);
@@ -74,7 +82,6 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   assert.equal(await input.inputValue(),''); assert.equal(await output.innerText(),'');
   await root.locator('input[value=yes]').focus(); await page.keyboard.press('Space');
   assert.equal(await root.locator('.consider-result').innerText(),'Correct.');
-  await root.getByText('Show calculation',{exact:true}).click();
   assert.equal(await root.locator('.consider-working').isVisible(),true);
   const axePath=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
   await page.addScriptTag({path:axePath});
@@ -101,8 +108,9 @@ const quiz=JSON.parse(fs.readFileSync('site/quiz/questions.json','utf8')).questi
   await standalone.locator('input[value=no]').check();
   assert.equal(await standalone.locator('.consider-result').innerText(),'Incorrect.');
   assert.equal(await standalone.locator('.consider-calculator input').inputValue(),'');
+  await standalone.getByText('Model answer',{exact:true}).click();
   assert.equal(await standalone.locator('.consider-working').isVisible(),false);
-  await standalone.getByText('Show calculation',{exact:true}).focus();
+  await standalone.getByText('Model answer',{exact:true}).focus();
   await page.keyboard.press('Enter');
   assert.equal(await standalone.locator('.consider-working').isVisible(),true);
   await page.emulateMedia({media:'print'});

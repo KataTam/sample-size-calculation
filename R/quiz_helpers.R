@@ -36,7 +36,7 @@ render_chapter_quiz <- function(chapter = "all") {
   }
   cat('</div><button type="submit" class="quiz-controls">View results</button></form>\n')
   cat('<div class="quiz-results" hidden><p class="quiz-score" tabindex="-1"></p><div class="quiz-topics"></div><button type="button" class="quiz-continue" hidden>Return to skipped questions</button> <button type="button" class="quiz-retry">Retry missed questions</button> <button type="button" class="quiz-reset secondary">Try again</button></div>\n')
-  cat('<details class="quiz-answer-key"><summary>Answers and explanations</summary>\n')
+  cat('<details class="quiz-answer-key"><summary>Model answer</summary>\n')
   for (i in seq_along(questions)) {
     q <- questions[[i]]
     cat(sprintf('<details class="quiz-answer" data-question="%s" data-level="%s"><summary class="quiz-answer-title"><span class="quiz-number">%s</span>. %s<span class="quiz-answer-status"></span></summary><p class="quiz-choice"></p><p>Correct answer: <span class="quiz-correct-option">%s. %s</span></p><p>%s</p><a href="https://katatam.github.io/sample-size-calculation/book/%s" target="_blank" rel="noopener">Review: %s</a>\n',

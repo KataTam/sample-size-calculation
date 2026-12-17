@@ -51,6 +51,6 @@ render_error_activity <- function(name) {
     tags$div(class = "spot-tools", tags$p(class = "spot-status", role = "status", `aria-live` = "polite"),
       tags$button(type = "button", class = "spot-reset", "Reset activity")),
     tags$details(class = "spot-answer-key model-answer", id = if (is.null(activity$answer_id)) paste0(activity$id, "-answers") else activity$answer_id,
-      tags$summary("Answers and explanations"), tags$ol(answers))))
+      tags$summary("Model answer"), tags$ol(answers))))
   cat(gsub("[\r\n]+[ ]*", "", widget), "\n\n", sep = "")
 }

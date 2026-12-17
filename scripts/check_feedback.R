@@ -3,6 +3,22 @@ check_feedback_methods <- function() {
   source("R/sample_size_functions.R", local = TRUE)
   source("R/teaching_cases.R", local = TRUE)
   expect_error <- function(code) stopifnot(inherits(tryCatch({ force(code); NULL }, error = identity), "error"))
+  # Check the two planning methods and the per-arm retention threshold in Chapter 2.
+  normal_means <- function(d) 2 * (5 * (qnorm(.975) + qnorm(.9)) / d)^2
+  stopifnot(normal_means(1.5) == 4 * normal_means(3),
+    ceiling(normal_means(3)) == 59, ceiling(normal_means(1.5)) == 234)
+  for (scenario in list(c(3, 5, 60), c(1.5, 5, 235), c(3, 7, 116))) {
+    n <- sample_size_two_means(scenario[1], scenario[2], .05, .90)
+    t_power <- function(m) {
+      df <- 2*m - 2
+      cutoff <- qt(.975, df)
+      shift <- scenario[1] / scenario[2] * sqrt(m / 2)
+      pt(-cutoff, df, shift) + pt(cutoff, df, shift, lower.tail = FALSE)
+    }
+    stopifnot(n == scenario[3], t_power(n) >= .9, t_power(n - 1) < .9)
+  }
+  stopifnot(adjust_for_dropout(56, .05) == 59, adjust_for_dropout(56, .10) == 63,
+    ceiling(56 * 1.10) == 62, 62 * .90 < 56, 63 * .90 >= 56)
   x <- proportion_precision_plan(.20, .10, .95)
   conservative <- proportion_precision_plan(.20, .10, .95, unknown_p = TRUE)
   stopifnot(x$n == 246, conservative$n == 385, conservative$planning_p == .50,

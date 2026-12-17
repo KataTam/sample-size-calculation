@@ -27,7 +27,7 @@ for (const chapter of core) {
     if(ethics){
      assert.match(prose,/prepared for ethical approval and subsequently forgotten/);
      assert.doesNotMatch(prose,/tries out all or part of a planned main study/);
-     assert.equal(await page.locator('#measuring-relief details.model-answer').count(),1);
+     assert.equal(await page.locator('#measuring-relief details.model-answer').count(),2);
      assert.doesNotMatch(prose,/researcher in the cartoon|cartoon leaves out|mean pain scores instead/i);
     }else{
      assert.match(prose,/two-sample t-test comparing mean improvement in pain scores/);
@@ -51,6 +51,7 @@ for (const chapter of core) {
   assert.equal(await page.locator('#published-report-review').count(),0);
   assert.equal(await page.locator('.teaching-illustration').count(),0,'The reporting chapter has no additional illustrations');
   assert.match(conclusion,/colleague’s claim/);
+  assert.match(await page.locator('#colleague-review .spot-answer-key').textContent(),/Establishing equivalence requires prespecified limits/);
   assert.match(conclusion,/11\.9 to 46\.1[\s\S]+21\.3 to 38\.7/);
   const studyIntervals=page.locator('#appraise-conclusions img[src*="two-pain-intervals"]');
   assert.match(await studyIntervals.getAttribute('alt'),/30\.4 percentage points/);
