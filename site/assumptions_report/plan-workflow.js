@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   const metaNames = ['plan_title', 'plan_basis', 'plan_level', 'decision_statuses', 'calculation_records'];
-  const coreFields = new Set(['question','outcome_detail','design','clinical','planning','variation','analysis','software','power','counts','recruitment','conclusion']);
-  const required = (field,value) => field[0]==='references' || value.plan_level === 'advanced' || !ReportStudy.trial(value) || coreFields.has(field[0]) || field[0]==='method_sources';
+  const required = (field,value) => ReportGuide.primary(field,value);
   const stages = {
     question: {title:'Question and design', sections:[0], fields:['question','population','intervention','comparator','outcome_detail','design'], text:'Your first contribution is the research question and study design. Initial assumptions can remain provisional while you look for evidence.'},
     power: {title:'Statistical criteria', sections:[2,3], fields:['power','conclusion'], text:'Explain the statistical criterion for this question, such as a relevant difference or useful interval width.'},
@@ -53,7 +52,7 @@
       if(form.elements.study_type.value==='other'){document.getElementById('plan-section-0').open=true;document.getElementById('design').focus();}
     });
     document.getElementById('plan-basis').addEventListener('change',()=>{
-      document.getElementById('example').hidden=document.getElementById('plan-basis').value!=='pain';
+      document.getElementById('example').hidden=document.getElementById('plan-basis').value==='own';
     });
   }
   function updateStage(v){
@@ -67,7 +66,8 @@
     if(!intro.querySelector('h2'))return;
     if(id==='recruitment'||id==='calculation')intro.querySelector('h2').textContent=titles[id==='calculation'?2:3];
     if(id==='review')return;
-    if(ReportStudy.done(v))intro.querySelector('p').textContent='Explain how the sample was obtained and interpret the results and limitations. A new calculation would address a separate design question.';
+    if(ReportStudy.done(v))intro.querySelector('p').textContent=ReportGuide.advice(v);
+    else if(ReportStudy.narrative(v)||ReportStudy.pilot(v))intro.querySelector('p').textContent=ReportGuide.advice(v);
     else if(ReportStudy.fixed(v))intro.querySelector('p').textContent='Explain the available observations and assess what they can establish for this question.';
     else if(stages[id])intro.querySelector('p').textContent=stages[id].text;
   }
@@ -79,19 +79,19 @@
     const url=new URL(location.href);url.searchParams.set('stage',id);history.replaceState(null,'',url);
     updateStage(Object.fromEntries(new FormData(form)));
     review.open=id==='review';
-    intro.scrollIntoView({block:'nearest'});
+    if(id!=='question')intro.scrollIntoView({block:'nearest'});
   }
-  function decorate(value, article, titles, active, wording) {
+  function decorate(value, article, titles, active, wording, numericalIssues) {
     updateStage(value);
     const statuses=read(value.decision_statuses,{}), records=validateRecords(value.calculation_records||'[]');currentRecords=records;
-    const issues=[];
+    const issues=[...numericalIssues];
     document.getElementById('scientific-checks').replaceChildren(...ReportStudy.check(value).map(text=>element('li',text)));
     if(value.review_context)issues.push('Review retained entries for the current study settings.');
     if(records.some(r=>!ReportStudy.attach(value,r)))issues.push('A saved result does not match these study settings. It remains in saved work and is excluded from the report.');
 
     groups.forEach(([,definitions],i)=>{
-      const missing=definitions.filter(field=>!['references','method_sources'].includes(field[0]) && active(field,value) && required(field,value) && !value[field[0]].trim());
-      if(missing.length) issues.push(titles[i]+' — still to complete: '+missing.map(([id,label])=>wording[id]?.[0]||label).join(', ')+'.');
+      const missing=definitions.filter(field=>active(field,value) && required(field,value) && !value[field[0]].trim());
+      if(missing.length) issues.push(titles[i]+' — '+missing.map(([id,label])=>wording[id]?.[0]||label).join(', ')+'.');
     });
     const calc=[...records].reverse().find(r=>r.kind==='calculation'), recruitment=[...records].reverse().find(r=>r.kind==='recruitment');
     if(!calc&&ReportStudy.trial(value)&&value.plan_basis!=='pain'&&!value.software.trim())issues.push('No calculator result has been attached. An external calculation can be documented in the calculation and software answers.');
@@ -101,10 +101,9 @@
     if(calc?.facts?.study_type && calc.facts.study_type!==value.study_type)issues.push('The attached calculation uses a different study structure from the current study settings.');
     if(calc?.facts?.goal && calc.facts.goal!==value.goal && value.goal!=='both')issues.push('The attached calculation uses a different planning goal from the current study settings.');
     const list=review.querySelector('ul');list.replaceChildren(...issues.map(text=>element('li',text)));
-    if(!issues.length)list.append(element('li','All applicable answers are ready for your final review. Check the evidence, written values, and interpretation before submitting.'));
-    review.querySelector('.review-note').textContent='Checks compare saved structured results. Numerical values in your written answers need your own review.';
+    if(!issues.length)list.append(element('li','No gaps were found in the selected prompts. Check all values and evidence, including any calculations reported in prose.'));
+    review.querySelector('.review-note').textContent='Questions you may wish to revisit. Some may be inapplicable to your study. Explain the important limitations. Checks cover structured numerical entries and saved results. Check values in written answers yourself. You can save or download a partial report.';
     const studyTitle=value.plan_title.trim()||'Sample size calculation report';
-    document.querySelector('#plan-identity > summary').textContent=value.plan_title.trim()?'Study title and starting point: '+value.plan_title.trim():'Study title and starting point';
     if(pending&&!document.getElementById('transfer-preview').hidden)document.querySelector('.transfer-title').textContent='Add '+pending.title+' to '+studyTitle+'?';
     const recordList=document.getElementById('saved-calculations');recordList.parentElement.hidden=records.length===0;recordList.replaceChildren();
     records.forEach((record,index)=>{
@@ -117,7 +116,7 @@
       const chosen=record.kind==='exploration' || record===[...records].reverse().find(r=>r.kind===record.kind);
       if(chosen && ReportStudy.attach(value,record)) PlanCalculationRecord.appendSaved(value,record,article);
     });
-    document.getElementById('example').hidden=value.plan_basis!=='pain';
+    document.getElementById('example').hidden=value.plan_basis==='own';
   }
   function loadPending() {
     const params=new URLSearchParams(location.search),id=params.get('transfer');

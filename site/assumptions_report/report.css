@@ -90,3 +90,31 @@ body :where(h1,h2,h3,h4,h5,h6,summary,legend) :where(a,span,strong,b,code) { fon
 #design-preview label { display:block; padding:.45rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
 #design-preview input { width:auto; margin-right:.4em; }
 #my-study a { text-decoration:underline; }
+
+#study-settings, #sizing-help, #goal-help, #changed-list {margin:.8rem 0}
+#study-settings > summary {font-size:1.13rem;color:#134565}
+#study-settings .choices {display:flex;flex-direction:column;gap:.8rem;margin:.75rem 0}
+#study-settings .choices > label + select {margin-top:-.6rem}
+#study-settings select,#plan-start select,.number-row select {min-width:0;max-width:100%;height:auto;white-space:normal;line-height:1.45}
+#plan-start label {min-width:min(100%,240px)}
+#known-numbers,#target-numbers,#sizing-help details,#goal-help {border-left:3px solid #7e9ca9;padding:.55rem .8rem;background:#f4f9fa;margin:.7rem 0}
+.number-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin-block:.6rem;align-items:end}
+.number-row input,.number-row select {display:block;box-sizing:border-box;font:inherit;width:100%;padding:.4rem;border:1px solid #617986;border-radius:.2rem;background:white;color:#20343e}
+#size-result {display:block;background:#e2f2eb;padding:.7rem}
+#number-issues, #settings-changed, .needs-review {border-left:3px solid #a16d0a;padding:.7rem;background:#fff5df;color:#513708}
+#changed-list {display:flex;flex-wrap:wrap;gap:.45rem}
+#changed-list button {font-size:.92rem}
+#sizing-help a,#goal-help a {text-decoration:underline}
+#report [data-report-field] {white-space:pre-wrap;overflow-wrap:anywhere}
+#report p {line-height:1.56;margin-block:.75rem}
+#plan-form :where(label,select,summary),#plan-start label {overflow-wrap:anywhere}
+#plan-form button,.form-pane input {max-width:100%;box-sizing:border-box}
+
+#report-references details {margin-top:.75rem}
+#study-settings > summary,#report-references summary,#report-title,#form-title {font-weight:400!important}
+#settings-changed {margin-top:.7rem}
+#study-settings > summary {cursor:pointer}
+@media (max-width:560px){
+  #plan-start label {min-width:100%}
+  #plan-basis {font-size:.92rem}
+}

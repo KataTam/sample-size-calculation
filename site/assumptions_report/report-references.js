@@ -9,7 +9,7 @@
     ['University Medical Center Groningen. (n.d.). Statistical analysis plan: Template 8A.35851 (Version 3), section 4.1.', 'https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78']
   ];
   function guidance(v) {
-    const list=[references[3]];
+    const list=[];
     const add=(name,url)=>list.push([name,url]);
     if(ReportStudy.obs(v)||['prevalence','incidence'].includes(v.purpose)||v.study_type==='single'&&!v.purpose&&!ReportStudy.pilot(v)){
       add('STROBE. Reporting observational studies.','https://www.strobe-statement.org/');
@@ -17,12 +17,12 @@
       if(ReportStudy.obs(v))add('AHRQ. Study size planning.','https://www.ncbi.nlm.nih.gov/books/NBK126183/');
       if(['prevalence','incidence'].includes(v.purpose))add('STROBE EPIC. Prevalence and incidence.','https://pubmed.ncbi.nlm.nih.gov/42475690/');
       if(v.purpose==='observed')add('HARPER. Observational treatment comparisons.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9771861/');
-      if(v.adjustment==='weighting')add('Austin. Planning for propensity score weighting.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9293235/');
+      if(ReportStudy.obs(v)&&v.adjustment==='weighting')add('Austin. Planning for propensity score weighting.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9293235/');
     } else if(!v.purpose&&!ReportStudy.pilot(v)) {
       list.push(references[1],references[2],references[4]);
       if(!ReportStudy.done(v)&&!ReportStudy.fixed(v))list.push(references[0]);
     }
-    if(['review','mixed','existing'].includes(v.data_source)&&!ReportStudy.narrative(v))add('RECORD. For routinely collected health records.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4595218/');
+    if(ReportStudy.records(v)&&(ReportStudy.obs(v)||ReportStudy.descriptive(v))&&(['routine','administrative'].includes(v.origin)||['registry','several'].includes(v.origin)&&v.routine_data==='yes'))add('RECORD. For routinely collected health records.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4595218/');
     if(ReportStudy.pilot(v))add('CONSORT extension for randomized pilot trials.','https://www.bmj.com/content/355/bmj.i5239');
     if(v.purpose==='diagnostic')add('STARD. Diagnostic accuracy.','https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/');
     if(v.purpose==='prediction'){
@@ -52,20 +52,23 @@
     credit.textContent='Prepared using the report app in Tamasi (2026).';
     section.append(credit);
     const seen=new Set();
-    function entries(title,rows){
+    function entries(title,rows,fold=false){
       const unique=rows.filter(([t])=>{if(!t||seen.has(t))return false;seen.add(t);return true;});
       if(!unique.length)return;
-      const subtitle=document.createElement('p');subtitle.textContent=title;section.append(subtitle);
+      const parent=fold?document.createElement('details'):section;
+      const subtitle=document.createElement(fold?'summary':'p');subtitle.textContent=title;parent.append(subtitle);
+      if(fold)section.append(parent);
       for(const [text,url] of unique.sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base'}))){
         const p=document.createElement('p');p.textContent=text;
         if(url){const a=document.createElement('a');a.href=url;a.textContent=url;p.append(' ',a);}
-        section.append(p);
+        parent.append(p);
       }
     }
     const split=s=>(s||'').split(/\n\s*\n|\n(?=\S)/).map(s=>[s.trim()]);
     entries('Evidence for study assumptions',split(value.references));
     if(!ReportStudy.narrative(value))entries('Statistical methods',split(value.method_sources));
-    entries('Reporting guidance and report tool',guidance(value));
+    entries('Report tool',[references[3]]);
+    entries('Suggested reading for this design',guidance(value),true);
     article.append(section);
   }
   window.ReportReferences={append};

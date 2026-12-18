@@ -22,7 +22,7 @@ const {saveReportPair}=require('./report_test_helpers.cjs');
   await page.locator('#advanced-plan > summary').click();
   assert.equal(context.pages().length,1,'Additional prompts stay in this page');
   assert.equal(page.url(),initialUrl,'Additional prompts do not navigate away');
-  await page.locator('#study-settings > summary').click();
+  assert(await page.locator('#study-settings').evaluate(el=>el.open),'Study settings open first');
   await page.locator('#study_type').selectOption('other');
   await page.locator('[data-plan-feature=clustered]').check();
   await page.locator('[data-plan-feature=multiple]').check();

@@ -85,6 +85,7 @@ jobs:
           node scripts/check_unified_report.cjs
           node scripts/check_advanced_report.cjs
           node scripts/check_report_context.cjs
+          node scripts/check_report_guide.cjs
           node scripts/check_report_exports.cjs
           python3 scripts/check_report_files.py
           node scripts/check_accessibility.cjs

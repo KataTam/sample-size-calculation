@@ -2,7 +2,7 @@
 
 You can develop a hypothetical clinical case or use a topic with public evidence, keeping patient-identifiable information out of the material. Invented values should be labeled as teaching assumptions. The neuropathic pain trial illustrates a comparison of two independent groups. For other projects, use the [guidance for your study](https://katatam.github.io/sample-size-calculation/book/study-designs.html#report-situations) to select the relevant prompts.
 
-In the [report activity](https://katatam.github.io/sample-size-calculation/book/reporting.html#activity-assumptions_report), choose your study purpose, data source and goal under Study settings. Save an unfinished report with “Save work for later” or download the report as a PDF or editable Word document.
+In the [report activity](https://katatam.github.io/sample-size-calculation/book/reporting.html#activity-assumptions_report), choose your purpose under Study settings. Indicate which observations can still be added, why the data were collected and whether you have examined the results. Choose a goal and specify any desired precision or power before assessing what the sample can establish. Save an unfinished report with “Save work for later” or download the report as a PDF or editable Word document.
 
 Your report will be assessed on how well you justify the sample size in relation to your research question, study design and available data. Include the calculations and explanations relevant to your study. If the sample size is determined by circumstances beyond your control, explain these circumstances and assess what the available observations can establish.
 

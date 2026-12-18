@@ -73,7 +73,7 @@ async function checkVisibleHelp(page,frame,label){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   for(const path of ['design_questionnaire/','quiz/','student-materials/flashcards/cards.html','assumptions_report/']){
    await page.goto(base+'/'+path);
-   if(path==='assumptions_report/')await page.locator('#study-settings > summary').click();
+   if(path==='assumptions_report/')assert(await page.locator('#study-settings').evaluate(el=>el.open),'Study settings open first');
    await page.locator('.input-question').first().waitFor();
    await checkVisibleHelp(page,page,path);
   }

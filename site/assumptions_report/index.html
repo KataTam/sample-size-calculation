@@ -5,26 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prepare a sample size calculation report | Sample size calculation</title>
   <link rel="stylesheet" href="../app-layout.css">
-  <link rel="stylesheet" href="report.css?v=20261124">
+  <link rel="stylesheet" href="report.css?v=20261218">
   <link rel="stylesheet" href="../input-guidance.css">
   <script src="../input-guidance.js" defer></script>
   <script src="../app-layout.js" defer></script>
   <script src="../report-exports.js" defer></script>
-  <script src="study-context.js" defer></script>
-  <script src="plan-workflow.js?v=20261124-local-prompts" defer></script>
+  <script src="study-sizing.js" defer></script>
+  <script src="report-guide.js" defer></script>
+  <script src="study-context.js?v=20261218" defer></script>
+  <script src="plan-workflow.js?v=20261218" defer></script>
   <script src="calculation-record.js?v=20261124-report" defer></script>
   <script src="advanced-design.js" defer></script>
-  <script src="report-references.js" defer></script>
+  <script src="report-references.js?v=20261218" defer></script>
   <script src="teaching-example.js?v=20261124-report" defer></script>
   <script src="../design_questionnaire/design-rules.js" defer></script>
-  <script src="report.js?v=20261215" defer></script>
+  <script src="report.js?v=20261218" defer></script>
 <link rel="stylesheet" href="../inline-app.css"><script src="../inline-app-client.js" defer></script><script src="../study-work.js" defer></script></head>
 <body>
   <header>
     <h1>Prepare a sample size calculation report</h1>
     <details class="activity-description"><summary>Description</summary>
       <p>The same answers build one sample size calculation report containing the research question, assumptions, method, sample size and interpretation. Additional prompts cover evidence, sensitivity analyses and more complex designs.</p>
-      <p>My own study starts with empty answers. Selecting the neuropathic pain trial fills its answers for editing. Saved work can be restored with Resume saved report. Underlined questions offer help and suggested answers.</p>
+      <p>My own study starts with empty answers. The trial and observational examples provide editable answers for different research questions. Saved work can be restored with Resume saved report. Underlined questions offer help and suggested answers.</p>
       <p>The report updates beside the questions. PDF and Word downloads contain the report and references. Save work for later preserves the entries for reopening in this app.</p>
     </details>
     <section id="resume-plan" hidden aria-label="Saved sample size calculation report">
@@ -32,21 +34,12 @@
       <button id="resume-plan-button" type="button">Resume saved report</button>
       <button id="new-plan-button" type="button" class="secondary-action">Start a new report</button>
     </section>
-    <details id="my-study"><summary>My study</summary>
-      <p>Every answer is optional. Start with the <a href="../book/study-designs.html#activity-design_questionnaire" target="_blank" rel="noopener">study design and analysis questionnaire</a> or write directly in this report. Review the saved answers below. Only empty text fields can be filled here.</p>
-      <div id="design-preview"></div><button id="copy-design" type="button" hidden>Copy selected answers to my report</button>
-      <p id="design-status" role="status"></p>
-      <p>Check your study settings, add evidence for the assumptions and compare plausible alternatives. Save work for later keeps your unfinished report and any attached calculations.</p>
-    </details>
-    <details id="plan-identity" open><summary>Study title and starting point</summary>
+    <section id="plan-identity" aria-label="Study title and starting point">
     <section id="plan-start" aria-label="Your developing sample size calculation report">
       <label for="plan-title">Study title<input id="plan-title" name="plan_title" form="plan-form" maxlength="200" placeholder="A short title for your study"></label>
-      <label for="plan-basis">Starting point<select id="plan-basis" name="plan_basis" form="plan-form"><option value="own">My own study</option><option value="pain">Neuropathic pain trial</option></select></label>
+      <label for="plan-basis">Starting point<select id="plan-basis" name="plan_basis" form="plan-form"><option value="own">My own study</option><option value="pain">Neuropathic pain trial</option><option value="cohort">Observational study with existing pain data</option></select></label>
       <button id="example" type="button" hidden>Reload example answers</button>
-    </section></details>
-    <details id="advanced-plan"><summary>Additional report prompts</summary><p>Opening this adds detailed PICO, evidence appraisal, sensitivity and feasibility prompts. Under Study settings, you can select design features for additional prompts. Your existing answers and saved calculations are retained in either view.</p></details>
-
-    <div id="plan-stage-guidance" tabindex="-1"></div>
+    </section></section>
     <section id="transfer-preview" hidden aria-label="Review a calculation before adding it">
       <h2 class="transfer-title"></h2><p class="transfer-scope"></p><div class="transfer-lines"></div>
       <label><input id="replace-calculation" type="checkbox" checked>Replace previously attached results of this type</label>
@@ -54,6 +47,39 @@
     </section>
     <div class="actions">
       <button id="preview" type="button" aria-expanded="false" aria-controls="report-pane">Preview report</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </header>
+  <dialog id="replace-plan-dialog" aria-labelledby="replace-plan-title"><h2 id="replace-plan-title">Start a new report?</h2><p>The new starting point replaces the current answers and attached calculations. Save work for later first if you need a separate copy.</p><div class="actions"><button id="keep-plan" type="button">Keep current report</button><button id="replace-plan" type="button">Start a new report</button></div></dialog><main>
+    <section class="form-pane" aria-labelledby="form-title">
+      <h2 id="form-title">What should your sample size report contain?</h2>
+      <p>This depends on your research question, the data available and whether you have already examined the results. Describe your study below to see the questions that apply. Every answer is optional. You can save an unfinished report at any time.</p>
+      <form id="plan-form">
+        <fieldset id="answer-fields"><legend class="sr-only">Study settings and answers</legend>
+        <details id="study-settings" open><summary>Study settings</summary>
+          <div class="choices">
+          <label for="study_type">Study structure<select id="study_type" name="study_type"><option value="comparison">Two-group comparison</option><option value="single">One population</option><option value="other">Another design</option></select></label>
+          <label for="outcome">Primary outcome type<select id="outcome" name="outcome"><option value="binary">Binary outcome</option><option value="continuous">Continuous outcome</option><option value="survival">Time-to-event outcome</option><option value="other">Another outcome</option></select></label>
+
+        </div><input type="hidden" name="advanced_features" value=""><fieldset id="advanced-features" hidden><legend>Features requiring additional planning</legend></fieldset><p id="context-note" class="note" role="status"></p></details>
+    <details id="my-study"><summary>My study</summary>
+      <p>Every answer is optional. Start with the <a href="../book/study-designs.html#activity-design_questionnaire" target="_blank" rel="noopener">study design and analysis questionnaire</a> or write directly in this report. Review the saved answers below. Only empty text fields can be filled here.</p>
+      <div id="design-preview"></div><button id="copy-design" type="button" hidden>Copy selected answers to my report</button>
+      <p id="design-status" role="status"></p>
+      <p>Check your study settings, add evidence for the assumptions and compare plausible alternatives. Save work for later keeps your unfinished report and any attached calculations.</p>
+    </details>
+    <details id="advanced-plan"><summary>Additional report prompts</summary><p>Open this section to record separate details about the population, measurements, evidence and analysis. You can also select additional design features in Study settings. Closing it keeps your answers and saved work.</p></details>
+
+        <p id="settings-changed" class="note" hidden>Study settings changed. Check these retained entries before downloading.<span id="changed-list"></span> <button id="reviewed-settings" type="button">I have checked the retained answers</button></p>
+    <div id="plan-stage-guidance" tabindex="-1"></div>
+        <div id="fields"></div>
+        </fieldset>
+        <details id="plan-review"><summary>Review before downloading</summary><p class="review-note"></p><ul></ul><ol id="scientific-checks"></ol><p><a href="../book/reporting.html#report-error-activity">Activity: Review a sample size calculation report</a> provides practice with a flawed example.</p></details>
+        <section aria-label="Attached calculations"><h2>Saved calculations</h2><div id="saved-calculations"></div></section>
+        <details id="example-calculation" hidden><summary>Example calculation and software</summary></details>
+        <p id="calculation-load-status" class="note" role="status"></p>
+      </form>
+    <div class="actions">
       <button id="save" type="button">Download report (PDF)</button>
       <button id="save-word" type="button" class="secondary-action">Download editable report (Word)</button>
     </div>
@@ -71,26 +97,7 @@
         <label class="file-button" for="restore">Reopen saved work<input id="restore" type="file" accept=".html,.htm,text/html,.json,application/json"></label></div>
       <p class="note">This file restores your entries in this app, including on another computer. Earlier HTML reports and JSON work files can also be reopened here.</p>
     </details></div>
-    <p id="status" role="status" aria-live="polite"></p>
-  </header>
-  <dialog id="replace-plan-dialog" aria-labelledby="replace-plan-title"><h2 id="replace-plan-title">Start a new report?</h2><p>The new starting point replaces the current answers and attached calculations. Save work for later first if you need a separate copy.</p><div class="actions"><button id="keep-plan" type="button">Keep current report</button><button id="replace-plan" type="button">Start a new report</button></div></dialog><main>
-    <section class="form-pane" aria-labelledby="form-title">
-      <h2 id="form-title">Report entries</h2><p>Choose Study settings under Question and design to tailor the report. All answers are optional. You can complete them in any order and return to earlier answers as your assumptions change. Opening or closing a section preserves your answers.</p>
-      <form id="plan-form">
-        <fieldset id="answer-fields"><legend class="sr-only">Study settings and answers</legend>
-        <details id="study-settings"><summary>Study settings</summary><p id="context-note" class="note" role="status"></p><div class="choices">
-          <label for="study_type">Study structure<select id="study_type" name="study_type"><option value="comparison">Two-group comparison</option><option value="single">One population</option><option value="other">Another design: specify the method</option></select></label>
-          <label for="outcome">Primary outcome type<select id="outcome" name="outcome"><option value="binary">Binary outcome</option><option value="continuous">Continuous outcome</option><option value="survival">Time-to-event outcome</option><option value="other">Another outcome: specify the measure</option></select></label>
 
-        </div><input type="hidden" name="advanced_features" value=""><fieldset id="advanced-features" hidden><legend>Features requiring additional planning</legend></fieldset></details>
-        <p id="settings-changed" class="note" hidden>Study settings changed. Review retained answers and saved calculations against the new question. <button id="reviewed-settings" type="button">I have checked the retained answers</button></p>
-        <div id="fields"></div>
-        </fieldset>
-        <details id="plan-review"><summary>Review before downloading</summary><p class="review-note"></p><ul></ul><ol id="scientific-checks"></ol><p><a href="../book/reporting.html#report-error-activity">Activity: Review a sample size calculation report</a> provides practice with a flawed example.</p></details>
-        <section aria-label="Attached calculations"><h2>Saved calculations</h2><div id="saved-calculations"></div></section>
-        <details id="example-calculation" hidden><summary>Example calculation and software</summary></details>
-        <p id="calculation-load-status" class="note" role="status"></p>
-      </form>
     </section>
     <section id="report-pane" class="report-pane" aria-labelledby="report-title" hidden>
       <div class="report-heading"><h2 id="report-title" tabindex="-1">Sample size calculation report</h2></div>
@@ -101,7 +108,7 @@
   </main>
   <footer id="guidance-credit">
     <details><summary>Guidance behind the questions</summary>
-      <p>Use the <a href="../book/study-designs.html#report-situations">guide to report contents</a> for existing data, completed studies and observational designs. The references in the report reflect the selected study. Cite evidence for your own assumptions separately.</p>
+      <p>Use the <a href="../book/study-designs.html#report-situations">guide to report contents</a> for existing data, completed studies and observational designs. The references distinguish sources you supply from suggested reading for the selected design.</p>
       <p>For a randomized trial, the calculation record draws on section 4.1 of the UMCG Statistical Analysis Plan template (8A.35851, version 3): primary outcome, planned test, effect assumption, error probability, power, adjustments and software. UMCG students and researchers can access the <a href="https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78" target="_blank" rel="noopener">SAP template in Zenya</a>. The protocol, SAP and calculation should use consistent outcome definitions and methods, with changes documented.</p>
       <p>This educational planning worksheet draws on PICO (<a href="https://doi.org/10.7326/ACPJC-1995-123-3-A12" target="_blank" rel="noopener">Richardson et al., 1995</a>), selected <a href="https://www.consort-spirit.org/" target="_blank" rel="noopener">SPIRIT 2025</a> protocol items on design, participants, interventions, outcomes, sample size and recruitment (items 12–16, 19–20), and <a href="https://doi.org/10.1136/bmj.k3750" target="_blank" rel="noopener">DELTA² (Cook et al., 2018)</a> on justifying the target difference and calculation assumptions. A full protocol should follow the complete guidance for its design. The <a href="../book/appendix.html#complex-design-record">complex-design record</a> links the guidance for additional design and testing decisions.</p>
       <p>The evidence-review prompts also draw on the studies discussed in <a href="../book/curves.html#planning-uncertainty">Choosing plausible assumptions</a>.</p>

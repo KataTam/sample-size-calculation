@@ -75,7 +75,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8769').replace(/\/$/, '');
     console.log('Reasoning lab answers: examples, parameters, design changes and preserved writing passed.');
 
     await page.goto(base+'/assumptions_report/');
-    await page.locator('#study-settings > summary').click();
+    assert(await page.locator('#study-settings').evaluate(el=>el.open),'Study settings open first');
     await page.locator('#goal').selectOption('precision');
     assert(!await page.locator('#counts').getAttribute('data-example-answer').then(t=>t.includes('56')));
     await page.locator('#goal').selectOption('feasibility');

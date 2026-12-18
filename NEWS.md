@@ -6,7 +6,7 @@ This page summarizes how the tutorial and its activities have developed, includi
 
 ## December 2026
 
-- Updated the report activity to distinguish planning a study, using available data and appraising completed research. Added guidance for observational studies and other designs in the Extensions.
+- Shortened the report activity across study designs and grouped answers into paragraphs. Added an editable observational cohort, fixed sample calculations and optional checks of counts, precision and power. The Extensions explain how to assess existing data and completed studies.
 
 - Clarified observational research questions and the consequences of false positives and false negatives. Revised glossary tooltips throughout the tutorial and added a simulation exercise comparing error rates and power at different sample sizes.
 

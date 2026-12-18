@@ -10,10 +10,22 @@ window.ReportStudy = (() => {
       laboratory:'Plan a laboratory or animal experiment', qualitative:'Understand experiences or processes',
       synthesis:'Combine evidence from studies', other:'Another research objective', unsure:'Still to be decided'
     }],
-    data_source: ['Which data will you use?', {
-      '':'Collect new data', review:'Select a sample from existing records', existing:'Use a fixed dataset for a new question',
-      limited:'Work within a recruitment limit', mixed:'Combine existing and newly collected observations',
-      completed:'Evaluate results already obtained for this question', subsequent:'Plan a subsequent study using earlier evidence', unsure:'Still to be decided'
+    data_source: ['Can you still influence how many observations are included?', {
+      '':'Yes, I can recruit participants', review:'Yes, I can choose how many records to examine',
+      mixed:'Yes, I can supplement existing data', existing:'No, the dataset is fixed',
+      limited:'I can recruit up to a specified limit', subsequent:'I can plan a new study using earlier evidence',
+      unsure:'I am unsure'
+    }],
+    timing: ['Have you examined the results for this research question?', {
+      '':'No', baseline:'Only participant characteristics and data completeness',
+      completed:'Yes, I have examined the estimate or association', unsure:'I am unsure'
+    }],
+    origin: ['Why were the existing data originally collected?', {
+      '':'I am unsure', research:'A research study', routine:'Routine clinical care',
+      administrative:'An administrative or insurance database', registry:'A registry', several:'Several purposes'
+    }],
+    routine_data: ['Do the data include records collected during routine care or administration?', {
+      '':'I am unsure',yes:'Yes',no:'No'
     }],
     sampling: ['How will participants be selected?', {
       '':'Still to be decided', cohort:'Cohort study', casecontrol:'Case-control study', snapshot:'Cross-sectional study'
@@ -23,10 +35,11 @@ window.ReportStudy = (() => {
       matching:'Matching', weighting:'Weighting', other:'Another strategy'
     }],
     prediction: ['Which prediction task?', {'':'Still to be decided',develop:'Develop a model',update:'Update a model',validate:'Validate in new patients',compare:'Compare models'}],
-    goal: ['What do you need to determine?', {
+    goal: ['What would you like to establish?', {
       testing:'Sample size for a specified power', precision:'Sample size for a specified precision', both:'Sample size for power and precision',
-      fixed_power:'Power with the available sample', fixed:'Precision with the available sample', fixed_both:'Power and precision with the available sample',
-      feasibility:'Sample size for a feasibility decision', appraisal:'Adequacy of the sample in a completed analysis', other:'Another justification'
+      fixed:'How precisely can I estimate the result?', fixed_power:'How likely am I to detect a specified difference?',
+      fixed_mde:'What is the smallest difference I could reliably detect?', fixed_both:'Both power and precision',
+      feasibility:'Sample size for a feasibility decision', appraisal:'Adequacy of the sample in a completed analysis', other:'I need a different justification', unsure:'I am unsure'
     }]
   };
   const names = Object.keys(options);
@@ -48,60 +61,65 @@ window.ReportStudy = (() => {
   const narrative = v=>['qualitative','synthesis'].includes(v.purpose);
   const fixed = v=>v.goal.startsWith('fixed');
   const capped = v=>['existing','limited'].includes(v.data_source);
-  const done = v=>v.data_source==='completed'||v.goal==='appraisal';
-  const records = v=>['existing','completed','mixed','review'].includes(v.data_source);
+  const done = v=>v.timing==='completed'||v.goal==='appraisal';
+  const records = v=>done(v)||['existing','mixed','review'].includes(v.data_source);
   const pilot = v=>v.purpose==='feasibility'||v.goal==='feasibility';
   const precision = v=>['precision','both','fixed','fixed_both','feasibility'].includes(v.goal);
   const power = v=>['testing','both','fixed_power','fixed_both'].includes(v.goal);
-  const trial = v=>!v.purpose && !v.data_source && v.goal==='testing' && v.study_type==='comparison'
+  const trial = v=>!done(v)&&!v.purpose && !v.data_source && v.goal==='testing' && v.study_type==='comparison'
     && ['binary','continuous'].includes(v.outcome) && !AdvancedPlan.complex(v);
   const material = [...names,'study_type','outcome','advanced_features'];
   function normalize(form,v,change) {
     function put(key,val) {form.elements[key].value=v[key]=val;}
     const aim=v.purpose;
+    if(change==='timing'&&v.timing!=='completed'&&v.goal==='appraisal')put('goal','testing');
+    if(change==='goal'&&v.goal==='appraisal')put('timing','completed');
     if(change==='goal'){
-      if(v.goal==='appraisal')put('data_source','completed');
-      else if(v.data_source==='completed')put('data_source','');
-      if(capped(v)&&!fixed(v)&&!['feasibility','other'].includes(v.goal))put('data_source','');
-      if(aim==='feasibility' && !pilotGoal(v))put('purpose','');
+      if(fixed(v)&&!capped(v))put('data_source','existing');
     }
-    function pilotGoal(x){return ['feasibility','appraisal'].includes(x.goal);}
+
     if(change==='purpose'){
       if(descriptive(v)||['feasibility','diagnostic','prediction','qualitative'].includes(aim))put('study_type','single');
       if(obs(v)||!aim)put('study_type','comparison');
       if(['synthesis','other','laboratory'].includes(aim))put('study_type','other');
       if(aim==='diagnostic')put('outcome','binary');
+      if(aim==='incidence')put('outcome','survival');
       if(!['feasibility'].includes(aim)&&v.goal==='feasibility')put('goal','testing');
       if(v.goal==='other'&&(!aim||obs(v)||descriptive(v)))put('goal','testing');
     }
-    if(v.data_source==='completed')put('goal','appraisal');
+    if(v.timing==='completed')put('goal','appraisal');
     else if(narrative(v))put('goal','other');
     else if(aim==='feasibility')put('goal','feasibility');
     else {
       if(v.goal==='appraisal')put('goal','testing');
-      if(change==='data_source'&&!capped(v)&&fixed(v))put('goal',({fixed:'precision',fixed_power:'testing',fixed_both:'both'})[v.goal]);
-      if(capped(v)&&!fixed(v)&&v.goal!=='feasibility')put('goal',v.goal==='both'?'fixed_both':'fixed');
-      if(['diagnostic','prediction'].includes(aim)&&change==='purpose'&&!capped(v))put('goal',aim==='diagnostic'?'precision':'other');
+      if(change==='data_source'&&!capped(v)&&fixed(v))put('goal',({fixed:'precision',fixed_power:'testing',fixed_mde:'testing',fixed_both:'both'})[v.goal]);
+      if(capped(v)&&!fixed(v)&&!['feasibility','unsure'].includes(v.goal)&&(v.goal!=='other'||change==='data_source'||change==='purpose'))put('goal',v.goal==='both'?'fixed_both':'fixed');
+      if(['diagnostic','prediction'].includes(aim)&&['purpose','timing'].includes(change)&&!capped(v))put('goal',aim==='diagnostic'?'precision':'other');
     }
-    const estimate=descriptive(v)||v.study_type==='single'&&v.purpose!=='prediction';
-    if(estimate&&power(v))put('goal',fixed(v)?'fixed':'precision');
+    const estimate=descriptive(v)||v.study_type==='single'||['diagnostic','prediction'].includes(v.purpose);
+    if(estimate&&(power(v)||v.goal==='fixed_mde'))put('goal',fixed(v)?'fixed':'precision');
     if(obs(v)&&v.study_type==='single')put('study_type','comparison');
     if(descriptive(v)&&v.study_type==='comparison')put('study_type','single');
     for(const o of form.elements.goal.options){
       const mode={...v,goal:o.value};
-      o.disabled=estimate&&power(mode)||narrative(v)&&!['other','appraisal'].includes(o.value)
-        ||capped(v)&&['precision','testing','both'].includes(o.value);
+      o.disabled=done(v)?o.value!=='appraisal':
+        o.value==='appraisal'||estimate&&(power(mode)||o.value==='fixed_mde')||
+        narrative(v)&&o.value!=='other'||aim==='feasibility'&&o.value!=='feasibility'||
+        capped(v)&&['precision','testing','both'].includes(o.value);
+      o.hidden=o.disabled;
     }
     for(const k of ['sampling','adjustment','prediction']){
       form.elements[k].parentElement.hidden=k==='prediction'?aim!=='prediction':!obs(v);
     }
-    form.elements.study_type.closest('label')?.toggleAttribute('hidden',narrative(v));
-    const guide=document.getElementById('context-note');
-    guide.textContent=done(v)?'Describe the original rationale, achieved sample and results. Assess the estimate, interval and potential biases. A new calculation would answer a separate design question.':
-      fixed(v)?'Start with the available observations. Assess precision or power at independently justified values before examining the results for this question.':
-      obs(v)?'For a simplified preliminary calculation, state what the method omits and what further assessment is needed.':
-      pilot(v)?'Base the justification on a feasibility objective and the decision about proceeding.':
-      'Choose the goal for your question. All answers are optional. Save a draft at any point.';
+    form.elements.origin.parentElement.hidden=!records(v);
+    form.elements.routine_data.parentElement.hidden=!records(v)||!['registry','several'].includes(v.origin);
+    for(const key of ['study_type','outcome','goal']){
+      const el=form.elements[key];
+      const hide=narrative(v)||(key==='goal'&&(done(v)||aim==='feasibility'));
+      el.hidden=hide;
+      form.querySelector('label[for="'+key+'"]').hidden=hide;
+    }
+    document.getElementById('context-note').textContent=ReportGuide.advice(v);
     return v;
   }
   const extra=[
@@ -127,6 +145,8 @@ window.ReportStudy = (() => {
     [2,'original','Original sample size rationale','How was the original sample determined?','Report any prior calculation, assumptions, protocol or resource limit, and when they were chosen. If unavailable, identify what is unknown.',v=>done(v)&&!narrative(v)],
     [3,'estimate','Estimate and uncertainty','What did the analysis find, and which meaningful values remain compatible with the findings?','Give the estimate, units and interval. Consider its relationship to meaningful values, including the null for a comparison.',v=>done(v)&&!narrative(v)],
     [3,'bias','Potential bias','How could selection, measurement, missingness or confounding affect interpretation?','Explain whether a precise estimate might still be biased and what this implies for future research.',v=>!narrative(v)&&(done(v)||obs(v)||records(v)||descriptive(v))],
+    [1,'precision_target','Desired precision','How precise would the estimate need to be to inform the decision?','Specify a confidence level and acceptable margin in outcome units. Explain why this margin would be useful before calculating the expected width.',v=>precision(v)&&!done(v)],
+    [2,'detectable','Minimum detectable difference','What difference could the sample detect at the chosen power?','Specify power, significance level, direction, test and smallest detectable difference in outcome units. Compare with the difference that matters.',v=>v.goal==='fixed_mde'],
     [2,'method_sources','Statistical method references','Which sources describe the statistical procedure?','Give the method reference or documentation, with a DOI or link where available.',v=>!narrative(v)],
   ];
   function extend(groups){
@@ -136,16 +156,16 @@ window.ReportStudy = (() => {
   const applies=Object.fromEntries(extra.map(([,id,,,,test])=>[id,test]));
   function active(field,v) {
     const [id,,,,type]=field;
-    if(type==='scenario')return (!narrative(v)||['source_counts','evidence_context'].includes(id))&&applies[id](v);
+    if(type==='scenario')return (!narrative(v)||id==='source_counts')&&(!done(v)||!['limited','supplement'].includes(id))&&applies[id](v);
     if(narrative(v))return ['question','population','design','analysis','counts','conclusion','references'].includes(id);
-    if(type?.startsWith('feature:'))return v.plan_level==='advanced'&&AdvancedPlan.selected(v).has(type.slice(8));
+    if(type?.startsWith('feature:'))return AdvancedPlan.selected(v).has(type.slice(8));
     if(['intervention','comparator','clinical','planning'].includes(id)&&['diagnostic','prediction'].includes(v.purpose))return false;
     if(done(v))return ['question','population','intervention','comparator','design','outcome_detail','analysis','software','counts','recruitment','references','conclusion','evidence_review','clinical'].includes(id)
       &&(type!=='comparison'||v.study_type!=='single')&&(!pilot(v)||id!=='clinical');
     if(id==='clinical'&&pilot(v))return false;
     if(type==='comparison')return v.study_type!=='single'&&!descriptive(v)&&!['diagnostic','prediction'].includes(v.purpose);
-    if(type==='power')return power(v);
-    if(type==='precision')return precision(v)&&v.purpose!=='diagnostic';
+    if(type==='power')return power(v)||(v.goal==='fixed_mde'&&id==='power');
+    if(type==='precision')return precision(v);
     if(type==='feasibility')return pilot(v);
     if(id==='resources'&&fixed(v)&&v.data_source!=='limited')return false;
     if(['variation','scale','expected'].includes(id)&&['prediction','diagnostic'].includes(v.purpose))return false;
@@ -254,15 +274,15 @@ window.ReportStudy = (() => {
       fixed(v)?['Assessment of available sample size','Data completeness and conclusion']:
       pilot(v)?['Feasibility sample size justification','Progression criteria and conclusion']:
       ['Calculation','Recruitment and conclusion'];
-    return ['Question and design','Assumptions and evidence',...end];
+    const middle=done(v)?'Evidence and assumptions':narrative(v)?'Sources':fixed(v)?'Assumptions and targets':'Assumptions and evidence';
+    return ['Question and design',middle,...end];
   }
-  const context=v=>names.filter(k=>k!=='goal'&&(k!=='prediction'||v.purpose==='prediction')&&(!['sampling','adjustment'].includes(k)||obs(v))&&v[k])
-    .map(k=>options[k][1][v[k]]).join('. ');
   function attach(v,r) {
-    if(done(v)||narrative(v))return false;
+    if(done(v)||narrative(v)||['unsure','fixed_mde'].includes(v.goal))return false;
     const f=r.facts||{};
     if(r.kind==='recruitment'&&(fixed(v)||v.data_source==='review'))return false;
     if(f.outcome&&f.outcome!==v.outcome||f.study_type&&f.study_type!==v.study_type)return false;
+    if(fixed(v)&&r.kind!=='exploration'&&f.goal!==v.goal)return false;
     if(r.kind==='exploration')return true;
     if(r.kind==='calculation'&&f.goal&&f.goal!==v.goal&&v.goal!=='both')return false;
     return !AdvancedPlan.complex(v)&&!obs(v)&&!['diagnostic','prediction','laboratory'].includes(v.purpose);
@@ -284,7 +304,8 @@ window.ReportStudy = (() => {
     const choose=(k,x)=>{if(choices[k].includes(x))out[k]=x;};
     if(a.aim==='treatment')out.purpose=a.allocation==='observed'?'observed':'';
     else choose('purpose',a.aim);
-    choose('data_source',a.data==='new'?'':a.data);
+    if(a.data==='completed')Object.assign(out,{timing:'completed',data_source:'existing'});
+    else if(a.data){choose('data_source',a.data==='new'?'':a.data);out.timing='';}
     choose('sampling',a.sampling);
     choose('prediction',a.prediction);
     choose('adjustment',a.structure==='matched'?'matching':({no:'unadjusted',baseline:'model',other:'model'})[a.adjust]);
@@ -299,5 +320,5 @@ window.ReportStudy = (() => {
     if(features.size)out.advanced_features=[...features].join(',');
     return out;
   }
-  return {fromQuestionnaire,init,names,choices,material,normalize,extend,questions,adapt,headings,active,trial,options,context,obs,narrative,fixed,done,pilot,attach,check};
+  return {records,precision,power,capped,descriptive,fromQuestionnaire,init,names,choices,material,normalize,extend,questions,adapt,headings,active,trial,options,obs,narrative,fixed,done,pilot,attach,check};
 })();

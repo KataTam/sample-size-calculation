@@ -142,6 +142,16 @@ For this illustration, assume independent observations, fixed group counts and r
 Each of the four independent proportions has variance $0.24/n_j$, where $n_j$ is its group size. The standard error of the weighted difference in percentage points is $100\sqrt{0.25\times0.24\sum_{j=1}^4 1/n_j}$. With four groups of 25 this gives 9.8 points. With groups of 40, 10, 10 and 40 it gives 12.2 points. This example isolates one characteristic. A full plan would also address treatment assignment and other relevant factors.
 </details>
 
+<details class="advanced-explanation">
+<summary>Try an existing cohort in the report application</summary>
+
+Open [Write your report](https://katatam.github.io/sample-size-calculation/assumptions_report/) and choose *Observational study with existing pain data*. The 200 patients in this hypothetical cohort received the same treatment. Of the 180 with sleep information, 72 reported sleep difficulties and 108 did not. The relief rates for this question have yet to be examined.
+
+Under *Assumptions and targets*, consider why a margin of 10 percentage points might be useful. Under *Assessment of available sample size*, inspect the calculation. The expected 95% margin is 16.3 percentage points.
+
+Keep the sleep group totals fixed. Replace the first pair of counts with 36 and 54, and the second pair with 36 and 54. The margin falls to 14.6 percentage points because each pain category now has more comparable groups. Both scenarios fall short of the desired precision. Check the revised numbers and interpretation before including the calculation in your report.
+</details>
+
 An [unadjusted analysis](#unadjusted-analysis) can give a preliminary indication of the sample size. For an [adjusted analysis](#adjusted-analysis), specify the association, the [exposure prevalence](#exposure-prevalence), the outcome frequencies and the reasons for including each [covariate](#covariate). Estimate how these characteristics vary together using comparable data. Use a calculation for the planned model or [simulate plausible scenarios](#simulation).
 
 <details class="misconception">

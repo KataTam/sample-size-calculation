@@ -1301,6 +1301,8 @@ render_app_preview("assumptions_report")
 ```
 
 
+In the report activity, choose your starting point and check *Study settings*. Write in complete sentences. The preview groups your answers into paragraphs. Use *Additional report prompts* for details relevant to your design.
+
 Read your completed report from the perspective of a colleague considering whether to approve or participate in your study. Could that colleague reproduce the calculation? Would they understand why you chose these assumptions and what the study could establish? These are the same questions you can now ask when reading a published sample size justification.
 
 For a different study design, consult the [guide to report contents](#report-situations) and the [planning extension in Chapter 8](#extend-study-plan).

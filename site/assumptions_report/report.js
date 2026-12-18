@@ -148,17 +148,17 @@
     const result = {...modelAnswers};
     if (value.outcome === 'continuous') Object.assign(result, {
       question: 'Does neravixa produce greater mean improvement in pain scores at four weeks than duloxetine in adults with painful diabetic peripheral neuropathy?',
-      outcome_detail: 'Improvement in average pain score from baseline to four weeks on a scale from 0 to 10. Subtract the four-week score from the baseline score for each patient.',
-      scale: 'Mean improvement with neravixa minus mean improvement with duloxetine, in pain score points.',
+      outcome_detail: 'Improvement is the baseline pain score minus the score at four weeks, both measured on a scale from 0 to 10.',
+      scale: 'The treatment effect is mean improvement with neravixa minus mean improvement with duloxetine, in pain score points.',
       expected: 'An earlier study in this teaching example observed a mean difference of four points. Check whether the patients, pain scale and follow-up period were comparable and how precise the estimate was.',
-      clinical: '2 score units between groups, an illustrative threshold requiring patient and clinical justification.',
-      planning: '3 score units, the target difference used for power. A smaller 2-unit benefit would have lower power at the same sample size.',
+      clinical: 'A difference of 2 points between groups is an illustrative threshold requiring patient and clinical justification.',
+      planning: 'The calculation targets a difference of 3 points. Power would be lower for a smaller benefit of 2 points at the same sample size.',
       variation: 'The assumed common SD of five points refers to individual changes in pain scores. Evidence from comparable patients is needed to justify it.',
       analysis: 'A two-sided pooled two-sample t-test will compare mean improvement between the independent groups. Report the mean difference and its 95% confidence interval.',
       software: 'The two-means calculator uses R stats::power.t.test for a pooled two-sample t-test with both rejection tails included. The calculation record includes inputs, rounding and software versions.',
-      power: 'A 5% Type I error probability and 90% target power at a between-group mean difference of 3 score units.',
+      power: 'The Type I error probability is 5% and the target power is 90% at a mean difference of 3 points.',
       precision: 'A 95% confidence interval with a full width of 4 score units would have a margin of about 2 units. Its usefulness needs clinical justification.',
-      counts: '60 analyzable patients per group, 120 total, using the pooled two-sample t-test calculation with a 3-unit target, SD 5, 5% Type I error probability and 90% power.',
+      counts: 'The pooled two-sample t-test calculation requires 60 analyzable patients per group, 120 in total.',
       recruitment: 'With illustrative 5% expected losses, 60 / 0.95 rounds up to 64 patients per group (128 total). Missing outcomes and treatment changes also need an analysis plan.',
       resources: 'At the anticipated recruitment rate of 15 patients per month, recruiting 128 participants would take approximately nine months. Additional time should be allowed for opening study sites.',
       sensitivity: 'With 60 analyzable patients per group and a common SD of five points, power is approximately 58.4%, 90.3% and 99.1% for mean differences of two, three and four points, respectively. If the SD increases to seven points, power to detect a three-point difference falls to 64.4%.',
@@ -167,11 +167,13 @@
     });
     return result;
   }
-  const names = [...PlanWorkflow.metaNames, 'study_type', 'outcome', ...study.names, 'advanced_features', 'review_context', ...fields.map(field => field[0])];
-  const choices = {plan_level: ['core', 'advanced'], plan_basis: ['own', 'pain'], study_type: ['comparison', 'single', 'other'], outcome: ['binary', 'continuous', 'survival', 'other'], review_context: ['', 'changed'], ...study.choices};
-  const goalText = {testing: 'planning sample size to achieve specified power', precision: 'estimation with a precision target', fixed: 'assessing attainable precision', fixed_power:'assessing attainable power', fixed_both:'assessing attainable power and precision', appraisal:'appraising a completed analysis', other:'justifying the information available', both: 'meeting both power and precision requirements', feasibility: 'supporting a pilot or feasibility decision'};
+  const names = [...PlanWorkflow.metaNames, 'study_type', 'outcome', ...study.names, ...StudySizing.names, 'advanced_features', 'review_context', ...fields.map(field => field[0])];
+  const choices = {plan_level: ['core', 'advanced'], plan_basis: ['own', 'pain', 'cohort'], study_type: ['comparison', 'single', 'other'], outcome: ['binary', 'continuous', 'survival', 'other'], review_context: ['', 'changed'], ...study.choices,...StudySizing.choices};
   function validate(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !names.includes(key))) throw Error('Choose a supported assumptions-report file.');
+    // Earlier work files combined the timing of analysis and the availability of data.
+    if(value.data_source==='completed')value={...value,data_source:'existing',timing:'completed',goal:'appraisal'};
+    if(value.goal==='appraisal'&&!value.timing)value={...value,timing:'completed'};
     const clean = {};
     for (const name of names) {
       const text = value[name] ?? (name === 'plan_level' ? 'core' : name === 'plan_basis' ? 'own' : name === 'study_type' ? 'comparison' : name === 'outcome' ? 'binary' : name === 'goal' ? 'testing' : '');
@@ -201,7 +203,12 @@
     }
     document.getElementById('fields').append(group);
   }
-  document.querySelector('#plan-section-0 > summary').after(document.getElementById('study-settings'));
+  StudySizing.init();
+  const goalGuide=document.createElement('details');
+  goalGuide.id='goal-help';
+  goalGuide.innerHTML='<summary>How do I choose a goal?</summary><p>Choose precision to estimate how wide the confidence interval could be. Choose power to assess the chance of detecting a difference justified independently of the results. Choose a minimum detectable difference to find the smallest effect detectable at a chosen power. Compare that difference with one that matters.</p><p><a href="../book/curves.html#available-sample">See a fixed sample example</a> or <a href="../book/study-designs.html#report-situations">choose a justification for your study</a>.</p>';
+  document.getElementById('study-settings').append(goalGuide);
+
   document.getElementById('field-software').append(document.getElementById('example-calculation'));
   const preview = document.getElementById('preview');
   const wide = matchMedia('(min-width: 700px)');
@@ -241,6 +248,25 @@
   const active = study.active;
   // Only unchanged example material may be retired. Student edits stay in the saved work.
   function retireExample(v){
+    if(v.plan_basis==='cohort'){
+      const model=ReportGuide.example();
+      const different=['purpose','study_type','outcome','sampling','advanced_features'].some(k=>v[k]!== (model[k]||''));
+      const analysisChanged=different||v.goal!==model.goal||v.adjustment!==model.adjustment||v.data_source!==model.data_source;
+      const inputsChanged=StudySizing.names.some(k=>!['num_include','num_actual','num_wanted','num_achieved','num_effect'].includes(k)&&v[k]!== (model[k]||''));
+      if(analysisChanged||inputsChanged){
+        const dependent=['precision','conclusion'];
+        if(v.num_target!==model.num_target)dependent.push('precision_target');
+        if(['a','b','c','d','eligible','usable','excluded','first','second'].some(k=>v['num_'+k]!==model['num_'+k]))dependent.push('analysis','counts','confounders');
+        if(v.num_method!==model.num_method)dependent.push('analysis','software','method_sources');
+        for(const [id] of fields){
+          if(!v[id]||v[id]!==model[id])continue;
+          if(different||analysisChanged&&['precision','conclusion','software','analysis','method_sources'].includes(id)||
+             inputsChanged&&dependent.includes(id))form.elements[id].value=v[id]='';
+        }
+        if(different)for(const id of ['plan_title',...StudySizing.names])if(v[id]===model[id])form.elements[id].value=v[id]='';
+      }
+      return;
+    }
     if(v.plan_basis!=='pain'||study.trial(v))return;
     const base={...v,study_type:'comparison',goal:'testing',advanced_features:'',purpose:'',data_source:'',outcome:'binary'};
     const variants=[modelAnswers,examples({...base,outcome:'continuous'})];
@@ -254,8 +280,8 @@
   function render(persist = true, change='') {
     const value = study.normalize(form,snapshot(),change), article = document.getElementById('report'); article.replaceChildren();
     retireExample(value);
-    document.getElementById('settings-changed').hidden=!value.review_context;
-    document.getElementById('example').hidden=value.plan_basis!=='pain';
+    goalGuide.hidden=study.done(value)||study.narrative(value);
+    document.getElementById('example').hidden=value.plan_basis==='own';
     document.getElementById('advanced-plan').open=value.plan_level==='advanced';
     AdvancedPlan.sync(value);
     const single = value.study_type === 'single';
@@ -277,7 +303,11 @@
     const prepared=value.plan_basis==='pain'&&study.trial(value);
     const answers = prepared ? PlanCalculationRecord.answers(value,examples(value),answerFormats(value)) : answerFormats(value);
     study.adapt(value,wording,answers);
+    ReportGuide.wording(value,wording,answers);
     const headings=study.headings(value);
+    if(value.plan_basis==='cohort')for(const [id,answer] of Object.entries(ReportGuide.example())){
+      if(value[id]===answer&&answers[id]!==undefined)answers[id]=answer;
+    }
     for (const field of fields) {
       const [id, title, help] = field, copy = wording[id];
       const coreHelp = value.plan_level==='core' && study.trial(value) ? {
@@ -286,41 +316,26 @@
       } : {};
       const label = document.querySelector('label[for="' + id + '"]');
       label.textContent = copy ? copy[3] : questions[id] || title;
-      InputGuidance.attach(label, copy ? copy[1] : coreHelp[id] || help, form.elements[id], answers[id], prepared ? 'Example answer' : 'Suggested structure');
+      InputGuidance.attach(label, copy ? copy[1] : coreHelp[id] || help, form.elements[id], answers[id], prepared||value.plan_basis==='cohort'&&answers[id]===value[id] ? 'Example answer' : 'Suggested structure');
     }
-    const intro = document.createElement('p');
-    const structure = {comparison: 'a two-group comparison', single: ['prediction','diagnostic','feasibility','incidence'].includes(value.purpose) ? 'a study in one population' : ['binary','continuous'].includes(value.outcome) ? 'an estimate of one population percentage or mean' : 'an estimate for one population', other: 'another design requiring a specified planning method'};
-    intro.textContent = 'This study concerns ' + structure[value.study_type] + ' with ' + ({binary:'a binary outcome',continuous:'a continuous outcome',survival:'a time-to-event outcome',other:'the specified outcome measure'})[value.outcome] + '. The assessment focuses on ' + goalText[value.goal] + '.';
-    if(study.narrative(value))intro.textContent=study.context(value)+'.';
-    else if(study.context(value))intro.textContent=study.context(value)+'. '+intro.textContent;
     const studyTitle=value.plan_title.trim();
     if (studyTitle) {const title=document.createElement('h3');title.textContent=studyTitle;article.append(title);}
     const report=document.createElement('section'); report.id='calculation-summary';
     article.append(report);
-    let completed=0, required=0;
-    for (const [groupIndex, [title, definitions]] of groups.entries()) {
-      const section=document.createElement('section'), heading=document.createElement('h3');
-      heading.textContent=headings[groupIndex]; section.append(heading);
-      document.querySelector('#plan-section-'+groupIndex+' > summary').textContent=headings[groupIndex];
-      for (const field of definitions) {
-        const [id, originalLabel]=field, enabled=active(field,value);
-        const needed=enabled && PlanWorkflow.required(field,value);
-        document.getElementById('field-'+id).hidden=!needed;
-        if (id==='references'||id==='method_sources') continue;
-        if (!enabled || (!needed && !value[id].trim())) continue;
-        if (needed) required++;
-        const answer=value[id].trim();
-        if (!answer) continue;
-        if (needed) completed++;
-        const paragraph=document.createElement('p'); paragraph.dataset.reportField=id;
-        paragraph.textContent=(wording[id]?.[0] || originalLabel)+': '+answer;
-        section.append(paragraph);
+    for(const [i,[,definitions]] of groups.entries()){
+      document.querySelector('#plan-section-'+i+' > summary').textContent=headings[i];
+      for(const field of definitions){
+        const id=field[0];
+        document.getElementById('field-'+id).hidden=!active(field,value)||!PlanWorkflow.required(field,value);
       }
-      if (section.children.length>1) report.append(section);
     }
-    if (completed) report.prepend(intro);
-    else {const p=document.createElement('p');p.className='report-empty';p.textContent='The sample size calculation report will appear here as answers are entered.';report.append(p);}
-    PlanWorkflow.decorate(value, report, headings, active, wording);
+    const sizing=ReportGuide.compose(value,report,groups,active);
+    StudySizing.update(value,sizing);
+    for(const section of document.querySelectorAll('.plan-section')){
+      section.hidden=![...section.children].some(child=>child.tagName!=='SUMMARY'&&!child.hidden);
+    }
+    ReportGuide.review(value,groups,active,wording);
+    PlanWorkflow.decorate(value,report,headings,active,wording,sizing.issues);
     PlanCalculationRecord.decorate(value);
     ReportReferences.append(article,value);
     reportLines=Array.from(article.querySelectorAll('h3,p,pre')).map(el=>el.textContent);
@@ -354,9 +369,9 @@
     const {name, value} = event.detail;
     if (name === 'plan_basis') {
       const previous = currentBasis;
-      const start = () => { if (value === 'pain') loadPainExample(); else { apply({}); status.textContent = 'My own study selected. Answers and calculation records are empty.'; } };
+      const start = () => { if(value==='cohort')loadCohortExample();else if (value === 'pain') loadPainExample(); else { apply({}); status.textContent = 'My own study selected. Answers and calculation records are empty.'; } };
       const existing = snapshot();
-      if (fields.some(([id]) => existing[id]?.trim()) || existing.calculation_records !== '[]' && existing.calculation_records) {
+      if (StudySizing.hasData(existing) || fields.some(([id]) => existing[id]?.trim()) || existing.calculation_records !== '[]' && existing.calculation_records) {
         form.elements.plan_basis.value = previous;
         const dialog = document.getElementById('replace-plan-dialog');
         document.getElementById('keep-plan').onclick = () => { dialog.close(); document.getElementById('plan-basis').focus(); };
@@ -370,8 +385,15 @@
   });
   form.addEventListener('input', event => {
     if ((event.target.name==='study_type' && event.target.value==='other') || (event.target.name==='outcome' && ['survival','other'].includes(event.target.value))) form.elements.plan_level.value='advanced';
+    if(event.target.closest('#design-preview'))return;
     if (event.target.name === 'outcome') switchPainOutcome();
-    if (study.material.includes(event.target.name)&&fields.some(([id])=>form.elements[id].value.trim()))review.value='changed';
+    const key=event.target.name||'';
+    const retained=fields.some(([id])=>form.elements[id].value.trim());
+    if(study.material.includes(key)){
+      if(retained||StudySizing.hasData(snapshot())||form.elements.calculation_records.value)review.value='changed';
+      form.elements.num_include.value='';
+    }else if(key.startsWith('num_')&&key!=='num_include'&&retained)review.value='changed';
+    if(key==='num_method')form.elements.num_include.value='';
     PlanWorkflow.onEdit(event.target.name);render(true,event.target.name);
   });
   form.addEventListener('submit', event => event.preventDefault());
@@ -380,6 +402,11 @@
   function reportDocument() {
     const content=document.getElementById('report').cloneNode(true);
     content.querySelectorAll('.report-empty').forEach(el=>el.remove());
+    content.querySelectorAll('#report-references details').forEach(el=>{
+      const heading=document.createElement('p');
+      heading.textContent=el.querySelector('summary').textContent;
+      el.replaceWith(heading,...el.querySelectorAll('p'));
+    });
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample size calculation report</title>' +
       '<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui,sans-serif;color:#20343e}p{white-space:pre-wrap;overflow-wrap:anywhere}h2,h3{font-weight:400;margin-top:1.5em;font-size:1.2em}a{color:#006481}@media print{body{margin:0;max-width:none;font-size:11pt}h2,h3{break-after:avoid}a{color:inherit}}</style></head><body><h1>Sample size calculation report</h1>' +
       '<p>Prepared '+new Intl.DateTimeFormat('en-US',{dateStyle:'long'}).format(new Date())+'</p>'+content.innerHTML+'</body></html>';
@@ -438,6 +465,11 @@
     }
     status.textContent = 'Example answers updated for the selected outcome. Check that your own entries still apply.';
   }
+  function loadCohortExample(){
+    apply(ReportGuide.example());
+    for(const id of ['known-numbers','target-numbers','size-tool'])document.getElementById(id).open=true;
+    status.textContent='Hypothetical observational cohort selected. Review the counts, set a precision target and inspect the calculation. All entries can be edited.';
+  }
   function loadPainExample(outcome = 'binary') {
     const value = validate({plan_title:'neravixa versus duloxetine: neuropathic pain trial', plan_basis:'pain',
       study_type:'comparison', outcome, goal:'testing'});
@@ -447,8 +479,8 @@
     status.textContent = 'Neuropathic pain trial selected. The example answers are filled in and can be edited.';
   }
   document.getElementById('example').addEventListener('click', () => {
-    if (fields.some(([id]) => form.elements[id].value.trim()) && !confirm('Reload the example answers? This replaces your current entries.')) return;
-    loadPainExample(form.elements.outcome.value === 'continuous' ? 'continuous' : 'binary');
+    if ((StudySizing.hasData(snapshot())||fields.some(([id]) => form.elements[id].value.trim())) && !confirm('Reload the example answers? This replaces your current entries.')) return;
+    if(currentBasis==='cohort')loadCohortExample();else loadPainExample(form.elements.outcome.value === 'continuous' ? 'continuous' : 'binary');
   });
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== parent) return;
@@ -531,7 +563,8 @@
         for(const [key,val] of Object.entries(settings)){
           if(study.material.includes(key))form.elements[key].value=val;
         }
-        if(fields.some(([id])=>form.elements[id].value.trim()))review.value='changed';
+        if(fields.some(([id])=>form.elements[id].value.trim())||StudySizing.hasData(snapshot()))review.value='changed';
+        form.elements.num_include.value='';
         if(settings.advanced_features||settings.study_type==='other'||['survival','other'].includes(settings.outcome))form.elements.plan_level.value='advanced';
         study.normalize(form,snapshot(),settings.purpose!==undefined?'purpose':'data_source');
         if(settings.study_type==='other')form.elements.study_type.value='other';

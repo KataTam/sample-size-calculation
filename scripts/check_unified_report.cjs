@@ -39,7 +39,11 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   await chapter.goto(base+'/book/reporting.html');
   const exampleFields=await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>nodes.map(p=>[p.dataset.reportField,p.textContent.trim()]));
   const appFields=await page.locator('#report [data-report-field]').evaluateAll(nodes=>nodes.map(p=>[p.dataset.reportField,p.textContent.trim()]));
-  assert.deepEqual(exampleFields,appFields,'Example 3.1 matches the selected teaching report, including its software record');
+  assert.equal(appFields.length,exampleFields.length);
+  for(const [id,answer] of appFields){
+   const annotated=exampleFields.find(([key])=>key===id);
+   assert(annotated&&annotated[1].endsWith(answer),'Example 3.1 matches the report answer for '+id);
+  }
   assert(await chapter.locator('.annotated-report [data-report-field]').evaluateAll(nodes=>
     nodes.length>0 && nodes.every(el=>el.parentElement.tagName==='P' && el.parentElement.querySelectorAll('[data-report-field]').length===1)),
     'Each labeled report entry has its own paragraph');
