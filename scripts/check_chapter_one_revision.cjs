@@ -18,7 +18,7 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   assert.equal(await page.locator('#fig\\:error-scenario-null, #fig\\:error-scenario-effect').count(),2);
   assert.match(chapter,/from 20 to 50 patients per group/);
   assert.match(chapter,/Try 80 patients per group/);
-  assert.match(await page.locator('#sample-size-and-errors').textContent(),/46%.*88%.*97%/);
+  assert.match(await page.locator('#sample-size-and-errors').textContent(),/46\.3%.*87\.3%.*97\.4%/);
   assert.match(chapter,/set both error probabilities at 1%/);
   assert.match(await page.locator('#why-not-one-percent').textContent(),/Reducing either error probability/);
   assert.equal(await page.locator('.page-inner summary').filter({hasText:'Why are there gaps in the distribution of p values?'}).count(),0);

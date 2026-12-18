@@ -9,5 +9,8 @@
   "How many were planned, enrolled and analyzed in each group? Why did numbers change?",
   "Does the primary analysis match the planned outcome, comparison and design?",
   "Could selection, measurement, missing data or confounding explain the finding?",
-  "Which clinically important effects are still compatible with the confidence interval?"
+  "Which clinically important effects are still compatible with the confidence interval?",
+  "For an observational study, how did the calculation and analysis account for differences between groups?",
+  "How many people or events contributed after exclusions, missing data or matching?",
+  "Could the association be estimated precisely and still be biased?"
 ]

@@ -1229,16 +1229,12 @@
     "id": "confounding",
     "label": "Confounding",
     "aliases": [
-      "Confounding",
-      "confounder",
-      "confounders"
+      "Confounding"
     ],
     "definition": "An association can be distorted when a third factor influences both what is being compared and the outcome. For example, disease severity may affect treatment choice and recovery.",
     "level": "Core",
     "auto": [
-      "Confounding",
-      "confounder",
-      "confounders"
+      "Confounding"
     ]
   },
   {
@@ -2115,6 +2111,198 @@
     "level": "Extensions",
     "auto": [
       "ARRIVE"
+    ]
+  },
+  {
+    "id": "confounder",
+    "label": "Confounder",
+    "aliases": [
+      "Confounder",
+      "confounders"
+    ],
+    "definition": "A characteristic that can distort an association because it influences both the exposure and the outcome.",
+    "level": "Extensions",
+    "auto": [
+      "Confounder",
+      "confounders"
+    ]
+  },
+  {
+    "id": "adjusted-analysis",
+    "label": "Adjusted analysis",
+    "aliases": [
+      "Adjusted analysis"
+    ],
+    "definition": "A statistical analysis that accounts for specified differences in other relevant characteristics when estimating a relationship of interest.",
+    "level": "Extensions",
+    "auto": [
+      "Adjusted analysis"
+    ]
+  },
+  {
+    "id": "unadjusted-analysis",
+    "label": "Unadjusted analysis",
+    "aliases": [
+      "Unadjusted analysis"
+    ],
+    "definition": "A comparison that does not account for differences in other participant characteristics.",
+    "level": "Extensions",
+    "auto": [
+      "Unadjusted analysis"
+    ]
+  },
+  {
+    "id": "exposure-prevalence",
+    "label": "Exposure prevalence",
+    "aliases": [
+      "Exposure prevalence"
+    ],
+    "definition": "The proportion of a population with a specified exposure at a given time.",
+    "level": "Extensions",
+    "auto": [
+      "Exposure prevalence"
+    ]
+  },
+  {
+    "id": "covariate",
+    "label": "Covariate",
+    "aliases": [
+      "Covariate",
+      "covariates"
+    ],
+    "definition": "A participant characteristic or other variable included in a statistical model, such as baseline pain severity.",
+    "level": "Extensions",
+    "auto": [
+      "Covariate",
+      "covariates"
+    ]
+  },
+  {
+    "id": "variance-inflation-factor",
+    "label": "Variance inflation factor",
+    "aliases": [
+      "Variance inflation factor",
+      "VIF"
+    ],
+    "definition": "A multiplier describing how much correlation or dependence increases the variance of an estimate relative to a specified comparison.",
+    "level": "Extensions",
+    "auto": [
+      "Variance inflation factor",
+      "VIF"
+    ]
+  },
+  {
+    "id": "effective-sample-size",
+    "label": "Effective sample size",
+    "aliases": [
+      "Effective sample size"
+    ],
+    "definition": "The number of independent, equally informative observations that would give approximately the same precision under a specified reference design.",
+    "level": "Extensions",
+    "auto": [
+      "Effective sample size"
+    ]
+  },
+  {
+    "id": "propensity-score",
+    "label": "Propensity score",
+    "aliases": [
+      "Propensity score",
+      "propensity scores"
+    ],
+    "definition": "The probability of receiving a treatment or exposure given measured characteristics, usually estimated from the study data.",
+    "level": "Extensions",
+    "auto": [
+      "Propensity score",
+      "propensity scores"
+    ]
+  },
+  {
+    "id": "matching",
+    "label": "Matching",
+    "aliases": [
+      "Matching"
+    ],
+    "definition": "Selecting people from different groups with comparable characteristics to make a comparison more informative.",
+    "level": "Extensions",
+    "auto": [
+      "Matching"
+    ]
+  },
+  {
+    "id": "weighting",
+    "label": "Weighting",
+    "aliases": [
+      "Weighting"
+    ],
+    "definition": "Giving observations different contributions to an analysis to represent a population or improve comparability between groups.",
+    "level": "Extensions",
+    "auto": [
+      "Weighting"
+    ]
+  },
+  {
+    "id": "overlap",
+    "label": "Overlap",
+    "aliases": [
+      "Overlap"
+    ],
+    "definition": "The extent to which participants with similar characteristics are represented in the groups being compared.",
+    "level": "Extensions",
+    "auto": [
+      "Overlap"
+    ]
+  },
+  {
+    "id": "residual-confounding",
+    "label": "Residual confounding",
+    "aliases": [
+      "Residual confounding"
+    ],
+    "definition": "Distortion that remains after adjustment because relevant characteristics were omitted, measured imprecisely or modeled inadequately.",
+    "level": "Extensions",
+    "auto": [
+      "Residual confounding"
+    ]
+  },
+  {
+    "id": "discordant-pair",
+    "label": "Discordant pair",
+    "aliases": [
+      "Discordant pair",
+      "discordant pairs"
+    ],
+    "definition": "A matched pair whose members differ in the characteristic relevant to the analysis, such as exposure in a matched case-control study.",
+    "level": "Extensions",
+    "auto": [
+      "Discordant pair",
+      "discordant pairs"
+    ]
+  },
+  {
+    "id": "predictor-parameter",
+    "label": "Predictor parameter",
+    "aliases": [
+      "Predictor parameter",
+      "predictor parameters"
+    ],
+    "definition": "A quantity estimated in a model to describe how a predictor contributes to a prediction. One predictor may need several parameters.",
+    "level": "Extensions",
+    "auto": [
+      "Predictor parameter",
+      "predictor parameters"
+    ]
+  },
+  {
+    "id": "statistical-efficiency",
+    "label": "Statistical efficiency",
+    "aliases": [
+      "Statistical efficiency"
+    ],
+    "definition": "The precision an analysis achieves with a given amount of data compared with another analysis or design.",
+    "level": "Extensions",
+    "auto": [
+      "Statistical efficiency"
     ]
   }
 ]

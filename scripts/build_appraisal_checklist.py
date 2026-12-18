@@ -60,7 +60,7 @@ for i, prompt in enumerate(questions, 1):
     for x in [463, 503, 542]:
         pdf.setStrokeColor(HexColor(blue))
         pdf.rect(x, y - 24, 10, 10, stroke=1, fill=0)
-    y -= 38
+    y -= 30
 assert y >= 210
 label(36, 188, "Which conclusion can you defend? Cite the estimate and its uncertainty.", 11, green)
 for y in [165, 143]:

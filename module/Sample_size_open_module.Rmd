@@ -51,22 +51,41 @@ report_example <- local({
 
 # Welcome {-}
 
-One of your colleagues has just read a [paper](#pain-publication) about a trial comparing two treatments for neuropathic pain. “They work equally well,” she says. You look up the paper. The authors report that they found no statistically significant difference in the percentages of patients who experienced pain relief after four weeks.
+One of your colleagues has just read a [paper](#pain-publication) comparing two treatments for neuropathic pain.
 
-The researchers planned for 90% power to detect a difference of 30 percentage points. Patients would already consider a difference of 20 percentage points worthwhile. Could the trial have missed a benefit that mattered to them?
+“They work equally well,” she tells you.
+
+Curious, you look up the paper. The researchers compared the percentages of patients who experienced pain relief after four weeks. They found no statistically significant difference between the two treatments.
+
+Does this justify your colleague’s conclusion? Or could the study have missed a difference that would matter to patients?
 
 <details class="model-answer">
 <summary>Model answer</summary>
 
-Yes. The trial had less power to detect a benefit of 20 percentage points. The [reported confidence interval](#pain-publication) includes a benefit of that size.
+A study may fail to detect a treatment difference because too few patients participated. To assess your colleague’s conclusion, you need to know what difference the study was designed to detect and which differences remain compatible with its results.
 </details>
 
-[Chapter 1](#the-chronic-pain-study-how-many-patients-do-we-need) introduces this hypothetical trial. In [Chapter 2](#well-powered) you will see how likely the trial was to detect the smaller benefit. In [Chapter 3](#appraise-conclusions) you will use the confidence interval to decide whether your colleague’s interpretation is justified.
+A sample size calculator can tell you how many participants you need once you have supplied the necessary information. Choosing and justifying that information is often the more difficult part. This tutorial will help you assess those choices in published research and make them when planning a study of your own.
+
+## Who is this tutorial for? {-}
+
+Students and researchers can use the examples to read a medical paper, prepare a research proposal or discuss a study in a journal club. The Core examples compare two independent groups using a binary outcome or a continuous score. The reasoning about evidence, power and precision also applies in psychology, education and other quantitative disciplines [@lakens2022].
 
 ## How to use this tutorial {-}
 
-Work through Chapters 1–3 in order. You will follow the neuropathic pain trial from the first observations in a small pilot study to the interpretation of the results. The four Core activities help you prepare a sample size calculation report for your own study or for the neuropathic pain trial.
+Work through Chapters 1–3 in order. Throughout these chapters you will follow the researchers who conducted the hypothetical neuropathic pain trial mentioned above.
 
+[Chapter 1](#the-chronic-pain-study-how-many-patients-do-we-need) takes you back to the planning stage. What did the researchers want to establish, and what information did they need before deciding how many patients to recruit?
+
+In [Chapter 2](#calculations), you will calculate the required sample size and assess whether the participating clinics can recruit that many patients.
+
+In [Chapter 3](#appraise-conclusions), you will return to the published results and reconsider your colleague’s conclusion.
+
+## Developing your report {-}
+
+As you progress through the four Core activities, you will prepare a [sample size calculation report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=question). You can use your own research question or work with the neuropathic pain trial.
+
+You may need to decide how many participants to recruit, assess an existing dataset or evaluate a completed study. [Section 1.4](#other-sample-size-justifications) will help you decide which applies to you.
 The roadmap links each Core chapter to optional Extensions in Chapters 4–8. Select a chapter to explore it.
 
 ```{r tutorial-roadmap, echo=FALSE, results='asis'}
@@ -81,44 +100,29 @@ cat('<figure class="tutorial-roadmap">',
     roadmap, '</figure>')
 ```
 
-Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your understanding. Choose eight questions for a short review or the full set for more practice. The cases differ from the chapter checks. You can leave questions open, check the answers you have given and return to the rest. The [activity walkthroughs](https://katatam.github.io/sample-size-calculation/student-materials/activity-walkthroughs.html) provide additional guidance when needed.
-
-## Who is this tutorial for? {-}
-
-Students and researchers can use the examples to read a medical paper, prepare a research proposal or discuss a study in a journal club. The Core examples compare two independent groups using a binary outcome or a continuous score. The reasoning about evidence, power and precision also applies in psychology, education and other quantitative disciplines [@lakens2022].
-
-For [existing data](#dataset-reuse), [observational studies](#observational-size) or [a different design](#study-designs), first check which method suits the question. For factorial experiments and repeated measures ANOVA, see *[Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/)* [@superpowerbook2022].
-
-[Flashcards](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/index.html) are available as Core and Complete tutorial decks, with a [question-and-answer preview](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/cards.html) and Anki/Quizlet downloads.
 
 <!-- PILOT_GENERAL_FEEDBACK_HIDDEN: restore this sentence after the pilot.
 Questions and suggestions are welcome through [Feedback](https://forms.cloud.microsoft/e/j00AMibqi5).
 -->
 
 
-
 ::: {.learning-goals .core-outcomes}
 ## Learning outcomes for Core material {#core-route .unnumbered .core-heading}
 
-By the end of the Core chapters, you should be able to:
+By the end of the Core chapters, you should be able to
 
-- [Appraise a published sample size justification](#reading-a-publication), explain how the researchers measured the outcome and judge whether their assumptions apply.
-- [Decide when to calculate sample size](#other-sample-size-justifications) and how to assess an existing dataset or a completed study.
-- [Interpret a confidence interval](#appraise-conclusions) against a clinically worthwhile difference and explain which conclusions the findings support.
-
-- [Define a clinical question and justify assumptions](#clinical-question), distinguishing the [difference observed in previous data](#observed-difference), [target difference](#target-difference) and [clinical threshold](#clinical-threshold).
-- [Explain Type I error probability, Type II error probability and power](#power).
-- Compare [one simulated trial and repeated trials](#activity-1-one-study-then-many) to distinguish [sample estimates](#sample-estimate) from [population parameters](#population-parameter), then explain what changes with a larger sample.
-- [Calculate sample size for two proportions or two means](#calculations) and [adjust recruitment for expected losses](#account-for-expected-losses), distinguishing analyzable counts from recruitment counts.
-- Compare calculations after changing one [assumption](#calculations) and justify the inputs selected for the report.
-- [Write a short sample size justification](#write-a-sample-size-justification) recording assumptions, calculation and recruitment, using [your continuing report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=question).
+- [Critically assess a published sample size justification](#reading-a-publication).
+- [Explain how the research question, study design and statistical assumptions determine the required sample size](#calculations).
+- [Interpret study results in relation to the difference the study was designed to detect](#appraise-conclusions).
+- [Prepare and justify a sample size calculation report](#write-a-sample-size-justification).
 
 :::
 
 ::: {.learning-goals .advanced-outcomes}
 ## Learning outcomes for Extensions {#advanced-route .unnumbered .advanced-heading}
 
-The Extensions address different study questions and methods. Their learning outcomes are to:
+<details>
+<summary>What can I learn in the Extensions?</summary>
 
 - Plan a [prevalence estimate](#prevalence) or [population mean estimate](#plan-for-precision) for a useful confidence interval width, and [interpret intervals clinically](#interpret-a-confidence-interval-clinically).
 - Distinguish [an observed significance boundary from planned power](#critical-observed-difference) and explore [sampling distributions and error regions](#alpha-beta).
@@ -129,7 +133,15 @@ The Extensions address different study questions and methods. Their learning out
 - Explain how [multiple comparisons](#multiple-outcomes-comparisons), [interim analyses](#interim-analyses-stopping) and [sample-size re-estimation](#sample-size-re-estimation) affect planning and reporting.
 - [Reproduce calculations and simulations](#appendix) with their assumptions and methods documented.
 
+</details>
+
 :::
+
+## Practice and further resources {-}
+
+Chapter quizzes and the [cumulative quiz](#cumulative-quiz) help you check your understanding. Choose eight questions for a short review or the full set for more practice. The cases differ from the chapter checks. You can leave questions open, check the answers you have given and return to the rest. The [activity walkthroughs](https://katatam.github.io/sample-size-calculation/student-materials/activity-walkthroughs.html) provide additional guidance when needed.
+
+[Flashcards](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/index.html) are available as Core and Complete tutorial decks, with a [question-and-answer preview](https://katatam.github.io/sample-size-calculation/student-materials/flashcards/cards.html) and Anki/Quizlet downloads.
 
 
 # Research question and power {#clinical-question .core-heading}
@@ -145,15 +157,17 @@ After this chapter, you should be able to:
 
 ## The neuropathic pain trial: how many patients do you need? {#the-chronic-pain-study-how-many-patients-do-we-need .core-heading}
 
-Suppose you are a clinician caring for patients with painful diabetic peripheral neuropathy. You identify a promising drug candidate, neravixa, a fictional medicine in this example, and want to investigate whether it helps more patients achieve pain relief than duloxetine, an established treatment [@emaduloxetine].
+How did the researchers in the paper your colleague read decide how many patients to include?
 
-In a hypothetical [pilot study](#pilot-study), the [observed proportion](#observed-proportion) achieving pain relief was 7 of 10 with neravixa and 3 of 10 with duloxetine (Figure \@ref(fig:pain-pilot-patients)).
+Imagine you are one of the clinicians planning this trial. You care for patients with painful diabetic peripheral neuropathy and want to investigate whether a new drug, neravixa, helps more patients achieve pain relief than duloxetine, an established treatment [@emaduloxetine]. Neravixa is a fictional medicine used throughout this tutorial.
+
+Before undertaking a larger trial, your research team conducted a small [pilot study](#pilot-study). Seven of the ten patients receiving neravixa experienced pain relief, compared with three of the ten receiving duloxetine (Figure \@ref(fig:pain-pilot-patients)).
 
 ```{r pain-pilot-patients, echo=FALSE, fig.width=8, fig.height=4.7, fig.cap="Illustration of the hypothetical pilot: ten patients per treatment group start with pain. The counts describe this small pilot sample.", fig.alt="Two treatment groups: standard treatment on the left and novel treatment on the right. Each is shown before treatment and after a downward arrow marking four weeks. All ten patients in each group start red, indicating pain. In the standard-treatment group, three of ten become green with raised arms, indicating reported pain relief, and seven remain red. In the novel-treatment group, seven of ten become green and three remain red. Pain relief is reported by 30% with standard treatment and 70% with novel treatment."}
 draw_pain_pilot_patients()
 ```
 
-The observed difference in Figure \@ref(fig:pain-pilot-patients) is 40 [percentage points](#percentage-points). With only ten patients per group, however, one additional patient experiencing relief would change the percentage in that group by ten percentage points.
+The results in Figure \@ref(fig:pain-pilot-patients) look promising. The difference between the [observed proportions](#observed-proportion) is 40 [percentage points](#percentage-points). With just ten patients per group, one additional patient experiencing relief would change the percentage in that group by ten points.
 
 You plan a larger trial in which patients will be randomly assigned in equal numbers to neravixa or duloxetine. The [primary outcome](#primary-outcome) is pain relief at four weeks.
 
@@ -162,16 +176,16 @@ How many patients would you need to have a high probability of detecting a clini
 <details class="model-answer">
 <summary>Model answer</summary>
 
-That depends on the chances of relief in each group and how often the trial should detect the difference. For example, [Chapter 2](#two-proportions) works through the calculation for 60% versus 30% relief and 90% power at a two-sided 5% significance level. Those assumptions require 56 patients with outcomes per group.
+The pilot results alone are insufficient to answer this question. You need to decide how to measure pain relief, what treatment difference would matter to patients and how likely the trial should be to detect that difference.
 </details>
 
 ## Why does sample size matter? {#what-should-this-study-establish .core-heading}
 
-Too few participants may leave a clinically worthwhile difference undetected. Recruiting more participants than necessary exposes additional people to the burdens and risks of research and consumes limited resources.
+With too few patients, the trial may miss a worthwhile benefit of neravixa. Recruiting more patients than necessary exposes additional people to the burdens and risks of treatment and uses resources that could support other research. How many patients to recruit is therefore also an ethical question.
 
 ### Ethical review and the study protocol {.core-heading}
 
-The Declaration of Helsinki requires a scientifically sound [study protocol](#study-protocol) and independent ethical review [@wmahelsinki2024]. Your protocol should justify the proposed [sample size](#sample-size) and the [planning assumptions](#planning-assumption) underlying it. [ICH E9](#ich-e9) provides statistical guidance for clinical trials of medicines [@iche91998].
+When submitting a study protocol for ethical review, researchers are expected to explain why they intend to recruit the proposed number of participants. The Declaration of Helsinki requires a scientifically sound [study protocol](#study-protocol) and independent ethical review [@wmahelsinki2024]. Your protocol should justify the proposed [sample size](#sample-size) and the [planning assumptions](#planning-assumption) underlying it. [ICH E9](#ich-e9) provides statistical guidance for clinical trials of medicines [@iche91998].
 
 ::: {.teaching-illustration .ritual}
 Common misconception: A sample size calculation is a formality required to obtain ethical approval.
@@ -180,12 +194,16 @@ Common misconception: A sample size calculation is a formality required to obtai
 knitr::include_graphics("../figures/ethical-review-offering.png")
 ```
 
-<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
+<details class="illustration-credit">
+<summary>Image credits</summary>
+
+Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+</details>
 :::
 
-A sample size calculation is sometimes prepared for ethical approval and subsequently forgotten (Figure \@ref(fig:ethical-review-offering)).
+As Figure \@ref(fig:ethical-review-offering) illustrates, a sample size calculation is sometimes prepared for ethical approval and subsequently forgotten. Yet the assumptions underlying the calculation remain relevant throughout the study.
 
-The calculation remains useful throughout the study. If recruitment falls behind or more patients withdraw than anticipated, the researchers can check how much power they still have to detect a worthwhile benefit. Readers can compare the benefit the trial was designed to detect with the range of benefits compatible with the results.
+If recruitment falls behind schedule, can the trial still detect a worthwhile benefit? Once the results are available, what conclusions does the study allow? Answering either question requires a clear understanding of what the researchers originally intended to investigate.
 
 <details>
 <summary>Which ethical review requirements apply to my study?</summary>
@@ -201,20 +219,19 @@ Review procedures depend on the country and study type. Your institution's resea
 
 ## Defining the research question and study design {#how-do-you-determine-the-minimum-required-sample-size .core-heading}
 
-Begin by defining your research question. Table \@ref(tab:pain-pico) uses [PICO](#pico) to specify the neuropathic pain trial [@richardson1995].
+Does neravixa provide better pain relief than duloxetine? Before you can calculate a sample size, you need to specify which patients you are interested in, what constitutes pain relief and when it will be assessed. The [PICO](#pico) framework helps you formulate these decisions as a research question (Table \@ref(tab:pain-pico)) [@richardson1995].
 
 | PICO element | Specification |
 |:--|:--|
 | Population | Adults with type 1 or type 2 diabetes mellitus, bilateral lower-extremity pain attributable to diabetic peripheral neuropathy for at least one year, and body mass index (BMI) ≥18 and <40 kg/m². |
 | Intervention | neravixa, the novel treatment. |
 | Comparator | duloxetine, the standard treatment. |
-| Outcome | [Binary outcome](#binary-outcome) assessed identically in both groups. Did the patient achieve pain relief at four weeks? |
+| Outcome | Pain relief at four weeks, defined as a reduction of at least 30% from baseline in the patient’s average pain score. This is a [binary outcome](#binary-outcome). |
 
 Table: (\#tab:pain-pico) The clinical question for the neuropathic pain trial, specified using PICO.
 
-Patients in this [randomized superiority trial](#randomized-superiority-trial) will be allocated individually in a 1:1 ratio to the treatments in Table \@ref(tab:pain-pico). The primary analysis will compare the percentages achieving pain relief in the two [independent groups](#independent-groups) using a [two-sided test](#two-sided-test) of proportions.
+Patients in this [randomized superiority trial](#randomized-superiority-trial) will be allocated individually in a 1:1 ratio to the treatments in Table \@ref(tab:pain-pico).
 
-Suppose you are also interested in whether patients who experience sleep difficulties before treatment are less likely to achieve pain relief at four weeks. Sleep difficulties are an exposure that you observe. You can formulate this question using [PECO](#peco) (Population, Exposure, Comparator, Outcome) [@morgan2018peco].
 
 <details>
 <summary>Which reporting guidelines apply to my study?</summary>
@@ -228,6 +245,8 @@ render_consider_check("consider-outcome-time")
 
 ### What exactly was measured? {#measuring-relief .core-heading}
 
+Patients can experience some improvement without achieving the degree of pain relief specified in Table \@ref(tab:pain-pico).
+
 A patient’s average pain score falls from 8 at baseline to 7 at four weeks on a scale from 0 to 10. Does this count as pain relief in the neuropathic pain trial?
 
 <details class="model-answer">
@@ -236,11 +255,15 @@ A patient’s average pain score falls from 8 at baseline to 7 at four weeks on 
 No. The reduction is $(8-7)/8\times100=12.5\%$. The trial requires at least a 30% reduction from baseline. This rule specifies how pain relief is [operationalized](#operationalization).
 </details>
 
+Other clinical outcomes also require an explicit measurement rule. The following table gives three examples.
+
 | Concept | Example of a measurement rule |
 |:--|:--|
 | Sleep quality | Total score on the Pittsburgh Sleep Quality Index at six months |
 | Adherence | Percentage of prescribed doses recorded as taken during the first four weeks |
 | Gestational diabetes | Diagnosis using specified glucose thresholds, test procedure and weeks of pregnancy |
+
+Differences in measurement rules become particularly important when you use published studies to inform your sample size calculation.
 
 A previous study reports that 60% of patients experienced pain relief. However, the investigators counted any improvement at six months as pain relief.
 
@@ -254,7 +277,7 @@ Both the outcome definition and assessment time differ. Look for studies using a
 
 ### Which analysis fits the question? {#choosing-an-analysis .unnumbered .core-heading}
 
-The same pain scores can be used to compare mean pain intensity or the percentages of patients achieving pain relief. These comparisons answer different questions and require different sample size calculations.
+Once you have defined pain relief, you can decide how to compare the treatments. The researchers could compare the percentages of patients achieving the specified reduction in pain. Alternatively, they could compare the average improvement in pain scores. Both comparisons use the same measurements. They answer different clinical questions and require different sample size calculations.
 
 | What will be compared? | Possible primary analysis | What would you look for in the calculation? |
 |:---|:---|:---|
@@ -267,68 +290,35 @@ The same pain scores can be used to compare mean pain intensity or the percentag
 <summary>Why can more than one statistical test be appropriate?</summary>
 
 In the first row, the coefficient for group in a simple linear regression gives the difference in means. With a common variance and conventional standard errors, its test agrees with the pooled two-sample t-test. Adding baseline pain changes the model. Check whether the calculation allows for the variation left after adjustment.
+
+In the neuropathic pain trial, the researchers chose pain relief at four weeks as the primary outcome. The primary analysis will compare the percentages achieving pain relief in the two [independent groups](#independent-groups) using a [two-sided test](#two-sided-test) of proportions.
 </details>
 
 Use the [study design and analysis questionnaire](https://katatam.github.io/sample-size-calculation/book/study-designs.html#activity-design_questionnaire) to explore suitable analyses for your research question. The [open guide to choosing a statistical test](https://odp.library.tamu.edu/appliedstatswithjamovi/chapter/16-choosing-the-right-statistical-test/) provides further examples.
 
-## Do all studies need a sample size calculation? {#other-sample-size-justifications .core-heading}
+You can now begin your sample size calculation report. Describe your study population, how participants will be selected and how and when you will measure the primary outcome. If your question involves a comparison, specify which treatments, exposures or groups you will compare.
 
-Every study should explain how its sample size was determined. A formal calculation is particularly useful when you can still decide how many participants to recruit or records to examine [@lakens2022].
+[Write your report — Question and design](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=question)
 
-| Research situation | What decision can you make? |
-|:--|:--|
-| A new trial or [prospective cohort study](#prospective-study) | Determine the participants or events needed for the planned comparison or association. |
-| A prevalence survey | Choose the sample needed for a [useful margin of error](#prevalence). |
-| A retrospective chart review | If you can choose how many records to review, plan the number and how to sample them before examining results. |
-| A fixed dataset, such as a [census](#census) | Explain eligibility and the available count. Assess [attainable precision](#dataset-reuse) or [power at independently justified effects](#available-sample). |
-| A completed analysis | Interpret the estimate, confidence interval and limitations. Check how conduct differed from the plan. |
-| A subsequent study | Consider earlier estimates, their uncertainty and other evidence when choosing inputs for the new question. |
+## When do you need a sample size calculation? {#other-sample-size-justifications .core-heading}
 
-For a pilot or feasibility study, the appropriate sample size depends on what you need to establish, such as whether clinics can recruit enough patients each month. [Chapter 7](#pilot-feasibility) explores this question [@eldridge2016].
-
-### Do observational studies need a sample size calculation? {#observational-size .core-heading}
-
-Can you still choose how many observations to include in an [observational study](#observational-study)? This is often possible even in a [retrospective study](#retrospective-study) [@strobe2007; @strobeexplanation].
-
-The neuropathic pain trial was designed to compare neravixa with duloxetine. Suppose the researchers also want to investigate whether patients with sleep difficulties at baseline are less likely to achieve pain relief at four weeks, as proposed in [Section 1.3](#how-do-you-determine-the-minimum-required-sample-size).
-
-Treatment was randomly assigned, but sleep difficulties were observed. This additional research question is therefore observational. The researchers need to assess the sample size for this question separately.
-
-How would you determine the sample size needed to investigate the association between sleep difficulties and pain relief?
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-Specify the difference in relief percentages you wish to detect between patients with and without sleep difficulties. Consider how common sleep difficulties are, which potential confounders you will measure and how you will account for treatment assignment. Compare the resulting sample size requirement with that for the primary treatment comparison.
-</details>
-
-The trial has already been completed. Are enough observations available to investigate this association?
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-Count patients who have information on both sleep and pain relief, separately for those with and without sleep difficulties. If very few patients report poor sleep, even a large trial may give an imprecise comparison. Check whether the available groups can give a sufficiently narrow confidence interval. [Chapter 4](#dataset-reuse) shows why the usable count matters.
-</details>
-
-You find no statistically significant association between sleep difficulties and pain relief. Can you rule out a clinically important association?
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-Only if the confidence interval excludes the differences considered clinically important and the study methods support that interpretation. Consider whether missing observations or confounding could have affected the result. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
-</details>
+In the neuropathic pain trial, the researchers can still decide how many patients to recruit. Once the results are known, the question changes. How large is the benefit, and how precisely has it been estimated?
 
 <details class="misconception" id="completed-study-power">
 <summary>Common misconception: I should use the effect I observed to calculate the power of my completed study.</summary>
 
 For common tests, [observed power](#observed-power), calculated using the observed treatment difference, largely repeats the information in the p value. It cannot explain why a result was statistically nonsignificant [@hoenig2001].
 
-Examine the estimated difference and its confidence interval [@consortee2025]. You can also assess power at clinically relevant differences justified independently of the observed result. See the [published example in Chapter 5](#son-power-review).
+Examine the estimated difference and its confidence interval [@consortee2025]. [Chapter 5](#son-power-review) explains how to distinguish a completed analysis from planning a new study.
 </details>
+
+<span id="observational-size"></span>
+
+If you are planning an [observational study](#observational-study), see [how to account for differences between groups in Chapter 7](#observational-planning). If you are using existing data, including for a [retrospective study](#retrospective-study), see [what to include in your report](#report-situations).
 
 ## Pilot findings, target difference, and clinical importance {#what-do-we-expect-what-will-we-plan-for-and-what-matters-clinically .core-heading}
 
-The pilot study found a [difference of 40 percentage points](#observed-difference) in pain relief. The researchers now need to choose a difference to plan for in the main trial.
+Return to the primary comparison in the neuropathic pain trial. Having decided how to assess relief and compare the groups, the researchers need to choose a difference to plan for. The pilot provides a starting point. The [observed difference](#observed-difference) was 40 percentage points.
 
 Estimates from small pilot studies can be highly uncertain. Comparable published studies, systematic reviews, registries and local clinical data can help establish what treatment difference is plausible [@albers2018; @cook2018delta2].
 
@@ -339,9 +329,8 @@ The pilot included only ten patients per group. One additional patient experienc
 
 </details>
 
-Suppose you choose a [target difference](#target-difference) of 30 percentage points, corresponding to 60% relief with neravixa and 30% with duloxetine.
-
 In this example, neravixa requires four additional monitoring visits and carries a risk of short-lived dizziness. Patients and clinicians judge that at least 20 additional patients experiencing relief per 100 treated would justify these disadvantages. The [clinical threshold](#clinical-threshold) is therefore 20 percentage points.
+
 
 <details class="misconception" id="model-answer-pilot-threshold">
 <summary>Common misconception: the minimum clinically worthwhile benefit should equal the difference observed in a pilot</summary>
@@ -350,18 +339,25 @@ The additional monitoring visits and risk of dizziness influence how much additi
 
 </details>
 
+The researchers choose a [target difference](#target-difference) of 30 percentage points for the calculation. This corresponds to 60% relief with neravixa and 30% with duloxetine. The choice is illustrative and still needs support from comparable studies.
+
 <span id="tab:pain-planning-values"></span>
 
 ```{r planning-differences, echo=FALSE, fig.width=8, fig.height=3, fig.cap="Difference observed in the pilot, target difference and clinical threshold for the neuropathic pain trial. The pilot value is a sample result. The target and threshold concern population differences. All are expressed in percentage points. Their values may coincide or follow a different order in other studies.", fig.alt="Three compact horizontal rows share an axis for novel minus standard treatment. Each line starts at zero and ends at its labeled value: difference observed in the pilot, 40 percentage points, calculated from the pilot patients; target difference, 30 points, used to evaluate power; clinical threshold, 20 points, the smallest benefit judged worthwhile."}
 draw_planning_differences()
 ```
 
-Figure \@ref(fig:planning-differences) illustrates the distinction between what was observed, what the researchers plan to detect and what patients consider worthwhile. All three are [between-group differences](#between-group-differences) [@cook2018delta2; @cook2019delta2].
+Figure \@ref(fig:planning-differences) shows three answers to three different questions. What happened in the pilot? What benefit would matter to patients? What difference will the researchers use to calculate the sample size?
+
+A reduction of 30% in an individual patient’s pain score defines pain relief. A [difference of 30 percentage points between the groups](#between-group-differences) describes the treatment benefit the researchers want to detect.
 
 The researchers aim for 90% [power](#statistical-power) at a benefit of 30 percentage points. In [Chapter 2](#well-powered) you will check how often the trial would detect a benefit of 20 percentage points, the smallest difference patients consider worthwhile.
 
 [Chapter 5](#st01-expectations) explores how to choose plausible assumptions. [Chapter 8](#gpower-assumptions) explains standardized effect sizes.
 
+For your own research question, what difference or association would matter? Explain how you arrived at this judgment and justify the value you intend to use in your calculation. If you are estimating a percentage or mean, consider [how precise the estimate needs to be](#estimation-planning).
+
+[Write your report — Assumptions and evidence](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=calculation)
 
 
 ```{r consider-pilot-target, echo=FALSE, results="asis"}
@@ -372,16 +368,20 @@ render_consider_check("consider-pilot-target")
 
 <span id="hypotheses-and-error-probabilities"></span>
 
+Suppose the larger trial also finds that more patients experience relief with neravixa. Could a difference of this size have arisen by chance, even if the treatments were equally effective in the population? To investigate this possibility, the researchers formulate two statistical hypotheses.
+
 The [null hypothesis](#null-hypothesis) states that the population percentages achieving pain relief are equal. The [alternative hypothesis](#alternative-hypothesis) allows a difference in either direction.
 
-Let $\delta$ denote the difference in population pain relief percentages between neravixa and duloxetine. Positive values favor neravixa and negative values favor duloxetine.
+To express this comparison, subtract the population percentage achieving relief with duloxetine from the percentage achieving relief with neravixa. Call this difference $\delta$. Positive values favor neravixa and negative values favor duloxetine.
 
 \begin{equation}
 H_0: \delta=0, \qquad H_1: \delta\ne0.
 (\#eq:hypotheses)
 \end{equation}
 
-The trial uses a two-sided test with a 5% [Type I error probability](#alpha), allowing 2.5% in each tail [@iche91998].
+The sample size calculation evaluates power at the 30 percentage point target difference. The test evaluates evidence against a population difference of zero.
+
+The trial uses a two-sided test with a 5% [Type I error probability](#alpha), allowing 2.5% in each tail [@iche91998]. The first table shows how often the trial might lead to the wrong decision under each hypothesis.
 
 | Quantity | Meaning | Teaching example |
 |:--|:--|:--|
@@ -391,7 +391,7 @@ The trial uses a two-sided test with a 5% [Type I error probability](#alpha), al
 
 Table: (\#tab:error-definitions) Error probabilities and power for the planned neuropathic pain trial.
 
-Table \@ref(tab:error-table) shows the four possible testing decisions for the neuropathic pain trial.
+The treatments could be equally effective or their relief percentages could differ. In either situation, the test could give a significant or a nonsignificant result. Table \@ref(tab:error-table) shows the four possibilities.
 
 ```{r error-table, echo=FALSE}
 knitr::kable(data.frame(
@@ -431,7 +431,7 @@ The calculation assumes that the population relief percentages are 60% and 30%. 
 
 A [statistically significant](#statistical-significance) result leads to rejection of the null hypothesis. When the test correctly detects a difference, the result is a [true positive](#true-positive). When the treatments have equal relief probabilities and the result is nonsignificant, it is a [true negative](#true-negative).
 
-Suppose the researchers incorrectly conclude that neravixa is more effective than duloxetine. Such a [false positive](#false-positive) could influence regulatory approval, treatment guidelines and prescribing decisions. Patients might receive a treatment that requires additional monitoring and causes dizziness without providing any additional pain relief.
+What could these errors mean for patients? Suppose the researchers incorrectly conclude that neravixa is more effective than duloxetine. Such a [false positive](#false-positive) could influence regulatory approval, treatment guidelines and prescribing decisions. Patients might receive a treatment that requires additional monitoring and causes dizziness without providing any additional pain relief.
 
 A [false negative](#false-negative) could delay access to a more effective treatment.
 
@@ -452,9 +452,6 @@ The 5% refers to trials in which the population relief percentages are equal. Am
 
 </details>
 
-The sample size calculation evaluates power at the 30 percentage point target difference. The test evaluates evidence against a population difference of zero.
-
-
 
 The planning map brings together the question, evidence, target difference, clinical threshold and statistical criteria introduced in this chapter. Select a component to revisit its explanation.
 
@@ -464,9 +461,9 @@ knitr::asis_output(render_question_map())
 
 ## One trial and repeated trials {#activity-1-one-study-then-many .core-heading}
 
-Before calculating the required sample size for the main trial, consider what might happen if you conducted the neuropathic pain trial repeatedly with different numbers of patients.
+How would the assumptions in Figure \@ref(fig:study-questions-map) translate into results for the patients who take part in the neuropathic pain trial?
 
-Suppose the true relief percentages are 60% with neravixa and 30% with duloxetine. These percentages are [population parameters](#population-parameter).
+Suppose the true relief percentages are 60% with neravixa and 30% with duloxetine. These percentages are [population parameters](#population-parameter). Would every trial produce exactly these percentages?
 
 ### Three trials under the same assumptions {#a-couple-of-individual-trials .core-heading}
 
@@ -499,7 +496,7 @@ knitr::kable(trial_examples, caption = "Three simulated trials with 20 patients 
 draw_three_pain_trials(example_trials)
 ```
 
-Compare the smallest and largest [sample estimates](#sample-estimate) in Figure \@ref(fig:three-pain-trials). The variation between samples is called [sampling variability](#sampling-variability).
+Compare the smallest and largest [sample estimates](#sample-estimate) in Figure \@ref(fig:three-pain-trials). The variation between samples is called [sampling variability](#sampling-variability). To estimate how often the trial detects the benefit, you need many more trials.
 
 
 ```{r consider-sampling, echo=FALSE, results="asis"}
@@ -508,8 +505,19 @@ render_consider_check("consider-sampling")
 
 ### Many trials and a larger sample {.core-heading}
 
-What happens to the spread of the estimated benefits when you increase the number of patients per group from 20 to 50 or 80?
+Suppose you repeat the trial 5,000 times with 20 patients per group, then repeat the exercise with 50 and 80 patients per group. How will the spread of the estimated benefits change?
 
+What happens to the Type I error probability and power if you increase the sample size from 20 to 50 patients per group? Make a prediction before running the simulation.
+
+1. Start with 20 patients per group and select *Simulate 5000 trials*. In Step 4, compare the percentage of false positives when both treatments provide relief to 30% of patients (Scenario 1) with the percentage of true positives when the relief percentages are 60% and 30% (Scenario 2).
+2. Open *Settings*, change the number of patients per group to 50 and simulate 5,000 trials again. Keep the other settings unchanged.
+3. Try 80 patients per group or choose another number. Compare the changes in the two percentages. [@superpowerbook2022; @thiesmeier2024; @rudolph2021]
+
+```{r pain-app-preview, echo=FALSE, results='asis'}
+render_app_preview("pain_one_many")
+```
+
+Compare the simulation results with the estimates below. Each set of 5,000 trials gives slightly different percentages.
 ```{r three-samples}
 # c() collects the three patient counts to compare.
 sample_sizes <- c(20, 50, 80)
@@ -544,35 +552,24 @@ local({
 })
 ```
 
-<details class="model-answer">
-<summary>Model answer</summary>
-
-With more patients per group, the estimates cluster more closely around the true difference of 30 percentage points (Figure \@ref(fig:sample-differences)).
-</details>
-
 <span id="model-answer-sample-versus-population"></span>
-
-Increasing the number of patients improves the study's power. Increasing the number of simulations improves the precision with which you estimate that power.
-
-What happens to the Type I error probability and power if you increase the sample size from 20 to 50 patients per group? Make a prediction before running the simulation.
-
-1. Start with 20 patients per group and select *Simulate 5000 trials*. In Step 4, compare the percentage of false positives when both treatments provide relief to 30% of patients (Scenario 1) with the percentage of true positives when the relief percentages are 60% and 30% (Scenario 2).
-2. Open *Settings*, change the number of patients per group to 50 and simulate 5,000 trials again. Keep the other settings unchanged.
-3. Try 80 patients per group or choose another number. Compare the changes in the two percentages. [@superpowerbook2022; @thiesmeier2024; @rudolph2021]
-
-```{r pain-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_one_many")
-```
-
 <details class="model-answer" id="sample-size-and-errors">
 <summary>Model answer</summary>
 
-In Scenario 1, the percentage of false positives stays close to the chosen 5% significance level. In Scenario 2, power to detect the 30 percentage point difference increases from about 46% with 20 patients per group to 88% with 50 and 97% with 80. Your simulated percentages may differ slightly.
+With more patients per group, the estimates cluster more closely around the true difference (Figure \@ref(fig:sample-differences)). In Scenario 2, the percentages of trials detecting the benefit in Table \@ref(tab:three-samples) are `r paste(percent(power_results$simulated_power), collapse = ", ")` for 20, 50 and 80 patients per group, respectively.
 
-Larger groups give more precise estimates, making a true difference easier to detect. The significance level stays at 5% unless you change it.
+Increasing the number of patients improves the study's power. Increasing the number of simulations improves the precision with which you estimate that power.
 </details>
 
-For your report, describe who is eligible, which treatments you will compare and how and when you will measure the outcome. State the smallest difference between groups that would matter to patients and give the reason for your choice.
+In the neuropathic pain simulation, increasing the number of patients made it easier to detect a treatment benefit of 30 percentage points. The probability of a false positive remained close to 5%.
+
+How often should a study detect a clinically worthwhile benefit when that benefit really exists? The researchers planning the neuropathic pain trial decided on 90% power.
+
+If you are planning a hypothesis test, specify the Type I error probability and the power you wish to achieve. Explain which difference this power refers to and justify your choices. If your sample is fixed, consider [which differences to assess](#available-sample).
+
+[Write your report — Statistical criteria](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=power)
+
+You now have the information needed to calculate the required sample size for the neuropathic pain trial. Chapter 2 shows you how.
 
 <div class="chapter-recap">
 
@@ -592,7 +589,9 @@ render_chapter_quiz("clinical-question")
 
 # Sample size, power and recruitment {#calculations .core-heading}
 
-In Chapter 1 you simulated the neuropathic pain trial with different numbers of patients. With 50 patients per group, the trial detected a difference in about 88 out of 100 trials when the true relief percentages were 60% and 30%. The researchers want 90% power. In this chapter you will work out how many patients need to provide outcomes at four weeks, how many to recruit and whether the clinics can recruit them in time.
+In Chapter 1, you chose the number of patients per group and investigated how often the trial detected a treatment difference. The researchers planning the neuropathic pain trial face the reverse question. They want 90% power to detect a difference of 30 percentage points. How many patients per group will they need?
+
+Once you have calculated this number, you will determine how many patients to recruit and whether the participating clinics can recruit them in time.
 
 ::: {.learning-goals .core-outcomes}
 After this chapter, you should be able to:
@@ -608,7 +607,7 @@ After this chapter, you should be able to:
 
 ## How error probabilities and power affect sample size {#how-error-rates-and-power-affect-sample-size .core-heading}
 
-Alongside 90% power to detect a benefit of 30 percentage points, the researchers choose a two-sided significance level of 5% to limit the risk of a false positive. A higher power target or a lower significance level calls for more patients, all else being equal [@kirkwood2003; @wang2020].
+You could try different sample sizes in the simulation. A formula gives you a quicker way to find the required number once you have made two decisions. Alongside 90% power to detect a benefit of 30 percentage points, the researchers choose a two-sided significance level of 5% to limit the risk of a false positive. A higher power target or a lower significance level calls for more patients, all else being equal [@kirkwood2003; @wang2020].
 
 The [normal approximation](#normal-approximation) translates these two choices into distances measured in standard errors. The corresponding [$z$-values](#z-value) are [quantiles](#quantile) of the standard normal distribution.
 
@@ -650,7 +649,7 @@ n\approx\frac{\left[1.96\sqrt{2\times0.45\times0.55}+
 (\#eq:proportions-worked)
 \end{equation}
 
-Rounding upward gives 56 patients per group, or 112 patients with available outcomes [@rcore].
+Rounding upward gives 56 patients receiving neravixa and 56 receiving duloxetine, or 112 patients with available outcomes [@rcore]. How would changing the significance level or power affect this requirement?
 
 <details>
 <summary>View the numerical results for different choices of significance level and power</summary>
@@ -698,6 +697,26 @@ The calculator uses the relief percentages, significance level and power you ent
 
 </details>
 
+The calculator assumes two independent groups of equal size and an unadjusted comparison of percentages. See [Chapter 7](#observational-planning) if your analysis accounts for other patient characteristics.
+
+In [Neuropathic pain trial: calculate a sample size](#activity-pain_calculation), keep relief at 60% and 30% and the two-sided significance level at 5%. Lower target power from 90% to 80%. How many fewer patients would need to provide outcomes per group? What would the researchers give up?
+
+<div id="calculate-sample-size">
+
+```{r calculation-app-preview, echo=FALSE, results='asis'}
+render_app_preview("pain_calculation")
+```
+
+</div>
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The requirement falls from `r report_example$facts$analyzable` to `r sample_size_two_proportions(.60,.30,.05,.80)` patients per group, a saving of 14 per group. If the true benefit is 30 percentage points, the chance of missing it rises from 10% to 20%.
+</details>
+
+You can also [open the two proportions calculator on its own page](https://katatam.github.io/sample-size-calculation/two_proportions/).
+
 Suppose the researchers are uncertain about the percentages of patients who will experience pain relief with either treatment. Table \@ref(tab:proportion-changes) shows how alternative assumptions affect the required sample size.
 
 ```{r proportion-changes}
@@ -727,27 +746,9 @@ In the last two rows of Table \@ref(tab:proportion-changes), the assumed benefit
 The number of patients who experience relief varies most from trial to trial when each patient has a 50% chance of relief. The [event probabilities](#event-probability) of 60% and 45% are closer to 50% than 30% and 15%. That extra variability means the researchers need more patients to detect the same benefit.
 </details>
 
-In [Neuropathic pain trial: calculate a sample size](#activity-pain_calculation), keep relief at 60% and 30% and the two-sided significance level at 5%. Lower target power from 90% to 80%. How many fewer patients would need to provide outcomes per group? What would the researchers give up?
-
-<div id="calculate-sample-size">
-
-```{r calculation-app-preview, echo=FALSE, results='asis'}
-render_app_preview("pain_calculation")
-```
-
-</div>
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-The requirement falls from `r report_example$facts$analyzable` to `r sample_size_two_proportions(.60,.30,.05,.80)` patients per group, a saving of 14 per group. If the true benefit is 30 percentage points, the chance of missing it rises from 10% to 20%.
-</details>
-
-You can also [open the two proportions calculator on its own page](https://katatam.github.io/sample-size-calculation/two_proportions/).
-
 ### Is this a well-powered study? {#well-powered .core-heading}
 
-Keep the original `r report_example$facts$analyzable` patients per group. Suppose 50% experience relief with neravixa and 30% with duloxetine. Would the trial still have 90% power to detect this smaller benefit?
+Patients consider a benefit of 20 percentage points worthwhile. Keep the original `r report_example$facts$analyzable` patients per group. Suppose 50% experience relief with neravixa and 30% with duloxetine. Would the trial still have 90% power to detect this smaller benefit?
 
 <details class="model-answer">
 <summary>Model answer</summary>
@@ -769,11 +770,11 @@ Enter 40% for neravixa and 70% for duloxetine. The direction of the difference r
 
 ## Two means {.core-heading}
 
-So far, patients have been classified according to whether they achieved at least a 30% reduction in pain. The researchers could also ask how much their pain improved.
+A patient whose pain score falls by 31% and one whose score falls by 80% both meet the definition of pain relief. How much improvement did each treatment provide on average?
 
 Suppose the primary outcome were the change in average pain score from baseline to four weeks, measured on a scale from 0 to 10. A patient whose pain score decreased from 8 to 5 would have an improvement of three points.
 
-Suppose patients taking neravixa improve by an average of four points and those taking duloxetine by one point. The target [mean difference](#mean-difference) between groups is then three points. Individual patients may improve more or less than their group average. Assume a [standard deviation](#standard-deviation) (SD) of five points in each group, 90% power and a two-sided significance level of 5%.
+Imagine that patients taking neravixa improve by an average of four points and those taking duloxetine by one point. The target [mean difference](#mean-difference) between groups is then three points. Individual patients may improve more or less than their group average. Assume a [standard deviation](#standard-deviation) (SD) of five points in each group, 90% power and a two-sided significance level of 5%.
 
 Can you use the sample size of 56 patients per group calculated in Section 2.2?
 
@@ -823,10 +824,14 @@ Methodology and statistical analysis are two sides of the same coin.
 knitr::include_graphics("../figures/study-coin.png")
 ```
 
-<span class="illustration-credit">Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</span>
+<details class="illustration-credit">
+<summary>Image credits</summary>
+
+Concept and art direction by Katalin Tamási. Illustration generated with OpenAI’s image generation tool through Codex, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+</details>
 :::
 
-Figure \@ref(fig:study-coin) illustrates the relationship between study planning and statistical analysis. The researchers have calculated the sample size for a two-sample t-test comparing mean improvement in pain scores. Their [primary analysis](#primary-analysis) should follow the same plan.
+Figure \@ref(fig:study-coin) shows why the choice of [primary analysis](#primary-analysis) matters. If the researchers power the study for a two-sample t-test comparing mean improvement, they should plan to use that test for the primary comparison. The calculation depends on both the mean difference they want to detect and the spread of individual improvements.
 
 Had they retained the original definition of pain relief, the calculation and primary analysis would both have concerned two proportions. Changing the primary outcome or statistical analysis requires reconsidering the sample size calculation.
 
@@ -855,12 +860,13 @@ knitr::kable(data.frame(`Analyzable per group`=n_per_group, `Analyzable total`=2
   caption = "Analyzable sample size for the continuous-outcome comparison, planned for a pooled two-sample t-test.")
 ```
 
-In Equation \@ref(eq:means), the target difference is squared in the denominator. To compare two sample sizes with all other inputs fixed, divide the original target difference by the new one and square that ratio.
+Could the researchers use the SD of pain scores at four weeks to plan a comparison of improvements?
 
+<details class="model-answer">
+<summary>Model answer</summary>
 
-```{r consider-halve-difference, echo=FALSE, results="asis"}
-render_consider_check("consider-halve-difference")
-```
+They need the SD of individual changes in pain scores. Look for a study with similar patients, the same pain scale and a comparable follow-up period. The SD of changes depends on the spread of both baseline and final scores and on their correlation. The final SD alone is insufficient.
+</details>
 
 <details>
 <summary>Raw and standardized differences</summary>
@@ -869,13 +875,12 @@ The target difference of three points is expressed in the original pain score un
 
 </details>
 
-Could the researchers use the SD of pain scores at four weeks to plan a comparison of improvements?
+In Equation \@ref(eq:means), the target difference is squared in the denominator. To compare two sample sizes with all other inputs fixed, divide the original target difference by the new one and square that ratio.
 
-<details class="model-answer">
-<summary>Model answer</summary>
 
-They need the SD of individual changes in pain scores. Look for a study with similar patients, the same pain scale and a comparable follow-up period. The SD of changes depends on the spread of both baseline and final scores and on their correlation. The final SD alone is insufficient.
-</details>
+```{r consider-halve-difference, echo=FALSE, results="asis"}
+render_consider_check("consider-halve-difference")
+```
 
 Use the two means calculator below to compare a smaller benefit with greater variation in pain improvement. How many patients per group does the two-sample t-test require in each case?
 
@@ -892,13 +897,13 @@ The [two-means calculator](https://katatam.github.io/sample-size-calculation/two
 - With the original three-point difference and SD 7, it requires `r sample_size_two_means(3, 7, .05, .90)` per group (`r 2 * sample_size_two_means(3, 7, .05, .90)` in total). Greater variation between patients makes the same benefit harder to detect.
 </details>
 
-For your sample size calculation report, specify whether you intend to compare relief percentages or mean improvement in pain scores. Record the assumptions required for your chosen analysis and explain where they came from. [Example 3.1](#sample-size-calculation-report) illustrates how these decisions can be documented.
+For [adjusted analyses, repeated measurements or clustering](#study-designs), check how the method accounts for these features.
 
 <span id="feasibility"></span>
 
 ## Allowing for expected missing outcomes {#account-for-expected-losses .core-heading}
 
-The researchers keep the original outcome of at least a 30% reduction in pain at four weeks. They need 56 patients with an outcome in each group.
+The researchers keep the original outcome of at least a 30% reduction in pain at four weeks. They need 56 patients with an outcome in each group. Would recruiting exactly 56 patients per group be sufficient? Some patients may miss their four-week assessment.
 
 Suppose an earlier neuropathic pain trial using the same four-week assessment obtained outcomes for 190 of its 200 participants. This suggests an expected loss of 5%. Before adopting this assumption, check whether the patients, treatments and follow-up procedures were comparable.
 
@@ -956,9 +961,10 @@ The clinics need eight more patients in total. The [recruitment target](#recruit
 
 Suppose patients with persistent pain are more likely to miss follow-up. The observed relief percentage may then be too high, even after extra patients are recruited. Preventing missing outcomes and choosing an appropriate analysis address this problem [@little2012missing]. [Chapter 6](#explore-missing-outcomes) examines unequal losses and possible bias.
 
+Treatment discontinuation, switching and rescue medication can affect the treatment difference used in planning. The section [Treatment changes and the outcome you want to compare](#treatment-changes) explains how these events enter the research question and calculation.
 </details>
 
-Treatment discontinuation, switching and rescue medication can affect the treatment difference used in planning. The section [Treatment changes and the outcome you want to compare](#treatment-changes) explains how these events enter the research question and calculation.
+Allowing for expected losses helps the researchers set a recruitment target. Whether they achieve that target is a separate question.
 
 Suppose the clinics recruit 104 of the planned 118 patients and obtain four-week outcomes from 88. Of the 24 outcomes missing from the target of 112, how many reflect a recruitment shortfall and how many reflect losses beyond the allowance?
 
@@ -982,11 +988,16 @@ Follow the patients through Figure \@ref(fig:recruitment-funnel). Only those who
 render_consider_check("consider-recruitment-time")
 ```
 
-Allow additional time for opening study sites and consider what would happen if recruitment were slower than expected. See [Lasagna's law](#lasagnas-law) and [options for a recruitment shortfall](#what-if-the-study-is-too-small-for-its-purpose).
+The four months originally proposed are therefore insufficient. At the rate illustrated in Figure \@ref(fig:recruitment-funnel), the clinics would need approximately eight months to recruit 118 patients. For this example, the researchers can extend recruitment to eight months. They allow additional time for opening sites. See [Lasagna’s law](#lasagnas-law) and [options for a recruitment shortfall](#what-if-the-study-is-too-small-for-its-purpose).
 
 
+Document the method, assumptions and sources used in your calculation. Explain how the method corresponds to your primary analysis and show how changing one uncertain input affects the result.
 
-In your report, give the number needed for analysis and the number to recruit, per group and in total. Explain how the calculation matches your primary analysis. Cite the sources of your assumptions and show how changing one uncertain input affects the recruitment target.
+[Write your report — Calculation](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=calculation)
+
+Give the number needed for analysis and the number to recruit, per group and in total. Explain whether recruitment is feasible. If you are [using existing data](#dataset-reuse), distinguish the number of records available from the number that can contribute to the analysis.
+
+[Write your report — Recruitment and conclusion](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=recruitment)
 
 <div class="chapter-recap">
 
@@ -1018,13 +1029,11 @@ After this chapter, you should be able to:
 - Write a concise calculation report with traceable inputs, software and supporting reasoning.
 :::
 
-The researchers report no statistically significant difference in pain relief in the neuropathic pain trial. Your colleague concludes that neravixa and duloxetine are equally effective.
-
-Use the checklist below to assess the [publication extract](#pain-publication). Then check your colleague’s interpretation against the confidence interval.
+The researchers planned for 56 patients with outcomes per group and set out to recruit 118 patients. Did the trial go according to plan? Return to the paper your colleague read. To assess her conclusion that the treatments work equally well, first reconstruct the plan and then compare it with the [reported results](#pain-publication).
 
 ## What should a sample size justification tell you? {#record-assumptions .core-heading}
 
-Use Table \@ref(tab:planning-assumptions) to check the [sample size justification](#sample-size-justification) in Example 3.1 and in your own report. [Chapter 8](#validating-calculations) shows how to verify the calculation independently.
+Use Table \@ref(tab:planning-assumptions) to reconstruct a [sample size justification](#sample-size-justification). Start with the question the researchers wanted to answer and identify the assumptions that led to their chosen sample size. [Chapter 8](#validating-calculations) shows how to verify the calculation independently.
 
 <span id="tab:report-annotations"></span>
 
@@ -1066,7 +1075,7 @@ Find the sample size calculation in the Methods section and compare it with the 
 4. Did the researchers obtain the required number of observations?
 5. Does the confidence interval support the authors’ conclusion?
 
-Consult the protocol, registry entry or supplementary materials if information is missing.
+Some details may appear only in the protocol, registry entry or supplementary materials. Compare these records with the published methods and ask why any changes were made.
 
 Use the [one page critical appraisal checklist (PDF)](https://katatam.github.io/sample-size-calculation/student-materials/critical-appraisal.pdf) to record the page or table supporting each answer.
 
@@ -1120,6 +1129,8 @@ Compare your colleague’s claim of [equivalence](#equivalence) with the conclus
 ```{r colleague-review, echo=FALSE, results='asis'}
 render_error_activity("colleague")
 ```
+
+A related difficulty arises when the difference *is* statistically significant. Can you then conclude that the benefit is large enough to matter to patients?
 
 Now consider two alternative versions of the trial with statistically significant results (Table \@ref(tab:two-pain-trials)). Both produce the same estimated treatment difference, but Study B includes four times as many patients as Study A.
 
@@ -1177,12 +1188,12 @@ In Figure \@ref(fig:two-pain-intervals), Study A leaves open the possibility tha
 
 ## A worked sample size calculation report {#write-a-sample-size-justification .core-heading}
 
-Example 3.1 shows the completed [sample size calculation report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review) for the neuropathic pain trial. The blue labels correspond to editable fields in the activity.
+The publication extract left questions about the assumptions, calculation procedure and missing outcomes unanswered. Example 3.1 shows how the trial team could have recorded these decisions at the planning stage. The blue labels correspond to editable fields in the [report activity](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review). The assumptions in this teaching example still need supporting evidence.
 
 <details>
 <summary>Which guidelines informed this report template?</summary>
 
-The example and checklist follow PICO, SPIRIT 2025, CONSORT 2025, [DELTA²](#delta2) and section 4.1 of the UMCG SAP template [@richardson1995; @spiritconsort2025; @consortee2025; @cook2018delta2; @umcgsap; @roa2024comet]. UMCG students and researchers can access the [SAP template in Zenya](https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78).
+This randomized trial example follows PICO, SPIRIT 2025, CONSORT 2025, [DELTA²](#delta2) and section 4.1 of the UMCG SAP template [@richardson1995; @spiritconsort2025; @consortee2025; @cook2018delta2; @umcgsap; @roa2024comet]. UMCG students and researchers can access the [SAP template in Zenya](https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78). For other designs, see [which guidance applies to your report](#report-situations).
 </details>
 
 ```{r worked-report, echo=FALSE, results='asis'}
@@ -1276,9 +1287,9 @@ The draft also needs the participant selection method, treatment regimens and pe
 
 ## Preparing your own sample size justification {#complete-calculation-report .core-heading}
 
-Prepare [your own sample size calculation report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review). Identify the assumption you would question most critically as a reader and show how a plausible alternative would affect your calculation.
+Return to the research question at the beginning of [your report](https://katatam.github.io/sample-size-calculation/assumptions_report/?stage=review). What can your proposed or available sample tell you about this question?
 
-Check that your research question, planned analysis, calculation and recruitment target agree.
+Identify the assumption you would question most critically as a reader. Explain how a plausible alternative would affect your calculation or the conclusions you could draw.
 
 
 ```{r consider-report-counts, echo=FALSE, results="asis"}
@@ -1290,7 +1301,9 @@ render_app_preview("assumptions_report")
 ```
 
 
-The [planning extension in Chapter 8](#extend-study-plan) develops alternative scenarios and a fuller evidence record.
+Read your completed report from the perspective of a colleague considering whether to approve or participate in your study. Could that colleague reproduce the calculation? Would they understand why you chose these assumptions and what the study could establish? These are the same questions you can now ask when reading a published sample size justification.
+
+For a different study design, consult the [guide to report contents](#report-situations) and the [planning extension in Chapter 8](#extend-study-plan).
 
 <div class="chapter-recap">
 
@@ -1322,9 +1335,9 @@ After this chapter, you should be able to:
 - Assess the precision available from an existing dataset.
 :::
 
-Suppose you are planning a neuropathy care service. You need to estimate the percentage of adults with type 2 diabetes attending your clinic who have peripheral neuropathy.
+In the neuropathic pain trial, the researchers wanted to detect a difference between two groups. A clinic planning a service may need to know how common a condition is in one population. Suppose you are planning a neuropathy care service. You need to estimate the percentage of adults with type 2 diabetes attending your clinic who have peripheral neuropathy.
 
-A previous study anticipated a [prevalence](#prevalence-definition) of 22% [@negussie2024]. In your clinic, you expect about 20%. Your [estimation](#estimation) goal is a 95% [confidence interval](#confidence-interval) with a [margin of error](#margin-of-error) of five percentage points.
+A previous study anticipated a [prevalence](#prevalence-definition) of 22% [@negussie2024]. For this hypothetical clinic, take 20% as a rounded planning assumption. Your [estimation](#estimation) goal is a 95% [confidence interval](#confidence-interval) with a [margin of error](#margin-of-error) of five percentage points.
 
 ## Estimates, confidence intervals and precision {#estimation-foundations .advanced-heading}
 
@@ -1356,7 +1369,15 @@ Figure \@ref(fig:twenty-prevalence-intervals) illustrates this principle using 2
 ```{r twenty-prevalence-intervals, echo=FALSE, fig.width=8, fig.height=6.4, fig.cap="Twenty simulated clinic samples of 246 adults, with population neuropathy prevalence fixed at 20%. Nineteen green intervals contain 20%; one red interval misses it. Circles and a cross distinguish the two outcomes as well as color. This batch illustrates the repeated-study meaning of 95% confidence.", fig.alt="Twenty horizontal confidence intervals around estimates from simulated clinic samples. A vertical line marks population neuropathy prevalence of 20%. Nineteen green intervals cross the line; one red interval, marked by a cross, lies entirely below it."}
 draw_prevalence_coverage()
 ```
+What would the range in Figure \@ref(fig:twenty-prevalence-intervals) mean for staffing? For a clinic serving 1,000 comparable patients, a prevalence of 20% corresponds to approximately 200 patients with neuropathy. An interval from 15% to 25% corresponds to approximately 150–250 patients.
 
+Should the clinic plan for exactly 200 affected patients?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The estimate suggests a workload of about 200 patients. The interval gives a range to consider when assessing whether the service could cope with greater demand.
+</details>
 <details class="misconception" id="misconception-confidence-probability">
 <summary>Common misconception: There is a 95% probability that the population prevalence lies between 15% and 25%.</summary>
 
@@ -1472,11 +1493,21 @@ Example 4.1 shows how to justify the sample size for the neuropathy prevalence s
 
 </div>
 
-For a clinic serving 1,000 comparable patients, a prevalence of 20% corresponds to approximately 200 patients with neuropathy. An interval from 15% to 25% corresponds to approximately 150–250 patients.
+The calculation in Example 4.1 assumes a simple random sample and one independent observation per patient. The normal approximation gives a planning value. The width of the Wilson interval depends on the percentage observed. Sampling through hospitals or practices may require a [design effect](#treatment-assigned-to-groups) to allow for similarities within institutions. Allow separately for nonresponse. See the [WHO STEPS manual](https://www.who.int/docs/default-source/ncds/ncd-surveillance/steps/part2.pdf) and [STROBE EPIC](https://pubmed.ncbi.nlm.nih.gov/42475690/) for surveys and population denominators.
+
+Would a larger sample make an unrepresentative survey representative?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+Suppose patients with severe neuropathy attend more frequently and are more likely to be included. Increasing the sample could give a more precise estimate for the selected patients while still overstating prevalence in the wider population.
+</details>
+
+In your report, specify the confidence level and interval width you require, explain why this precision is useful and document your assumptions.
 
 ## Estimating a population mean {#plan-for-precision .advanced-heading}
 
-Suppose you want to estimate the mean improvement in mobility after six weeks of rehabilitation. You consider a 95% confidence interval extending approximately two points either side of the estimated mean sufficiently precise. Previous studies suggest a [standard deviation](#standard-deviation) (SD) of five points [@wang2020; @lakens2022].
+Chapter 2 compared mean changes between groups. What if the aim is to estimate one group’s average improvement? Suppose you want to estimate the mean improvement in mobility after six weeks of rehabilitation. You consider a 95% confidence interval extending approximately two points either side of the estimated mean sufficiently precise. Previous studies suggest a [standard deviation](#standard-deviation) (SD) of five points [@wang2020; @lakens2022].
 
 For an initial normal approximation, the margin of error $d$ is $z_{1-\alpha/2}\sigma/\sqrt{n}$, so:
 
@@ -1530,7 +1561,7 @@ render_app_preview("mean_precision", "Set the SD to 5, confidence to 95% and ful
 render_consider_check("consider-interval-width")
 ```
 
-The following activity summarizes the methods reported by Li et al. [@li2025phone], who studied daily recording of mobile phone use among university students.
+Confusing these two objectives can lead to a calculation for the wrong research question. The following activity summarizes the methods reported by Li et al. [@li2025phone], who studied daily recording of mobile phone use among university students.
 
 ```{r estimation-report-error, echo=FALSE, results='asis'}
 render_error_activity("estimation_report")
@@ -1548,7 +1579,7 @@ A revised justification should identify the primary outcome and planned analysis
 ## Clinical interpretation of a confidence interval {#interpret-a-confidence-interval-clinically .advanced-heading}
 
 <span id="misconception-power-precision"></span>
-[Chapter 3](#appraise-conclusions) compared two statistically significant treatment differences. A third possibility is that the interval includes zero.
+[Chapter 3](#appraise-conclusions) compared two statistically significant treatment differences. A third possibility is that the interval includes zero. Compare all three possibilities for the neuropathic pain trial.
 
 Which studies in Figure \@ref(fig:clinical-interval-plot) provide evidence of a benefit? Which establish that the benefit exceeds the clinical threshold? Consider also the treatment burden, harms and credibility of the study [@sandoval2025].
 
@@ -1614,7 +1645,7 @@ For a $100(1-\alpha)$% confidence interval obtained by inverting a two-sided tes
 
 ## Reuse an existing dataset for a different question {#dataset-reuse .advanced-heading}
 
-Suppose the completed neuropathic pain trial included 200 patients. You now want to investigate how common sleep difficulties were before treatment.
+So far, you have chosen the precision you want and calculated the sample needed. With an existing dataset, start with the observations available and assess the precision they provide. In a separate hypothetical version of the completed neuropathic pain trial, 200 patients took part. You want to investigate how common sleep difficulties were before treatment.
 
 Baseline sleep information is available for 180 patients, of whom 72 reported difficulties. Use the interval below to judge whether the estimate is precise enough for your purpose.
 
@@ -1645,12 +1676,28 @@ Yes. For example, patients whose sleep was most disrupted might have been less l
 
 Check that reuse is permitted and the required measurements are available. Identify analyses developed after inspecting the data as exploratory [@lakens2022; @consortee2025].
 
+<details class="advanced-explanation">
+<summary>Report extract for an existing dataset</summary>
+
+Baseline sleep information was available for 180 of 200 patients. Of these, 72 reported sleep difficulties, corresponding to an estimated prevalence of 40.0% (95% Wilson confidence interval 33.1% to 47.3%). If patients with more severe sleep difficulties were less likely to respond, the observed prevalence may underestimate the prevalence among all trial participants.
+</details>
+
+For estimating prevalence, 180 patients provide information. Investigating the [association with subsequent pain relief](#observational-planning) requires additional measurements.
+
+How many patients have information on sleep, pain relief, baseline pain severity and the other characteristics required for the planned analysis? How are they distributed across groups?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The prevalence data alone cannot tell you. Count unique patients with each measurement and examine which measurements are missing together in each group. Some patients may contribute to the prevalence estimate while providing less information for the proposed comparison. Restricting the analysis to complete records can affect both precision and validity.
+</details>
+
+In your report, distinguish eligible patients from those contributing to the analysis. Explain your approach to missing measurements, whether the attainable precision meets your needs and what might bias the estimate.
 
 
 ```{r consider-reuse-precision, echo=FALSE, results="asis"}
 render_consider_check("consider-reuse-precision")
 ```
-
 
 
 <div class="chapter-recap">
@@ -1682,7 +1729,7 @@ After this chapter, you should be able to:
 
 :::
 
-The participating clinics can provide 100 patients per group for analysis. Use the [power curve](#power-curve) to judge whether the trial can reliably detect the smallest worthwhile benefit.
+At 90% power, the neuropathic pain trial needs 56 patients per group to detect a benefit of 30 percentage points and 124 per group for 20 points. Now imagine a different recruitment limit. The participating clinics can provide 100 patients per group for analysis. Use the [power curve](#power-curve) to judge whether the trial can reliably detect the smallest worthwhile benefit.
 
 Assume that 30% of patients experience pain relief with duloxetine. Consider three possible benefits of neravixa, corresponding to differences of 15, 20 and 30 percentage points.
 
@@ -1757,7 +1804,6 @@ Power is about 83% at 100 patients per group. The curve reaches 90% at 124 per g
 ```{r consider-power-curve, echo=FALSE, results="asis"}
 render_consider_check("consider-power-curve")
 ```
-
 
 
 <span id="model-answer-curve-assumptions"></span>
@@ -1862,7 +1908,7 @@ When the true treatment difference is 30 percentage points, the proportion of re
 
 ### Type I and Type II error probabilities as areas {#alpha-beta .advanced-heading}
 
-Imagine repeatedly measuring systolic blood pressure in samples of 25 independent patients. Suppose the population [SD](#standard-deviation) is 15 mmHg, giving a [standard error](#standard-error) of $15/\sqrt{25}=3$ mmHg.
+To see how a test’s decision boundary determines power, consider a simpler question about one population mean. Imagine repeatedly measuring systolic blood pressure in samples of 25 independent patients. Suppose the population [SD](#standard-deviation) is 15 mmHg, giving a [standard error](#standard-error) of $15/\sqrt{25}=3$ mmHg.
 
 Figure \@ref(fig:sampling-distribution-figure) compares two population means, 120 and 125 mmHg. A one-sided test looks for an increase above 120 mmHg.
 
@@ -1917,9 +1963,7 @@ In Figure \@ref(fig:sampling-distribution-figure), look under the curve centered
 
 ## Choosing plausible assumptions {#st01-expectations .advanced-heading}
 
-The ST01 trial illustrates how researchers judged the likely benefit of a treatment and weighed it against the additional risks [@cook2018delta2; @cook2019delta2].
-
-Consider the ST01 trial comparing two surgical approaches to gastric cancer. Compared with conventional surgery (D1), the more extensive operation (D2) appeared promising in observational studies, although differences in diagnosis, staging and patient characteristics could partly explain the apparent advantage. The operation also carried additional postoperative risks [@fayers2000beliefs].
+Which treatment benefit would justify additional risks, and how likely is that benefit? Consider the ST01 trial comparing two surgical approaches to gastric cancer. Compared with conventional surgery (D1), the more extensive operation (D2) appeared promising in observational studies, although differences in diagnosis, staging and patient characteristics could partly explain the apparent advantage. The operation also carried additional postoperative risks [@fayers2000beliefs; @cook2018delta2; @cook2019delta2].
 
 | Planning role | Reported value and basis |
 |:--|:--|
@@ -1941,7 +1985,7 @@ If the true survival advantage were closer to the wider survey’s 9.4 percentag
 
 <span id="planning-uncertainty"></span>
 
-Investigators can also be overly optimistic about recruitment. In one survey, investigators estimated their probability of reaching the recruitment target at 79% on average. Only 43% of the 281 trials with evaluable recruitment outcomes reached their target [@benjamin2022forecasts].
+Overestimating a benefit can make the required sample appear too small. Overestimating recruitment can make the available sample appear too large. In one survey, investigators estimated their probability of reaching the recruitment target at 79% on average. Only 43% of the 281 trials with evaluable recruitment outcomes reached their target [@benjamin2022forecasts].
 
 How would [slower recruitment](#recruitment-feasibility) affect your study?
 
@@ -2052,7 +2096,7 @@ render_consider_check("consider-plausible-assumptions")
 <span id="compare-planning-assumptions"></span>
 <span id="tab:pain-core-sensitivity"></span>
 
-Keep 100 patients per group and a two-sided 5% significance level. Use the figure and table below to compare the following scenarios.
+The treatment benefit is only one uncertain input. Return to the neuropathic pain trial and vary the other assumptions. Keep 100 patients per group and a two-sided 5% significance level. Use the figure and table below to compare the following scenarios.
 
 For a binary outcome, would a difference between 10% and 30% give the same power as a difference between 30% and 50%?
 
@@ -2113,9 +2157,13 @@ For the pain trial, check relief on duloxetine in similar patients at four weeks
 
 In a trial of antenatal nutritional supplementation, local data informed the assumed control percentage and a systematic review informed the target risk ratio. The researchers presented their main calculation in the protocol and alternative assumptions in a supplement [@wang2024bep; @consortee2025]. Record the source of each assumption, its relevance to your study and how alternative values affect your conclusions.
 
+In an [observational study](#observational-planning), consider how common the exposure is and how strongly it is associated with other characteristics. For the sleep question, check what happens if sleep difficulties are rarer than expected or more closely related to baseline pain severity.
+
 </details>
 
 ## When the available sample is insufficient {#what-if-the-study-is-too-small-for-its-purpose .advanced-heading}
+
+Some plausible scenarios require more patients than the clinics can provide. What could the investigators change, and what would remain uncertain?
 
 ### Underpowered studies {#underpowered-studies .advanced-heading}
 
@@ -2154,9 +2202,15 @@ Changing the Type I error probability or using a one-sided test changes the reje
 
 ### Decisions with a fixed sample {#available-sample .advanced-heading}
 
-If recruitment cannot be increased, assess power at plausible treatment differences justified independently of the observed results. Consider whether the available sample can support your intended conclusion [@lakens2022].
+If recruitment cannot be increased, assess power at plausible treatment differences justified independently of the observed results. Consider whether the available sample can support your intended conclusion [@lakens2022]. In your report, give the available number, the evidence for the range of differences, the power at each difference and the limitations this implies.
 
 Once results are available, examine the estimated difference and its [confidence interval](#interpret-a-confidence-interval-clinically).
+
+<details class="advanced-explanation">
+<summary>Report extract for the completed neuropathic pain trial</summary>
+
+The original calculation assumed a 30 percentage point difference in pain relief. The observed difference was 12 percentage points (95% confidence interval −8 to 32 percentage points). The interval includes both no difference and a benefit exceeding the 20 percentage points considered worthwhile by patients. Whether neravixa provides a clinically worthwhile benefit therefore remains uncertain.
+</details>
 
 <span id="a-fixed-total-of-70-patients"></span>
 <span id="sensitivity-is-not-observed-post-hoc-power"></span>
@@ -2210,7 +2264,7 @@ After this chapter, you should be able to:
 
 The [neuropathic pain trial](#well-powered) has approximately 90% power to detect a treatment difference of 30 percentage points if relief occurs in 60% of patients receiving neravixa and 30% receiving duloxetine.
 
-How often would it establish that the benefit exceeds the 20 percentage points patients consider worthwhile?
+Detecting a difference is only one possible goal. How often would the trial establish that the benefit exceeds the 20 percentage points patients consider worthwhile? Use simulation to compare these two chances.
 
 ## Generating and analyzing repeated trials {#activity-3-generate-analyze-repeat-summarize .advanced-heading}
 
@@ -2273,7 +2327,7 @@ Approximately `r round(100 * pain_74["precise"])`%. The observed relief percenta
 </details>
 </details>
 
-For the worked example in Figure \@ref(fig:simulation-loop), set the sample size to 100 per group and select *One trial*. Return to *Repeated trials* for 5,000 repetitions [@superpowerbook2022; @morris2019].
+To understand the results in the activity, trace the four steps that produced them. For the worked example in Figure \@ref(fig:simulation-loop), set the sample size to 100 per group and select *One trial*. Return to *Repeated trials* for 5,000 repetitions [@superpowerbook2022; @morris2019].
 
 <details class="advanced-explanation">
 <summary>How should I plan a simulation study?</summary>
@@ -2283,6 +2337,17 @@ Use the ADEMP framework to specify the aim, data generating mechanism, [estimand
 Here the aim is to assess what the trial can establish. The assumed relief probabilities generate the outcomes. The estimand is the difference in relief percentages. The analysis uses a score test and confidence interval. Performance measures include power, coverage and how often the interval lies above the clinical threshold.
 
 [Chapter 8](#reproduce-or-adapt-the-examples) explains how to rerun the downloaded R script.
+
+<span id="simulation-reproducibility"></span>
+
+<details class="advanced-explanation">
+<summary>How are patient outcomes generated?</summary>
+
+The [generating scenario](#generating-scenario) specifies the true relief probabilities. In *One trial*, the app generates an independent binary response for each patient. In *Repeated trials*, it generates equivalent binomial event counts for each group. The animation and summaries use the same trial results. The patient records in a batch report describe its first trial.
+
+For normally distributed outcomes with a common SD, the app generates normal mean differences and pooled variances using the chi-squared distribution. This reproduces the sampling distributions of the corresponding summaries from complete patient datasets.
+
+</details>
 
 </details>
 
@@ -2398,6 +2463,17 @@ render_consider_check("consider-coverage")
 
 More repetitions improve the precision of the estimated power. To change the power of each trial, try increasing the number of patients per group.
 
+<details class="advanced-explanation">
+<summary>How can a simulation be reproduced?</summary>
+
+Save the scenario, group sizes, population assumptions, loss probabilities, selection multiplier, analysis, number of repetitions and [random seed](#random-seed). Reproducing individual draws also requires the same algorithm, random number generator settings and software environment.
+
+Record Monte Carlo standard errors and the interval method. The apps use Wilson intervals for rejection and coverage percentages, including when every trial or no trial meets the criterion. See [Chapter 8](#reproduce-or-adapt-the-examples) for reproduction steps.
+
+</details>
+
+In your report, describe how you generated and analyzed each dataset, which assumptions you varied and how you judged success. Record the repetitions, seed, software and Monte Carlo uncertainty. The [ADEMP framework](https://doi.org/10.1002/sim.8086) helps organize these details.
+
 </details>
 
 ```{r trial-intervals, echo=FALSE, fig.height=6, fig.cap="Risk-difference confidence intervals from the first 30 simulated trials. Filled dots indicate rejection of zero. Reference lines mark the 20-percentage-point clinical threshold and the 30-percentage-point assumed population difference used for planning.", fig.alt="Intervals vary from trial to trial. Separate lines mark zero, the 20-point clinical threshold and the 30-point assumed population difference. The preceding table reports significance, intervals above the clinical threshold, coverage and width attainment across all 5,000 trials."}
@@ -2432,9 +2508,9 @@ knitr::kable(data.frame(
 
 ## Precision of a simulation {#precision-of-a-simulation .advanced-heading}
 
-Suppose 4,000 of 5,000 simulated trials produce statistically significant results. Your estimated power is 80%.
+In Table \@ref(tab:trial-summary), `r sum(trials$results$reject)` of `r nrow(trials$results)` trials gave statistically significant results. The estimated power is `r percent(mean(trials$results$reject))`.
 
-If you repeat the simulation with a different random seed, will you obtain exactly 80% again?
+If you repeat the simulation with a different random seed, will you obtain exactly the same percentage?
 
 For an estimated rejection probability $\hat p$ based on $B$ independent trials, the [Monte Carlo standard error](#monte-carlo-standard-error) is approximately
 
@@ -2446,10 +2522,10 @@ For an estimated rejection probability $\hat p$ based on $B$ independent trials,
 <details class="model-answer">
 <summary>Model answer</summary>
 
-The estimate can change because the new run draws different samples. The Monte Carlo standard error is approximately `r round(100 * sqrt(.8 * .2 / 5000), 2)` percentage points. Increasing the number of simulations to 20,000 reduces it to approximately `r round(100 * sqrt(.8 * .2 / 20000), 2)` percentage points.
+The estimate can change because the new run draws different samples. The Monte Carlo standard error is approximately `r round(100 * sqrt(mean(trials$results$reject) * (1-mean(trials$results$reject)) / 5000), 2)` percentage points. Increasing the number of simulations to 20,000 reduces it to approximately `r round(100 * sqrt(mean(trials$results$reject) * (1-mean(trials$results$reject)) / 20000), 2)` percentage points.
 </details>
 
-Increasing the number of simulations improves the precision of the estimated power. Uncertainty about the true treatment difference requires examining [alternative assumptions](#stress-test-the-study-plan).
+Increasing the number of simulations improves the precision of the estimated power. Uncertainty about the true treatment difference requires examining [alternative assumptions](#stress-test-the-study-plan). How much of a difference between the simulation and the original calculation could arise from Monte Carlo error alone?
 
 ## Compare simulation with a planning approximation {.advanced-heading}
 
@@ -2479,10 +2555,9 @@ render_consider_check("consider-simulation-agreement")
 ```
 
 
-
 ## Explore missing outcomes {#explore-missing-outcomes .advanced-heading}
 
-Suppose 10% of patients receiving duloxetine and 20% receiving neravixa have [missing outcomes](#missing-outcome).
+Missing outcomes can change how many patients contribute, which treatment group they come from and how likely they are to have experienced relief. Suppose 10% of patients receiving duloxetine and 20% receiving neravixa have [missing outcomes](#missing-outcome).
 
 Suppose patients with persistent pain are particularly unlikely to return. How could this affect the estimated treatment benefit?
 
@@ -2515,18 +2590,6 @@ render_consider_check("consider-missing-outcomes")
 ```
 
 
-
-## How the simulations work {#simulation-reproducibility .advanced-heading}
-
-<details class="advanced-explanation">
-<summary>How are patient outcomes generated?</summary>
-
-The [generating scenario](#generating-scenario) specifies the true relief probabilities. In *One trial*, the app generates an independent binary response for each patient. In *Repeated trials*, it generates equivalent binomial event counts for each group. The animation and summaries use the same trial results. The patient records in a batch report describe its first trial.
-
-For normally distributed outcomes with a common SD, the app generates normal mean differences and pooled variances using the chi-squared distribution. This reproduces the sampling distributions of the corresponding summaries from complete patient datasets.
-
-</details>
-
 <details class="advanced-explanation">
 <summary>How are missing outcomes simulated?</summary>
 
@@ -2543,12 +2606,13 @@ The score test and Newcombe–Wilson interval use the retained group sizes. Bias
 </details>
 
 <details class="advanced-explanation">
-<summary>How can a simulation be reproduced?</summary>
+<summary>How could simulation help you plan an observational study?</summary>
 
-Save the scenario, group sizes, population assumptions, loss probabilities, selection multiplier, analysis, number of repetitions and [random seed](#random-seed). Reproducing individual draws also requires the same algorithm, random number generator settings and software environment.
+Suppose you want to investigate the association between sleep difficulties and pain relief after accounting for baseline pain severity. Simulate patients with different levels of pain severity, specify how often sleep difficulties occur at each level and generate the subsequent pain outcomes. Include treatment assignment and the other variables needed for your planned analysis.
 
-Record Monte Carlo standard errors and the interval method. The apps use Wilson intervals for rejection and coverage percentages, including when every trial or no trial meets the criterion. See [Chapter 8](#reproduce-or-adapt-the-examples) for reproduction steps.
+Analyze each dataset using your intended regression model. Across repeated datasets, examine how often the analysis detects the specified association, how precisely it estimates it and whether the estimates systematically differ from the value you generated.
 
+Vary the relationships between sleep, pain severity and relief. Compare plausible scenarios for exposure frequency and missingness. The current trial simulator generates independent treatment groups. This exercise would require a separate model, as illustrated by [Haneuse et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3297823/).
 </details>
 
 ## Simulating interim decisions and adaptations {#simulating-decision-rules .advanced-heading}
@@ -2567,17 +2631,9 @@ Numerical answers require a stopping rule. In each scenario, count the proportio
 
 The current activity uses one final analysis. See [Chapter 7 on stopping rules](#interim-analyses-stopping) and [sample size re-estimation](#sample-size-re-estimation), and the [additional design record](#complex-design-record).
 
-## Evaluating the discharge calculation {#discharge-simulation .advanced-heading}
+<span id="discharge-simulation"></span>
 
-In [Plan A of the discharge exercise](#discharge), the hospital expects discharge rates of 80% with standard care and 96% with the new program. Does the two-sided test achieve the planned 80% power and 5% Type I error probability?
-
-In the [discharge simulation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=discharge), keep 64 patients per group. Run 5,000 trials with *Same as planning assumptions*. Then change *Assumptions for the simulated trials* to *No true treatment effect* and run another 5,000. Compare the percentages of statistically significant results.
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-With discharge rates of 96% and 80%, the test detects the difference in about 84% of trials. When both rates are 80%, about 4.8% of trials give a false positive. The normal approximation is less accurate near 100%, and simulated percentages vary between runs.
-</details>
+Try the [discharge simulation after the worked exercise](#evaluate-discharge) to check another planning approximation. In Chapter 7, consider which features of your own design the calculation or simulation should represent.
 
 
 <div class="chapter-recap">
@@ -2621,9 +2677,9 @@ After this chapter, you should be able to:
 - Reproduce a saved result and document changes when adapting it to another study.
 :::
 
-Another researcher reads your [sample size calculation report](#sample-size-report-methods) and attempts to reproduce the requirement of 56 analyzable patients and 59 recruits per group.
+Another researcher reads your [sample size calculation report](#sample-size-report-methods) and attempts to reproduce the requirement of 56 analyzable patients and 59 recruits per group. Their software gives a different answer. Which inputs and settings would let them explain the discrepancy?
 
-Would the information you provided be sufficient?
+Which details of the pain trial calculation should they check first?
 
 <details class="model-answer">
 <summary>Model answer</summary>
@@ -2669,9 +2725,9 @@ Table: (\#tab:software-options) Selected software for power, sample-size, and pr
 
 Seek statistical advice while developing the protocol, particularly when observations are dependent, recruitment is restricted, assumptions are uncertain or the study involves several outcomes, interim decisions or treatment changes [@iche91998; @cook2018delta2].
 
-### Why does entering the same effect size give different sample sizes? {#gpower-assumptions .advanced-heading}
+### Why can entering the same number give different sample sizes? {#gpower-assumptions .advanced-heading}
 
-Return to the [rehabilitation study](#rehabilitation). The target difference is three points and the common SD is five points.
+Two software procedures can give the same number different meanings. Return to the [rehabilitation study](#rehabilitation). The target difference is three points and the common SD is five points.
 
 In [G\*Power](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower), an independent samples t-test requires the [standardized mean difference](#standardized-mean-difference), Cohen's $d$. A one-way analysis of variance (ANOVA) requires Cohen's $f$. What happens if you enter 0.60 in both procedures [@faul2007]?
 
@@ -2816,9 +2872,9 @@ A complete account should identify the primary outcome and assessment time, targ
 
 ## Protocols and supporting records {#reproducibility-record .advanced-heading}
 
-The [study protocol](#study-protocol), [statistical analysis plan](#statistical-analysis-plan) (SAP) and sample size calculation report should describe the same research question, outcome, treatment comparison and analysis [@umcgsap].
+The [study protocol](#study-protocol), [statistical analysis plan](#statistical-analysis-plan) (SAP) and sample size calculation report should describe the same research question, outcome, quantity or comparison of interest and analysis [@umcgsap].
 
-Retain the evidence supporting each assumption, alternative scenarios and dated amendments.
+To show how the final decision was reached, retain supporting evidence, alternative scenarios and dated amendments. Record what results were available when each decision was made. For [existing records](#report-situations), document the extraction date, selection rules, linkage and counts at each step.
 
 <details class="advanced-explanation" id="complex-design-record">
 <summary>Additional records for complex designs</summary>
@@ -2864,7 +2920,7 @@ The [statistical methods documentation](https://katatam.github.io/sample-size-ca
 
 ## Software and saved records {#software-record .advanced-heading}
 
-Record the software and package versions, calculation settings and code used to obtain your result. For simulations, also record the number of repetitions and random number settings.
+Once you have identified the method in the preceding table or another source, save the inputs, software and package versions, settings and code. For simulations, include the number of repetitions and random number settings.
 
 The [source repository](https://github.com/KataTam/sample-size-calculation) supplies the shared R functions and `renv.lock`. For an app result, record the app's runtime information. It may differ from the tutorial build shown below.
 
@@ -2910,7 +2966,11 @@ results <- analyse_binary(treatment_count, control_count, n, alpha = .05)
 mean(results$p_value < .05)
 ```
 
+<details class="advanced-explanation">
+<summary>For educators adapting an example</summary>
+
 Adaptations should keep the editable R Markdown, shared case settings, app code and build instructions together. You should review changes to assumptions and methods alongside the resulting figures and activities. The [adaptation guide](https://katatam.github.io/sample-size-calculation/teaching/adaptation_guide.html) provides practical steps [@bothmann2021].
+</details>
 
 ## Your own study {#own-study .advanced-heading}
 
@@ -2920,7 +2980,7 @@ Return to [your sample size calculation report](https://katatam.github.io/sample
 
 Use the [study design guide](#study-designs) to check your method and the [reasoning lab](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=own_study) to explore alternative assumptions [@thiesmeier2024].
 
-Exchange reports with another student. Can you reproduce each other's calculations? Which assumptions would you challenge? What information would you request before accepting the proposed sample size?
+Exchange reports with another student. Could another researcher reproduce your calculation or assessment of the available sample? Could they determine which assumptions you made, where these came from and how they affected your conclusion? Which assumption would they challenge?
 
 <details class="model-answer">
 <summary>Model answer</summary>
@@ -2949,7 +3009,7 @@ render_chapter_quiz("appendix")
 
 ## Additional practice: discharge percentages {#discharge .unnumbered}
 
-A hospital is evaluating a new discharge support program. Under standard care, 80% of patients are discharged within seven days.
+Apply the reasoning from the neuropathic pain trial to a new setting. A hospital is evaluating a new discharge support program. Under standard care, 80% of patients are discharged within seven days.
 
 How would the required sample size change if the researchers anticipated a [20% relative increase](#relative-increase) in discharge compared with an absolute increase of ten percentage points?
 
@@ -3007,9 +3067,21 @@ From a baseline of 80%, a 20% relative increase gives 96% ($0.80\times1.20=0.96$
 
 </details>
 
-The [discharge simulation app](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=discharge) examines how the approximation performs when the assumed event probability is close to 100%.
+### Evaluating the discharge calculation {#evaluate-discharge .unnumbered}
+
+In [Plan A of the discharge exercise](#discharge), the hospital expects discharge rates of 80% with standard care and 96% with the new program. Does the two-sided test achieve the planned 80% power and 5% Type I error probability?
+
+In the [discharge simulation](https://katatam.github.io/sample-size-calculation/power_explorer/?activity=discharge), keep 64 patients per group. Run 5,000 trials with *Same as planning assumptions*. Then change *Assumptions for the simulated trials* to *No true treatment effect* and run another 5,000. Compare the percentages of statistically significant results.
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+With discharge rates of 96% and 80%, the test detects the difference in about 84% of trials. When both rates are 80%, about 4.8% of trials give a false positive. The normal approximation is less accurate near 100%, and simulated percentages vary between runs.
+</details>
 
 ## Cumulative quiz {#cumulative-quiz .unnumbered}
+
+The cumulative quiz uses different research settings to help you apply the same reasoning beyond the worked examples.
 
 ```{r quiz-all, echo=FALSE, results="asis"}
 render_chapter_quiz("all")
@@ -3029,7 +3101,7 @@ cat(readLines("../student-materials/common-mistakes.md", warn = FALSE, encoding 
 
 ## Acknowledgments {-}
 
-This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz and Angelos Konstantinidis for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. The simulation activities exploring statistical power, precision and clinical relevance were inspired by Sandoval et al. (2025) [@sandoval2025] and their [StudyDesign resources](https://www.biomodels.udl.cat/en/research-lines/study-design/).
+This project was supported by the University of Groningen’s Open Education Incubator Fund. The author thanks Carlotta Drewer and Bert van der Leest for reviewing the materials and user interface from a student perspective and contributing ideas for clinical scenarios. The author also thanks Noha El-Baz, Angelos Konstantinidis and Douwe Postmus for reviewing the materials. The animated connection between samples, estimates, and sampling distributions was inspired by Douwe Postmus’s *[Statistical Concepts Lab](https://postmus.github.io/sampling-simulator/)* [@postmus2026]. The simulation activities exploring statistical power, precision and clinical relevance were inspired by Sandoval et al. (2025) [@sandoval2025] and their [StudyDesign resources](https://www.biomodels.udl.cat/en/research-lines/study-design/).
 
 OpenAI Codex [@openaicodex] assisted with developing the website and interactive apps, reviewing code, and managing the GitHub repository. The illustrations depicting ethical approval (Figure \@ref(fig:ethical-review-offering)) and the relationship between methodology and statistical analysis (Figure \@ref(fig:study-coin)) were generated using OpenAI’s image generation tool through Codex. The author developed the concepts, directed the composition and successive revisions, and selected the final illustrations.
 

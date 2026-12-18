@@ -10,6 +10,7 @@
   <script src="../input-guidance.js" defer></script>
   <script src="../app-layout.js" defer></script>
   <script src="../report-exports.js" defer></script>
+  <script src="study-context.js" defer></script>
   <script src="plan-workflow.js?v=20261124-local-prompts" defer></script>
   <script src="calculation-record.js?v=20261124-report" defer></script>
   <script src="advanced-design.js" defer></script>
@@ -22,7 +23,7 @@
   <header>
     <h1>Prepare a sample size calculation report</h1>
     <details class="activity-description"><summary>Description</summary>
-      <p>The same answers build one sample size calculation report containing the research question, assumptions, calculation and recruitment justification. Additional prompts cover evidence, sensitivity analyses and more complex designs.</p>
+      <p>The same answers build one sample size calculation report containing the research question, assumptions, method, sample size and interpretation. Additional prompts cover evidence, sensitivity analyses and more complex designs.</p>
       <p>My own study starts with empty answers. Selecting the neuropathic pain trial fills its answers for editing. Saved work can be restored with Resume saved report. Underlined questions offer help and suggested answers.</p>
       <p>The report updates beside the questions. PDF and Word downloads contain the report and references. Save work for later preserves the entries for reopening in this app.</p>
     </details>
@@ -74,17 +75,18 @@
   </header>
   <dialog id="replace-plan-dialog" aria-labelledby="replace-plan-title"><h2 id="replace-plan-title">Start a new report?</h2><p>The new starting point replaces the current answers and attached calculations. Save work for later first if you need a separate copy.</p><div class="actions"><button id="keep-plan" type="button">Keep current report</button><button id="replace-plan" type="button">Start a new report</button></div></dialog><main>
     <section class="form-pane" aria-labelledby="form-title">
-      <h2 id="form-title">Report entries</h2><p>Develop your report in these four sections. You can complete them in any order and return to earlier answers as your assumptions change. Opening or closing a section preserves your answers.</p>
+      <h2 id="form-title">Report entries</h2><p>Choose Study settings under Question and design to tailor the report. All answers are optional. You can complete them in any order and return to earlier answers as your assumptions change. Opening or closing a section preserves your answers.</p>
       <form id="plan-form">
         <fieldset id="answer-fields"><legend class="sr-only">Study settings and answers</legend>
-        <details id="study-settings"><summary>Study settings</summary><div class="choices">
+        <details id="study-settings"><summary>Study settings</summary><p id="context-note" class="note" role="status"></p><div class="choices">
           <label for="study_type">Study structure<select id="study_type" name="study_type"><option value="comparison">Two-group comparison</option><option value="single">One population</option><option value="other">Another design: specify the method</option></select></label>
           <label for="outcome">Primary outcome type<select id="outcome" name="outcome"><option value="binary">Binary outcome</option><option value="continuous">Continuous outcome</option><option value="survival">Time-to-event outcome</option><option value="other">Another outcome: specify the measure</option></select></label>
-          <label for="goal">Planning goal<select id="goal" name="goal"><option value="testing">Sample size based on power</option><option value="precision">Estimation with a precision target</option><option value="fixed">Available sample fixed</option><option value="both">Both power and precision requirements</option><option value="feasibility">Pilot or feasibility decision</option></select></label>
+
         </div><input type="hidden" name="advanced_features" value=""><fieldset id="advanced-features" hidden><legend>Features requiring additional planning</legend></fieldset></details>
+        <p id="settings-changed" class="note" hidden>Study settings changed. Review retained answers and saved calculations against the new question. <button id="reviewed-settings" type="button">I have checked the retained answers</button></p>
         <div id="fields"></div>
         </fieldset>
-        <details id="plan-review"><summary>Review before downloading</summary><p class="review-note"></p><ul></ul><p><a href="../book/reporting.html#report-error-activity">Activity: Review a sample size calculation report</a> provides practice with a flawed example.</p></details>
+        <details id="plan-review"><summary>Review before downloading</summary><p class="review-note"></p><ul></ul><ol id="scientific-checks"></ol><p><a href="../book/reporting.html#report-error-activity">Activity: Review a sample size calculation report</a> provides practice with a flawed example.</p></details>
         <section aria-label="Attached calculations"><h2>Saved calculations</h2><div id="saved-calculations"></div></section>
         <details id="example-calculation" hidden><summary>Example calculation and software</summary></details>
         <p id="calculation-load-status" class="note" role="status"></p>
@@ -99,7 +101,8 @@
   </main>
   <footer id="guidance-credit">
     <details><summary>Guidance behind the questions</summary>
-      <p>The calculation record also draws on section 4.1 of the UMCG Statistical Analysis Plan template (8A.35851, version 3): primary outcome, planned test, effect assumption, error probability, power, adjustments and software. UMCG students and researchers can access the <a href="https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78" target="_blank" rel="noopener">SAP template in Zenya</a>. The protocol, SAP and calculation should use consistent outcome definitions and methods, with changes documented.</p>
+      <p>Use the <a href="../book/study-designs.html#report-situations">guide to report contents</a> for existing data, completed studies and observational designs. The references in the report reflect the selected study. Cite evidence for your own assumptions separately.</p>
+      <p>For a randomized trial, the calculation record draws on section 4.1 of the UMCG Statistical Analysis Plan template (8A.35851, version 3): primary outcome, planned test, effect assumption, error probability, power, adjustments and software. UMCG students and researchers can access the <a href="https://umcg.zenya.work/document/2f52710d-3ebc-495e-a4dc-6dee95742c78" target="_blank" rel="noopener">SAP template in Zenya</a>. The protocol, SAP and calculation should use consistent outcome definitions and methods, with changes documented.</p>
       <p>This educational planning worksheet draws on PICO (<a href="https://doi.org/10.7326/ACPJC-1995-123-3-A12" target="_blank" rel="noopener">Richardson et al., 1995</a>), selected <a href="https://www.consort-spirit.org/" target="_blank" rel="noopener">SPIRIT 2025</a> protocol items on design, participants, interventions, outcomes, sample size and recruitment (items 12–16, 19–20), and <a href="https://doi.org/10.1136/bmj.k3750" target="_blank" rel="noopener">DELTA² (Cook et al., 2018)</a> on justifying the target difference and calculation assumptions. A full protocol should follow the complete guidance for its design. The <a href="../book/appendix.html#complex-design-record">complex-design record</a> links the guidance for additional design and testing decisions.</p>
       <p>The evidence-review prompts also draw on the studies discussed in <a href="../book/curves.html#planning-uncertainty">Choosing plausible assumptions</a>.</p>
     </details>

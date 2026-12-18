@@ -7,7 +7,7 @@
   const selected = value => records(value).filter(r=>r.kind==='calculation').at(-1);
   const compatible = (value, record) => !AdvancedPlan.complex(value) && record && record.facts?.outcome===value.outcome &&
     record.facts?.study_type===value.study_type && record.facts?.goal===value.goal;
-  const showPrepared = value => !AdvancedPlan.complex(value) && prepared && value.plan_basis==='pain' && value.study_type==='comparison' &&
+  const showPrepared = value => ReportStudy.trial(value) && prepared && value.plan_basis==='pain' && value.study_type==='comparison' &&
     value.outcome==='binary' && value.goal==='testing' && !selected(value);
   const pct = x => Number((100*x).toFixed(2)) + '%';
   function answers(value, result, formats) {

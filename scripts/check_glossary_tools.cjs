@@ -66,13 +66,13 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
  await page.screenshot({path:'build/browser-checks/glossary-tooltip.png'});
  const definitions=JSON.parse(fs.readFileSync('data/glossary-terms.json','utf8'));
  const additions={
-  'clinical-question':['statistical-power','pilot-study','randomized-superiority-trial','census','observational-study','prospective-study','retrospective-study','observed-difference','population-parameter','sample-estimate','research-ethics-committee','true-positive','true-negative','false-positive','false-negative','statistical-significance'],
+  'clinical-question':['statistical-power','pilot-study','randomized-superiority-trial','observational-study','retrospective-study','observed-difference','population-parameter','sample-estimate','research-ethics-committee','true-positive','true-negative','false-positive','false-negative','statistical-significance'],
   calculations:['lasagnas-law','event-probability','mean-difference','effect-size','quantile','primary-analysis'],
   reporting:['equivalence','computational-reproducibility','delta2','sensitivity-analysis'],
   'estimation-planning':['prevalence-definition','coverage-probability','estimation','confidence-level'],
   curves:['underpowered-study','success-criterion','frequentist-methods'],
   simulation:['differential-dropout','operating-characteristics','monte-carlo-standard-error','random-seed'],
-  'study-designs':['feasibility-study','cluster-randomized-trial','noninferiority','noninferiority-margin','sample-size-re-estimation-definition'],
+  'study-designs':['census','prospective-study','confounder','adjusted-analysis','exposure-prevalence','discordant-pair','feasibility-study','cluster-randomized-trial','noninferiority','noninferiority-margin','sample-size-re-estimation-definition'],
   appendix:['replication','open-science','statistical-analysis-plan'],
   exercises:['relative-increase']
  };

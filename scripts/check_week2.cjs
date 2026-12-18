@@ -24,7 +24,9 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
  assert.equal(await page.locator('details.advanced-explanation[open]').count(),0);
  assert(await page.locator('.chapter-recap').isVisible());
  assert.equal(await page.locator('#report-link').innerText(),'Write your report');
- assert.equal(await page.getByRole('link',{name:/^Write your report/}).count(),1);
+ assert.equal(await page.getByRole('link',{name:/^Write your report on sample size calculation$/}).count(),1);
+ for(const stage of ['question','calculation','power'])
+  assert.equal(await page.locator('.page-inner a[href*="assumptions_report/"][href*="stage='+stage+'"]').count(),1);
  assert.equal(await page.locator('.book-summary a').first().innerText(),'Sample size in medical research');
  assert.match(await page.locator('#report-link').getAttribute('href'),/assumptions_report\/$/);
  assert.equal(await page.locator('#activity-menu-button,#activity-menu,#my-study-plan').count(),0);

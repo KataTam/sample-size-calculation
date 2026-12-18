@@ -11,7 +11,9 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   const context=await browser.newContext({viewport:{width:1360,height:1000}}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
 
-for (const chapter of core) {
+  await page.goto(base+'/');
+  assert.equal(await page.locator('a[href*="critical-appraisal.pdf"]').count(),0);
+  for (const chapter of core) {
    await page.goto(`${base}/book/${chapter.chapter}.html`);
    assert.equal(await page.locator('.chapter-recap li').count(),3);
    assert.equal(await page.locator('.perspective,.reading-paper,.report-prompt').count(),0);
@@ -21,6 +23,9 @@ for (const chapter of core) {
     const caption=art.locator('p.caption');
     assert.match(await caption.innerText(),ethics?/Figure 1\.2: The ritual of sample size calculation/:/Figure 2\.3: The statistical test used to power a study/);
     const credit=art.locator('.illustration-credit');
+    assert.equal(await credit.evaluate(el=>el.open),false);
+    assert.equal(await credit.locator('summary').innerText(),'Image credits');
+    await credit.locator('summary').click();
     assert.match(await credit.innerText(),/Katalin Tamási.*OpenAI.*Codex, 2026/);
     assert.equal(await credit.locator('a').getAttribute('href'),'https://creativecommons.org/licenses/by-sa/4.0/');
     const prose=await page.locator('.page-inner').innerText();
@@ -30,15 +35,16 @@ for (const chapter of core) {
      assert.equal(await page.locator('#measuring-relief details.model-answer').count(),2);
      assert.doesNotMatch(prose,/researcher in the cartoon|cartoon leaves out|mean pain scores instead/i);
     }else{
-     assert.match(prose,/two-sample t-test comparing mean improvement in pain scores/);
+     assert.match(prose,/two-sample t-test comparing mean improvement, they should plan to use that test for the primary comparison/);
      assert.doesNotMatch(prose,/What if the paper reports only the percentage of patients who improved/);
     }
    }
    for(const img of await page.locator('.teaching-illustration img').all()) assert(await img.evaluate(el=>el.naturalWidth>300 && el.alt.length>35));
   }
   assert.equal(await page.locator('#reading-a-publication > ol > li').count(),5);
+  assert(await page.locator('.page-inner a[href*="critical-appraisal.pdf"]').count());
   const checklist=page.locator('#reading-a-publication details').filter({has:page.locator('.appraisal-list')});
-  assert.equal(await checklist.locator('.appraisal-list li').count(),11);
+  assert.equal(await checklist.locator('.appraisal-list li').count(),14);
   assert(await checklist.locator('.appraisal-list').isHidden());
   await checklist.locator('summary').click();
   assert(await checklist.locator('.appraisal-list').isVisible());
@@ -91,7 +97,8 @@ for (const chapter of core) {
   await page.goto(base+'/assumptions_report/');
   const openGroups=()=>page.locator('.plan-section').evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
   await openGroups();
-  assert.equal(await page.locator('textarea:visible').count(),13);
+  assert.equal(await page.locator('textarea:visible').count(),14);
+  assert(await page.locator('#method_sources').isVisible());
   const coreFields=await page.locator('textarea:visible').evaluateAll(nodes=>nodes.map(n=>n.name));
   for(const name of coreFields)await page.locator('#'+name).fill('My '+name+' answer');
   assert.equal(await page.locator('#evidence_review').inputValue(),'');

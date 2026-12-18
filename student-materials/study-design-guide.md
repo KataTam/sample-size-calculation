@@ -33,6 +33,16 @@ Use the following table and [questionnaire](#design-questionnaire) to identify t
 
 Table: Design dimensions that determine the appropriate planning method.
 
+Try these choices in the questionnaire, then compare the implications for the studies below.
+
+## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
+
+```{r preview-study-design, echo=FALSE, results='asis'}
+render_app_preview("design_questionnaire")
+```
+
+Choose your research objective, data source, outcome and the way observations are related. Change one answer at a time and see which methods the questionnaire suggests. You can transfer selected answers to your report.
+
 ### How would you study night shifts and sleep? {#night-shift-design .advanced-heading}
 
 Suppose you compare hospital staff working at least four night shifts per month with staff working exclusively during the day. You assess sleep quality after six months.
@@ -71,7 +81,132 @@ The analysis found no significant association. Can poor sleep be ruled out as a 
 Check whether the interval for the adjusted difference still includes a meaningful worsening of sleep. Consider who responded and which confounders were measured. [Chapter 5](#available-sample) distinguishes evaluating the design from interpreting this result.
 </details>
 
-Compare the [planning questions in Chapter 1](#observational-size) with the [existing data example in Chapter 4](#dataset-reuse).
+The night shift example shows how the same research question can call for different justifications. Use the following guide when preparing your report.
+
+### What should I include in my report? {#report-situations .unnumbered .advanced-heading}
+
+Can you still choose how many observations to include? Have you already examined the results for your question? Use these two questions to find the row that fits your study. Even in a retrospective study, you may be able to choose how many records to review [@lakens2022].
+
+| Research situation | What to include |
+|:--|:--|
+| New randomized trial | Justify the comparison, outcome, assumptions, test and numbers needed for analysis and recruitment. See [Example 3.1](#sample-size-calculation-report). |
+| New [prospective cohort](#prospective-study) or other observational study | Specify the association, exposure and outcome frequencies, adjustment strategy and participants or events needed for the planned model. |
+| Estimating prevalence or a mean | Specify useful precision, confidence level, sampling and response assumptions. Calculate completed observations and invitations [as in Chapter 4](#estimation-report). |
+| Choosing records to review | Plan the number and selection method before examining the association. Allow for incomplete records. |
+| A fixed dataset or [census](#census) and a new question | Give eligibility, unique patient and event counts. Assess [attainable precision](#dataset-reuse) or [power at independently justified effects](#available-sample). |
+| Combining existing and new data | Check comparability, duplication and timing. Assess the contribution of the existing observations before determining how many more are needed. |
+| Limited recruitment | Justify the [recruitment ceiling](#rare-diseases). Assess attainable power or precision and what a narrower objective could achieve. |
+| Results already known | Reconstruct the original rationale, planned and achieved counts, deviations, estimate, interval and potential biases. See [the completed trial](#available-sample). |
+| Planning a subsequent study | Use earlier estimates, their uncertainty and independent evidence to choose new assumptions. |
+| Pilot or feasibility study | State what you need to learn, the denominator and the [criteria for proceeding](#pilot-feasibility). Choose a sample to inform that decision. |
+
+<details class="advanced-explanation">
+<summary>My supervisor has given me a dataset. What am I expected to calculate?</summary>
+
+Establish whether you can obtain more observations and whether the results for your question have already been examined. For a new analysis with fixed data, assess anticipated precision or power at an association justified independently of those results. You can also compare the ideal requirement with the usable sample and explain the consequences of a shortfall.
+
+If you already know the results, describe how the original sample was obtained and interpret the estimate, confidence interval and limitations. A new calculation would address a separate design question or a subsequent study.
+</details>
+
+### How does adjustment for confounding affect sample size? {#observational-planning .unnumbered .advanced-heading}
+
+The researchers in the neuropathic pain trial also want to know whether patients with sleep difficulties before treatment are less likely to achieve pain relief at four weeks. They assigned treatments at random but observed sleep difficulties. This additional question is [observational](#observational-study). In [PECO](#peco), the exposure takes the place of the intervention in PICO [@morgan2018peco].
+
+The trial was designed to have 90% power for the treatment comparison. Does this also give it 90% power to investigate sleep difficulties?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+No. The numbers with and without sleep difficulties may differ considerably. Baseline pain severity may influence both sleep and subsequent relief. The researchers need to assess the information available for this comparison separately [@strobe2007; @strobeexplanation].
+</details>
+
+Baseline pain severity is a potential [confounder](#confounder). How much information will remain once the analysis accounts for it?
+
+Imagine two possible samples of 100 patients. In each, 50 have sleep difficulties and 50 do not. Half have milder pain and half have more severe pain.
+
+In the first sample, 25 of the 50 patients in each severity category experience sleep difficulties. In the second, 40 of the 50 patients with severe pain and only 10 of the 50 patients with milder pain experience sleep difficulties.
+
+Which sample would give a more precise comparison after accounting for pain severity, assuming similar outcome variability in both severity categories?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The first sample gives better [overlap](#overlap). In the second, just ten patients with severe pain have no sleep difficulties, and just ten with milder pain have them. These small groups limit the precision of the adjusted comparison, even though the total and the numbers in each sleep group are identical across samples.
+</details>
+
+<details class="advanced-explanation">
+<summary>Check the precision of the two adjusted comparisons</summary>
+
+For this illustration, assume independent observations, fixed group counts and relief probabilities of 60% with milder pain and 40% with more severe pain, regardless of sleep. Within each severity category, subtract the relief percentage without sleep difficulties from that with difficulties. Give each category half the weight.
+
+Each of the four independent proportions has variance $0.24/n_j$, where $n_j$ is its group size. The standard error of the weighted difference in percentage points is $100\sqrt{0.25\times0.24\sum_{j=1}^4 1/n_j}$. With four groups of 25 this gives 9.8 points. With groups of 40, 10, 10 and 40 it gives 12.2 points. This example isolates one characteristic. A full plan would also address treatment assignment and other relevant factors.
+</details>
+
+An [unadjusted analysis](#unadjusted-analysis) can give a preliminary indication of the sample size. For an [adjusted analysis](#adjusted-analysis), specify the association, the [exposure prevalence](#exposure-prevalence), the outcome frequencies and the reasons for including each [covariate](#covariate). Estimate how these characteristics vary together using comparable data. Use a calculation for the planned model or [simulate plausible scenarios](#simulation).
+
+<details class="misconception">
+<summary>Common misconception: Observational studies require a standard increase in sample size to account for confounding.</summary>
+
+There is no generally applicable percentage. In one [case-control simulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC3297823/), 1,750 cases and 1,750 controls appeared to give 89% power to detect an odds ratio of 1.3. With six confounders the estimates were 86%, 76% and 59% under weak, moderate and strong relationships, respectively. A simplified calculation can overestimate or underestimate the requirement.
+</details>
+
+The method of adjustment matters. Use these examples to identify the information needed for your own calculation.
+
+<details class="advanced-explanation">
+<summary>When can a variance inflation factor help?</summary>
+
+For certain regression settings, [Hsieh et al.](https://pubmed.ncbi.nlm.nih.gov/9699234/) approximate the requirement by dividing the initial sample size by $1-R^2$. Here $R^2$ describes the variation in the exposure explained by the other covariates. With $R^2=0.20$, the [variance inflation factor](#variance-inflation-factor) is 1.25, so 100 becomes 125. Starting with 100, values of 0, 0.10, 0.30 and 0.50 give 100, 112, 143 and 200 after rounding up. See the [PASS method description](https://www.ncss.com/wp-content/themes/ncss/pdf/Procedures/PASS/Logistic_Regression-Legacy.pdf).
+
+Check the distributional and model assumptions. The approximation can miss important relationships between covariates and outcomes. Compare scenarios before relying on it.
+</details>
+
+<details class="advanced-explanation">
+<summary>What changes with matching and weighting?</summary>
+
+[Matching](#matching) may leave some patients without a suitable comparison. In an [AHRQ example](https://www.ncbi.nlm.nih.gov/books/NBK126183/), 12,840 of 23,647 eligible patients contributed after matching. Assess plausible match rates and report who remains represented.
+
+[Weighting](#weighting) using a [propensity score](#propensity-score) may give a few people considerable influence. Assess the [effective sample size](#effective-sample-size) and [statistical efficiency](#statistical-efficiency) for your chosen target population. See [Austin](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293235/), [Liu, Yang and Li](https://doi.org/10.1214/26-AOS2649) and the [PSpower calculator](https://www2.stat.duke.edu/~fl35/pspower.html) for methods and assumptions.
+</details>
+
+<details class="advanced-explanation">
+<summary>Are ten events per variable enough?</summary>
+
+A fixed number of events per variable cannot establish that an analysis will answer your question. Consider event frequency, the distribution of predictors, the number of parameters and the precision or power required. See [Vittinghoff and McCulloch](https://pubmed.ncbi.nlm.nih.gov/17182981/). For prediction, distinguish each [predictor parameter](#predictor-parameter) from the variable it represents.
+</details>
+
+<details class="misconception">
+<summary>Common misconception: A sufficiently large observational study eliminates confounding.</summary>
+
+Thousands of patients could give a precise association between sleep difficulties and relief while overlooking differences in initial pain severity. Even after adjustment, [residual confounding](#residual-confounding) can remain. Consider the credibility of the comparison alongside its precision.
+</details>
+
+#### Applying this to your report {.unnumbered}
+
+Can you use the two proportions calculator for this sleep question?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+It assumes equal independent groups and an unadjusted comparison. If group sizes differ or you plan to adjust for baseline pain and treatment assignment, use a calculation for the intended analysis. Label any simpler calculation as preliminary and explain what further checks are needed.
+</details>
+
+<details class="advanced-explanation">
+<summary>Report extract for an observational analysis of existing trial data</summary>
+
+The original trial compared pain relief following treatment with neravixa or duloxetine. The present study investigates the association between sleep difficulties at baseline and pain relief at four weeks. All eligible trial participants with the relevant measurements will be considered.
+
+The original trial determines the available sample. Its suitability for this question will be assessed using the numbers with and without sleep difficulties, the expected response frequencies and the precision of the difference in relief percentages after accounting for baseline pain severity and treatment assignment. The report should give the resulting counts and precision once available.
+</details>
+
+For a cohort, report follow-up, expected events and losses. For a cross-sectional study, describe the sampling frame, participation, weights and limitations in establishing which came first. In a case-control study, give the assumed exposure frequency among controls, target odds ratio and controls per case. With matched pairs, the expected number of [discordant pairs](#discordant-pair) helps determine power [as shown by Dupont](https://pubmed.ncbi.nlm.nih.gov/3233252/).
+
+<details class="advanced-explanation">
+<summary>Which guidance applies to these observational studies?</summary>
+
+Consult [SPIROS](https://www.maastrichtuniversity.nl/spiros-responsible-reporting) for protocols and [STROBE item 10](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040297) for reporting how study size was determined. The [SPIROS interactive checklist](https://mauricezeegers.github.io/spiros-guideline/index.html) is an unofficial drafting aid. [AHRQ](https://www.ncbi.nlm.nih.gov/books/NBK126183/) covers planning.
+
+For routine records, describe the source population, observation period, selection codes and validation, duplicates, linkage success and completeness under [RECORD](https://pmc.ncbi.nlm.nih.gov/articles/PMC4595218/). For observational treatment comparisons, define eligibility, treatment initiation, follow-up and the strategy for confounding. See [HARPER](https://pmc.ncbi.nlm.nih.gov/articles/PMC9771861/) and, for studies emulating a trial, [TARGET](https://www.bmj.com/content/390/bmj-2025-087179).
+</details>
 
 ## How does the outcome shape the analysis? {#design-analysis .unnumbered .advanced-heading}
 
@@ -160,13 +295,7 @@ The [rehabilitation simulation](https://katatam.github.io/sample-size-calculatio
 
 </details>
 
-## Activity: Choosing a study design and analysis {#design-questionnaire .advanced-heading}
-
-```{r preview-study-design, echo=FALSE, results='asis'}
-render_app_preview("design_questionnaire")
-```
-
-In the study design and analysis questionnaire, select two independent groups and a continuous outcome. How do the suggested analyses change when you select baseline adjustment? Which SD would you need for each calculation?
+Now return to the [study design and analysis questionnaire](#activity-design_questionnaire). Select two independent groups and a continuous outcome. How do the suggested analyses change when you select baseline adjustment? Which SD would you need for each calculation?
 
 <details class="model-answer">
 <summary>Model answer</summary>
@@ -178,7 +307,7 @@ The [CDC Field Epidemiology Manual](https://www.cdc.gov/field-epi-manual/php/cha
 
 ## Planning a pilot or feasibility study {#pilot-feasibility .advanced-heading}
 
-A [pilot study](#pilot-study) or [feasibility study](#feasibility-study) can check whether clinics can recruit enough patients, deliver the intervention or complete follow-up. Choose the sample size to address the uncertainty that matters for the main study [@eldridge2016].
+A [pilot study](#pilot-study) or [feasibility study](#feasibility-study) can check whether clinics can recruit enough patients, deliver the intervention or complete follow-up. Choose the sample size to address the uncertainty that matters for the main study [@eldridge2016]. For the night shift study, the first practical question is whether the duty roster can be linked reliably to the sleep questionnaires.
 
 ### Detecting a practical problem {.advanced-heading}
 
@@ -192,7 +321,7 @@ With a 10% error rate, the chance of finding at least one error in $n$ independe
 
 ### Deciding whether to proceed {.advanced-heading}
 
-Suppose 32 of 40 patients in a pilot of a rehabilitation pathway complete follow-up. The observed retention percentage is 80%.
+In a different feasibility exercise, 32 of 40 patients in a pilot of a rehabilitation pathway complete follow-up. The observed retention percentage is 80%.
 
 Before the pilot, the team agreed to proceed unchanged if retention reached 80%, the lower limit of the 95% confidence interval exceeded 70% and the intervention could be delivered as planned.
 
@@ -237,21 +366,17 @@ To detect practical problems, choose a sample that gives a good chance of findin
 
 The [CONSORT extension for randomized pilot and feasibility trials](https://www.bmj.com/content/355/bmj.i5239) asks for a rationale for pilot numbers and criteria for progression [@eldridge2016].
 
+In your report, justify the pilot size for the uncertainty you need to resolve. Define the denominator and explain which findings would lead you to proceed, modify the study or stop.
+
 ## Units of randomization, measurement, and analysis {#units-of-analysis .advanced-heading}
 
-Use the examples in the figure below to identify what is [randomized](#unit-of-randomization), what is [measured](#unit-of-measurement) and how observations are related at the [analysis level](#unit-of-analysis).
+Several measurements can come from the same person, and several people can share a treatment assignment. Use the examples in the figure below to identify what is [randomized](#unit-of-randomization), what is [measured](#unit-of-measurement) and how observations are related at the [analysis level](#unit-of-analysis).
 
 ```{r allocation-units, echo=FALSE, fig.width=8, fig.height=6.2, fig.cap="Individual, cluster and within-person randomization. Treatments A and B are assigned to individual participants, whole hospitals, or body sites within participants, such as the two legs. The analysis and sample size calculation should reflect this allocation structure and dependence among measurements. The symbols are schematic; actual sample sizes require a design-specific calculation.", fig.alt="Three designs. In individual randomization, separate participants receive A or B and contribute independent outcomes. In cluster randomization, all illustrated participants in hospital 1 receive A and those in hospital 2 receive B; analysis accounts for dependence within hospitals. In within-person randomization, each participant has one site receiving A and another receiving B; the analysis compares outcomes within participant pairs."}
 draw_allocation_units()
 ```
 
-In Figure \@ref(fig:allocation-units), consider a study involving 30 patients, each contributing measurements from two legs. If one leg receives each treatment, the study provides 30 [paired comparisons](#paired-observations). How would the calculation change if entire hospitals were assigned to treatment?
-
-<details class="model-answer">
-<summary>Model answer</summary>
-
-The hospital would be the unit of randomization. Plan for the number of hospitals, their sizes and the correlation between patients in each hospital. If both legs are measured, also account for the relationship between measurements on the same patient.
-</details>
+In Figure \@ref(fig:allocation-units), count the independent assignments in each design before counting measurements.
 
 <details class="optional-practice short-practice" id="repeated-measurements-practice">
 <summary>Additional practice with repeated measurements</summary>
@@ -272,6 +397,14 @@ For a comparison of group means, twelve people with two measurements each genera
 
 ### Treatment assigned to groups {.advanced-heading}
 
+How would the calculation change if entire hospitals in Figure \@ref(fig:allocation-units) were assigned to treatment?
+
+<details class="model-answer">
+<summary>Model answer</summary>
+
+The hospital would be the unit of randomization. Plan for the number of hospitals, their sizes and the correlation between patients in each hospital. If both legs are measured, also account for the relationship between measurements on the same patient.
+</details>
+
 In a [cluster randomized trial](#cluster-randomized-trial), patients treated at the same hospital may have similar outcomes. These are [clustered observations](#clustered-observations). With positive correlation, recruiting more patients at a few hospitals may provide less information than recruiting the same total across more hospitals [@campbell2012consort].
 
 For a simple design with approximately equal cluster sizes, an approximate inflation factor is the [design effect](#design-effect) [@campbell2012consort]:
@@ -285,11 +418,11 @@ where $m$ is the number of participants per cluster and $\rho$ is the [intraclus
 
 With 20 patients per hospital and an intracluster correlation of 0.05, the design effect is 1.95. An initial requirement of 200 independent patients increases to approximately 390 patients, or 20 hospitals recruiting 20 patients each after rounding.
 
-The final calculation should also account for the number and relative sizes of the hospitals and the planned analysis [@hayes1999].
+The final calculation should also account for the number and relative sizes of the hospitals and the planned analysis [@hayes1999]. Report the variation in cluster sizes and allow separately for losses of whole hospitals and individual patients. See the [CONSORT cluster extension](https://www.bmj.com/content/345/bmj.e5661).
 
 ### Treatment assigned within participants {.advanced-heading}
 
-If the two legs of each patient receive different treatments, plan for the variability of the differences within patients. Check that treatment of one leg is unlikely to affect the outcome in the other [@pandis2017withinperson].
+In Figure \@ref(fig:allocation-units), consider a study involving 30 patients, each contributing measurements from two legs. If one leg receives each treatment, the study provides 30 [paired comparisons](#paired-observations). If the two legs of each patient receive different treatments, plan for the variability of the differences within patients. Check that treatment of one leg is unlikely to affect the outcome in the other [@pandis2017withinperson]. For [crossover trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC6667942/), account for the treatment sequence, variability within people, period effects and incomplete periods.
 
 
 ```{r consider-paired, echo=FALSE, results="asis"}
@@ -323,7 +456,7 @@ For continuous outcomes, calculations can allow for random center effects and un
 
 ## Treatment changes and the outcome you want to compare {#treatment-changes .advanced-heading}
 
-A patient assigned to neravixa stops treatment because of dizziness, switches to duloxetine and reports pain relief at four weeks.
+Even with independent observations, a change in treatment can affect the outcome you want to compare. A patient assigned to neravixa stops treatment because of dizziness, switches to duloxetine and reports pain relief at four weeks.
 
 Is the patient's outcome missing? To which treatment group should the patient contribute?
 
@@ -351,15 +484,11 @@ draw_treatment_followup()
 Suppose the assumed relief percentages of 60% and 30% already account for anticipated treatment switching in Figure \@ref(fig:treatment-followup). Applying an additional adjustment for switching would count its consequences twice. If the percentages assume full adherence, use the [switching example](#treatment-switching) below [@wittes2002].
 
 
-
-
-
 ### Recruitment adjustments for these scenarios {#recruitment-extensions .advanced-heading}
 
 ```{r recruitment-extension-app-preview, echo=FALSE, results='asis'}
 render_app_preview("recruitment_advanced", "Start with 56 outcomes per group. Select different losses for the two groups. Enter 10% for duloxetine (standard) and 20% for neravixa (novel). Leave treatment switching off.")
 ```
-
 
 
 How many patients should the clinics recruit in each group if the [recruitment adjustment app](#activity-recruitment_advanced) allows for these losses separately?
@@ -420,7 +549,7 @@ The information given cannot establish an acceptable loss. Ask patients which tr
 
 A [noninferiority](#noninferiority) trial addresses this question using a prespecified [noninferiority margin](#noninferiority-margin). An [equivalence](#equivalence) trial uses two limits [@schumi2011lookingglass].
 
-The 20 percentage points in the neuropathic pain trial describe a worthwhile improvement.
+The 20 percentage points in the neuropathic pain trial describe a worthwhile improvement. An acceptable loss of efficacy for an easier treatment needs a separate justification.
 
 For an outcome such as pain relief, where higher percentages are better and the difference is novel minus standard treatment, noninferiority requires the lower confidence limit to lie above the prespecified lower boundary. Equivalence requires the entire confidence interval to lie within the two equivalence boundaries. The confidence level should match the planned test and Type I error probability. A nonsignificant superiority result alone cannot establish either conclusion [@piaggio2012consortni].
 
@@ -428,7 +557,7 @@ Specify both the margin and the assumed treatment difference. The calculation al
 
 ## Multiple outcomes and comparisons {#multiple-outcomes-comparisons .advanced-heading}
 
-Suppose neravixa could improve both pain relief and sleep quality. The protocol must state whether success requires improvement in both outcomes or whether either one is sufficient.
+Before calculating power, decide which results must be convincing and whether the study may stop or change along the way. Suppose neravixa could improve both pain relief and sleep quality. The protocol must state whether success requires improvement in both outcomes or whether either one is sufficient.
 
 The success rule determines how to address [multiplicity](#multiplicity) and evaluate power [@iche91998; @fong2026].
 
@@ -482,6 +611,8 @@ A planned revision may be possible. The method for [sample size re-estimation](#
 Prespecify the reason, timing, decision rule, limits and final analysis [@iche91998; @fdaadaptive2019]. [Chapter 6](#simulating-decision-rules) explains how to evaluate an [adaptive design](#adaptive-design).
 </details>
 
+A design can allow for changing recruitment, but some studies face a firm limit on the number of eligible patients.
+
 ## What if the disease is rare? {#rare-diseases .advanced-heading}
 
 Suppose only 60 eligible patients can realistically be recruited across all participating centers. What could a study of this size establish?
@@ -511,6 +642,8 @@ In rare-disease studies, the Type I error probability and any alternative design
 ## Match the question to a method and resource {.advanced-heading}
 
 <span id="use-guidance-for-its-stated-purpose"></span>Reporting guidelines identify information to document. Use the methodological resources to select a calculation appropriate to your research question and planned analysis.
+
+Review your [report](https://katatam.github.io/sample-size-calculation/assumptions_report/?level=advanced&stage=question). Which design features need to enter your calculation? Use the additional prompts to document these decisions. For factorial experiments and repeated measures ANOVA, see [Power Analysis with Superpower](https://aaroncaldwell.us/SuperpowerBook/) [@superpowerbook2022].
 
 <details>
 <summary>Comparing treatments</summary>
@@ -590,7 +723,7 @@ The [probiotics simulation activity](https://katatam.github.io/sample-size-calcu
 | Is a risk factor associated with an outcome in a cohort or case-control study? | Association scale, event frequency, exposure frequency, confounder adjustment and missingness | Obtain analysis-specific regression/association planning. [STROBE](https://www.strobe-statement.org/) supports reporting |
 | How informative is an existing retrospective dataset? | Available analyzable n, selection, missingness, intended model and achievable precision | Assess fixed resources at independently justified scenarios. Avoid observed-effect post-hoc power |
 
-Allow for confounding and the planned adjustment when assessing an association.
+Allow for confounding and the planned adjustment when assessing an association. See [planning an adjusted analysis](#observational-planning) for a worked comparison.
 
 </details>
 
@@ -603,6 +736,8 @@ Allow for confounding and the planned adjustment when assessing an association.
 | Do semantic or syntactic speech features predict medication state more accurately in Parkinson's disease? | Paired ON/OFF recordings, paired comparison of model performance, number of patients and predictor parameters, and evaluation without patient overlap | [Riley et al. (2020)](https://www.bmj.com/content/368/bmj.m441) gives general model-development planning guidance. The paired comparison needs additional methods. [TRIPOD+AI](#tripod-ai) provides a [reporting checklist](https://www.tripod-statement.org/) |
 
 Use participants with the condition to estimate sensitivity and participants without it to estimate specificity. Plan for enough participants in each group [@stard2015].
+
+For diagnostic accuracy, justify precision for each measure, the assumed prevalence when sampling from one population and allowances for missing reference tests or inconclusive results [as described by Buderer](https://pubmed.ncbi.nlm.nih.gov/8870764/). For prediction, distinguish [developing a model](https://www.bmj.com/content/368/bmj.m441) from [estimating performance in an external validation sample](https://www.bmj.com/content/384/bmj-2023-074821).
 
 </details>
 

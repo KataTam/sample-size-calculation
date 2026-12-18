@@ -263,6 +263,28 @@
       ]
     },
     {
+      "id": "observational-terms",
+      "title": "Observational analyses and comparisons",
+      "level": "Extensions",
+      "blocks": [
+        "confounder",
+        "adjusted-analysis",
+        "unadjusted-analysis",
+        "exposure-prevalence",
+        "covariate",
+        "variance-inflation-factor",
+        "effective-sample-size",
+        "propensity-score",
+        "matching",
+        "weighting",
+        "overlap",
+        "residual-confounding",
+        "discordant-pair",
+        "predictor-parameter",
+        "statistical-efficiency"
+      ]
+    },
+    {
       "id": "advanced-units-and-dependence",
       "title": "Units and dependence",
       "level": "Extensions",
@@ -1577,17 +1599,12 @@
     "confounding": {
       "label": "Confounding",
       "level": "Core",
-      "aliases": [
-        "confounder",
-        "confounders"
-      ],
+      "aliases": [],
       "definition": "An association can be distorted when a third factor influences both what is being compared and the outcome. For example, disease severity may affect treatment choice and recovery.",
       "text": "Distortion of an association because another factor influences both the exposure and the outcome. For example, differences in age between night and day workers could affect a comparison of their sleep quality if age also influences sleep.",
       "related": "[Night shift example](#night-shift-design) | [Covariate adjustment](#covariate-adjustment)",
       "auto": [
-        "Confounding",
-        "confounder",
-        "confounders"
+        "Confounding"
       ]
     },
     "covariate-adjustment": {
@@ -2348,6 +2365,159 @@
       "example": "Reporting animal research",
       "auto": [
         "ARRIVE"
+      ]
+    },
+    "confounder": {
+      "label": "Confounder",
+      "level": "Extensions",
+      "aliases": [
+        "confounders"
+      ],
+      "definition": "A characteristic that can distort an association because it influences both the exposure and the outcome.",
+      "auto": [
+        "Confounder",
+        "confounders"
+      ]
+    },
+    "adjusted-analysis": {
+      "label": "Adjusted analysis",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "A statistical analysis that accounts for specified differences in other relevant characteristics when estimating a relationship of interest.",
+      "auto": [
+        "Adjusted analysis"
+      ]
+    },
+    "unadjusted-analysis": {
+      "label": "Unadjusted analysis",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "A comparison that does not account for differences in other participant characteristics.",
+      "auto": [
+        "Unadjusted analysis"
+      ]
+    },
+    "exposure-prevalence": {
+      "label": "Exposure prevalence",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "The proportion of a population with a specified exposure at a given time.",
+      "auto": [
+        "Exposure prevalence"
+      ]
+    },
+    "covariate": {
+      "label": "Covariate",
+      "level": "Extensions",
+      "aliases": [
+        "covariates"
+      ],
+      "definition": "A participant characteristic or other variable included in a statistical model, such as baseline pain severity.",
+      "auto": [
+        "Covariate",
+        "covariates"
+      ]
+    },
+    "variance-inflation-factor": {
+      "label": "Variance inflation factor",
+      "level": "Extensions",
+      "aliases": [
+        "VIF"
+      ],
+      "definition": "A multiplier describing how much correlation or dependence increases the variance of an estimate relative to a specified comparison.",
+      "auto": [
+        "Variance inflation factor",
+        "VIF"
+      ]
+    },
+    "effective-sample-size": {
+      "label": "Effective sample size",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "The number of independent, equally informative observations that would give approximately the same precision under a specified reference design.",
+      "auto": [
+        "Effective sample size"
+      ]
+    },
+    "propensity-score": {
+      "label": "Propensity score",
+      "level": "Extensions",
+      "aliases": [
+        "propensity scores"
+      ],
+      "definition": "The probability of receiving a treatment or exposure given measured characteristics, usually estimated from the study data.",
+      "auto": [
+        "Propensity score",
+        "propensity scores"
+      ]
+    },
+    "matching": {
+      "label": "Matching",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Selecting people from different groups with comparable characteristics to make a comparison more informative.",
+      "auto": [
+        "Matching"
+      ]
+    },
+    "weighting": {
+      "label": "Weighting",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Giving observations different contributions to an analysis to represent a population or improve comparability between groups.",
+      "auto": [
+        "Weighting"
+      ]
+    },
+    "overlap": {
+      "label": "Overlap",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "The extent to which participants with similar characteristics are represented in the groups being compared.",
+      "auto": [
+        "Overlap"
+      ]
+    },
+    "residual-confounding": {
+      "label": "Residual confounding",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "Distortion that remains after adjustment because relevant characteristics were omitted, measured imprecisely or modeled inadequately.",
+      "auto": [
+        "Residual confounding"
+      ]
+    },
+    "discordant-pair": {
+      "label": "Discordant pair",
+      "level": "Extensions",
+      "aliases": [
+        "discordant pairs"
+      ],
+      "definition": "A matched pair whose members differ in the characteristic relevant to the analysis, such as exposure in a matched case-control study.",
+      "auto": [
+        "Discordant pair",
+        "discordant pairs"
+      ]
+    },
+    "predictor-parameter": {
+      "label": "Predictor parameter",
+      "level": "Extensions",
+      "aliases": [
+        "predictor parameters"
+      ],
+      "definition": "A quantity estimated in a model to describe how a predictor contributes to a prediction. One predictor may need several parameters.",
+      "auto": [
+        "Predictor parameter",
+        "predictor parameters"
+      ]
+    },
+    "statistical-efficiency": {
+      "label": "Statistical efficiency",
+      "level": "Extensions",
+      "aliases": [],
+      "definition": "The precision an analysis achieves with a given amount of data compared with another analysis or design.",
+      "auto": [
+        "Statistical efficiency"
       ]
     }
   }

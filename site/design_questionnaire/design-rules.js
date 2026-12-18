@@ -123,7 +123,7 @@ function recommend(a){
    r.resources.push('fixed','power');
   } else if (a.data==='completed') {
    r.planning=['Review how the sample was obtained, the methods originally planned and any deviations. Interpret the estimate and confidence interval against a meaningful threshold. Consider bias and confounding. Avoid recalculating power from the observed effect.'];
-   r.resources=['results','size',...r.resources.filter(key=>!['report','binary','means','prevalence','pilot'].includes(key))];
+   r.resources=['results','size',...r.resources.filter(key=>!['binary','means','prevalence','pilot'].includes(key))];
   }
  }
 

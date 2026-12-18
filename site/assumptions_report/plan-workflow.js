@@ -3,12 +3,12 @@
   'use strict';
   const metaNames = ['plan_title', 'plan_basis', 'plan_level', 'decision_statuses', 'calculation_records'];
   const coreFields = new Set(['question','outcome_detail','design','clinical','planning','variation','analysis','software','power','counts','recruitment','conclusion']);
-  const required = (field,value) => field[0]==='references' || value.plan_level === 'advanced' || value.study_type !== 'comparison' || value.goal !== 'testing' || coreFields.has(field[0]);
+  const required = (field,value) => field[0]==='references' || value.plan_level === 'advanced' || !ReportStudy.trial(value) || coreFields.has(field[0]) || field[0]==='method_sources';
   const stages = {
     question: {title:'Question and design', sections:[0], fields:['question','population','intervention','comparator','outcome_detail','design'], text:'Your first contribution is the research question and study design. Initial assumptions can remain provisional while you look for evidence.'},
-    power: {title:'Statistical criteria', sections:[2,3], fields:['power','conclusion'], text:'Your plan should explain the chosen error probability and power, and what the study could establish under its assumptions.'},
+    power: {title:'Statistical criteria', sections:[2,3], fields:['power','conclusion'], text:'Explain the statistical criterion for this question, such as a relevant difference or useful interval width.'},
     calculation: {title:'Calculation', sections:[1,2], fields:['expected','clinical','planning','variation','analysis','software','counts'], text:'Your calculation record should contain the inputs, method, analyzable sample size, and your justification. A calculator can add a selected result to this report.'},
-    recruitment: {title:'Recruitment and conclusion', sections:[3], fields:['recruitment','sensitivity','resources','conclusion'], text:'The recruitment target and its justification complete the sample size calculation report. The preview includes the answers entered so far.'},
+    recruitment: {title:'Recruitment and conclusion', sections:[3], fields:['recruitment','sensitivity','resources','conclusion'], text:'Explain the planned or available observations and what the study can establish. The preview includes the answers entered so far.'},
     review: {title:'Review your complete sample size calculation report', sections:[], fields:[], text:'The review below identifies unresolved decisions and mismatches between saved calculations. Your reasoning and evidence still need your own review.'}
   };
   const read = (text, fallback) => { try {return JSON.parse(text || '')} catch (_) {return fallback} };
@@ -56,24 +56,45 @@
       document.getElementById('example').hidden=document.getElementById('plan-basis').value!=='pain';
     });
   }
+  function updateStage(v){
+    const id=new URL(location.href).searchParams.get('stage')||'question';
+    const intro=document.getElementById('plan-stage-guidance');
+    const titles=ReportStudy.headings(v);
+    for(const [key,i] of [['calculation',2],['recruitment',3]]){
+      const a=document.querySelector('#plan-stages a[href="?stage='+key+'"]');
+      if(a)a.textContent=titles[i];
+    }
+    if(!intro.querySelector('h2'))return;
+    if(id==='recruitment'||id==='calculation')intro.querySelector('h2').textContent=titles[id==='calculation'?2:3];
+    if(id==='review')return;
+    if(ReportStudy.done(v))intro.querySelector('p').textContent='Explain how the sample was obtained and interpret the results and limitations. A new calculation would address a separate design question.';
+    else if(ReportStudy.fixed(v))intro.querySelector('p').textContent='Explain the available observations and assess what they can establish for this question.';
+    else if(stages[id])intro.querySelector('p').textContent=stages[id].text;
+  }
   function showStage(id) {
     const s=stages[id]||stages.question;
     const intro=document.getElementById('plan-stage-guidance');intro.replaceChildren(element('h2',s.title),element('p',s.text));
     document.querySelectorAll('#plan-stages a').forEach(a=>a.setAttribute('aria-current',a.search==='?stage='+id?'step':'false'));
     for(let i=0;i<4;i++)document.getElementById('plan-section-'+i).open=s.sections.includes(i);
     const url=new URL(location.href);url.searchParams.set('stage',id);history.replaceState(null,'',url);
+    updateStage(Object.fromEntries(new FormData(form)));
     review.open=id==='review';
     intro.scrollIntoView({block:'nearest'});
   }
-  function decorate(value, article, lines, active) {
+  function decorate(value, article, titles, active, wording) {
+    updateStage(value);
     const statuses=read(value.decision_statuses,{}), records=validateRecords(value.calculation_records||'[]');currentRecords=records;
     const issues=[];
-    groups.forEach(([title,definitions])=>{
-      const missing=definitions.filter(field=>field[0]!=='references' && active(field,value) && required(field,value) && !value[field[0]].trim());
-      if(missing.length) issues.push(title+' — still to complete: '+missing.map(([,label])=>label).join(', ')+'.');
+    document.getElementById('scientific-checks').replaceChildren(...ReportStudy.check(value).map(text=>element('li',text)));
+    if(value.review_context)issues.push('Review retained entries for the current study settings.');
+    if(records.some(r=>!ReportStudy.attach(value,r)))issues.push('A saved result does not match these study settings. It remains in saved work and is excluded from the report.');
+
+    groups.forEach(([,definitions],i)=>{
+      const missing=definitions.filter(field=>!['references','method_sources'].includes(field[0]) && active(field,value) && required(field,value) && !value[field[0]].trim());
+      if(missing.length) issues.push(titles[i]+' — still to complete: '+missing.map(([id,label])=>wording[id]?.[0]||label).join(', ')+'.');
     });
     const calc=[...records].reverse().find(r=>r.kind==='calculation'), recruitment=[...records].reverse().find(r=>r.kind==='recruitment');
-    if(!calc)issues.push('No calculator result has been attached. An external calculation can be documented in the calculation and software answers.');
+    if(!calc&&ReportStudy.trial(value)&&value.plan_basis!=='pain'&&!value.software.trim())issues.push('No calculator result has been attached. An external calculation can be documented in the calculation and software answers.');
     if(calc?.facts?.study_type==='comparison' && calc.facts.analyzable && recruitment?.facts?.starting_n && calc.facts.analyzable!==recruitment.facts.starting_n)issues.push('The recruitment calculation starts with '+recruitment.facts.starting_n+' per group, while the selected calculation requires '+calc.facts.analyzable+'. The recruitment calculation needs review.');
     if(calc && AdvancedPlan.selected(value).size) issues.push('The saved calculation needs review against the selected design features and their additional assumptions.');
     if(calc?.facts?.outcome && calc.facts.outcome!==value.outcome)issues.push('The attached calculation uses a different outcome type from the current study settings.');
@@ -94,7 +115,7 @@
       const display=element('details');display.append(element('summary',record.title),element('p',stamp),...record.lines.map(line=>element('p',line)),remove);recordList.append(display);
       // The selected result is included once, with all snapshots retained in saved work.
       const chosen=record.kind==='exploration' || record===[...records].reverse().find(r=>r.kind===record.kind);
-      if(chosen) PlanCalculationRecord.appendSaved(value,record,article);
+      if(chosen && ReportStudy.attach(value,record)) PlanCalculationRecord.appendSaved(value,record,article);
     });
     document.getElementById('example').hidden=value.plan_basis!=='pain';
   }
@@ -137,7 +158,7 @@
     setStatuses(statuses);
   }
   function onEdit(name){
-    if(['study_type','outcome','goal','plan_basis','advanced_features'].includes(name)){invalidate([0,1,2,3]);return;}
+    if(ReportStudy.material.includes(name)||name==='plan_basis'){invalidate([0,1,2,3]);return;}
     const index=groups.findIndex(([,definitions])=>definitions.some(([id])=>id===name));
     if(index<0)return;
     invalidate([index,...(['question','design','outcome_detail','expected','clinical','planning','variation','analysis','power','precision','counts','sensitivity'].includes(name)?[2,3]:[])]);

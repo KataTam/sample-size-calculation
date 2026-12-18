@@ -12,7 +12,10 @@ const base=process.argv[2]||'http://127.0.0.1:8769';
   assert(await heading.evaluate((h,core)=>h.parentElement.classList.contains(core?'core-heading':'advanced-heading'),i<3));
   for(const id of expected[chapter]||[])assert.equal(await p.locator('[id="'+id+'"]').count(),1,id);
   if(i>=3)assert.equal(await p.locator('.chapter-recap li').count(),3,chapter);
-  if(chapter==='simulation')assert.equal(await p.locator('#simulation-reproducibility > details:not([open])').count(),3);
+  if(chapter==='simulation'){
+    for(const text of ['How are patient outcomes generated?', 'How are missing outcomes simulated?', 'How can a simulation be reproduced?', 'How could simulation help you plan an observational study?'])
+      assert.equal(await p.locator('.page-inner details.advanced-explanation:not([open]) > summary').filter({hasText:text}).count(),1,text);
+  }
   if(chapter==='study-designs') {
     const groups=p.locator('#match-the-question-to-a-method-and-resource > details:not(.optional-practice):not([open])').filter({has:p.locator('table')});
     assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(el=>el.querySelectorAll('tbody tr').length)),[6,3,2,6]);

@@ -1,8 +1,10 @@
 # Student case and assumption map
 
-You can develop a hypothetical clinical case or use a topic with public evidence, keeping patient-identifiable information out of the material. Invented values should be labeled as teaching assumptions. The core comparison fields support equal independent groups with normal continuous outcomes or binary outcomes. The single-proportion extension supports descriptive/feasibility estimation; use a different validated method for other designs.
+You can develop a hypothetical clinical case or use a topic with public evidence, keeping patient-identifiable information out of the material. Invented values should be labeled as teaching assumptions. The neuropathic pain trial illustrates a comparison of two independent groups. For other projects, use the [guidance for your study](https://katatam.github.io/sample-size-calculation/book/study-designs.html#report-situations) to select the relevant prompts.
 
-You can enter and save your answers in the [report activity](https://katatam.github.io/sample-size-calculation/book/reporting.html#activity-assumptions_report), or copy these prompts into your own document. The sample size calculation report develops across the core chapters; unresolved entries identify the evidence you still need. In the activity, these answers generate a concise sample size calculation report followed by the sample size calculation report. You can download the report as PDF or an editable Word document. “Save work for later” stores your entries for reopening in the activity.
+In the [report activity](https://katatam.github.io/sample-size-calculation/book/reporting.html#activity-assumptions_report), choose your study purpose, data source and goal under Study settings. Save an unfinished report with “Save work for later” or download the report as a PDF or editable Word document.
+
+Your report will be assessed on how well you justify the sample size in relation to your research question, study design and available data. Include the calculations and explanations relevant to your study. If the sample size is determined by circumstances beyond your control, explain these circumstances and assess what the available observations can establish.
 
 ## Question and inferential goal
 

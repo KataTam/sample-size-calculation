@@ -35,7 +35,13 @@ for source in root.glob('*.model.json'):
     walk(structure)
     assert {'/Document', '/H1', '/P'} <= set(roles), (stem, roles)
     uris = {str(a.get_object().get('/A', {}).get('/URI')) for page in reader.pages for a in page.get('/Annots', [])}
-    expected_links = ['https://github.com/KataTam/sample-size-calculation', 'https://doi.org/10.1136/bmj.k3750'] if model['title'] == 'Sample size calculation report' else ['https://creativecommons.org/licenses/by-sa/4.0/', 'https://opensource.org/license/mit']
+    expected_links = {run['link'] for block in model['blocks']
+                      for row in block.get('rows', [[block]]) for cell in row
+                      for run in cell['runs'] if run.get('link')}
+    if model['title'] == 'Sample size calculation report':
+        expected_links.add('https://github.com/KataTam/sample-size-calculation')
+    else:
+        expected_links.update(['https://creativecommons.org/licenses/by-sa/4.0/', 'https://opensource.org/license/mit'])
     for url in expected_links:
         assert url in uris, (stem, 'PDF link', url)
     with ZipFile(root / (stem + '.docx')) as archive:

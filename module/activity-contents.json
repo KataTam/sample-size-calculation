@@ -115,7 +115,7 @@
         "label": "Evaluate the discharge calculation",
         "path": "power_explorer/?activity=discharge",
         "route": "Extensions",
-        "section": "discharge-simulation"
+        "section": "simulating-decision-rules"
       }
     ]
   },
