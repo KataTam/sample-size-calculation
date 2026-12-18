@@ -35,8 +35,12 @@ const base=(process.argv[2]||'http://127.0.0.1:8769').replace(/\/$/,'');
   }
   await prompts.close();
   const preview=page.locator('.app-preview').first();
-  await preview.scrollIntoViewIfNeeded();
-  await preview.locator('img').evaluate(img=>img.decode());
+  await page.bringToFront();
+  const screenshot=preview.locator('img');
+  await screenshot.scrollIntoViewIfNeeded();
+  // Chromium can reject decode() before a lazy image has an active request.
+  await page.waitForFunction(img=>img.complete && img.naturalWidth>0,await screenshot.elementHandle());
+  await screenshot.evaluate(img=>img.decode());
   assert(await preview.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0));
   fs.mkdirSync('build/app-previews',{recursive:true});
   for(const theme of [0,1,2]){

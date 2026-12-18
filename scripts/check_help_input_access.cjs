@@ -73,8 +73,8 @@ async function checkVisibleHelp(page,frame,label){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   for(const path of ['design_questionnaire/','quiz/','student-materials/flashcards/cards.html','assumptions_report/']){
    await page.goto(base+'/'+path);
+   if(path==='assumptions_report/')await page.locator('#study-settings > summary').click();
    await page.locator('.input-question').first().waitFor();
-   if(path==='assumptions_report/')await page.locator('details.plan-section').first().evaluate(el=>el.open=true);
    await checkVisibleHelp(page,page,path);
   }
   console.log('All shared app help permits direct input, including narrow layouts and report answers.');
