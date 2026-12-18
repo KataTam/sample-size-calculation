@@ -3007,6 +3007,8 @@ render_chapter_quiz("appendix")
 
 # Test your understanding {#exercises .unnumbered .reference-heading}
 
+Try the discharge exercise below or go straight to the [cumulative quiz](#cumulative-quiz) to apply what you have learned to other research settings.
+
 ## Additional practice: discharge percentages {#discharge .unnumbered}
 
 Apply the reasoning from the neuropathic pain trial to a new setting. A hospital is evaluating a new discharge support program. Under standard care, 80% of patients are discharged within seven days.
@@ -3080,8 +3082,6 @@ With discharge rates of 96% and 80%, the test detects the difference in about 84
 </details>
 
 ## Cumulative quiz {#cumulative-quiz .unnumbered}
-
-The cumulative quiz uses different research settings to help you apply the same reasoning beyond the worked examples.
 
 ```{r quiz-all, echo=FALSE, results="asis"}
 render_chapter_quiz("all")
